@@ -123,6 +123,7 @@ function courseQuizzes(course) {
 /** บอกชื่อแพลตฟอร์มจากลิงก์ (แสดงเป็นป้ายบนการ์ด) */
 function quizPlatform(url) {
   const u = String(url).toLowerCase();
+  if (u.includes("script.google.com")) return "แอปแบบทดสอบ (Google Apps Script)";
   if (u.includes("forms.gle") || u.includes("docs.google.com/forms")) return "Google Forms";
   if (u.includes("forms.office.com") || u.includes("forms.microsoft.com")) return "Microsoft Forms";
   if (u.includes("kahoot")) return "Kahoot!";

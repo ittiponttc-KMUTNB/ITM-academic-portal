@@ -32,7 +32,7 @@ const PROFILE_DATA = {
 // "soil-strata" | "sieve-lab" | "foundation-pile" | "pavement-layers" | "ground-improvement" | "utm-testing"
 //
 // แบบทดสอบก่อนเรียน / หลังเรียน (ไม่บังคับ):
-//   preTest:  ลิงก์แบบทดสอบก่อนเรียน  เช่น Google Forms, Microsoft Forms, Kahoot
+//   preTest:  ลิงก์แบบทดสอบก่อนเรียน  เช่น แอป GAS (ลิงก์ที่ลงท้าย /exec), Google Forms, Kahoot
 //   postTest: ลิงก์แบบทดสอบหลังเรียน
 //   ถ้าเว้นว่าง "" ระบบจะซ่อนการ์ดนั้นให้อัตโนมัติ (ถ้าว่างทั้งคู่จะซ่อนทั้งส่วน)
 // ============================================================================
