@@ -139,7 +139,7 @@ const MATERIALS_DATA = [
     title: "Atterberg Limits Test (Liquid Limit & Plastic Limit)",
     description: "ห้องปฏิบัติการเสมือนจริงการหาค่า Liquid Limit (Casagrande Cup) และ Plastic Limit พร้อมกราฟ Flow Curve",
     tag: "HTML5 Simulation",
-    url: "#"
+    url: "https://drive.google.com/file/d/1ZLl4i64jGtCuqbHrcSBe5SPKS2W4rFvN/view?usp=drive_link"
   },
   {
     courseId: "soil-mechanics-lab",
