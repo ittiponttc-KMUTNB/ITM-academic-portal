@@ -165,7 +165,16 @@ const MATERIALS_DATA = [
   },
 
   // --- 2. Soil Mechanics LAB ---
-  // เลข LAB ยึดตามแอปแบบทดสอบ (13 LAB): 02 Atterberg, 04 Sieve, 06 Compaction, 08 Sand Cone
+  // เลข LAB ยึดตามแอปแบบทดสอบ (13 LAB): 01 Soil Investigation, 02 Atterberg, 04 Sieve, 06 Compaction, 08 Sand Cone
+  {
+    courseId: "soil-mechanics-lab",
+    type: "Virtual Lab",
+    labCode: "LAB 01",
+    title: "Soil Investigation (การสำรวจชั้นดิน)",
+    description: "การเจาะสำรวจชั้นดิน การเก็บตัวอย่างดิน และการอ่านผล Boring Log (กำลังจัดเตรียมเนื้อหา)",
+    tag: "HTML5 Simulation",
+    url: "#"   // ← ใส่ลิงก์เมื่อพร้อม เช่น "labs/soil_investigation.html"
+  },
   {
     courseId: "soil-mechanics-lab",
     type: "Virtual Lab",
