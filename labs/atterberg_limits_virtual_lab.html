@@ -1,0 +1,2085 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Soil Mechanics Virtual Lab: Atterberg Limits Test (ASTM D4318)</title>
+  <!-- Tailwind CSS -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <!-- Google Fonts: Sarabun & Inter & JetBrains Mono -->
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;600;700&family=Sarabun:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+  <!-- Font Awesome Icons -->
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css" />
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          fontFamily: {
+            sans: ['Sarabun', 'Inter', 'sans-serif'],
+            mono: ['JetBrains Mono', 'monospace'],
+          },
+          colors: {
+            soil: {
+              100: '#f5ebe1',
+              200: '#e6ccb2',
+              300: '#ddb892',
+              500: '#b08968',
+              600: '#9c6644',
+              700: '#7f5539',
+              800: '#583101',
+            },
+            brass: {
+              300: '#fde047',
+              400: '#facc15',
+              500: '#eab308',
+              600: '#ca8a04',
+            }
+          }
+        }
+      }
+    }
+  </script>
+  <style>
+    body {
+      font-family: 'Sarabun', 'Inter', sans-serif;
+      background-color: #f1f5f9;
+      color: #0f172a;
+    }
+    .math-var {
+      font-family: 'Times New Roman', Times, serif;
+      font-style: italic;
+      font-weight: 600;
+    }
+    /* Custom scrollbar */
+    ::-webkit-scrollbar {
+      width: 8px;
+      height: 8px;
+    }
+    ::-webkit-scrollbar-track {
+      background: #e2e8f0;
+    }
+    ::-webkit-scrollbar-thumb {
+      background: #94a3b8;
+      border-radius: 4px;
+    }
+    ::-webkit-scrollbar-thumb:hover {
+      background: #64748b;
+    }
+    .input-cell {
+      transition: all 0.15s ease-in-out;
+    }
+    .input-cell:focus {
+      outline: none;
+      box-shadow: 0 0 0 2px #3b82f6;
+      background-color: #eff6ff;
+    }
+    @keyframes pulseRing {
+      0% { transform: scale(0.95); opacity: 0.9; }
+      50% { transform: scale(1.25); opacity: 0.4; }
+      100% { transform: scale(0.95); opacity: 0.9; }
+    }
+    .pulse-circle {
+      animation: pulseRing 2s infinite ease-in-out;
+    }
+  </style>
+</head>
+<body class="min-h-screen flex flex-col">
+
+  <!-- TOP NAVIGATION & CONTROL HEADER -->
+  <header class="bg-slate-900 text-white shadow-lg sticky top-0 z-30 border-b border-slate-700">
+    <div class="max-w-7xl mx-auto px-4 py-3 flex flex-col lg:flex-row lg:items-center lg:justify-between gap-3">
+      <!-- Left: TTC KMUTNB Department Logo & Lab Title -->
+      <div class="flex items-center gap-3.5">
+        <!-- Custom SVG Logo: TTC KMUTNB (Click to optionally upload custom image file) -->
+        <label for="logoUploadInput" class="cursor-pointer group relative bg-white rounded-xl p-1.5 shadow-md border-2 border-orange-500/80 hover:border-orange-400 transition shrink-0 flex items-center justify-center w-16 h-20" title="โลโก้ภาควิชาครุศาสตร์โยธา มจพ. (คลิกเพื่อเปลี่ยนไฟล์รูปภาพได้)">
+          <input id="logoUploadInput" type="file" accept="image/*" class="hidden" onchange="handleCustomLogoUpload(event)" />
+          <img id="customLogoImg" class="hidden w-full h-full object-contain" alt="TTC KMUTNB Logo" />
+          <!-- Vector SVG of TTC KMUTNB Crown Logo -->
+          <svg id="defaultLogoSvg" viewBox="0 0 120 145" class="w-full h-full select-none">
+            <!-- Radiating Orange Rays from Crown Tip (60, 8) -->
+            <g stroke="#ff5500" stroke-width="3.2" stroke-linecap="round">
+              <!-- Left 4 Rays -->
+              <line x1="60" y1="8" x2="10" y2="42" />
+              <line x1="60" y1="8" x2="8" y2="62" />
+              <line x1="60" y1="8" x2="14" y2="80" />
+              <line x1="60" y1="8" x2="24" y2="94" />
+              <!-- Right 4 Rays -->
+              <line x1="60" y1="8" x2="110" y2="42" />
+              <line x1="60" y1="8" x2="112" y2="62" />
+              <line x1="60" y1="8" x2="106" y2="80" />
+              <line x1="60" y1="8" x2="96" y2="94" />
+            </g>
+            <!-- Central Spire (ยอดพระมหามงกุฎ) -->
+            <polygon points="60,6 54,54 66,54" fill="#ff5500" />
+            <!-- Crown Middle Tier -->
+            <polygon points="43,64 49,53 71,53 77,64 85,60 79,88 70,88 73,68 47,68 50,88 41,88 35,60" fill="#ff5500" />
+            <!-- Crown Base Flairs -->
+            <path d="M 38,89 L 51,89 L 47,82 L 42,86 Z" fill="#ff5500" />
+            <path d="M 82,89 L 69,89 L 73,82 L 78,86 Z" fill="#ff5500" />
+            <!-- Stylized Thai Numeral Motif Inside Base -->
+            <path d="M 55,84 C 51,84 50,78 55,76 C 60,74 65,78 63,83 C 61,86 54,86 53,81 C 52,75 61,72 60,69 C 59,66 55,68 56,71" fill="none" stroke="#ff5500" stroke-width="2.8" stroke-linecap="round" />
+            <!-- TTC Text -->
+            <text x="60" y="121" text-anchor="middle" fill="#18181b" font-family="Inter, Arial, sans-serif" font-weight="900" font-size="34" letter-spacing="1">TTC</text>
+            <!-- KMUTNB Text -->
+            <text x="60" y="139" text-anchor="middle" fill="#18181b" font-family="Inter, Arial, sans-serif" font-weight="800" font-size="16" letter-spacing="0.8">KMUTNB</text>
+          </svg>
+        </label>
+
+        <div>
+          <div class="flex items-center gap-2 flex-wrap">
+            <span class="text-xs font-mono uppercase tracking-wider px-2.5 py-0.5 rounded-md bg-amber-500/20 text-amber-300 border border-amber-500/30 font-semibold">ASTM D4318</span>
+            <h1 class="text-lg md:text-xl font-bold tracking-tight text-white">ปฏิบัติการปฐพีกลศาสตร์: ขีดจำกัดแอตเตอร์เบิร์ก (Atterberg Limits Lab)</h1>
+          </div>
+          <p class="text-xs text-slate-300 mt-0.5">การหาค่าขีดจำกัดเหลว (Liquid Limit, <span class="math-var">LL</span>) ขีดจำกัดพลาสติก (Plastic Limit, <span class="math-var">PL</span>) และการจำแนกดินระบบ USCS</p>
+          <!-- Author Credit Banner in Header -->
+          <div class="mt-1.5 inline-flex items-center gap-1.5 px-2.5 py-0.5 rounded-md bg-orange-500/20 border border-orange-400/40 text-orange-200 text-xs font-medium">
+            <i class="fa-solid fa-award text-orange-400"></i>
+            <span>พัฒนาสื่อการสอนโดย <strong class="text-white">รศ.ดร.อิทธิพล มีผล</strong> ภาควิชาครุศาสตร์โยธา มจพ.</span>
+          </div>
+        </div>
+      </div>
+
+      <!-- Mode Switcher & Audio Control -->
+      <div class="flex flex-wrap items-center gap-2 sm:gap-3">
+        <!-- Mode Toggle Pill -->
+        <div class="bg-slate-800 p-1 rounded-xl border border-slate-700 flex items-center text-xs sm:text-sm">
+          <button id="btnModeInstructor" onclick="setAppMode('instructor')" class="px-3 py-1.5 rounded-lg font-medium transition flex items-center gap-1.5 bg-blue-600 text-white shadow">
+            <i class="fa-solid fa-chalkboard-user"></i>
+            <span>โหมดสอนหน้าชั้น (คำนวณอัตโนมัติ)</span>
+          </button>
+          <button id="btnModeStudent" onclick="setAppMode('student')" class="px-3 py-1.5 rounded-lg font-medium transition flex items-center gap-1.5 text-slate-300 hover:text-white">
+            <i class="fa-solid fa-user-graduate"></i>
+            <span>โหมดฝึกหัดนักศึกษา (ตรวจคำตอบ)</span>
+          </button>
+        </div>
+
+        <!-- Sound Effect Toggle -->
+        <button id="btnSoundToggle" onclick="toggleSound()" class="px-3 py-2 rounded-xl bg-slate-800 hover:bg-slate-700 border border-slate-700 text-xs text-slate-300 flex items-center gap-1.5 transition" title="เปิด/ปิดเสียงเคาะถ้วยทองเหลือง">
+          <i id="iconSound" class="fa-solid fa-volume-high text-emerald-400"></i>
+          <span class="hidden sm:inline">เสียงแล็บ</span>
+        </button>
+
+        <!-- Formula Guide Modal Button -->
+        <button onclick="toggleFormulaModal()" class="px-3 py-2 rounded-xl bg-amber-500/20 hover:bg-amber-500/30 border border-amber-500/40 text-amber-300 text-xs font-medium flex items-center gap-1.5 transition">
+          <i class="fa-solid fa-square-root-variable"></i>
+          <span>สูตรคำนวณ & ทฤษฎี</span>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <!-- SOIL SAMPLE PRESET BAR -->
+  <section class="bg-white border-b border-slate-200 shadow-sm">
+    <div class="max-w-7xl mx-auto px-4 py-2.5 flex flex-wrap items-center justify-between gap-2">
+      <div class="flex items-center gap-2 flex-wrap">
+        <span class="text-xs font-semibold uppercase tracking-wider text-slate-500 flex items-center gap-1">
+          <i class="fa-solid fa-vial text-amber-600"></i> เลือกตัวอย่างดินมาตรฐาน:
+        </span>
+        <button onclick="loadSoilPreset('CL')" id="preset-CL" class="preset-btn px-3 py-1 rounded-lg text-xs font-semibold border transition bg-blue-50 border-blue-500 text-blue-700">
+          ดินเหนียวความเหนียวต่ำ (CL)
+        </button>
+        <button onclick="loadSoilPreset('CH')" id="preset-CH" class="preset-btn px-3 py-1 rounded-lg text-xs font-semibold border border-slate-200 text-slate-600 hover:bg-slate-50 transition">
+          ดินเหนียวความเหนียวสูง (CH)
+        </button>
+        <button onclick="loadSoilPreset('ML')" id="preset-ML" class="preset-btn px-3 py-1 rounded-lg text-xs font-semibold border border-slate-200 text-slate-600 hover:bg-slate-50 transition">
+          ดินตะกอนทราย (ML)
+        </button>
+        <button onclick="loadSoilPreset('MH')" id="preset-MH" class="preset-btn px-3 py-1 rounded-lg text-xs font-semibold border border-slate-200 text-slate-600 hover:bg-slate-50 transition">
+          ดินตะกอนความยืดหยุ่นสูง (MH)
+        </button>
+        <button onclick="loadSoilPreset('CL-ML')" id="preset-CL-ML" class="preset-btn px-3 py-1 rounded-lg text-xs font-semibold border border-slate-200 text-slate-600 hover:bg-slate-50 transition">
+          ดินกึ่งเหนียวกึ่งตะกอน (CL-ML)
+        </button>
+      </div>
+
+      <div class="flex items-center gap-2">
+        <button onclick="randomizeDataset()" class="px-3 py-1 rounded-lg text-xs font-semibold bg-emerald-600 hover:bg-emerald-700 text-white shadow-sm flex items-center gap-1.5 transition">
+          <i class="fa-solid fa-dice"></i>
+          <span>สุ่มชุดข้อมูลแล็บใหม่ (Randomize)</span>
+        </button>
+      </div>
+    </div>
+  </section>
+
+  <!-- MAIN CONTENT WORKSPACE -->
+  <main class="max-w-7xl mx-auto w-full px-4 py-5 space-y-6 flex-1">
+
+    <!-- TOP ROW: VIRTUAL EQUIPMENT SIMULATOR + SOIL CONSISTENCY STATE BAR -->
+    <div class="grid grid-cols-1 lg:grid-cols-12 gap-6">
+
+      <!-- MODULE 1: VIRTUAL EQUIPMENT SIMULATION (7 COLS) -->
+      <div class="lg:col-span-7 bg-white rounded-2xl shadow-sm border border-slate-200 overflow-hidden flex flex-col">
+        <!-- Simulator Header & Tabs -->
+        <div class="bg-slate-800 text-white px-4 py-3 flex flex-wrap items-center justify-between gap-2">
+          <div class="flex items-center gap-2">
+            <span class="w-6 h-6 rounded-full bg-amber-500 text-slate-950 font-bold text-xs flex items-center justify-center">1</span>
+            <h2 class="font-bold text-sm md:text-base">จำลองอุปกรณ์การทดลองเสมือนจริง (Virtual Lab Apparatus)</h2>
+          </div>
+          <!-- Equipment Switch Tabs -->
+          <div class="flex bg-slate-900 p-1 rounded-lg border border-slate-700 text-xs">
+            <button id="tabBtnLL" onclick="switchSimTab('LL')" class="px-3 py-1 rounded-md font-semibold bg-amber-500 text-slate-950 transition">
+              <i class="fa-solid fa-bowl-food mr-1"></i> Liquid Limit (ถ้วย Casagrande)
+            </button>
+            <button id="tabBtnPL" onclick="switchSimTab('PL')" class="px-3 py-1 rounded-md font-semibold text-slate-300 hover:text-white transition">
+              <i class="fa-solid fa-grip-lines mr-1"></i> Plastic Limit (คลึงเส้นดิน 3 มม.)
+            </button>
+          </div>
+        </div>
+
+        <!-- TAB 1 CONTENT: LIQUID LIMIT CASAGRANDE CUP SIMULATOR -->
+        <div id="simPanelLL" class="p-4 flex-1 flex flex-col justify-between space-y-4">
+          <!-- Trial Selector & Status Banner -->
+          <div class="flex flex-wrap items-center justify-between gap-2 bg-slate-50 p-3 rounded-xl border border-slate-200">
+            <div class="flex items-center gap-1.5 flex-wrap">
+              <span class="text-xs font-semibold text-slate-600 mr-1">จำลองดินครั้งที่ (Select Trial):</span>
+              <button onclick="selectSimTrial(0)" id="simTrialBtn0" class="px-2.5 py-1 rounded-lg text-xs font-semibold bg-blue-600 text-white shadow-sm transition">
+                ครั้งที่ 1 (~14-17 ครั้ง)
+              </button>
+              <button onclick="selectSimTrial(1)" id="simTrialBtn1" class="px-2.5 py-1 rounded-lg text-xs font-semibold bg-white border border-slate-300 text-slate-700 hover:bg-slate-100 transition">
+                ครั้งที่ 2 (~20-23 ครั้ง)
+              </button>
+              <button onclick="selectSimTrial(2)" id="simTrialBtn2" class="px-2.5 py-1 rounded-lg text-xs font-semibold bg-white border border-slate-300 text-slate-700 hover:bg-slate-100 transition">
+                ครั้งที่ 3 (~26-29 ครั้ง)
+              </button>
+              <button onclick="selectSimTrial(3)" id="simTrialBtn3" class="px-2.5 py-1 rounded-lg text-xs font-semibold bg-white border border-slate-300 text-slate-700 hover:bg-slate-100 transition">
+                ครั้งที่ 4 (~33-37 ครั้ง)
+              </button>
+            </div>
+            <div class="flex items-center gap-3">
+              <div class="text-right">
+                <span class="text-[11px] text-slate-500 block">จำนวนครั้งที่เคาะ (<span class="math-var">N</span>)</span>
+                <span id="simBlowCounter" class="font-mono text-xl font-bold text-blue-600">0</span>
+                <span class="text-xs text-slate-500">ครั้ง</span>
+              </div>
+              <div class="h-8 w-px bg-slate-300"></div>
+              <div class="text-right">
+                <span class="text-[11px] text-slate-500 block">ระยะร่องดินปิดเข้าหากัน</span>
+                <span id="simClosureReadout" class="font-mono text-xl font-bold text-amber-600">0.0</span>
+                <span class="text-xs text-slate-500">/ 13.0 mm</span>
+              </div>
+            </div>
+          </div>
+
+          <!-- Dual SVG Visual Display: Side Drop Mechanism + Top Groove Closure View -->
+          <div class="grid grid-cols-1 md:grid-cols-2 gap-4 items-center bg-slate-900 rounded-xl p-3 text-white relative">
+            <!-- Left SVG: Textbook Side View of Tilted Casagrande Cup & Cam Crank -->
+            <div class="flex flex-col items-center border-b md:border-b-0 md:border-r border-slate-700 pb-3 md:pb-0 md:pr-3">
+              <div class="w-full flex justify-between items-center text-[11px] text-slate-300 mb-1 px-1">
+                <span><i class="fa-solid fa-eye mr-1 text-amber-400"></i>ภาพตัดขวางด้านข้าง (Tilted Cup Side View)</span>
+                <span class="font-mono text-amber-300">ระยะตก = 10.0 mm</span>
+              </div>
+              <svg id="svgCasagrandeSide" viewBox="0 0 310 220" class="w-full max-w-[310px] h-auto select-none bg-slate-800/70 rounded-lg border border-slate-700/80 p-1">
+                <defs>
+                  <!-- Linear gradients matching textbook schematic -->
+                  <linearGradient id="baseGrad" x1="0" y1="0" x2="0" y2="1">
+                    <stop offset="0%" stop-color="#f1f5f9"/>
+                    <stop offset="100%" stop-color="#94a3b8"/>
+                  </linearGradient>
+                  <linearGradient id="cupGrad" x1="0" y1="0" x2="1" y2="1">
+                    <stop offset="0%" stop-color="#e2e8f0"/>
+                    <stop offset="55%" stop-color="#cbd5e1"/>
+                    <stop offset="100%" stop-color="#94a3b8"/>
+                  </linearGradient>
+                  <!-- Soil pat stipple pattern (orange/amber dots with blue moisture tint like textbook) -->
+                  <pattern id="soilPatPattern" width="8" height="8" patternUnits="userSpaceOnUse">
+                    <rect width="8" height="8" fill="#bae6fd"/>
+                    <circle cx="2.5" cy="2.5" r="2.1" fill="#f59e0b"/>
+                    <circle cx="6.2" cy="5.8" r="2.2" fill="#d97706"/>
+                    <circle cx="6.0" cy="2.0" r="1.4" fill="#b45309"/>
+                    <circle cx="2.0" cy="6.2" r="1.6" fill="#f59e0b"/>
+                  </pattern>
+                  <!-- Clip path for inside of the tilted spherical cup -->
+                  <clipPath id="tiltedCupInteriorClip">
+                    <path d="M 48,108 L 204,63 A 86,86 0 0,1 48,108 Z" />
+                  </clipPath>
+                  <!-- Arrowhead markers for dimension lines -->
+                  <marker id="dimArrowEnd" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="5" markerHeight="5" orient="auto">
+                    <path d="M 0 1.5 L 8 5 L 0 8.5 z" fill="#e2e8f0"/>
+                  </marker>
+                  <marker id="dimArrowStart" viewBox="0 0 10 10" refX="2" refY="5" markerWidth="5" markerHeight="5" orient="auto">
+                    <path d="M 10 1.5 L 2 5 L 10 8.5 z" fill="#e2e8f0"/>
+                  </marker>
+                </defs>
+
+                <!-- Rubber Feet under Base Block -->
+                <path d="M 48,195 A 11,8 0 0,0 70,195 Z" fill="#cbd5e1" stroke="#475569" stroke-width="1.5"/>
+                <path d="M 218,195 A 11,8 0 0,0 240,195 Z" fill="#cbd5e1" stroke="#475569" stroke-width="1.5"/>
+
+                <!-- Main Hard Rubber / Micarta Base Block -->
+                <rect x="34" y="138" width="222" height="57" fill="url(#baseGrad)" stroke="#334155" stroke-width="1.8"/>
+
+                <!-- Right Vertical Column / Cam Housing -->
+                <rect x="204" y="63" width="44" height="75" fill="url(#baseGrad)" stroke="#334155" stroke-width="1.8"/>
+                <!-- Top Overhang Adjustment Plate & Calibration Screw -->
+                <rect x="204" y="55" width="48" height="8" fill="#cbd5e1" stroke="#334155" stroke-width="1.5"/>
+                <rect x="204" y="48" width="52" height="7" fill="#e2e8f0" stroke="#334155" stroke-width="1.5"/>
+                <rect x="256" y="45" width="6" height="17" fill="#cbd5e1" stroke="#334155" stroke-width="1.5"/>
+
+                <!-- Impact Shock Ring on Base at Contact Point (120, 138) -->
+                <g id="svgImpactWave" opacity="0">
+                  <ellipse cx="120" cy="138" rx="34" ry="5" fill="none" stroke="#facc15" stroke-width="2.2" stroke-dasharray="4 2"/>
+                  <line x1="90" y1="133" x2="76" y2="125" stroke="#facc15" stroke-width="2"/>
+                  <line x1="150" y1="133" x2="164" y2="125" stroke="#facc15" stroke-width="2"/>
+                </g>
+
+                <!-- Rotating Eccentric Cam with Notch inside Right Housing -->
+                <g id="svgCamGroup" transform="translate(225, 96) rotate(0)">
+                  <path d="M 0,-13 A 13,13 0 1,0 13,0 L 8,-3 L 5,-9 Z" fill="#94a3b8" stroke="#1e293b" stroke-width="1.6"/>
+                  <circle cx="0" cy="0" r="3" fill="#1e293b"/>
+                </g>
+
+                <!-- Tilted Brass Cup & Soil Pat Assembly (Pivots around top-right hinge at 204, 63) -->
+                <g id="svgCupGroup" transform="rotate(0 204 63)">
+                  <!-- Spherical Tilted Cup Body -->
+                  <path d="M 48,108 L 204,63 A 86,86 0 0,1 48,108 Z" fill="url(#cupGrad)" stroke="#334155" stroke-width="2"/>
+
+                  <!-- Horizontal Soil Pat resting in the bottom of the tilted cup -->
+                  <g clip-path="url(#tiltedCupInteriorClip)">
+                    <rect x="44" y="109" width="145" height="36" fill="url(#soilPatPattern)" />
+                    <line x1="45" y1="109" x2="185" y2="109" stroke="#38bdf8" stroke-width="1.5" stroke-dasharray="3 2"/>
+                  </g>
+
+                  <!-- Re-stroke Cup Rim & Curved Bottom for Crisp Outline -->
+                  <path d="M 48,108 L 204,63 A 86,86 0 0,1 48,108 Z" fill="none" stroke="#1e293b" stroke-width="1.8"/>
+
+                  <!-- Textbook Geometry Dimension Annotations on Tilted Cup -->
+                  <!-- Dashed extension lines perpendicular to tilted rim (angle -16.1 deg) -->
+                  <line x1="48" y1="108" x2="36" y2="66" stroke="#cbd5e1" stroke-width="1.2" stroke-dasharray="3 2"/>
+                  <line x1="139" y1="135" x2="115" y2="44" stroke="#cbd5e1" stroke-width="1.2" stroke-dasharray="3 2"/>
+
+                  <!-- 46.8 mm dimension arrow parallel to tilted rim -->
+                  <line x1="40" y1="73" x2="116" y2="51" stroke="#e2e8f0" stroke-width="1.2" marker-start="url(#dimArrowStart)" marker-end="url(#dimArrowEnd)"/>
+                  <rect x="57" y="53" width="44" height="13" rx="2" fill="#0f172a" opacity="0.85"/>
+                  <text x="79" y="63" text-anchor="middle" fill="#38bdf8" font-size="8.5" font-family="monospace" font-weight="bold" transform="rotate(-16 79 63)">46.8 mm</text>
+
+                  <!-- 27 mm cup depth arrow perpendicular to tilted rim -->
+                  <line x1="99" y1="67" x2="112" y2="111" stroke="#e2e8f0" stroke-width="1.2" marker-start="url(#dimArrowStart)" marker-end="url(#dimArrowEnd)"/>
+                  <rect x="80" y="83" width="35" height="12" rx="2" fill="#0f172a" opacity="0.85"/>
+                  <text x="97" y="92" text-anchor="middle" fill="#fde047" font-size="8.5" font-family="monospace" font-weight="bold">27 mm</text>
+
+                  <!-- 54 mm radius arrow pointing to spherical bottom arc -->
+                  <line x1="120" y1="58" x2="191" y2="95" stroke="#e2e8f0" stroke-width="1.2" marker-start="url(#dimArrowStart)" marker-end="url(#dimArrowEnd)"/>
+                  <rect x="136" y="68" width="35" height="12" rx="2" fill="#0f172a" opacity="0.85"/>
+                  <text x="153" y="77" text-anchor="middle" fill="#f8fafc" font-size="8.5" font-family="monospace" font-weight="bold">54 mm</text>
+                </g>
+
+                <!-- "Soil pat" Textbook Label & Leader Line -->
+                <text x="10" y="131" fill="#fdba74" font-size="9.5" font-family="serif" font-weight="bold">Soil pat</text>
+                <line x1="46" y1="128" x2="80" y2="124" stroke="#fdba74" stroke-width="1.3" marker-end="url(#dimArrowEnd)"/>
+
+                <!-- Label (a) at bottom center -->
+                <text x="148" y="213" text-anchor="middle" fill="#94a3b8" font-size="10" font-family="serif">(a) ภาพตัดขวางถ้วย Casagrande มาตรฐาน</text>
+              </svg>
+            </div>
+
+            <!-- Right SVG: Top View of Brass Cup & Groove Closing over 13 mm -->
+            <div class="flex flex-col items-center">
+              <div class="w-full flex justify-between items-center text-[11px] text-slate-400 mb-1 px-1">
+                <span><i class="fa-solid fa-magnifying-glass-plus mr-1 text-emerald-400"></i>ภาพด้านบน (Top Groove View)</span>
+                <span id="simGrooveStatusBadge" class="px-2 py-0.5 rounded bg-slate-800 text-slate-300 font-mono text-[10px]">ร่องเปิด (Open)</span>
+              </div>
+              <svg id="svgCasagrandeTop" viewBox="0 0 240 200" class="w-full max-w-[240px] h-auto select-none">
+                <!-- Brass Cup Rim -->
+                <circle cx="120" cy="100" r="82" fill="#ca8a04" stroke="#fde047" stroke-width="3"/>
+                <circle cx="120" cy="100" r="76" fill="#eab308"/>
+
+                <!-- Soil Paste inside Cup -->
+                <clipPath id="soilCircleClip">
+                  <circle cx="120" cy="100" r="72"/>
+                </clipPath>
+                <g clip-path="url(#soilCircleClip)">
+                  <!-- Base brass exposed at bottom of groove -->
+                  <rect x="108" y="20" width="24" height="160" fill="#facc15"/>
+                  <!-- Left Soil Half -->
+                  <path id="svgSoilLeft" d="M 35,20 L 114,20 C 114,65 114,80 114,100 C 114,120 114,135 114,180 L 35,180 Z" fill="#8a5a36" stroke="#583101" stroke-width="1"/>
+                  <!-- Right Soil Half -->
+                  <path id="svgSoilRight" d="M 205,20 L 126,20 C 126,65 126,80 126,100 C 126,120 126,135 126,180 L 205,180 Z" fill="#8a5a36" stroke="#583101" stroke-width="1"/>
+                </g>
+
+                <!-- 13 mm (0.5 inch) Closure Target Zone Bracket -->
+                <g opacity="0.95">
+                  <line x1="94" y1="82" x2="146" y2="82" stroke="#22c55e" stroke-width="1.5" stroke-dasharray="3 2"/>
+                  <line x1="94" y1="118" x2="146" y2="118" stroke="#22c55e" stroke-width="1.5" stroke-dasharray="3 2"/>
+                  <!-- Ruler Indicator on Right -->
+                  <line x1="152" y1="82" x2="152" y2="118" stroke="#4ade80" stroke-width="2"/>
+                  <line x1="148" y1="82" x2="156" y2="82" stroke="#4ade80" stroke-width="2"/>
+                  <line x1="148" y1="118" x2="156" y2="118" stroke="#4ade80" stroke-width="2"/>
+                  <rect x="158" y="90" width="54" height="18" rx="4" fill="#064e3b" stroke="#22c55e" stroke-width="1"/>
+                  <text x="185" y="102" text-anchor="middle" fill="#4ade80" font-size="9.5" font-family="monospace" font-weight="bold">13.0 mm</text>
+                </g>
+
+                <!-- Closure Contact Highlight Line -->
+                <line id="svgClosureContactLine" x1="120" y1="100" x2="120" y2="100" stroke="#ef4444" stroke-width="3" stroke-linecap="round" opacity="0"/>
+              </svg>
+            </div>
+          </div>
+
+          <!-- Interactive Crank Controls -->
+          <div class="flex flex-wrap items-center justify-between gap-2 pt-1">
+            <div class="flex flex-wrap items-center gap-2">
+              <button onclick="stepCasagrandeBlow()" id="btnStepBlow" class="px-3.5 py-2 rounded-xl bg-amber-500 hover:bg-amber-600 text-slate-950 font-bold text-xs sm:text-sm shadow flex items-center gap-1.5 transition active:scale-95">
+                <i class="fa-solid fa-rotate-right"></i>
+                <span>หมุนเคาะ +1 ครั้ง (+1 Blow)</span>
+              </button>
+              <button onclick="toggleAutoCrank()" id="btnAutoCrank" class="px-3.5 py-2 rounded-xl bg-blue-600 hover:bg-blue-700 text-white font-semibold text-xs sm:text-sm shadow flex items-center gap-1.5 transition">
+                <i id="iconAutoCrank" class="fa-solid fa-play"></i>
+                <span id="txtAutoCrank">เคาะอัตโนมัติ (2 ครั้ง/วินาที)</span>
+              </button>
+              <button onclick="resetCasagrandeSim()" class="px-3 py-2 rounded-xl bg-slate-200 hover:bg-slate-300 text-slate-700 font-semibold text-xs sm:text-sm transition flex items-center gap-1">
+                <i class="fa-solid fa-wand-magic-sparkles"></i>
+                <span>ปาดดินและกรีดร่องใหม่</span>
+              </button>
+            </div>
+            <div class="text-xs text-slate-500 italic">
+              * มาตรฐานกำหนดให้หมุนด้วยความเร็วคงที่ 2 รอบ/วินาที จนร่องดินปิดบรรจบกันยาว 13 มม. (0.5 นิ้ว)
+            </div>
+          </div>
+        </div>
+
+        <!-- TAB 2 CONTENT: PLASTIC LIMIT THREAD ROLLING SIMULATOR -->
+        <div id="simPanelPL" class="p-4 flex-1 hidden flex-col justify-between space-y-4">
+          <div class="bg-slate-50 p-3 rounded-xl border border-slate-200 flex flex-wrap items-center justify-between gap-2">
+            <div>
+              <h3 class="text-xs font-bold text-slate-700 uppercase">การคลึงดินหาค่าขีดจำกัดพลาสติก (Plastic Limit Thread Rolling)</h3>
+              <p class="text-xs text-slate-500">คลึงดินบนแผ่นกระจกฝ้าด้วยฝ่ามือจนเป็นเส้นขนาดเส้นผ่านศูนย์กลาง <strong>3.0 มม. (1/8 นิ้ว)</strong> หากดินเริ่มปริแตกพอดีที่ 3.0 มม. แสดงว่ามีความชื้นเท่ากับค่า <span class="math-var">PL</span></p>
+            </div>
+            <!-- Moisture State Selector for PL Demo -->
+            <div class="flex items-center gap-1.5">
+              <button onclick="setPLMoistureState('wet')" id="plStateWet" class="px-2.5 py-1 rounded-lg text-xs font-semibold border border-slate-300 bg-white text-slate-700">
+                ชื้นเกินไป (&omega; &gt; PL)
+              </button>
+              <button onclick="setPLMoistureState('exact')" id="plStateExact" class="px-2.5 py-1 rounded-lg text-xs font-semibold border border-emerald-600 bg-emerald-600 text-white">
+                พอดีที่จุด PL (&omega; &approx; PL)
+              </button>
+              <button onclick="setPLMoistureState('dry')" id="plStateDry" class="px-2.5 py-1 rounded-lg text-xs font-semibold border border-slate-300 bg-white text-slate-700">
+                แห้งเกินไป (&omega; &lt; PL)
+              </button>
+            </div>
+          </div>
+
+          <!-- SVG Glass Plate & 3mm Reference Rod vs Soil Thread -->
+          <div class="bg-slate-900 rounded-xl p-4 text-white flex flex-col items-center">
+            <div class="w-full flex justify-between items-center text-xs text-slate-300 mb-2">
+              <span>แผ่นกระจกฝ้าคลึงดิน (Frosted Glass Plate)</span>
+              <span class="font-mono text-amber-300">ขนาดเส้นดินปัจจุบัน: <strong id="plDiameterReadout">8.0</strong> mm</span>
+            </div>
+
+            <svg id="svgPLSimulator" viewBox="0 0 500 175" class="w-full max-w-[500px] h-auto select-none">
+              <!-- Frosted Glass Plate -->
+              <rect x="20" y="15" width="460" height="145" rx="10" fill="#1e293b" stroke="#64748b" stroke-width="2"/>
+              <line x1="35" y1="30" x2="465" y2="30" stroke="#334155" stroke-width="1"/>
+
+              <!-- Reference 3.0 mm Steel Rod -->
+              <text x="40" y="52" fill="#94a3b8" font-size="11">แท่งเหล็กเทียบขนาดมาตรฐาน 3.0 mm (1/8 in. Reference Rod):</text>
+              <rect x="40" y="60" width="420" height="9" rx="4.5" fill="#cbd5e1" stroke="#94a3b8" stroke-width="1"/>
+
+              <!-- Dynamic Soil Thread -->
+              <text x="40" y="98" fill="#fdba74" font-size="11">เส้นดินที่กำลังคลึง (Rolled Soil Thread):</text>
+              <g id="svgSoilThreadGroup">
+                <!-- Whole thread (shown when intact) -->
+                <rect id="svgSoilThreadIntact" x="90" y="110" width="320" height="24" rx="12" fill="#9c6644" stroke="#7f5539" stroke-width="1.5"/>
+                <!-- Crumbled segments (shown when soil cracks at/before 3mm) -->
+                <g id="svgSoilThreadCrumbled" opacity="0">
+                  <rect x="75" y="116" width="58" height="9" rx="4" fill="#9c6644" transform="rotate(-3 100 120)"/>
+                  <rect x="142" y="115" width="65" height="9" rx="4" fill="#9c6644" transform="rotate(2 175 120)"/>
+                  <rect x="216" y="117" width="52" height="9" rx="4" fill="#9c6644" transform="rotate(-2 240 120)"/>
+                  <rect x="278" y="115" width="68" height="9" rx="4" fill="#9c6644" transform="rotate(3 310 120)"/>
+                  <rect x="355" y="116" width="60" height="9" rx="4" fill="#9c6644" transform="rotate(-2 385 120)"/>
+                </g>
+              </g>
+            </svg>
+
+            <!-- Status Diagnosis Message -->
+            <div id="plDiagnosisBanner" class="mt-2 w-full px-3 py-2 rounded-lg bg-slate-800 border border-slate-700 text-xs text-center text-amber-300 font-medium">
+              เลื่อนแถบด้านล่างหรือกดปุ่ม "ออกแรงคลึงดิน" เพื่อลดขนาดเส้นผ่านศูนย์กลางของดินจาก 8.0 มม. ลงมาที่ 3.0 มม.
+            </div>
+          </div>
+
+          <!-- Rolling Slider & Controls -->
+          <div class="flex flex-wrap items-center justify-between gap-3">
+            <div class="flex items-center gap-3 flex-1 min-w-[220px]">
+              <span class="text-xs font-semibold text-slate-600 whitespace-nowrap">คลึงเส้นดิน:</span>
+              <input id="plRollSlider" type="range" min="2.0" max="8.0" step="0.5" value="8.0" oninput="updatePLRollSim(this.value)" class="w-full accent-amber-600 cursor-pointer" style="direction: rtl;" />
+            </div>
+            <div class="flex items-center gap-2">
+              <button onclick="rollStepCloser()" class="px-3.5 py-2 rounded-xl bg-amber-500 hover:bg-amber-600 text-slate-950 font-bold text-xs shadow transition">
+                <i class="fa-solid fa-hand-sparkles mr-1"></i> คลึงให้เล็กลง (-1.0 mm)
+              </button>
+              <button onclick="updatePLRollSim(8.0)" class="px-3 py-2 rounded-xl bg-slate-200 hover:bg-slate-300 text-slate-700 font-semibold text-xs transition">
+                ปั้นก้อนใหม่ (8.0 mm)
+              </button>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- MODULE 3 SUMMARY: SOIL CONSISTENCY STATES & LIQUIDITY INDEX SIMULATOR (5 COLS) -->
+      <div class="lg:col-span-5 bg-white rounded-2xl shadow-sm border border-slate-200 overflow-hidden flex flex-col justify-between">
+        <div class="bg-slate-800 text-white px-4 py-3 flex items-center justify-between">
+          <div class="flex items-center gap-2">
+            <span class="w-6 h-6 rounded-full bg-emerald-400 text-slate-950 font-bold text-xs flex items-center justify-center"><i class="fa-solid fa-gauge-high"></i></span>
+            <h2 class="font-bold text-sm md:text-base">สถานะความข้นเหลวของดิน (Atterberg States &amp; <span class="math-var">LI</span>)</h2>
+          </div>
+          <span id="uscsBadgeHeader" class="px-2.5 py-0.5 rounded-full text-xs font-mono font-bold bg-emerald-500/20 text-emerald-300 border border-emerald-400/40">USCS: CL</span>
+        </div>
+
+        <div class="p-4 space-y-4 flex-1 flex flex-col justify-between">
+          <!-- Key Summary Metrics Cards -->
+          <div class="grid grid-cols-3 gap-2.5">
+            <div class="bg-blue-50/80 border border-blue-200 rounded-xl p-2.5 text-center">
+              <span class="text-[11px] font-semibold text-blue-700 block">Liquid Limit (<span class="math-var">LL</span>)</span>
+              <span id="cardLLValue" class="font-mono text-xl font-bold text-blue-900">38.2%</span>
+              <span class="text-[10px] text-blue-600 block">ที่ <span class="math-var">N</span> = 25 ครั้ง</span>
+            </div>
+            <div class="bg-emerald-50/80 border border-emerald-200 rounded-xl p-2.5 text-center">
+              <span class="text-[11px] font-semibold text-emerald-700 block">Plastic Limit (<span class="math-var">PL</span>)</span>
+              <span id="cardPLValue" class="font-mono text-xl font-bold text-emerald-900">20.1%</span>
+              <span class="text-[10px] text-emerald-600 block">คลึงเส้นดิน 3 มม.</span>
+            </div>
+            <div class="bg-amber-50/80 border border-amber-200 rounded-xl p-2.5 text-center">
+              <span class="text-[11px] font-semibold text-amber-800 block">Plasticity Index (<span class="math-var">PI</span>)</span>
+              <span id="cardPIValue" class="font-mono text-xl font-bold text-amber-900">18.1%</span>
+              <span class="text-[10px] text-amber-700 block"><span class="math-var">PI = LL &minus; PL</span></span>
+            </div>
+          </div>
+
+          <!-- Atterberg Consistency Barcode Diagram -->
+          <div class="bg-slate-50 p-3 rounded-xl border border-slate-200 space-y-2">
+            <div class="flex justify-between items-center text-xs">
+              <span class="font-bold text-slate-700">แผนภาพสถานะของดินตามปริมาณความชื้น (&omega;%)</span>
+              <span class="font-mono text-xs text-slate-500">0% &rarr; 100%</span>
+            </div>
+
+            <!-- Visual State Bar -->
+            <div class="relative pt-5 pb-6">
+              <div class="h-7 w-full rounded-lg overflow-hidden flex text-[10px] font-bold text-white shadow-inner">
+                <div id="barSolid" style="width: 14%;" class="bg-stone-600 flex items-center justify-center border-r border-white/40 truncate px-1" title="สถานะของแข็ง (Solid State)">Solid</div>
+                <div id="barSemiSolid" style="width: 12%;" class="bg-amber-700 flex items-center justify-center border-r border-white/40 truncate px-1" title="กึ่งของแข็ง (Semi-Solid State)">Semi-Solid</div>
+                <div id="barPlastic" style="width: 24%;" class="bg-emerald-600 flex items-center justify-center border-r border-white/40 truncate px-1" title="สถานะพลาสติก (Plastic State)">Plastic (PI)</div>
+                <div id="barLiquid" style="width: 50%;" class="bg-sky-600 flex items-center justify-center truncate px-1" title="สถานะของเหลว (Liquid State)">Liquid State</div>
+              </div>
+
+              <!-- PL Marker Pin -->
+              <div id="pinPL" style="left: 26%;" class="absolute top-0 -translate-x-1/2 flex flex-col items-center">
+                <span class="text-[10px] font-mono font-bold text-emerald-700 bg-emerald-100 px-1 rounded border border-emerald-300">PL</span>
+                <div class="w-0.5 h-8 bg-emerald-800"></div>
+              </div>
+
+              <!-- LL Marker Pin -->
+              <div id="pinLL" style="left: 50%;" class="absolute top-0 -translate-x-1/2 flex flex-col items-center">
+                <span class="text-[10px] font-mono font-bold text-blue-700 bg-blue-100 px-1 rounded border border-blue-300">LL</span>
+                <div class="w-0.5 h-8 bg-blue-900"></div>
+              </div>
+
+              <!-- Natural Moisture Content (wn) Interactive Marker -->
+              <div id="pinWn" style="left: 35%;" class="absolute bottom-0 -translate-x-1/2 flex flex-col items-center transition-all duration-75">
+                <div class="w-0 h-0 border-l-[6px] border-l-transparent border-r-[6px] border-r-transparent border-b-[8px] border-b-rose-600"></div>
+                <span id="pinWnLabel" class="text-[10px] font-mono font-bold bg-rose-600 text-white px-1.5 py-0.2 rounded shadow">&omega;n=28%</span>
+              </div>
+            </div>
+
+            <!-- Interactive Natural Water Content (wn) Slider for Liquidity Index (LI) -->
+            <div class="pt-1 space-y-1.5">
+              <div class="flex justify-between items-center text-xs">
+                <label for="sliderWn" class="font-medium text-slate-700">
+                  ทดลองปรับความชื้นในสนาม (<span class="math-var">&omega;<sub>n</sub></span>): <strong id="valWnDisplay" class="font-mono text-rose-600">28.0%</strong>
+                </label>
+                <span class="text-xs font-mono">
+                  <span class="math-var">LI</span> = <strong id="valLIDisplay" class="text-slate-900">0.44</strong>
+                </span>
+              </div>
+              <input id="sliderWn" type="range" min="5" max="85" step="0.5" value="28" oninput="updateLiquidityIndex()" class="w-full accent-rose-600 cursor-pointer h-1.5 bg-slate-200 rounded-lg" />
+              <div id="txtStateInterpretation" class="text-xs bg-white px-2.5 py-1.5 rounded-lg border border-slate-200 text-slate-700 flex items-center gap-2">
+                <i class="fa-solid fa-circle-info text-emerald-600"></i>
+                <span>ดินอยู่ใน <strong>สถานะพลาสติก (Plastic State, 0 &lt; LI &lt; 1)</strong> ปั้นขึ้นรูปได้โดยไม่แตกร้าว</span>
+              </div>
+            </div>
+          </div>
+
+          <!-- Secondary Indices & Classification Summary -->
+          <div class="bg-slate-900 text-white p-3 rounded-xl flex items-center justify-between gap-2 text-xs">
+            <div>
+              <span class="text-slate-400 block">การจำแนกดินตามมาตรฐาน USCS:</span>
+              <span id="summaryUSCSFull" class="font-bold text-amber-300 text-sm">CL - Lean Clay (ดินเหนียวความเหนียวต่ำ)</span>
+            </div>
+            <div class="text-right font-mono space-y-0.5 shrink-0">
+              <div><span class="text-slate-400">Flow Index (<span class="math-var">I<sub>f</sub></span>):</span> <span id="summaryIf" class="text-sky-300 font-bold">14.2</span></div>
+              <div><span class="text-slate-400">Toughness (<span class="math-var">I<sub>t</sub></span>):</span> <span id="summaryIt" class="text-emerald-300 font-bold">1.27</span></div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- MODULE 2: INTERACTIVE DATA SHEET & CALCULATION TABLE -->
+    <section class="bg-white rounded-2xl shadow-sm border border-slate-200 overflow-hidden">
+      <div class="bg-slate-800 text-white px-4 py-3 flex flex-wrap items-center justify-between gap-3">
+        <div class="flex items-center gap-2">
+          <span class="w-6 h-6 rounded-full bg-blue-500 text-white font-bold text-xs flex items-center justify-center">2</span>
+          <div>
+            <h2 class="font-bold text-sm md:text-base">ใบงานบันทึกผลการทดลองและคำนวณ (Laboratory Data Sheet)</h2>
+          </div>
+        </div>
+
+        <!-- Mode Indicator & Student Check Buttons -->
+        <div class="flex flex-wrap items-center gap-2">
+          <span id="modeStatusPill" class="px-3 py-1 rounded-lg text-xs font-semibold bg-blue-500/20 text-blue-300 border border-blue-400/30">
+            <i class="fa-solid fa-bolt mr-1"></i> โหมดสาธิต: แก้ไขตัวเลขในช่องสีขาวเพื่อดูกราฟเปลี่ยนแบบเรียลไทม์
+          </span>
+
+          <!-- Student Practice Controls (Shown only in Student Mode) -->
+          <div id="studentActionButtons" class="hidden items-center gap-2">
+            <button onclick="checkStudentAnswers()" class="px-3.5 py-1.5 rounded-lg bg-emerald-500 hover:bg-emerald-600 text-slate-950 font-bold text-xs shadow transition flex items-center gap-1.5">
+              <i class="fa-solid fa-circle-check"></i>
+              <span>ตรวจคำตอบ (Check Answers)</span>
+            </button>
+            <button onclick="fillStudentSolutions()" class="px-3 py-1.5 rounded-lg bg-amber-500/20 hover:bg-amber-500/30 text-amber-300 border border-amber-400/40 font-semibold text-xs transition flex items-center gap-1">
+              <i class="fa-solid fa-key"></i>
+              <span>ดูเฉลยละเอียด</span>
+            </button>
+          </div>
+        </div>
+      </div>
+
+      <!-- Student Score Feedback Banner -->
+      <div id="studentFeedbackBar" class="hidden bg-amber-50 border-b border-amber-200 px-4 py-2.5 text-xs text-amber-900 flex flex-wrap items-center justify-between gap-2">
+        <div class="flex items-center gap-2">
+          <i class="fa-solid fa-calculator text-amber-600 text-base"></i>
+          <span><strong>คำแนะนำโหมดฝึกหัด:</strong> คำนวณค่าน้ำหนักน้ำ (<span class="math-var">W<sub>w</sub></span>), น้ำหนักดินแห้ง (<span class="math-var">W<sub>s</sub></span>), ความชื้น (<span class="math-var">&omega;%</span>) และสรุปผล <span class="math-var">LL, PL, PI</span> ลงในช่องว่างสีเหลือง (ยอมรับคลาดเคลื่อน &plusmn;0.5)</span>
+        </div>
+        <div id="studentScoreBadge" class="font-mono font-bold text-sm text-slate-800"></div>
+      </div>
+
+      <!-- Tables Container -->
+      <div class="p-4 grid grid-cols-1 xl:grid-cols-12 gap-6">
+        <!-- Table 2A: Liquid Limit Data Table (7 cols) -->
+        <div class="xl:col-span-7 space-y-2">
+          <div class="flex items-center justify-between">
+            <h3 class="text-sm font-bold text-slate-800 flex items-center gap-2">
+              <span class="w-2.5 h-2.5 rounded-full bg-blue-600"></span>
+              ตารางที่ 1: การหาค่าขีดจำกัดเหลว (Liquid Limit Determination - 4 ครั้ง)
+            </h3>
+            <span class="text-xs text-slate-500 font-mono">w(%) = [(W₂ &minus; W₃) / (W₃ &minus; W₁)] &times; 100</span>
+          </div>
+
+          <div class="overflow-x-auto border border-slate-200 rounded-xl">
+            <table class="w-full text-xs text-left">
+              <thead class="bg-slate-100 text-slate-700 border-b border-slate-200">
+                <tr>
+                  <th class="py-2.5 px-3 font-semibold">รายการข้อมูล (Parameter)</th>
+                  <th class="py-2.5 px-1.5 text-center font-semibold w-24 bg-blue-50/50">ครั้งที่ 1 (LL-1)</th>
+                  <th class="py-2.5 px-1.5 text-center font-semibold w-24 bg-blue-50/50">ครั้งที่ 2 (LL-2)</th>
+                  <th class="py-2.5 px-1.5 text-center font-semibold w-24 bg-blue-50/50">ครั้งที่ 3 (LL-3)</th>
+                  <th class="py-2.5 px-1.5 text-center font-semibold w-24 bg-blue-50/50">ครั้งที่ 4 (LL-4)</th>
+                </tr>
+              </thead>
+              <tbody id="tbodyLL" class="divide-y divide-slate-200">
+                <!-- Populated dynamically via JS -->
+              </tbody>
+            </table>
+          </div>
+        </div>
+
+        <!-- Table 2B: Plastic Limit Data Table & Final Indices (5 cols) -->
+        <div class="xl:col-span-5 flex flex-col justify-between space-y-4">
+          <div class="space-y-2">
+            <div class="flex items-center justify-between">
+              <h3 class="text-sm font-bold text-slate-800 flex items-center gap-2">
+                <span class="w-2.5 h-2.5 rounded-full bg-emerald-600"></span>
+                ตารางที่ 2: การหาค่าขีดจำกัดพลาสติก (Plastic Limit Determination)
+              </h3>
+            </div>
+
+            <div class="overflow-x-auto border border-slate-200 rounded-xl">
+              <table class="w-full text-xs text-left">
+                <thead class="bg-slate-100 text-slate-700 border-b border-slate-200">
+                  <tr>
+                    <th class="py-2.5 px-3 font-semibold">รายการข้อมูล (Parameter)</th>
+                    <th class="py-2.5 px-2 text-center font-semibold w-28 bg-emerald-50/50">ครั้งที่ 1 (PL-1)</th>
+                    <th class="py-2.5 px-2 text-center font-semibold w-28 bg-emerald-50/50">ครั้งที่ 2 (PL-2)</th>
+                  </tr>
+                </thead>
+                <tbody id="tbodyPL" class="divide-y divide-slate-200">
+                  <!-- Populated dynamically via JS -->
+                </tbody>
+              </table>
+            </div>
+          </div>
+
+          <!-- Summary Engineering Results Box (Editable in Student Mode) -->
+          <div class="bg-slate-50 p-3.5 rounded-xl border border-slate-200 space-y-2.5">
+            <h4 class="text-xs font-bold uppercase tracking-wider text-slate-600 flex items-center justify-between">
+              <span>สรุปผลการทดลอง (Final Atterberg Limits Summary)</span>
+              <span class="text-[11px] font-normal text-slate-500">อ่านค่า LL ที่ N = 25 จากกราฟ Flow Curve</span>
+            </h4>
+            <div class="grid grid-cols-2 sm:grid-cols-4 gap-2.5" id="summaryInputsContainer">
+              <!-- Populated dynamically via JS for Instructor/Student mode -->
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- MODULE 3: LIVE ENGINEERING GRAPHS (FLOW CURVE & PLASTICITY CHART) -->
+    <section class="grid grid-cols-1 lg:grid-cols-2 gap-6">
+
+      <!-- GRAPH 1: SEMI-LOG FLOW CURVE -->
+      <div class="bg-white rounded-2xl shadow-sm border border-slate-200 overflow-hidden flex flex-col">
+        <div class="bg-slate-800 text-white px-4 py-3 flex items-center justify-between">
+          <div class="flex items-center gap-2">
+            <span class="w-6 h-6 rounded-full bg-amber-500 text-slate-950 font-bold text-xs flex items-center justify-center">3A</span>
+            <div>
+              <h2 class="font-bold text-sm md:text-base">กราฟการไหล (Semi-Log Flow Curve)</h2>
+            </div>
+          </div>
+          <span id="flowEquationBadge" class="text-xs font-mono text-amber-300 bg-slate-900 px-2.5 py-1 rounded border border-slate-700">
+            &omega; = -14.2 log₁₀(N) + 58.1
+          </span>
+        </div>
+
+        <div class="p-4 flex-1 flex flex-col justify-between space-y-3">
+          <p class="text-xs text-slate-600">
+            ความสัมพันธ์ระหว่างจำนวนครั้งที่เคาะ <span class="math-var">N</span> (แกนแนวนอนสเกลลอการิทึม Log scale) กับปริมาณความชื้น <span class="math-var">&omega;(%)</span> ลากเส้นแนวโน้มและอ่านค่า <strong>Liquid Limit (<span class="math-var">LL</span>) ที่ <span class="math-var">N</span> = 25 ครั้ง</strong>
+          </p>
+
+          <!-- Flow Curve SVG Container -->
+          <div class="w-full bg-slate-50 rounded-xl border border-slate-200 p-2 flex items-center justify-center">
+            <svg id="svgFlowCurve" viewBox="0 0 560 360" class="w-full h-auto select-none"></svg>
+          </div>
+
+          <div class="flex flex-wrap items-center justify-between text-xs text-slate-500 bg-slate-50 px-3 py-2 rounded-lg border border-slate-200">
+            <div class="flex items-center gap-3">
+              <span class="flex items-center gap-1"><span class="w-3 h-3 rounded-full bg-blue-600 inline-block"></span> จุดข้อมูลการทดลอง (Trial 1–4)</span>
+              <span class="flex items-center gap-1"><span class="w-4 h-0.5 bg-blue-600 inline-block"></span> เส้น Flow Line</span>
+              <span class="flex items-center gap-1"><span class="w-3 h-3 rounded-full bg-rose-600 inline-block"></span> พิกัด LL (N = 25)</span>
+            </div>
+            <span class="font-mono text-slate-700">ความชัน <span class="math-var">I<sub>f</sub></span> = |&Delta;&omega; / &Delta;log₁₀N|</span>
+          </div>
+        </div>
+      </div>
+
+      <!-- GRAPH 2: CASAGRANDE PLASTICITY CHART (USCS) -->
+      <div class="bg-white rounded-2xl shadow-sm border border-slate-200 overflow-hidden flex flex-col">
+        <div class="bg-slate-800 text-white px-4 py-3 flex items-center justify-between">
+          <div class="flex items-center gap-2">
+            <span class="w-6 h-6 rounded-full bg-rose-500 text-white font-bold text-xs flex items-center justify-center">3B</span>
+            <div>
+              <h2 class="font-bold text-sm md:text-base">กราฟความเหนียวของ Casagrande (USCS Plasticity Chart)</h2>
+            </div>
+          </div>
+          <span id="plasticityCoordBadge" class="text-xs font-mono text-rose-300 bg-slate-900 px-2.5 py-1 rounded border border-slate-700">
+            (LL = 38.2, PI = 18.1) &rarr; CL
+          </span>
+        </div>
+
+        <div class="p-4 flex-1 flex flex-col justify-between space-y-3">
+          <p class="text-xs text-slate-600">
+            ใช้จำแนกประเภทดินเม็ดละเอียด (Fine-grained Soils) ตามระบบ USCS โดยใช้เส้น <strong>A-Line: <span class="math-var">PI = 0.73(LL &minus; 20)</span></strong> แบ่งดินเหนียว (C) ออกจากดินตะกอน (M) และเส้น <strong><span class="math-var">LL = 50%</span></strong> แบ่งความเหนียวต่ำ (L) และสูง (H)
+          </p>
+
+          <!-- Plasticity Chart SVG Container -->
+          <div class="w-full bg-slate-50 rounded-xl border border-slate-200 p-2 flex items-center justify-center">
+            <svg id="svgPlasticityChart" viewBox="0 0 560 360" class="w-full h-auto select-none"></svg>
+          </div>
+
+          <div class="flex flex-wrap items-center justify-between text-xs text-slate-500 bg-slate-50 px-3 py-2 rounded-lg border border-slate-200">
+            <div class="flex items-center gap-3">
+              <span class="flex items-center gap-1"><span class="w-4 h-0.5 bg-blue-700 inline-block"></span> A-Line: PI = 0.73(LL-20)</span>
+              <span class="flex items-center gap-1"><span class="w-4 h-0.5 bg-slate-500 border-b border-dashed inline-block"></span> U-Line: PI = 0.9(LL-8)</span>
+            </div>
+            <span id="aLineCheckText" class="font-mono text-emerald-700 font-semibold">จุดอยู่เหนือ A-Line (Clay)</span>
+          </div>
+        </div>
+      </div>
+
+    </section>
+
+  </main>
+
+  <!-- FORMULA & THEORY REFERENCE MODAL -->
+  <div id="formulaModal" class="fixed inset-0 bg-slate-950/60 backdrop-blur-xs z-50 hidden items-center justify-center p-4">
+    <div class="bg-white rounded-2xl max-w-2xl w-full max-h-[85vh] overflow-y-auto shadow-2xl border border-slate-200">
+      <div class="bg-slate-900 text-white px-5 py-3.5 flex items-center justify-between sticky top-0">
+        <h3 class="font-bold text-base flex items-center gap-2">
+          <i class="fa-solid fa-book-open text-amber-400"></i>
+          สรุปสูตรคำนวณและทฤษฎีปฏิบัติการ Atterberg Limits (ASTM D4318)
+        </h3>
+        <button onclick="toggleFormulaModal()" class="text-slate-400 hover:text-white text-lg">
+          <i class="fa-solid fa-xmark"></i>
+        </button>
+      </div>
+      <div class="p-5 space-y-4 text-xs sm:text-sm text-slate-700 leading-relaxed">
+        <div class="bg-slate-50 p-3.5 rounded-xl border border-slate-200 space-y-1.5">
+          <h4 class="font-bold text-slate-900">1. การคำนวณหาปริมาณความชื้น (Moisture Content, <span class="math-var">&omega;</span>)</h4>
+          <p class="font-mono bg-white p-2 rounded border border-slate-200 text-slate-800">
+            W<sub>w</sub> = W<sub>2</sub> &minus; W<sub>3</sub> &nbsp;&nbsp;(น้ำหนักน้ำ, g)<br/>
+            W<sub>s</sub> = W<sub>3</sub> &minus; W<sub>1</sub> &nbsp;&nbsp;(น้ำหนักดินแห้ง, g)<br/>
+            &omega; (%) = (W<sub>w</sub> / W<sub>s</sub>) &times; 100
+          </p>
+          <p class="text-xs text-slate-500">โดยที่ <span class="math-var">W<sub>1</sub></span> = น้ำหนักกระป๋องเปล่า, <span class="math-var">W<sub>2</sub></span> = น้ำหนักกระป๋อง+ดินชื้น, <span class="math-var">W<sub>3</sub></span> = น้ำหนักกระป๋อง+ดินแห้งอบที่ 110&plusmn;5 &deg;C</p>
+        </div>
+
+        <div class="bg-slate-50 p-3.5 rounded-xl border border-slate-200 space-y-1.5">
+          <h4 class="font-bold text-slate-900">2. ขีดจำกัดเหลว (<span class="math-var">LL</span>) และดัชนีการไหล (Flow Index, <span class="math-var">I<sub>f</sub></span>)</h4>
+          <p>สมการเส้นตรงของกราฟการไหล (Flow Curve) บนสเกลกึ่งลอการิทึม:</p>
+          <p class="font-mono bg-white p-2 rounded border border-slate-200 text-slate-800">
+            &omega; = &minus;I<sub>f</sub> &middot; log<sub>10</sub>(N) + C<br/>
+            LL = ปริมาณความชื้น &omega;(%) ที่อ่านได้เมื่อจำนวนครั้งที่เคาะ N = 25 ครั้ง<br/>
+            I<sub>f</sub> = |&omega;<sub>1</sub> &minus; &omega;<sub>2</sub>| / |log<sub>10</sub>(N<sub>2</sub>) &minus; log<sub>10</sub>(N<sub>1</sub>)|
+          </p>
+        </div>
+
+        <div class="bg-slate-50 p-3.5 rounded-xl border border-slate-200 space-y-1.5">
+          <h4 class="font-bold text-slate-900">3. ดัชนีความเหนียว (<span class="math-var">PI</span>), ดัชนีความแกร่ง (<span class="math-var">I<sub>t</sub></span>) และดัชนีความเหลว (<span class="math-var">LI</span>)</h4>
+          <p class="font-mono bg-white p-2 rounded border border-slate-200 text-slate-800">
+            PI = LL &minus; PL &nbsp;&nbsp;(Plasticity Index)<br/>
+            I<sub>t</sub> = PI / I<sub>f</sub> &nbsp;&nbsp;(Toughness Index)<br/>
+            LI = (&omega;<sub>n</sub> &minus; PL) / PI &nbsp;&nbsp;(Liquidity Index)
+          </p>
+          <ul class="list-disc list-inside text-xs text-slate-600 space-y-1">
+            <li>ถ้า <strong>LI &lt; 0</strong>: ดินอยู่ในสถานะกึ่งของแข็งหรือของแข็ง (Semi-solid / Solid) แข็งแรงแต่เปราะ</li>
+            <li>ถ้า <strong>0 &le; LI &le; 1</strong>: ดินอยู่ในสถานะพลาสติก (Plastic State) ปั้นเปลี่ยนรูปได้</li>
+            <li>ถ้า <strong>LI &gt; 1</strong>: ดินอยู่ในสถานะของเหลว (Liquid State) ไหลตัวได้เมื่อถูกกระทบ</li>
+          </ul>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- FOOTER -->
+  <footer class="bg-slate-900 text-slate-300 border-t border-slate-800 py-4 px-4">
+    <div class="max-w-7xl mx-auto flex flex-col sm:flex-row items-center justify-between gap-2 text-xs">
+      <div class="flex items-center gap-2">
+        <span class="px-2 py-0.5 rounded bg-orange-500 text-white font-bold font-mono">TTC KMUTNB</span>
+        <span>สื่อการสอนปฏิบัติการปฐพีกลศาสตร์แบบอินเทอร์แอคทีฟ (Interactive Soil Mechanics Laboratory) &bull; มาตรฐาน ASTM D4318</span>
+      </div>
+      <div class="font-semibold text-amber-300 flex items-center gap-1.5">
+        <i class="fa-solid fa-user-tie text-orange-400"></i>
+        <span>พัฒนาสื่อการสอนโดย รศ.ดร.อิทธิพล มีผล ภาควิชาครุศาสตร์โยธา มจพ.</span>
+      </div>
+    </div>
+  </footer>
+
+  <!-- COMPLETE APPLICATION LOGIC -->
+  <script>
+    // Custom Logo File Upload Handler (Optional override if user clicks logo)
+    function handleCustomLogoUpload(event) {
+      const file = event.target.files && event.target.files[0];
+      if (!file) return;
+      const reader = new FileReader();
+      reader.onload = function(e) {
+        const img = document.getElementById('customLogoImg');
+        const svg = document.getElementById('defaultLogoSvg');
+        img.src = e.target.result;
+        img.classList.remove('hidden');
+        svg.classList.add('hidden');
+      };
+      reader.readAsDataURL(file);
+    }
+
+    /*************************************************************************
+     * 1. STATE & PRESET DATASETS
+     *************************************************************************/
+    let appMode = 'instructor'; // 'instructor' | 'student'
+    let soundEnabled = true;
+    let audioCtx = null;
+
+    // Current Active Lab Dataset (4 LL trials + 2 PL trials)
+    let labData = {
+      presetKey: 'CL',
+      nameTH: 'ดินเหนียวความเหนียวต่ำ (Lean Clay - CL)',
+      llTrials: [
+        { canNo: 'LL-1', N: 15, w1: 15.20, w2: 46.95, w3: 37.60 },
+        { canNo: 'LL-2', N: 21, w1: 15.45, w2: 45.45, w3: 36.85 },
+        { canNo: 'LL-3', N: 28, w1: 15.10, w2: 44.30, w3: 36.35 },
+        { canNo: 'LL-4', N: 36, w1: 14.90, w2: 43.10, w3: 35.70 }
+      ],
+      plTrials: [
+        { canNo: 'PL-1', w1: 12.10, w2: 24.50, w3: 22.40 },
+        { canNo: 'PL-2', w1: 12.35, w2: 25.10, w3: 22.99 }
+      ]
+    };
+
+    // Preset Soil Library (4 LL Trials per soil sample)
+    const SOIL_PRESETS = {
+      'CL': {
+        nameTH: 'ดินเหนียวความเหนียวต่ำ (Lean Clay - CL)',
+        llTrials: [
+          { canNo: 'LL-1', N: 15, w1: 15.20, w2: 46.95, w3: 37.60 }, // w = 41.74%
+          { canNo: 'LL-2', N: 21, w1: 15.45, w2: 45.45, w3: 36.85 }, // w = 40.19%
+          { canNo: 'LL-3', N: 28, w1: 15.10, w2: 44.30, w3: 36.35 }, // w = 37.41%
+          { canNo: 'LL-4', N: 36, w1: 14.90, w2: 43.10, w3: 35.70 }  // w = 35.58%
+        ],
+        plTrials: [
+          { canNo: 'PL-1', w1: 12.10, w2: 24.50, w3: 22.40 }, // w = 20.39%
+          { canNo: 'PL-2', w1: 12.35, w2: 25.10, w3: 22.99 }  // w = 19.83%
+        ]
+      },
+      'CH': {
+        nameTH: 'ดินเหนียวความเหนียวสูง (Fat Clay - CH)',
+        llTrials: [
+          { canNo: 'LL-1', N: 14, w1: 16.00, w2: 51.60, w3: 37.00 }, // w = 69.52%
+          { canNo: 'LL-2', N: 20, w1: 15.70, w2: 50.10, w3: 36.45 }, // w = 65.78%
+          { canNo: 'LL-3', N: 27, w1: 15.80, w2: 49.10, w3: 36.25 }, // w = 62.84%
+          { canNo: 'LL-4', N: 36, w1: 16.10, w2: 48.00, w3: 36.00 }  // w = 60.30%
+        ],
+        plTrials: [
+          { canNo: 'PL-1', w1: 12.50, w2: 25.20, w3: 22.55 }, // w = 26.37%
+          { canNo: 'PL-2', w1: 12.20, w2: 24.80, w3: 22.22 }  // w = 25.75%
+        ]
+      },
+      'ML': {
+        nameTH: 'ดินตะกอนทรายความเหนียวต่ำ (Silt - ML)',
+        llTrials: [
+          { canNo: 'LL-1', N: 15, w1: 15.00, w2: 43.25, w3: 35.60 }, // w = 37.14%
+          { canNo: 'LL-2', N: 21, w1: 15.20, w2: 42.75, w3: 35.55 }, // w = 35.38%
+          { canNo: 'LL-3', N: 27, w1: 15.30, w2: 42.35, w3: 35.60 }, // w = 33.25%
+          { canNo: 'LL-4', N: 35, w1: 15.10, w2: 41.15, w3: 34.90 }  // w = 31.57%
+        ],
+        plTrials: [
+          { canNo: 'PL-1', w1: 12.00, w2: 24.80, w3: 22.05 }, // w = 27.36%
+          { canNo: 'PL-2', w1: 12.40, w2: 25.00, w3: 22.34 }  // w = 26.76%
+        ]
+      },
+      'MH': {
+        nameTH: 'ดินตะกอนความยืดหยุ่นสูง (Elastic Silt - MH)',
+        llTrials: [
+          { canNo: 'LL-1', N: 15, w1: 15.50, w2: 48.35, w3: 35.75 }, // w = 62.22%
+          { canNo: 'LL-2', N: 21, w1: 15.35, w2: 47.45, w3: 35.45 }, // w = 59.70%
+          { canNo: 'LL-3', N: 27, w1: 15.20, w2: 46.80, w3: 35.30 }, // w = 57.21%
+          { canNo: 'LL-4', N: 35, w1: 15.60, w2: 46.10, w3: 35.30 }  // w = 54.82%
+        ],
+        plTrials: [
+          { canNo: 'PL-1', w1: 12.30, w2: 26.20, w3: 22.35 }, // w = 38.31%
+          { canNo: 'PL-2', w1: 12.10, w2: 25.80, w3: 22.05 }  // w = 37.69%
+        ]
+      },
+      'CL-ML': {
+        nameTH: 'ดินเหนียวปนตะกอนความเหนียวต่ำ (Silty Clay - CL-ML)',
+        llTrials: [
+          { canNo: 'LL-1', N: 15, w1: 15.00, w2: 40.70, w3: 35.00 }, // w = 28.50%
+          { canNo: 'LL-2', N: 21, w1: 15.15, w2: 40.25, w3: 34.95 }, // w = 26.77%
+          { canNo: 'LL-3', N: 27, w1: 15.20, w2: 39.75, w3: 34.85 }, // w = 24.94%
+          { canNo: 'LL-4', N: 35, w1: 15.10, w2: 39.10, w3: 34.50 }  // w = 23.71%
+        ],
+        plTrials: [
+          { canNo: 'PL-1', w1: 12.20, w2: 24.20, w3: 22.20 }, // w = 20.00%
+          { canNo: 'PL-2', w1: 12.00, w2: 23.90, w3: 21.95 }  // w = 19.60%
+        ]
+      }
+    };
+
+    // Simulator State
+    let simState = {
+      activeTrialIdx: 0,
+      currentBlows: 0,
+      targetBlows: 15,
+      autoCrankTimer: null,
+      plMoistureMode: 'exact', // 'wet' | 'exact' | 'dry'
+      plDiameter: 8.0
+    };
+
+    // Student Practice User Inputs Storage (4 LL trials + 2 PL trials)
+    let studentInputs = {
+      ll: [
+        { ww: '', ws: '', w: '' },
+        { ww: '', ws: '', w: '' },
+        { ww: '', ws: '', w: '' },
+        { ww: '', ws: '', w: '' }
+      ],
+      pl: [
+        { ww: '', ws: '', w: '' },
+        { ww: '', ws: '', w: '' }
+      ],
+      summary: {
+        LL: '',
+        PL: '',
+        PI: '',
+        USCS: ''
+      }
+    };
+
+    /*************************************************************************
+     * 2. SOUND SYNTHESIS (WEB AUDIO API)
+     *************************************************************************/
+    function playBrassKnockSound() {
+      if (!soundEnabled) return;
+      try {
+        if (!audioCtx) {
+          audioCtx = new (window.AudioContext || window.webkitAudioContext)();
+        }
+        if (audioCtx.state === 'suspended') {
+          audioCtx.resume();
+        }
+        const now = audioCtx.currentTime;
+        // Short metallic ring + dull rubber base thud
+        const osc = audioCtx.createOscillator();
+        const gain = audioCtx.createGain();
+        osc.type = 'triangle';
+        osc.frequency.setValueAtTime(195, now);
+        osc.frequency.exponentialRampToValueAtTime(65, now + 0.08);
+
+        gain.gain.setValueAtTime(0.35, now);
+        gain.gain.exponentialRampToValueAtTime(0.001, now + 0.09);
+
+        osc.connect(gain);
+        gain.connect(audioCtx.destination);
+        osc.start(now);
+        osc.stop(now + 0.09);
+      } catch (e) {
+        // Ignore audio errors if blocked
+      }
+    }
+
+    function toggleSound() {
+      soundEnabled = !soundEnabled;
+      const icon = document.getElementById('iconSound');
+      if (soundEnabled) {
+        icon.className = 'fa-solid fa-volume-high text-emerald-400';
+      } else {
+        icon.className = 'fa-solid fa-volume-xmark text-slate-500';
+      }
+    }
+
+    function toggleFormulaModal() {
+      const modal = document.getElementById('formulaModal');
+      if (modal.classList.contains('hidden')) {
+        modal.classList.remove('hidden');
+        modal.classList.add('flex');
+      } else {
+        modal.classList.add('hidden');
+        modal.classList.remove('flex');
+      }
+    }
+
+    /*************************************************************************
+     * 3. VIRTUAL EQUIPMENT SIMULATOR (LL & PL)
+     *************************************************************************/
+    function switchSimTab(tab) {
+      const panelLL = document.getElementById('simPanelLL');
+      const panelPL = document.getElementById('simPanelPL');
+      const btnLL = document.getElementById('tabBtnLL');
+      const btnPL = document.getElementById('tabBtnPL');
+
+      stopAutoCrank();
+
+      if (tab === 'LL') {
+        panelLL.classList.remove('hidden');
+        panelLL.classList.add('flex');
+        panelPL.classList.add('hidden');
+        panelPL.classList.remove('flex');
+        btnLL.className = 'px-3 py-1 rounded-md font-semibold bg-amber-500 text-slate-950 transition';
+        btnPL.className = 'px-3 py-1 rounded-md font-semibold text-slate-300 hover:text-white transition';
+      } else {
+        panelPL.classList.remove('hidden');
+        panelPL.classList.add('flex');
+        panelLL.classList.add('hidden');
+        panelLL.classList.remove('flex');
+        btnPL.className = 'px-3 py-1 rounded-md font-semibold bg-amber-500 text-slate-950 transition';
+        btnLL.className = 'px-3 py-1 rounded-md font-semibold text-slate-300 hover:text-white transition';
+        updatePLRollSim(simState.plDiameter);
+      }
+    }
+
+    function selectSimTrial(idx) {
+      stopAutoCrank();
+      simState.activeTrialIdx = idx;
+      simState.currentBlows = 0;
+      simState.targetBlows = Math.max(5, parseInt(labData.llTrials[idx].N) || 25);
+
+      for (let i = 0; i < 4; i++) {
+        const btn = document.getElementById(`simTrialBtn${i}`);
+        if (!btn) continue;
+        if (i === idx) {
+          btn.className = 'px-2.5 py-1 rounded-lg text-xs font-semibold bg-blue-600 text-white shadow-sm transition';
+        } else {
+          btn.className = 'px-2.5 py-1 rounded-lg text-xs font-semibold bg-white border border-slate-300 text-slate-700 hover:bg-slate-100 transition';
+        }
+      }
+      renderCasagrandeSVG(0);
+    }
+
+    function stepCasagrandeBlow() {
+      if (simState.currentBlows >= simState.targetBlows) {
+        stopAutoCrank();
+        return;
+      }
+      simState.currentBlows += 1;
+      playBrassKnockSound();
+      renderCasagrandeSVG(simState.currentBlows, true);
+
+      if (simState.currentBlows >= simState.targetBlows) {
+        stopAutoCrank();
+      }
+    }
+
+    function toggleAutoCrank() {
+      if (simState.autoCrankTimer) {
+        stopAutoCrank();
+      } else {
+        if (simState.currentBlows >= simState.targetBlows) {
+          simState.currentBlows = 0;
+        }
+        const icon = document.getElementById('iconAutoCrank');
+        const txt = document.getElementById('txtAutoCrank');
+        icon.className = 'fa-solid fa-pause';
+        txt.textContent = 'หยุดหมุน (กำลังเคาะ 2 ครั้ง/วิ)';
+        stepCasagrandeBlow();
+        simState.autoCrankTimer = setInterval(() => {
+          stepCasagrandeBlow();
+        }, 500); // Standard 2 blows per second
+      }
+    }
+
+    function stopAutoCrank() {
+      if (simState.autoCrankTimer) {
+        clearInterval(simState.autoCrankTimer);
+        simState.autoCrankTimer = null;
+      }
+      const icon = document.getElementById('iconAutoCrank');
+      const txt = document.getElementById('txtAutoCrank');
+      if (icon && txt) {
+        icon.className = 'fa-solid fa-play';
+        txt.textContent = 'เคาะอัตโนมัติ (2 ครั้ง/วินาที)';
+      }
+    }
+
+    function resetCasagrandeSim() {
+      stopAutoCrank();
+      simState.currentBlows = 0;
+      simState.targetBlows = Math.max(5, parseInt(labData.llTrials[simState.activeTrialIdx].N) || 25);
+      renderCasagrandeSVG(0, false);
+    }
+
+    function renderCasagrandeSVG(blows, animateDrop = false) {
+      const target = Math.max(1, simState.targetBlows);
+      const progress = Math.min(1, blows / target);
+
+      // Compute closure distance in mm (reaches 13.0 mm at target blows)
+      let closureMM = 0;
+      if (progress < 0.55) {
+        // Soil walls move inward first before touching
+        closureMM = (progress / 0.55) * 2.5;
+      } else {
+        closureMM = 2.5 + ((progress - 0.55) / 0.45) * 10.5;
+      }
+      if (blows === 0) closureMM = 0;
+      if (blows >= target) closureMM = 13.0;
+
+      document.getElementById('simBlowCounter').textContent = blows;
+      document.getElementById('simClosureReadout').textContent = closureMM.toFixed(1);
+
+      // Update Top View Soil Halves
+      const halfGap = 6 * (1 - Math.min(1, progress * 1.15)); // Center gap narrows from 6px to 0px
+      const centerShiftLeft = 120 - halfGap;
+      const centerShiftRight = 120 + halfGap;
+
+      const leftPath = `M 35,20 L 114,20 C 114,65 ${centerShiftLeft.toFixed(1)},80 ${centerShiftLeft.toFixed(1)},100 C ${centerShiftLeft.toFixed(1)},120 114,135 114,180 L 35,180 Z`;
+      const rightPath = `M 205,20 L 126,20 C 126,65 ${centerShiftRight.toFixed(1)},80 ${centerShiftRight.toFixed(1)},100 C ${centerShiftRight.toFixed(1)},120 126,135 126,180 L 205,180 Z`;
+
+      document.getElementById('svgSoilLeft').setAttribute('d', leftPath);
+      document.getElementById('svgSoilRight').setAttribute('d', rightPath);
+
+      // Update Red Contact Line along the 13mm center zone (y=82 to y=118 is 36px = 13mm)
+      const contactLine = document.getElementById('svgClosureContactLine');
+      const halfContactPx = (closureMM / 13.0) * 18;
+      if (closureMM > 0.5) {
+        contactLine.setAttribute('y1', (100 - halfContactPx).toFixed(1));
+        contactLine.setAttribute('y2', (100 + halfContactPx).toFixed(1));
+        contactLine.setAttribute('opacity', '1');
+      } else {
+        contactLine.setAttribute('opacity', '0');
+      }
+
+      // Status Badge
+      const badge = document.getElementById('simGrooveStatusBadge');
+      if (blows >= target) {
+        badge.className = 'px-2 py-0.5 rounded bg-emerald-500 text-slate-950 font-bold text-[10px]';
+        badge.textContent = `บรรจบครบ 13.0 mm ที่ N = ${blows} ครั้ง!`;
+      } else if (blows > 0) {
+        badge.className = 'px-2 py-0.5 rounded bg-amber-500/20 text-amber-300 border border-amber-500/40 font-mono text-[10px]';
+        badge.textContent = `กำลังเคลื่อนตัว (${closureMM.toFixed(1)} mm)`;
+      } else {
+        badge.className = 'px-2 py-0.5 rounded bg-slate-800 text-slate-300 font-mono text-[10px]';
+        badge.textContent = 'ร่องเปิด 2.0 mm (พร้อมเคาะ)';
+      }
+
+      // Side View Cam & Tilted Cup Rotational Lift/Drop Animation around Top-Right Hinge (204, 63)
+      const camGroup = document.getElementById('svgCamGroup');
+      const cupGroup = document.getElementById('svgCupGroup');
+      const impactWave = document.getElementById('svgImpactWave');
+
+      if (animateDrop) {
+        const angle = (blows * 180) % 360;
+        camGroup.setAttribute('transform', `translate(225, 96) rotate(${angle})`);
+        // Pivot tilted cup upward around hinge (204, 63) by +8 deg (lifts bottom 10 mm off base)
+        cupGroup.setAttribute('transform', 'rotate(8 204 63)');
+        impactWave.setAttribute('opacity', '0');
+        setTimeout(() => {
+          cupGroup.setAttribute('transform', 'rotate(0 204 63)');
+          impactWave.setAttribute('opacity', '1');
+        }, 120);
+        setTimeout(() => {
+          impactWave.setAttribute('opacity', '0');
+        }, 320);
+      } else {
+        camGroup.setAttribute('transform', 'translate(225, 96) rotate(0)');
+        cupGroup.setAttribute('transform', 'rotate(0 204 63)');
+        impactWave.setAttribute('opacity', '0');
+      }
+    }
+
+    // Plastic Limit Simulator Functions
+    function setPLMoistureState(mode) {
+      simState.plMoistureMode = mode;
+      const states = ['wet', 'exact', 'dry'];
+      states.forEach(s => {
+        const btn = document.getElementById('plState' + s.charAt(0).toUpperCase() + s.slice(1));
+        if (s === mode) {
+          btn.className = 'px-2.5 py-1 rounded-lg text-xs font-semibold border border-emerald-600 bg-emerald-600 text-white';
+        } else {
+          btn.className = 'px-2.5 py-1 rounded-lg text-xs font-semibold border border-slate-300 bg-white text-slate-700';
+        }
+      });
+      updatePLRollSim(8.0);
+    }
+
+    function rollStepCloser() {
+      let nextVal = Math.max(2.0, simState.plDiameter - 1.0);
+      updatePLRollSim(nextVal);
+    }
+
+    function updatePLRollSim(val) {
+      const d = parseFloat(val);
+      simState.plDiameter = d;
+      document.getElementById('plRollSlider').value = d;
+      document.getElementById('plDiameterReadout').textContent = d.toFixed(1);
+
+      const intactRect = document.getElementById('svgSoilThreadIntact');
+      const crumbledGroup = document.getElementById('svgSoilThreadCrumbled');
+      const banner = document.getElementById('plDiagnosisBanner');
+
+      // Map diameter (2.0 to 8.0 mm) to SVG height (6px to 24px, so 3.0mm = 9px matching reference rod)
+      const pxHeight = d * 3;
+      const yPos = 120 - pxHeight / 2;
+      intactRect.setAttribute('height', pxHeight);
+      intactRect.setAttribute('y', yPos);
+      intactRect.setAttribute('rx', pxHeight / 2);
+
+      let isCrumbled = false;
+      if (simState.plMoistureMode === 'dry' && d <= 5.0) {
+        isCrumbled = true;
+      } else if (simState.plMoistureMode === 'exact' && d <= 3.0) {
+        isCrumbled = true;
+      }
+
+      if (isCrumbled) {
+        intactRect.setAttribute('opacity', '0');
+        crumbledGroup.setAttribute('opacity', '1');
+        if (simState.plMoistureMode === 'exact') {
+          banner.className = 'mt-2 w-full px-3 py-2 rounded-lg bg-emerald-950 border border-emerald-500 text-xs text-center text-emerald-300 font-bold';
+          banner.innerHTML = '<i class="fa-solid fa-circle-check mr-1"></i> เส้นดินเริ่มปริแตกเมื่อมีขนาด 3.0 mm พอดี! ความชื้นขณะนี้คือค่าขีดจำกัดพลาสติก (Plastic Limit, PL)';
+        } else {
+          banner.className = 'mt-2 w-full px-3 py-2 rounded-lg bg-rose-950 border border-rose-500 text-xs text-center text-rose-300 font-semibold';
+          banner.innerHTML = `<i class="fa-solid fa-triangle-exclamation mr-1"></i> เส้นดินแตกร้าวตั้งแต่ขนาด ${d.toFixed(1)} mm (ก่อนถึง 3.0 mm) แสดงว่าดินแห้งเกินไป (&omega; &lt; PL) ต้องพรมน้ำเพิ่ม`;
+        }
+      } else {
+        intactRect.setAttribute('opacity', '1');
+        crumbledGroup.setAttribute('opacity', '0');
+        if (simState.plMoistureMode === 'wet' && d <= 3.0) {
+          banner.className = 'mt-2 w-full px-3 py-2 rounded-lg bg-sky-950 border border-sky-500 text-xs text-center text-sky-300 font-semibold';
+          banner.innerHTML = `<i class="fa-solid fa-droplet mr-1"></i> คลึงจนเล็กกว่า 3.0 mm (${d.toFixed(1)} mm) แล้วดินยังไม่ปริแตก แสดงว่าดินชื้นเกินไป (&omega; &gt; PL) ต้องคลึงไล่ความชื้นต่อ`;
+        } else {
+          banner.className = 'mt-2 w-full px-3 py-2 rounded-lg bg-slate-800 border border-slate-700 text-xs text-center text-amber-300 font-medium';
+          banner.innerHTML = `กำลังคลึงเส้นดิน (ขนาดปัจจุบัน ${d.toFixed(1)} mm) — คลึงต่อไปจนเทียบเท่าแท่งเหล็กมาตรฐาน 3.0 mm`;
+        }
+      }
+    }
+
+    /*************************************************************************
+     * 4. ENGINEERING CALCULATIONS (LL, PL, PI, If, It, USCS)
+     *************************************************************************/
+    function calculateSoilResults() {
+      // 1. Compute LL Trials
+      const llPoints = labData.llTrials.map(t => {
+        const ww = Math.max(0.01, +(t.w2 - t.w3).toFixed(2));
+        const ws = Math.max(0.01, +(t.w3 - t.w1).toFixed(2));
+        const w = +((ww / ws) * 100).toFixed(2);
+        const N = Math.max(1, parseFloat(t.N) || 25);
+        return { ...t, N, ww, ws, w, logN: Math.log10(N) };
+      });
+
+      // 2. Least-Squares Linear Regression on (log10(N), w)
+      // w = m * log10(N) + c, where Flow Index If = -m
+      const nPts = llPoints.length;
+      let sumX = 0, sumY = 0, sumXY = 0, sumXX = 0;
+      llPoints.forEach(p => {
+        sumX += p.logN;
+        sumY += p.w;
+        sumXY += p.logN * p.w;
+        sumXX += p.logN * p.logN;
+      });
+      const denom = (nPts * sumXX - sumX * sumX);
+      let slope = denom !== 0 ? (nPts * sumXY - sumX * sumY) / denom : -12;
+      let intercept = (sumY - slope * sumX) / nPts;
+
+      const LL = +(slope * Math.log10(25) + intercept).toFixed(1);
+      const If = +Math.abs(slope).toFixed(1);
+
+      // 3. Compute PL Trials
+      const plPoints = labData.plTrials.map(t => {
+        const ww = Math.max(0.01, +(t.w2 - t.w3).toFixed(2));
+        const ws = Math.max(0.01, +(t.w3 - t.w1).toFixed(2));
+        const w = +((ww / ws) * 100).toFixed(2);
+        return { ...t, ww, ws, w };
+      });
+
+      const PL = +((plPoints[0].w + plPoints[1].w) / 2).toFixed(1);
+      const PI = Math.max(0, +(LL - PL).toFixed(1));
+      const It = If > 0 ? +(PI / If).toFixed(2) : 0;
+
+      // 4. USCS Classification from Casagrande Plasticity Chart
+      const aLinePI = +(0.73 * (LL - 20)).toFixed(2);
+      const uLinePI = +(0.90 * (LL - 8)).toFixed(2);
+
+      let uscsSymbol = 'CL';
+      let uscsDescTH = 'CL - ดินเหนียวความเหนียวต่ำ (Lean Clay)';
+
+      if (PI <= 0 || PL >= LL) {
+        uscsSymbol = 'NP';
+        uscsDescTH = 'NP - ดินไร้ความเหนียว (Non-Plastic Soil)';
+      } else if (LL < 50) {
+        if (PI >= 4 && PI <= 7 && PI >= aLinePI) {
+          uscsSymbol = 'CL-ML';
+          uscsDescTH = 'CL-ML - ดินเหนียวปนตะกอนความเหนียวต่ำ (Silty Clay)';
+        } else if (PI < 4 || PI < aLinePI) {
+          uscsSymbol = 'ML';
+          uscsDescTH = 'ML - ดินตะกอนความเหนียวต่ำ (Silt)';
+        } else {
+          uscsSymbol = 'CL';
+          uscsDescTH = 'CL - ดินเหนียวความเหนียวต่ำ (Lean Clay)';
+        }
+      } else {
+        if (PI >= aLinePI) {
+          uscsSymbol = 'CH';
+          uscsDescTH = 'CH - ดินเหนียวความเหนียวสูง (Fat Clay)';
+        } else {
+          uscsSymbol = 'MH';
+          uscsDescTH = 'MH - ดินตะกอนความยืดหยุ่นสูง (Elastic Silt)';
+        }
+      }
+
+      return {
+        llPoints,
+        plPoints,
+        slope,
+        intercept,
+        LL,
+        PL,
+        PI,
+        If,
+        It,
+        aLinePI,
+        uLinePI,
+        uscsSymbol,
+        uscsDescTH
+      };
+    }
+
+    /*************************************************************************
+     * 5. RENDER DATA TABLES & SUMMARY (INSTRUCTOR vs STUDENT MODE)
+     *************************************************************************/
+    function setAppMode(mode) {
+      appMode = mode;
+      const btnInst = document.getElementById('btnModeInstructor');
+      const btnStud = document.getElementById('btnModeStudent');
+      const pill = document.getElementById('modeStatusPill');
+      const studBtns = document.getElementById('studentActionButtons');
+      const feedbackBar = document.getElementById('studentFeedbackBar');
+
+      if (mode === 'instructor') {
+        btnInst.className = 'px-3 py-1.5 rounded-lg font-medium transition flex items-center gap-1.5 bg-blue-600 text-white shadow';
+        btnStud.className = 'px-3 py-1.5 rounded-lg font-medium transition flex items-center gap-1.5 text-slate-300 hover:text-white';
+        pill.className = 'px-3 py-1 rounded-lg text-xs font-semibold bg-blue-500/20 text-blue-300 border border-blue-400/30';
+        pill.innerHTML = '<i class="fa-solid fa-bolt mr-1"></i> โหมดสาธิต: แก้ไขตัวเลขในตารางเพื่อดูผลการคำนวณและกราฟเปลี่ยนทันที';
+        studBtns.classList.add('hidden');
+        studBtns.classList.remove('flex');
+        feedbackBar.classList.add('hidden');
+      } else {
+        btnStud.className = 'px-3 py-1.5 rounded-lg font-medium transition flex items-center gap-1.5 bg-emerald-600 text-white shadow';
+        btnInst.className = 'px-3 py-1.5 rounded-lg font-medium transition flex items-center gap-1.5 text-slate-300 hover:text-white';
+        pill.className = 'px-3 py-1 rounded-lg text-xs font-semibold bg-emerald-500/20 text-emerald-300 border border-emerald-400/30';
+        pill.innerHTML = '<i class="fa-solid fa-pen-to-square mr-1"></i> โหมดฝึกหัดนักศึกษา: คำนวณและกรอกคำตอบในช่องสีเหลืองแล้วกดตรวจคำตอบ';
+        studBtns.classList.remove('hidden');
+        studBtns.classList.add('flex');
+        feedbackBar.classList.remove('hidden');
+        document.getElementById('studentScoreBadge').textContent = '';
+      }
+
+      renderDataTables();
+      updateAllVisuals();
+    }
+
+    function clearStudentInputs() {
+      studentInputs = {
+        ll: [
+          { ww: '', ws: '', w: '' },
+          { ww: '', ws: '', w: '' },
+          { ww: '', ws: '', w: '' },
+          { ww: '', ws: '', w: '' }
+        ],
+        pl: [
+          { ww: '', ws: '', w: '' },
+          { ww: '', ws: '', w: '' }
+        ],
+        summary: { LL: '', PL: '', PI: '', USCS: '' }
+      };
+      const scoreBadge = document.getElementById('studentScoreBadge');
+      if (scoreBadge) scoreBadge.textContent = '';
+    }
+
+    function renderDataTables() {
+      const calc = calculateSoilResults();
+      const tbodyLL = document.getElementById('tbodyLL');
+      const tbodyPL = document.getElementById('tbodyPL');
+      const summaryBox = document.getElementById('summaryInputsContainer');
+
+      const isInstructor = appMode === 'instructor';
+
+      // Build LL Table Rows
+      tbodyLL.innerHTML = `
+        <tr>
+          <td class="py-2 px-3 font-medium text-slate-600">หมายเลขกระป๋อง (Can No.)</td>
+          ${calc.llPoints.map(p => `<td class="py-2 px-2 text-center font-mono font-semibold text-slate-700">${p.canNo}</td>`).join('')}
+        </tr>
+        <tr>
+          <td class="py-2 px-3 font-medium text-slate-700">จำนวนครั้งที่เคาะ <span class="math-var">N</span> (Blows)</td>
+          ${calc.llPoints.map((p, idx) => `
+            <td class="py-1.5 px-2 text-center">
+              ${isInstructor
+                ? `<input type="number" step="1" min="5" max="95" value="${p.N}" onchange="updateRawData('ll', ${idx}, 'N', this.value)" class="input-cell w-20 text-center font-mono font-bold text-blue-700 bg-white border border-slate-300 rounded-lg py-1"/>`
+                : `<span class="font-mono font-bold text-blue-700">${p.N}</span>`}
+            </td>
+          `).join('')}
+        </tr>
+        <tr>
+          <td class="py-2 px-3 text-slate-700">น้ำหนักกระป๋องเปล่า <span class="math-var">W<sub>1</sub></span> (g)</td>
+          ${calc.llPoints.map((p, idx) => `
+            <td class="py-1.5 px-2 text-center">
+              ${isInstructor
+                ? `<input type="number" step="0.01" value="${p.w1.toFixed(2)}" onchange="updateRawData('ll', ${idx}, 'w1', this.value)" class="input-cell w-20 text-center font-mono bg-white border border-slate-300 rounded-lg py-1"/>`
+                : `<span class="font-mono">${p.w1.toFixed(2)}</span>`}
+            </td>
+          `).join('')}
+        </tr>
+        <tr>
+          <td class="py-2 px-3 text-slate-700">น้ำหนักกระป๋อง + ดินชื้น <span class="math-var">W<sub>2</sub></span> (g)</td>
+          ${calc.llPoints.map((p, idx) => `
+            <td class="py-1.5 px-2 text-center">
+              ${isInstructor
+                ? `<input type="number" step="0.01" value="${p.w2.toFixed(2)}" onchange="updateRawData('ll', ${idx}, 'w2', this.value)" class="input-cell w-20 text-center font-mono bg-white border border-slate-300 rounded-lg py-1"/>`
+                : `<span class="font-mono">${p.w2.toFixed(2)}</span>`}
+            </td>
+          `).join('')}
+        </tr>
+        <tr>
+          <td class="py-2 px-3 text-slate-700">น้ำหนักกระป๋อง + ดินแห้ง <span class="math-var">W<sub>3</sub></span> (g)</td>
+          ${calc.llPoints.map((p, idx) => `
+            <td class="py-1.5 px-2 text-center">
+              ${isInstructor
+                ? `<input type="number" step="0.01" value="${p.w3.toFixed(2)}" onchange="updateRawData('ll', ${idx}, 'w3', this.value)" class="input-cell w-20 text-center font-mono bg-white border border-slate-300 rounded-lg py-1"/>`
+                : `<span class="font-mono">${p.w3.toFixed(2)}</span>`}
+            </td>
+          `).join('')}
+        </tr>
+        <tr class="bg-slate-50/80">
+          <td class="py-2 px-3 font-medium text-slate-700">น้ำหนักน้ำ <span class="math-var">W<sub>w</sub> = W<sub>2</sub> &minus; W<sub>3</sub></span> (g)</td>
+          ${calc.llPoints.map((p, idx) => `
+            <td class="py-1.5 px-2 text-center">
+              ${isInstructor
+                ? `<span class="font-mono text-slate-800">${p.ww.toFixed(2)}</span>`
+                : `<input id="stud-ll-ww-${idx}" type="number" step="0.01" placeholder="?" value="${studentInputs.ll[idx].ww}" oninput="studentInputs.ll[${idx}].ww = this.value" class="input-cell w-20 text-center font-mono bg-amber-50 border border-amber-300 rounded-lg py-1"/>`}
+            </td>
+          `).join('')}
+        </tr>
+        <tr class="bg-slate-50/80">
+          <td class="py-2 px-3 font-medium text-slate-700">น้ำหนักดินแห้ง <span class="math-var">W<sub>s</sub> = W<sub>3</sub> &minus; W<sub>1</sub></span> (g)</td>
+          ${calc.llPoints.map((p, idx) => `
+            <td class="py-1.5 px-2 text-center">
+              ${isInstructor
+                ? `<span class="font-mono text-slate-800">${p.ws.toFixed(2)}</span>`
+                : `<input id="stud-ll-ws-${idx}" type="number" step="0.01" placeholder="?" value="${studentInputs.ll[idx].ws}" oninput="studentInputs.ll[${idx}].ws = this.value" class="input-cell w-20 text-center font-mono bg-amber-50 border border-amber-300 rounded-lg py-1"/>`}
+            </td>
+          `).join('')}
+        </tr>
+        <tr class="bg-blue-50/60 font-semibold">
+          <td class="py-2.5 px-3 text-blue-950">ปริมาณความชื้น <span class="math-var">&omega; (%)</span></td>
+          ${calc.llPoints.map((p, idx) => `
+            <td class="py-1.5 px-2 text-center">
+              ${isInstructor
+                ? `<span class="font-mono font-bold text-blue-700 text-sm">${p.w.toFixed(2)}%</span>`
+                : `<input id="stud-ll-w-${idx}" type="number" step="0.1" placeholder="%?" value="${studentInputs.ll[idx].w}" oninput="studentInputs.ll[${idx}].w = this.value" class="input-cell w-20 text-center font-mono font-bold bg-amber-50 border border-amber-400 rounded-lg py-1"/>`}
+            </td>
+          `).join('')}
+        </tr>
+      `;
+
+      // Build PL Table Rows
+      tbodyPL.innerHTML = `
+        <tr>
+          <td class="py-2 px-3 font-medium text-slate-600">หมายเลขกระป๋อง (Can No.)</td>
+          ${calc.plPoints.map(p => `<td class="py-2 px-2 text-center font-mono font-semibold text-slate-700">${p.canNo}</td>`).join('')}
+        </tr>
+        <tr>
+          <td class="py-2 px-3 text-slate-700">น้ำหนักกระป๋องเปล่า <span class="math-var">W<sub>1</sub></span> (g)</td>
+          ${calc.plPoints.map((p, idx) => `
+            <td class="py-1.5 px-2 text-center">
+              ${isInstructor
+                ? `<input type="number" step="0.01" value="${p.w1.toFixed(2)}" onchange="updateRawData('pl', ${idx}, 'w1', this.value)" class="input-cell w-20 text-center font-mono bg-white border border-slate-300 rounded-lg py-1"/>`
+                : `<span class="font-mono">${p.w1.toFixed(2)}</span>`}
+            </td>
+          `).join('')}
+        </tr>
+        <tr>
+          <td class="py-2 px-3 text-slate-700">น้ำหนักกระป๋อง + ดินชื้น <span class="math-var">W<sub>2</sub></span> (g)</td>
+          ${calc.plPoints.map((p, idx) => `
+            <td class="py-1.5 px-2 text-center">
+              ${isInstructor
+                ? `<input type="number" step="0.01" value="${p.w2.toFixed(2)}" onchange="updateRawData('pl', ${idx}, 'w2', this.value)" class="input-cell w-20 text-center font-mono bg-white border border-slate-300 rounded-lg py-1"/>`
+                : `<span class="font-mono">${p.w2.toFixed(2)}</span>`}
+            </td>
+          `).join('')}
+        </tr>
+        <tr>
+          <td class="py-2 px-3 text-slate-700">น้ำหนักกระป๋อง + ดินแห้ง <span class="math-var">W<sub>3</sub></span> (g)</td>
+          ${calc.plPoints.map((p, idx) => `
+            <td class="py-1.5 px-2 text-center">
+              ${isInstructor
+                ? `<input type="number" step="0.01" value="${p.w3.toFixed(2)}" onchange="updateRawData('pl', ${idx}, 'w3', this.value)" class="input-cell w-20 text-center font-mono bg-white border border-slate-300 rounded-lg py-1"/>`
+                : `<span class="font-mono">${p.w3.toFixed(2)}</span>`}
+            </td>
+          `).join('')}
+        </tr>
+        <tr class="bg-slate-50/80">
+          <td class="py-2 px-3 font-medium text-slate-700">น้ำหนักน้ำ <span class="math-var">W<sub>w</sub></span> (g)</td>
+          ${calc.plPoints.map((p, idx) => `
+            <td class="py-1.5 px-2 text-center">
+              ${isInstructor
+                ? `<span class="font-mono text-slate-800">${p.ww.toFixed(2)}</span>`
+                : `<input id="stud-pl-ww-${idx}" type="number" step="0.01" placeholder="?" value="${studentInputs.pl[idx].ww}" oninput="studentInputs.pl[${idx}].ww = this.value" class="input-cell w-20 text-center font-mono bg-amber-50 border border-amber-300 rounded-lg py-1"/>`}
+            </td>
+          `).join('')}
+        </tr>
+        <tr class="bg-slate-50/80">
+          <td class="py-2 px-3 font-medium text-slate-700">น้ำหนักดินแห้ง <span class="math-var">W<sub>s</sub></span> (g)</td>
+          ${calc.plPoints.map((p, idx) => `
+            <td class="py-1.5 px-2 text-center">
+              ${isInstructor
+                ? `<span class="font-mono text-slate-800">${p.ws.toFixed(2)}</span>`
+                : `<input id="stud-pl-ws-${idx}" type="number" step="0.01" placeholder="?" value="${studentInputs.pl[idx].ws}" oninput="studentInputs.pl[${idx}].ws = this.value" class="input-cell w-20 text-center font-mono bg-amber-50 border border-amber-300 rounded-lg py-1"/>`}
+            </td>
+          `).join('')}
+        </tr>
+        <tr class="bg-emerald-50/60 font-semibold">
+          <td class="py-2.5 px-3 text-emerald-950">ปริมาณความชื้น <span class="math-var">&omega; (%)</span></td>
+          ${calc.plPoints.map((p, idx) => `
+            <td class="py-1.5 px-2 text-center">
+              ${isInstructor
+                ? `<span class="font-mono font-bold text-emerald-700 text-sm">${p.w.toFixed(2)}%</span>`
+                : `<input id="stud-pl-w-${idx}" type="number" step="0.1" placeholder="%?" value="${studentInputs.pl[idx].w}" oninput="studentInputs.pl[${idx}].w = this.value" class="input-cell w-20 text-center font-mono font-bold bg-amber-50 border border-amber-400 rounded-lg py-1"/>`}
+            </td>
+          `).join('')}
+        </tr>
+      `;
+
+      // Summary Box
+      if (isInstructor) {
+        summaryBox.innerHTML = `
+          <div class="bg-white p-2.5 rounded-lg border border-slate-200">
+            <span class="text-[11px] text-slate-500 block">Liquid Limit (LL)</span>
+            <span class="font-mono font-bold text-base text-blue-700">${calc.LL.toFixed(1)}%</span>
+          </div>
+          <div class="bg-white p-2.5 rounded-lg border border-slate-200">
+            <span class="text-[11px] text-slate-500 block">Plastic Limit (PL)</span>
+            <span class="font-mono font-bold text-base text-emerald-700">${calc.PL.toFixed(1)}%</span>
+          </div>
+          <div class="bg-white p-2.5 rounded-lg border border-slate-200">
+            <span class="text-[11px] text-slate-500 block">Plasticity Index (PI)</span>
+            <span class="font-mono font-bold text-base text-amber-700">${calc.PI.toFixed(1)}%</span>
+          </div>
+          <div class="bg-white p-2.5 rounded-lg border border-slate-200">
+            <span class="text-[11px] text-slate-500 block">กลุ่มดิน USCS</span>
+            <span class="font-mono font-bold text-base text-rose-700">${calc.uscsSymbol}</span>
+          </div>
+        `;
+      } else {
+        summaryBox.innerHTML = `
+          <div class="bg-white p-2 rounded-lg border border-slate-200">
+            <label class="text-[11px] text-slate-600 font-semibold block mb-1">LL (%) ที่ N=25:</label>
+            <input id="stud-sum-LL" type="number" step="0.1" placeholder="LL %" value="${studentInputs.summary.LL}" oninput="studentInputs.summary.LL = this.value" class="input-cell w-full text-center font-mono font-bold bg-amber-50 border border-amber-400 rounded py-1 text-xs"/>
+          </div>
+          <div class="bg-white p-2 rounded-lg border border-slate-200">
+            <label class="text-[11px] text-slate-600 font-semibold block mb-1">PL เฉลี่ย (%):</label>
+            <input id="stud-sum-PL" type="number" step="0.1" placeholder="PL %" value="${studentInputs.summary.PL}" oninput="studentInputs.summary.PL = this.value" class="input-cell w-full text-center font-mono font-bold bg-amber-50 border border-amber-400 rounded py-1 text-xs"/>
+          </div>
+          <div class="bg-white p-2 rounded-lg border border-slate-200">
+            <label class="text-[11px] text-slate-600 font-semibold block mb-1">PI = LL &minus; PL (%):</label>
+            <input id="stud-sum-PI" type="number" step="0.1" placeholder="PI %" value="${studentInputs.summary.PI}" oninput="studentInputs.summary.PI = this.value" class="input-cell w-full text-center font-mono font-bold bg-amber-50 border border-amber-400 rounded py-1 text-xs"/>
+          </div>
+          <div class="bg-white p-2 rounded-lg border border-slate-200">
+            <label class="text-[11px] text-slate-600 font-semibold block mb-1">กลุ่มดิน USCS:</label>
+            <select id="stud-sum-USCS" onchange="studentInputs.summary.USCS = this.value" class="input-cell w-full text-center font-mono font-bold bg-amber-50 border border-amber-400 rounded py-1 text-xs">
+              <option value="" ${studentInputs.summary.USCS === '' ? 'selected' : ''}>-- เลือก --</option>
+              <option value="CL" ${studentInputs.summary.USCS === 'CL' ? 'selected' : ''}>CL</option>
+              <option value="CH" ${studentInputs.summary.USCS === 'CH' ? 'selected' : ''}>CH</option>
+              <option value="ML" ${studentInputs.summary.USCS === 'ML' ? 'selected' : ''}>ML</option>
+              <option value="MH" ${studentInputs.summary.USCS === 'MH' ? 'selected' : ''}>MH</option>
+              <option value="CL-ML" ${studentInputs.summary.USCS === 'CL-ML' ? 'selected' : ''}>CL-ML</option>
+            </select>
+          </div>
+        `;
+      }
+    }
+
+    function updateRawData(type, index, field, rawVal) {
+      const val = parseFloat(rawVal);
+      if (isNaN(val)) return;
+      if (type === 'll') {
+        labData.llTrials[index][field] = val;
+        if (field === 'N' && index === simState.activeTrialIdx) {
+          simState.targetBlows = Math.max(5, parseInt(val) || 25);
+          renderCasagrandeSVG(simState.currentBlows);
+        }
+      } else {
+        labData.plTrials[index][field] = val;
+      }
+      renderDataTables();
+      updateAllVisuals();
+    }
+
+    /*************************************************************************
+     * 6. STUDENT PRACTICE VALIDATION & SOLUTION FILL
+     *************************************************************************/
+    function validateNumberField(elId, expectedVal, tolerance = 0.5) {
+      const el = document.getElementById(elId);
+      if (!el) return false;
+      const userVal = parseFloat(el.value);
+      const isOk = !isNaN(userVal) && Math.abs(userVal - expectedVal) <= tolerance;
+      if (isOk) {
+        el.className = 'input-cell w-20 text-center font-mono font-bold bg-emerald-100 border-2 border-emerald-500 text-emerald-900 rounded-lg py-1';
+      } else {
+        el.className = 'input-cell w-20 text-center font-mono font-bold bg-rose-100 border-2 border-rose-500 text-rose-900 rounded-lg py-1';
+        el.title = `ค่าที่ถูกต้องคือประมาณ ${expectedVal.toFixed(2)}`;
+      }
+      return isOk;
+    }
+
+    function checkStudentAnswers() {
+      const calc = calculateSoilResults();
+      let correctCount = 0;
+      let totalCount = 22; // 12 LL (4 trials x 3 fields) + 6 PL + 4 Summary
+
+      calc.llPoints.forEach((p, idx) => {
+        if (validateNumberField(`stud-ll-ww-${idx}`, p.ww, 0.1)) correctCount++;
+        if (validateNumberField(`stud-ll-ws-${idx}`, p.ws, 0.1)) correctCount++;
+        if (validateNumberField(`stud-ll-w-${idx}`, p.w, 0.5)) correctCount++;
+      });
+
+      calc.plPoints.forEach((p, idx) => {
+        if (validateNumberField(`stud-pl-ww-${idx}`, p.ww, 0.1)) correctCount++;
+        if (validateNumberField(`stud-pl-ws-${idx}`, p.ws, 0.1)) correctCount++;
+        if (validateNumberField(`stud-pl-w-${idx}`, p.w, 0.5)) correctCount++;
+      });
+
+      // Summary fields
+      const sumChecks = [
+        { id: 'stud-sum-LL', val: calc.LL, tol: 1.0 },
+        { id: 'stud-sum-PL', val: calc.PL, tol: 0.6 },
+        { id: 'stud-sum-PI', val: calc.PI, tol: 1.2 }
+      ];
+      sumChecks.forEach(item => {
+        const el = document.getElementById(item.id);
+        if (el) {
+          const u = parseFloat(el.value);
+          if (!isNaN(u) && Math.abs(u - item.val) <= item.tol) {
+            el.className = 'input-cell w-full text-center font-mono font-bold bg-emerald-100 border-2 border-emerald-500 text-emerald-900 rounded py-1 text-xs';
+            correctCount++;
+          } else {
+            el.className = 'input-cell w-full text-center font-mono font-bold bg-rose-100 border-2 border-rose-500 text-rose-900 rounded py-1 text-xs';
+          }
+        }
+      });
+
+      const uscsEl = document.getElementById('stud-sum-USCS');
+      if (uscsEl) {
+        if (uscsEl.value === calc.uscsSymbol) {
+          uscsEl.className = 'input-cell w-full text-center font-mono font-bold bg-emerald-100 border-2 border-emerald-500 text-emerald-900 rounded py-1 text-xs';
+          correctCount++;
+        } else {
+          uscsEl.className = 'input-cell w-full text-center font-mono font-bold bg-rose-100 border-2 border-rose-500 text-rose-900 rounded py-1 text-xs';
+        }
+      }
+
+      const badge = document.getElementById('studentScoreBadge');
+      badge.innerHTML = `<span class="px-3 py-1 rounded-lg ${correctCount === totalCount ? 'bg-emerald-600 text-white' : 'bg-amber-200 text-amber-950'}">คะแนนของคุณ: ${correctCount} / ${totalCount} ช่อง</span>`;
+    }
+
+    function fillStudentSolutions() {
+      const calc = calculateSoilResults();
+      calc.llPoints.forEach((p, idx) => {
+        studentInputs.ll[idx] = {
+          ww: p.ww.toFixed(2),
+          ws: p.ws.toFixed(2),
+          w: p.w.toFixed(2)
+        };
+      });
+      calc.plPoints.forEach((p, idx) => {
+        studentInputs.pl[idx] = {
+          ww: p.ww.toFixed(2),
+          ws: p.ws.toFixed(2),
+          w: p.w.toFixed(2)
+        };
+      });
+      studentInputs.summary = {
+        LL: calc.LL.toFixed(1),
+        PL: calc.PL.toFixed(1),
+        PI: calc.PI.toFixed(1),
+        USCS: calc.uscsSymbol
+      };
+      renderDataTables();
+      checkStudentAnswers();
+    }
+
+    /*************************************************************************
+     * 7. LIVE ENGINEERING GRAPHS (SVG FLOW CURVE & PLASTICITY CHART)
+     *************************************************************************/
+    function updateAllVisuals() {
+      const calc = calculateSoilResults();
+
+      // Update Top Right Summary Cards
+      document.getElementById('uscsBadgeHeader').textContent = `USCS: ${calc.uscsSymbol}`;
+      document.getElementById('cardLLValue').textContent = `${calc.LL.toFixed(1)}%`;
+      document.getElementById('cardPLValue').textContent = `${calc.PL.toFixed(1)}%`;
+      document.getElementById('cardPIValue').textContent = `${calc.PI.toFixed(1)}%`;
+      document.getElementById('summaryUSCSFull').textContent = calc.uscsDescTH;
+      document.getElementById('summaryIf').textContent = calc.If.toFixed(1);
+      document.getElementById('summaryIt').textContent = calc.It.toFixed(2);
+
+      // Update Consistency Barcode Proportions
+      const maxScale = Math.max(85, calc.LL + 25);
+      const slApprox = Math.max(6, +(calc.PL * 0.65).toFixed(1));
+      const wSolid = Math.max(8, (slApprox / maxScale) * 100);
+      const wSemi = Math.max(8, ((calc.PL - slApprox) / maxScale) * 100);
+      const wPlastic = Math.max(8, (calc.PI / maxScale) * 100);
+      const wLiquid = Math.max(10, 100 - (wSolid + wSemi + wPlastic));
+
+      document.getElementById('barSolid').style.width = `${wSolid}%`;
+      document.getElementById('barSemiSolid').style.width = `${wSemi}%`;
+      document.getElementById('barPlastic').style.width = `${wPlastic}%`;
+      document.getElementById('barLiquid').style.width = `${wLiquid}%`;
+
+      document.getElementById('pinPL').style.left = `${wSolid + wSemi}%`;
+      document.getElementById('pinLL').style.left = `${wSolid + wSemi + wPlastic}%`;
+
+      updateLiquidityIndex(calc);
+      drawFlowCurveSVG(calc);
+      drawPlasticityChartSVG(calc);
+    }
+
+    function updateLiquidityIndex(calcObj) {
+      const calc = calcObj || calculateSoilResults();
+      const wn = parseFloat(document.getElementById('sliderWn').value) || 28;
+      document.getElementById('valWnDisplay').textContent = `${wn.toFixed(1)}%`;
+
+      const LI = calc.PI > 0 ? (wn - calc.PL) / calc.PI : 0;
+      document.getElementById('valLIDisplay').textContent = LI.toFixed(2);
+
+      // Position Pin along Consistency Bar
+      const maxScale = Math.max(85, calc.LL + 25);
+      const slApprox = Math.max(6, +(calc.PL * 0.65).toFixed(1));
+      const wSolid = Math.max(8, (slApprox / maxScale) * 100);
+      const wSemi = Math.max(8, ((calc.PL - slApprox) / maxScale) * 100);
+      const wPlastic = Math.max(8, (calc.PI / maxScale) * 100);
+
+      let pctLeft = (wn / maxScale) * 100;
+      pctLeft = Math.max(3, Math.min(96, pctLeft));
+      document.getElementById('pinWn').style.left = `${pctLeft}%`;
+      document.getElementById('pinWnLabel').textContent = `ωn=${wn.toFixed(0)}%`;
+
+      const interp = document.getElementById('txtStateInterpretation');
+      if (wn < calc.PL) {
+        interp.innerHTML = `<i class="fa-solid fa-cubes text-amber-700"></i><span>ความชื้นต่ำกว่า PL (<strong>LI = ${LI.toFixed(2)} &lt; 0</strong>): ดินอยู่ในสถานะ <strong>กึ่งของแข็ง/ของแข็ง (Semi-Solid/Solid)</strong> แข็งแต่เปราะแตกเมื่อคลึง</span>`;
+      } else if (wn <= calc.LL) {
+        interp.innerHTML = `<i class="fa-solid fa-circle-check text-emerald-600"></i><span>ความชื้นอยู่ระหว่าง PL และ LL (<strong>0 &le; LI = ${LI.toFixed(2)} &le; 1</strong>): ดินอยู่ใน <strong>สถานะพลาสติก (Plastic State)</strong> ปั้นขึ้นรูปได้</span>`;
+      } else {
+        interp.innerHTML = `<i class="fa-solid fa-water text-sky-600"></i><span>ความชื้นสูงกว่า LL (<strong>LI = ${LI.toFixed(2)} &gt; 1</strong>): ดินอยู่ใน <strong>สถานะของเหลวหนืด (Liquid State)</strong> ไหลตัวง่ายและรับกำลังเฉือนต่ำมาก</span>`;
+      }
+    }
+
+    // Graph 3A: Semi-Log Flow Curve SVG
+    function drawFlowCurveSVG(calc) {
+      const svg = document.getElementById('svgFlowCurve');
+      const W = 560, H = 360;
+      const padL = 62, padR = 28, padT = 26, padB = 48;
+      const plotW = W - padL - padR;
+      const plotH = H - padT - padB;
+
+      // X-axis is log10(N) from N=10 (log10=1) to N=100 (log10=2)
+      const xToPx = (N) => {
+        const clampedN = Math.max(10, Math.min(100, N));
+        return padL + (Math.log10(clampedN) - 1) * plotW;
+      };
+
+      // Determine Y-axis bounds based on trial moisture contents
+      const allW = calc.llPoints.map(p => p.w).concat([calc.LL]);
+      const minW = Math.floor((Math.min(...allW) - 5) / 5) * 5;
+      const maxW = Math.ceil((Math.max(...allW) + 5) / 5) * 5;
+      const yMin = Math.max(0, minW);
+      const yMax = Math.max(yMin + 15, maxW);
+
+      const yToPx = (w) => {
+        return padT + plotH - ((w - yMin) / (yMax - yMin)) * plotH;
+      };
+
+      let html = '';
+      // Background Plot Area
+      html += `<rect x="${padL}" y="${padT}" width="${plotW}" height="${plotH}" fill="#ffffff" stroke="#cbd5e1" stroke-width="1.5"/>`;
+
+      // Logarithmic Vertical Gridlines (N = 10..100)
+      const majorTicks = [10, 15, 20, 25, 30, 40, 50, 60, 80, 100];
+      for (let n = 10; n <= 100; n += (n < 30 ? 1 : (n < 60 ? 2 : 5))) {
+        const x = xToPx(n);
+        const isMajor = majorTicks.includes(n);
+        html += `<line x1="${x.toFixed(1)}" y1="${padT}" x2="${x.toFixed(1)}" y2="${padT + plotH}" stroke="${isMajor ? '#cbd5e1' : '#f1f5f9'}" stroke-width="${isMajor ? '1' : '0.8'}"/>`;
+      }
+
+      // Horizontal Moisture Content Gridlines
+      const yStep = (yMax - yMin) <= 25 ? 2 : 5;
+      for (let wVal = yMin; wVal <= yMax; wVal += yStep) {
+        const y = yToPx(wVal);
+        html += `<line x1="${padL}" y1="${y.toFixed(1)}" x2="${padL + plotW}" y2="${y.toFixed(1)}" stroke="#e2e8f0" stroke-width="1"/>`;
+        html += `<text x="${padL - 8}" y="${(y + 4).toFixed(1)}" text-anchor="end" fill="#475569" font-size="11" font-family="monospace">${wVal}%</text>`;
+      }
+
+      // X-axis Tick Labels
+      majorTicks.forEach(n => {
+        const x = xToPx(n);
+        const is25 = n === 25;
+        html += `<text x="${x.toFixed(1)}" y="${padT + plotH + 18}" text-anchor="middle" fill="${is25 ? '#e11d48' : '#475569'}" font-size="${is25 ? '12' : '11'}" font-weight="${is25 ? 'bold' : 'normal'}" font-family="monospace">${n}</text>`;
+      });
+
+      // Regression Flow Line from N=12 to N=50
+      const nStart = 12, nEnd = 50;
+      const wStart = calc.slope * Math.log10(nStart) + calc.intercept;
+      const wEnd = calc.slope * Math.log10(nEnd) + calc.intercept;
+      html += `<line x1="${xToPx(nStart).toFixed(1)}" y1="${yToPx(wStart).toFixed(1)}" x2="${xToPx(nEnd).toFixed(1)}" y2="${yToPx(wEnd).toFixed(1)}" stroke="#2563eb" stroke-width="2.5"/>`;
+
+      // N = 25 Drop-Line & Horizontal LL Readout Line
+      const x25 = xToPx(25);
+      const yLL = yToPx(calc.LL);
+      if (calc.LL >= yMin && calc.LL <= yMax) {
+        html += `<line x1="${x25.toFixed(1)}" y1="${padT + plotH}" x2="${x25.toFixed(1)}" y2="${yLL.toFixed(1)}" stroke="#e11d48" stroke-width="2" stroke-dasharray="5 4"/>`;
+        html += `<line x1="${padL}" y1="${yLL.toFixed(1)}" x2="${x25.toFixed(1)}" y2="${yLL.toFixed(1)}" stroke="#e11d48" stroke-width="2" stroke-dasharray="5 4"/>`;
+        html += `<circle cx="${x25.toFixed(1)}" cy="${yLL.toFixed(1)}" r="6" fill="#e11d48" stroke="#ffffff" stroke-width="2"/>`;
+        html += `
+          <rect x="${(x25 + 8).toFixed(1)}" y="${(yLL - 24).toFixed(1)}" width="115" height="22" rx="5" fill="#fff1f2" stroke="#f43f5e" stroke-width="1.2"/>
+          <text x="${(x25 + 65).toFixed(1)}" y="${(yLL - 9).toFixed(1)}" text-anchor="middle" fill="#be123c" font-size="11" font-family="monospace" font-weight="bold">LL = ${calc.LL.toFixed(1)}%</text>
+        `;
+      }
+
+      // Plot Trial Points (Trial 1, 2, 3)
+      calc.llPoints.forEach((p, idx) => {
+        const px = xToPx(p.N);
+        const py = yToPx(p.w);
+        html += `<circle cx="${px.toFixed(1)}" cy="${py.toFixed(1)}" r="5.5" fill="#1d4ed8" stroke="#ffffff" stroke-width="2"/>`;
+        html += `<text x="${(px + 8).toFixed(1)}" y="${(py - 7).toFixed(1)}" fill="#1e3a8a" font-size="10.5" font-family="monospace" font-weight="bold">T${idx + 1}(${p.N}, ${p.w.toFixed(1)}%)</text>`;
+      });
+
+      // Axis Titles
+      html += `<text x="${padL + plotW / 2}" y="${H - 8}" text-anchor="middle" fill="#1e293b" font-size="12" font-weight="bold">จำนวนครั้งที่เคาะ N (Number of Blows - Log Scale)</text>`;
+      html += `<text x="16" y="${padT + plotH / 2}" text-anchor="middle" fill="#1e293b" font-size="12" font-weight="bold" transform="rotate(-90 16 ${padT + plotH / 2})">ปริมาณความชื้น ω (%)</text>`;
+
+      svg.innerHTML = html;
+
+      // Update Equation Badge
+      const sign = calc.intercept >= 0 ? '+' : '-';
+      document.getElementById('flowEquationBadge').textContent = `ω = ${calc.slope.toFixed(1)} log₁₀(N) ${sign} ${Math.abs(calc.intercept).toFixed(1)}`;
+    }
+
+    // Graph 3B: Casagrande Plasticity Chart SVG
+    function drawPlasticityChartSVG(calc) {
+      const svg = document.getElementById('svgPlasticityChart');
+      const W = 560, H = 360;
+      const padL = 56, padR = 24, padT = 24, padB = 48;
+      const plotW = W - padL - padR;
+      const plotH = H - padT - padB;
+
+      // LL from 0 to 100, PI from 0 to 70
+      const xToPx = (ll) => padL + (Math.max(0, Math.min(100, ll)) / 100) * plotW;
+      const yToPx = (pi) => padT + plotH - (Math.max(0, Math.min(70, pi)) / 70) * plotH;
+
+      let html = '';
+      // Clip Path for Chart Area
+      html += `
+        <defs>
+          <clipPath id="plasticityClip">
+            <rect x="${padL}" y="${padT}" width="${plotW}" height="${plotH}"/>
+          </clipPath>
+          <pattern id="hatchCLML" width="6" height="6" patternTransform="rotate(45 0 0)" patternUnits="userSpaceOnUse">
+            <line x1="0" y1="0" x2="0" y2="6" stroke="#94a3b8" stroke-width="1.5" />
+          </pattern>
+        </defs>
+      `;
+
+      // Background
+      html += `<rect x="${padL}" y="${padT}" width="${plotW}" height="${plotH}" fill="#ffffff" stroke="#cbd5e1" stroke-width="1.5"/>`;
+
+      // Gridlines
+      for (let ll = 10; ll <= 100; ll += 10) {
+        const x = xToPx(ll);
+        html += `<line x1="${x.toFixed(1)}" y1="${padT}" x2="${x.toFixed(1)}" y2="${padT + plotH}" stroke="#f1f5f9" stroke-width="1"/>`;
+        html += `<text x="${x.toFixed(1)}" y="${padT + plotH + 18}" text-anchor="middle" fill="#475569" font-size="11" font-family="monospace">${ll}</text>`;
+      }
+      for (let pi = 0; pi <= 70; pi += 10) {
+        const y = yToPx(pi);
+        html += `<line x1="${padL}" y1="${y.toFixed(1)}" x2="${padL + plotW}" y2="${y.toFixed(1)}" stroke="#f1f5f9" stroke-width="1"/>`;
+        html += `<text x="${padL - 8}" y="${(y + 4).toFixed(1)}" text-anchor="end" fill="#475569" font-size="11" font-family="monospace">${pi}</text>`;
+      }
+
+      html += `<g clip-path="url(#plasticityClip)">`;
+
+      // CL-ML Hatched Zone (PI from 4 to 7, between LL=12.44 and A-line LL=29.59)
+      const p1x = xToPx(12.44), p1y = yToPx(4);
+      const p2x = xToPx(15.78), p2y = yToPx(7);
+      const p3x = xToPx(29.59), p3y = yToPx(7);
+      const p4x = xToPx(25.48), p4y = yToPx(4);
+      html += `<polygon points="${p1x},${p1y} ${p2x},${p2y} ${p3x},${p3y} ${p4x},${p4y}" fill="url(#hatchCLML)" stroke="#64748b" stroke-width="1"/>`;
+
+      // LL = 50 Vertical Dividing Line
+      const x50 = xToPx(50);
+      html += `<line x1="${x50.toFixed(1)}" y1="${padT}" x2="${x50.toFixed(1)}" y2="${padT + plotH}" stroke="#0f172a" stroke-width="2" stroke-dasharray="6 4"/>`;
+
+      // A-Line: PI = 0.73(LL - 20) from LL=25.48 (PI=4) to LL=100 (PI=58.4)
+      html += `<line x1="${xToPx(20).toFixed(1)}" y1="${yToPx(0).toFixed(1)}" x2="${xToPx(100).toFixed(1)}" y2="${yToPx(58.4).toFixed(1)}" stroke="#1d4ed8" stroke-width="2.5"/>`;
+
+      // U-Line: PI = 0.9(LL - 8) from LL=16.89 (PI=8) to LL=85.78 (PI=70)
+      html += `<line x1="${xToPx(8).toFixed(1)}" y1="${yToPx(0).toFixed(1)}" x2="${xToPx(85.78).toFixed(1)}" y2="${yToPx(70).toFixed(1)}" stroke="#64748b" stroke-width="1.8" stroke-dasharray="4 4"/>`;
+
+      // Zone Labels
+      html += `
+        <text x="${xToPx(36)}" y="${yToPx(20)}" text-anchor="middle" fill="#1e40af" font-size="14" font-weight="bold">CL</text>
+        <text x="${xToPx(66)}" y="${yToPx(44)}" text-anchor="middle" fill="#1e40af" font-size="15" font-weight="bold">CH</text>
+        <text x="${xToPx(39)}" y="${yToPx(6)}" text-anchor="middle" fill="#475569" font-size="13" font-weight="bold">ML or OL</text>
+        <text x="${xToPx(74)}" y="${yToPx(18)}" text-anchor="middle" fill="#475569" font-size="14" font-weight="bold">MH or OH</text>
+        <text x="${xToPx(21)}" y="${yToPx(11)}" text-anchor="middle" fill="#334155" font-size="11" font-weight="bold">CL-ML</text>
+        <text x="${xToPx(80)}" y="${yToPx(46)}" fill="#1d4ed8" font-size="11" font-weight="bold" transform="rotate(-31 ${xToPx(80)} ${yToPx(46)})">A-Line</text>
+        <text x="${xToPx(56)}" y="${yToPx(47)}" fill="#475569" font-size="11" font-weight="bold" transform="rotate(-36 ${xToPx(56)} ${yToPx(47)})">U-Line</text>
+      `;
+
+      // Plot Current Soil Coordinate (LL, PI)
+      const ptX = xToPx(calc.LL);
+      const ptY = yToPx(calc.PI);
+      html += `
+        <line x1="${ptX.toFixed(1)}" y1="${padT + plotH}" x2="${ptX.toFixed(1)}" y2="${ptY.toFixed(1)}" stroke="#e11d48" stroke-width="1.5" stroke-dasharray="3 3"/>
+        <line x1="${padL}" y1="${ptY.toFixed(1)}" x2="${ptX.toFixed(1)}" y2="${ptY.toFixed(1)}" stroke="#e11d48" stroke-width="1.5" stroke-dasharray="3 3"/>
+        <circle cx="${ptX.toFixed(1)}" cy="${ptY.toFixed(1)}" r="12" fill="#f43f5e" opacity="0.25" class="pulse-circle"/>
+        <circle cx="${ptX.toFixed(1)}" cy="${ptY.toFixed(1)}" r="6" fill="#e11d48" stroke="#ffffff" stroke-width="2"/>
+      `;
+
+      // Coordinate Callout Tag
+      const tagX = calc.LL > 72 ? ptX - 125 : ptX + 10;
+      const tagY = calc.PI > 55 ? ptY + 8 : ptY - 26;
+      html += `
+        <rect x="${tagX.toFixed(1)}" y="${tagY.toFixed(1)}" width="118" height="22" rx="5" fill="#0f172a" stroke="#f43f5e" stroke-width="1.2"/>
+        <text x="${(tagX + 59).toFixed(1)}" y="${(tagY + 15).toFixed(1)}" text-anchor="middle" fill="#fda4af" font-size="10.5" font-family="monospace" font-weight="bold">${calc.uscsSymbol} (${calc.LL.toFixed(0)}, ${calc.PI.toFixed(0)})</text>
+      `;
+
+      html += `</g>`;
+
+      // Axis Titles
+      html += `<text x="${padL + plotW / 2}" y="${H - 8}" text-anchor="middle" fill="#1e293b" font-size="12" font-weight="bold">ขีดจำกัดเหลว Liquid Limit, LL (%)</text>`;
+      html += `<text x="16" y="${padT + plotH / 2}" text-anchor="middle" fill="#1e293b" font-size="12" font-weight="bold" transform="rotate(-90 16 ${padT + plotH / 2})">ดัชนีความเหนียว PI (%)</text>`;
+
+      svg.innerHTML = html;
+
+      // Update Header & Footer Badges
+      document.getElementById('plasticityCoordBadge').innerHTML = `(LL = ${calc.LL.toFixed(1)}, PI = ${calc.PI.toFixed(1)}) &rarr; ${calc.uscsSymbol}`;
+      const aLineText = document.getElementById('aLineCheckText');
+      if (calc.PI >= calc.aLinePI) {
+        aLineText.className = 'font-mono text-blue-700 font-semibold';
+        aLineText.textContent = `PI (${calc.PI.toFixed(1)}) ≥ A-Line (${calc.aLinePI.toFixed(1)}) → ดินเหนียว (Clay)`;
+      } else {
+        aLineText.className = 'font-mono text-amber-700 font-semibold';
+        aLineText.textContent = `PI (${calc.PI.toFixed(1)}) < A-Line (${calc.aLinePI.toFixed(1)}) → ดินตะกอน (Silt)`;
+      }
+    }
+
+    /*************************************************************************
+     * 8. PRESET LOADING & RANDOM DATASET GENERATOR
+     *************************************************************************/
+    function loadSoilPreset(key) {
+      const preset = SOIL_PRESETS[key];
+      if (!preset) return;
+      labData = JSON.parse(JSON.stringify(preset));
+      labData.presetKey = key;
+
+      // Highlight active preset button
+      document.querySelectorAll('.preset-btn').forEach(btn => {
+        btn.className = 'preset-btn px-3 py-1 rounded-lg text-xs font-semibold border border-slate-200 text-slate-600 hover:bg-slate-50 transition';
+      });
+      const activeBtn = document.getElementById(`preset-${key}`);
+      if (activeBtn) {
+        activeBtn.className = 'preset-btn px-3 py-1 rounded-lg text-xs font-semibold border transition bg-blue-50 border-blue-500 text-blue-700';
+      }
+
+      clearStudentInputs();
+      selectSimTrial(0);
+      renderDataTables();
+      updateAllVisuals();
+    }
+
+    function randomizeDataset() {
+      const keys = ['CL', 'CH', 'ML', 'MH', 'CL-ML'];
+      const chosenKey = keys[Math.floor(Math.random() * keys.length)];
+      const base = JSON.parse(JSON.stringify(SOIL_PRESETS[chosenKey]));
+
+      // Add realistic random variation to weights and blow counts
+      const deltaW = (Math.random() * 6 - 3); // shift moisture +/- 3%
+      base.llTrials.forEach((t, idx) => {
+        const nShift = Math.floor(Math.random() * 3) - 1;
+        t.N = Math.max(12, Math.min(42, t.N + nShift));
+        t.w1 = +(14.5 + Math.random() * 2.0).toFixed(2);
+        const drySoil = +(20.0 + Math.random() * 4.0).toFixed(2);
+        t.w3 = +(t.w1 + drySoil).toFixed(2);
+        // compute original moisture + deltaW
+        const origPreset = SOIL_PRESETS[chosenKey].llTrials[idx];
+        const origMoist = ((origPreset.w2 - origPreset.w3) / (origPreset.w3 - origPreset.w1)) + (deltaW / 100);
+        t.w2 = +(t.w3 + drySoil * Math.max(0.15, origMoist)).toFixed(2);
+      });
+
+      base.plTrials.forEach((t, idx) => {
+        t.w1 = +(11.8 + Math.random() * 1.5).toFixed(2);
+        const drySoil = +(10.0 + Math.random() * 2.5).toFixed(2);
+        t.w3 = +(t.w1 + drySoil).toFixed(2);
+        const origPreset = SOIL_PRESETS[chosenKey].plTrials[idx];
+        const origMoist = ((origPreset.w2 - origPreset.w3) / (origPreset.w3 - origPreset.w1)) + (deltaW * 0.4 / 100);
+        t.w2 = +(t.w3 + drySoil * Math.max(0.12, origMoist)).toFixed(2);
+      });
+
+      labData = base;
+      labData.presetKey = chosenKey;
+
+      clearStudentInputs();
+      selectSimTrial(0);
+      renderDataTables();
+      updateAllVisuals();
+    }
+
+    // Initialize Application on Load
+    window.onload = function () {
+      loadSoilPreset('CL');
+      updatePLRollSim(8.0);
+    };
+  </script>
+</body>
+</html>
