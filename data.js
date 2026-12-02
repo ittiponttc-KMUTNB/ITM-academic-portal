@@ -177,10 +177,10 @@ const MATERIALS_DATA = [
     type: "Lecture Notes",
     labCode: "MANUAL",
     astmCode: "ASTM Standards",
-    title: "คู่มือปฏิบัติการปฐพีกลศาสตร์ (ฉบับสมบูรณ์)",
+    title: "คู่มือปฏิบัติการปฐพีกลศาสตร์ (รศ.ดร.อิทธิพล มีผล)",
     description: "รวมขั้นตอนการทดสอบ ตารางบันทึกผล และสมการคำนวณสำหรับนักศึกษา",
     tag: "Lab Manual",
-    url: "#"
+    url: "https://1drv.ms/b/c/1f895038268696cf/IQBXzoo0Db1QS59xJ537K5SYAVk-iJKqR1pmXruSDgFSudE?e=meU5MF"
   },
 
   // --- 3. Foundation Engineering ---
