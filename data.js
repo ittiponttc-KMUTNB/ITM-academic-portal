@@ -151,7 +151,7 @@ const MATERIALS_DATA = [
     title: "Sieve Analysis Test (การวิเคราะห์ขนาดเม็ดดิน)",
     description: "จำลองการร่อนตะแกรงวิเคราะห์ขนาดเม็ดดิน พล็อตกราฟ Grain Size Distribution แบบโต้ตอบ",
     tag: "HTML5 Simulation",
-    url: "labs/sieve_analysis_virtual_lab.html"
+    url: "labs/sieve_analysis.html"
   },
   {
     courseId: "soil-mechanics-lab",
@@ -161,7 +161,7 @@ const MATERIALS_DATA = [
     title: "Standard Proctor Compaction Test (การบดอัดดิน)",
     description: "การทดสอบหาความสัมพันธ์ระหว่างความชื้นและหน่วยน้ำหนักแห้งสูงสุด (OMC & MDD)",
     tag: "HTML5 Simulation",
-    url: "labs/standard_proctor_compaction_test_astm_d698_virtual_lab.html"
+    url: "labs/compaction_test.html"
   },
   {
     courseId: "soil-mechanics-lab",
