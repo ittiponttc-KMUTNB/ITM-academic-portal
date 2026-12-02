@@ -95,13 +95,17 @@ const COURSES_DATA = [
 // ============================================================================
 // รายการสื่อการสอนแยกตามรายวิชา
 // ประเภทสื่อ (type) ที่รองรับ: "Virtual Lab" | "Lecture Notes" | "Video" | "Tool"
+// ช่องเสริม (ไม่บังคับใส่):
+//   labCode:  "LAB 01" (ลำดับการทดลองหรือสัปดาห์ที่สอน)
+//   astmCode: "ASTM D4318" (รหัสมาตรฐานการทดสอบ จะแสดงคู่กับ labCode เช่น LAB 01 • ASTM D4318)
 // ============================================================================
 const MATERIALS_DATA = [
   // --- 1. Soil Mechanics ---
   {
     courseId: "soil-mechanics",
     type: "Lecture Notes",
-    title: "บทที่ 1: กำเนิดดินและสมบัติทางกายภาพ (Index Properties)",
+    labCode: "บทที่ 1",
+    title: "กำเนิดดินและสมบัติทางกายภาพ (Index Properties)",
     description: "เอกสารประกอบการบรรยายความสัมพันธ์ระหว่างเฟสของดิน (Phase Relationships) และโครงสร้างเม็ดดิน",
     tag: "PDF / Slides",
     url: "#"
@@ -109,7 +113,8 @@ const MATERIALS_DATA = [
   {
     courseId: "soil-mechanics",
     type: "Lecture Notes",
-    title: "บทที่ 2: การจำแนกประเภทดินตามระบบ USCS และ AASHTO",
+    labCode: "บทที่ 2",
+    title: "การจำแนกประเภทดินตามระบบ USCS และ AASHTO",
     description: "หลักเกณฑ์การจำแนกดินเม็ดหยาบและดินเม็ดละเอียดพร้อมตัวอย่างแบบฝึกหัด",
     tag: "PDF / Slides",
     url: "#"
@@ -117,6 +122,8 @@ const MATERIALS_DATA = [
   {
     courseId: "soil-mechanics",
     type: "Tool",
+    labCode: "TOOL 01",
+    astmCode: "ASTM D2487",
     title: "โปรแกรมช่วยจำแนกประเภทดิน (Soil Classification Helper)",
     description: "เครื่องมือคำนวณค่า Cu, Cc และจำแนกกลุ่มดินตามมาตรฐาน USCS อัตโนมัติ",
     tag: "Web App",
@@ -127,7 +134,9 @@ const MATERIALS_DATA = [
   {
     courseId: "soil-mechanics-lab",
     type: "Virtual Lab",
-    title: "Virtual Lab: Atterberg Limits Test (ASTM D4318)",
+    labCode: "LAB 01",
+    astmCode: "ASTM D4318",
+    title: "Atterberg Limits Test (Liquid Limit & Plastic Limit)",
     description: "ห้องปฏิบัติการเสมือนจริงการหาค่า Liquid Limit (Casagrande Cup) และ Plastic Limit พร้อมกราฟ Flow Curve",
     tag: "HTML5 Simulation",
     url: "#"
@@ -135,7 +144,9 @@ const MATERIALS_DATA = [
   {
     courseId: "soil-mechanics-lab",
     type: "Virtual Lab",
-    title: "Virtual Lab: Sieve Analysis Test (ASTM D6913)",
+    labCode: "LAB 02",
+    astmCode: "ASTM D6913",
+    title: "Sieve Analysis Test (การวิเคราะห์ขนาดเม็ดดิน)",
     description: "จำลองการร่อนตะแกรงวิเคราะห์ขนาดเม็ดดิน พล็อตกราฟ Grain Size Distribution แบบโต้ตอบ",
     tag: "HTML5 Simulation",
     url: "#"
@@ -143,7 +154,9 @@ const MATERIALS_DATA = [
   {
     courseId: "soil-mechanics-lab",
     type: "Virtual Lab",
-    title: "Virtual Lab: Standard Proctor Compaction (ASTM D698)",
+    labCode: "LAB 03",
+    astmCode: "ASTM D698",
+    title: "Standard Proctor Compaction Test (การบดอัดดิน)",
     description: "การทดสอบหาความสัมพันธ์ระหว่างความชื้นและหน่วยน้ำหนักแห้งสูงสุด (OMC & MDD)",
     tag: "HTML5 Simulation",
     url: "#"
@@ -151,7 +164,9 @@ const MATERIALS_DATA = [
   {
     courseId: "soil-mechanics-lab",
     type: "Virtual Lab",
-    title: "Virtual Lab: Sand Cone Field Density Test (ASTM D1556)",
+    labCode: "LAB 04",
+    astmCode: "ASTM D1556",
+    title: "Sand Cone Field Density Test (ความหนาแน่นในสนาม)",
     description: "จำลองการทดสอบหาความหนาแน่นของดินในสนามด้วยวิธีกรวยทราย",
     tag: "HTML5 Simulation",
     url: "#"
@@ -159,6 +174,8 @@ const MATERIALS_DATA = [
   {
     courseId: "soil-mechanics-lab",
     type: "Lecture Notes",
+    labCode: "MANUAL",
+    astmCode: "ASTM Standards",
     title: "คู่มือปฏิบัติการปฐพีกลศาสตร์ (ฉบับสมบูรณ์)",
     description: "รวมขั้นตอนการทดสอบ ตารางบันทึกผล และสมการคำนวณสำหรับนักศึกษา",
     tag: "Lab Manual",
@@ -169,7 +186,9 @@ const MATERIALS_DATA = [
   {
     courseId: "foundation",
     type: "Lecture Notes",
-    title: "บทที่ 1: การสำรวจชั้นดินและแปลผล Boring Log (มยผ.)",
+    labCode: "บทที่ 1",
+    astmCode: "มยผ. / SPT",
+    title: "การสำรวจชั้นดินและแปลผล Boring Log",
     description: "การเจาะสำรวจดิน การทดสอบ SPT และการประเมินพารามิเตอร์กำลังของดิน",
     tag: "PDF / Slides",
     url: "#"
@@ -177,7 +196,8 @@ const MATERIALS_DATA = [
   {
     courseId: "foundation",
     type: "Lecture Notes",
-    title: "บทที่ 2: กำลังรับน้ำหนักบรรทุกของฐานรากตื้น (Bearing Capacity)",
+    labCode: "บทที่ 2",
+    title: "กำลังรับน้ำหนักบรรทุกของฐานรากตื้น (Bearing Capacity)",
     description: "ทฤษฎีของ Terzaghi, Meyerhof และผลของระดับน้ำใต้ดินต่อกำลังรับน้ำหนักของฐานราก",
     tag: "PDF / Slides",
     url: "#"
@@ -185,6 +205,7 @@ const MATERIALS_DATA = [
   {
     courseId: "foundation",
     type: "Video",
+    labCode: "FIELD",
     title: "วิดีโอสาธิต: ขั้นตอนการเจาะสำรวจดินและเก็บตัวอย่าง (Soil Boring)",
     description: "สื่อวิดีทัศน์ประกอบการบรรยายการเก็บตัวอย่างดินแบบคงสภาพและเปลี่ยนสภาพ",
     tag: "Video",
@@ -195,7 +216,9 @@ const MATERIALS_DATA = [
   {
     courseId: "pavement-design",
     type: "Tool",
-    title: "ITM-Pave System: AASHTO 1993 ESAL & Truck Factor Calculator",
+    labCode: "ITM-Pave",
+    astmCode: "AASHTO 1993",
+    title: "ESAL & Truck Factor Calculator (คำนวณปริมาณจราจร)",
     description: "เครื่องมือคำนวณปริมาณเพลาเดี่ยวมาตรฐานเทียบเท่า (ESAL) สำหรับผิวทางยืดหยุ่นและผิวทางแข็งเกร็ง",
     tag: "Web Calculator",
     url: "#"
@@ -203,7 +226,9 @@ const MATERIALS_DATA = [
   {
     courseId: "pavement-design",
     type: "Lecture Notes",
-    title: "การออกแบบโครงสร้างชั้นทางลาดยางตามมาตรฐาน AASHTO 1993",
+    labCode: "บทที่ 3",
+    astmCode: "AASHTO 1993",
+    title: "การออกแบบโครงสร้างชั้นทางลาดยาง (Flexible Pavement Design)",
     description: "การหาค่า Structural Number (SN) ความหนาชั้นทาง และค่าสัมประสิทธิ์วัสดุ (Layer Coefficients)",
     tag: "PDF / Slides",
     url: "#"
@@ -213,6 +238,7 @@ const MATERIALS_DATA = [
   {
     courseId: "ground-improvement",
     type: "Lecture Notes",
+    labCode: "บทที่ 1",
     title: "การปรับปรุงคุณภาพดินอ่อนด้วยเสาเข็มดินซีเมนต์ (Deep Cement Mixing)",
     description: "หลักการออกแบบ อัตราส่วนผสม และการควบคุมคุณภาพในสนาม",
     tag: "PDF / Slides",
@@ -221,6 +247,7 @@ const MATERIALS_DATA = [
   {
     courseId: "ground-improvement",
     type: "Lecture Notes",
+    labCode: "บทที่ 2",
     title: "การประยุกต์ใช้เถ้าวัสดุเหลือใช้ทางการเกษตรและอุตสาหกรรมในงานปฐพี",
     description: "แนวทางการใช้เถ้าชีวมวลและวัสดุประสานทางเลือกเพื่อปรับปรุงกำลังรับแรงอัดของดิน",
     tag: "PDF / Slides",
@@ -231,6 +258,8 @@ const MATERIALS_DATA = [
   {
     courseId: "material-testing",
     type: "Lecture Notes",
+    labCode: "LAB 01",
+    astmCode: "ASTM C39",
     title: "การทดสอบกำลังอัดและสมบัติของคอนกรีตและมอร์ตาร์",
     description: "มาตรฐานการเตรียมตัวอย่าง การบ่ม และการทดสอบกำลังรับแรงอัดแกนเดียว",
     tag: "PDF / Slides",
@@ -239,6 +268,7 @@ const MATERIALS_DATA = [
   {
     courseId: "material-testing",
     type: "Lecture Notes",
+    labCode: "LAB 02",
     title: "การทดสอบวัสดุทางเลือกและวัสดุรีไซเคิลเพื่องานก่อสร้างที่ยั่งยืน",
     description: "กรณีศึกษาการทดสอบแผ่นชิ้นไม้อัดจากวัสดุเหลือใช้ทางการเกษตรและเปลือกหอยแครงเผา",
     tag: "PDF / Slides",
