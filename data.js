@@ -160,7 +160,7 @@ const MATERIALS_DATA = [
     title: "Standard Proctor Compaction Test (การบดอัดดิน)",
     description: "การทดสอบหาความสัมพันธ์ระหว่างความชื้นและหน่วยน้ำหนักแห้งสูงสุด (OMC & MDD)",
     tag: "HTML5 Simulation",
-    url: "#" // เมื่ออัปโหลดไฟล์เข้า labs/ บน GitHub ให้เปลี่ยนเป็น "labs/ชื่อไฟล์.html"
+    url: "labs/compaction_test.html" // เมื่ออัปโหลดไฟล์เข้า labs/ บน GitHub ให้เปลี่ยนเป็น "labs/ชื่อไฟล์.html"
   },
   {
     courseId: "soil-mechanics-lab",
