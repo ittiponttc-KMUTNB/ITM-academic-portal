@@ -698,7 +698,24 @@
       badges.push(`<span class="tag-badge">${item.type}${item.tag ? ` • ${item.tag}` : ""}</span>`);
       return `<div class="badge-row">${badges.join("")}</div>`;
     }
+const PADLET_CRANE_SVG = `
+  <svg width="26" height="26" viewBox="0 0 100 100" xmlns="http://www.w3.org/2000/svg" aria-label="Padlet">
+    <path d="M50 10 L34 46 L50 54 Z" fill="#4ADE80" stroke="#0F172A" stroke-width="4" stroke-linejoin="round"/>
+    <path d="M50 10 L66 46 L50 54 Z" fill="#FACC15" stroke="#0F172A" stroke-width="4" stroke-linejoin="round"/>
+    <path d="M34 46 L10 30 L24 58 L50 54 Z" fill="#38BDF8" stroke="#0F172A" stroke-width="4" stroke-linejoin="round"/>
+    <path d="M66 46 L90 42 L84 52 L92 56 L76 62 L50 54 Z" fill="#FB7185" stroke="#0F172A" stroke-width="4" stroke-linejoin="round"/>
+    <path d="M32 56 L50 54 L50 86 L28 74 Z" fill="#A855F7" stroke="#0F172A" stroke-width="4" stroke-linejoin="round"/>
+    <path d="M68 56 L50 54 L50 86 L72 74 Z" fill="#FB923C" stroke="#0F172A" stroke-width="4" stroke-linejoin="round"/>
+  </svg>
+`;
 
+function getMaterialIcon(item, sizePx = 20) {
+  if (item.type === "Padlet") {
+    return PADLET_CRANE_SVG;
+  }
+  const iconName = item.type === "Video" ? "video" : "file-text";
+  return `<i data-lucide="${iconName}" style="width:${sizePx}px;height:${sizePx}px;"></i>`;
+}
     function renderMaterials() {
       const container = document.getElementById("materials-container");
       const items = courseMaterials.filter(m => {
@@ -737,7 +754,12 @@
             ${interactiveItems.map(item => `
               <div class="lab-card">
                 <div>
-                  ${renderBadges(item)}
+<div style="display:flex; justify-content:space-between; align-items:flex-start; gap:0.5rem; margin-bottom:0.55rem;">
+              ${renderBadges(item)}
+              <div style="width:38px;height:38px;border-radius:10px;background:#FFF7ED;border:1px solid #FED7AA;display:flex;align-items:center;justify-content:center;flex-shrink:0;">
+                ${getMaterialIcon(item, 20)}
+              </div>
+            </div>
                   <div class="lab-title">${item.title}</div>
                   <p class="lab-desc">${item.description}</p>
                 </div>
