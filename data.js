@@ -231,7 +231,7 @@ const MATERIALS_DATA = [
   description: "สำหรับส่งงาน มอบหมายงาน และติดตามความคืบหน้างานของนักศึกษาวิชา Foundation Engineering",
   tag: "Padlet • Assignment",
   url: "https://padlet.com/ittiponm/assignment-foundation-69-s0260a9iv4waqno1lr6e"
-}  
+}, 
   // --- 4. Pavement Design ---
   {
     courseId: "pavement-design",
