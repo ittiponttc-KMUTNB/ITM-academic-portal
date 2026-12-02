@@ -165,10 +165,11 @@ const MATERIALS_DATA = [
   },
 
   // --- 2. Soil Mechanics LAB ---
+  // เลข LAB ยึดตามแอปแบบทดสอบ (13 LAB): 02 Atterberg, 04 Sieve, 06 Compaction, 08 Sand Cone
   {
     courseId: "soil-mechanics-lab",
     type: "Virtual Lab",
-    labCode: "LAB 01",
+    labCode: "LAB 02",
     astmCode: "ASTM D4318",
     title: "Atterberg Limits Test (Liquid Limit & Plastic Limit)",
     description: "ห้องปฏิบัติการเสมือนจริงการหาค่า Liquid Limit (Casagrande Cup) และ Plastic Limit พร้อมกราฟ Flow Curve",
@@ -179,7 +180,7 @@ const MATERIALS_DATA = [
   {
     courseId: "soil-mechanics-lab",
     type: "Virtual Lab",
-    labCode: "LAB 02",
+    labCode: "LAB 04",
     astmCode: "ASTM D6913",
     title: "Sieve Analysis Test (การวิเคราะห์ขนาดเม็ดดิน)",
     description: "จำลองการร่อนตะแกรงวิเคราะห์ขนาดเม็ดดิน พล็อตกราฟ Grain Size Distribution แบบโต้ตอบ",
@@ -190,7 +191,7 @@ const MATERIALS_DATA = [
   {
     courseId: "soil-mechanics-lab",
     type: "Virtual Lab",
-    labCode: "LAB 03",
+    labCode: "LAB 06",
     astmCode: "ASTM D698",
     title: "Standard Proctor Compaction Test (การบดอัดดิน)",
     description: "การทดสอบหาความสัมพันธ์ระหว่างความชื้นและหน่วยน้ำหนักแห้งสูงสุด (OMC & MDD)",
@@ -201,7 +202,7 @@ const MATERIALS_DATA = [
   {
     courseId: "soil-mechanics-lab",
     type: "Virtual Lab",
-    labCode: "LAB 04",
+    labCode: "LAB 08",
     astmCode: "ASTM D1556",
     title: "Sand Cone Field Density Test (ความหนาแน่นในสนาม)",
     description: "จำลองการทดสอบหาความหนาแน่นของดินในสนามด้วยวิธีกรวยทราย",
