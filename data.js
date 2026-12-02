@@ -10,12 +10,16 @@ const PROFILE_DATA = {
   universityTh: "มหาวิทยาลัยเทคโนโลยีพระจอมเกล้าพระนครเหนือ (KMUTNB)",
   expertise: "Geotechnical Engineering • Pavement Design • Civil Engineering Materials • Educational Coding",
   bio: "ศูนย์รวมสื่อการสอน ห้องปฏิบัติการเสมือนจริง (Virtual Labs) เครื่องมือคำนวณทางวิศวกรรม และผลงานวิจัยด้านวิศวกรรมปฐพี วิศวกรรมทาง และวัสดุวิศวกรรม",
-  profileImage: "images/profile.jpg", // นำรูปโปรไฟล์มาวางในโฟลเดอร์ images/ ชื่อ profile.jpg (หากไม่มีระบบจะแสดงไอคอนอัตโนมัติ)
-  logoImage: "images/logo.png",       // นำโลโก้ภาควิชา/มจพ. มาวางในโฟลเดอร์ images/ ชื่อ logo.png
+  profileImage: "images/profile.jpg", // นำรูปโปรไฟล์มาวางในโฟลเดอร์ images/ ชื่อ profile.jpg
+  // โลโก้ 3 หน่วยงาน (นำไฟล์รูป .png พื้นหลังโปร่งใสมาวางในโฟลเดอร์ images/ ตามชื่อด้านล่าง)
+  logos: [
+    { name: "มจพ. (KMUTNB)", src: "images/logo-kmutnb.png" },
+    { name: "คณะครุศาสตร์อุตสาหกรรม", src: "images/logo-fte.png" },
+    { name: "ภาควิชาครุศาสตร์โยธา", src: "images/logo-dept.png" }
+  ],
   links: [
     { label: "Google Scholar", url: "#", icon: "graduation-cap" },
     { label: "ResearchGate", url: "#", icon: "book-open" },
-    { label: "GitHub Repositories", url: "https://github.com", icon: "code" },
     { label: "ติดต่อ / Email", url: "mailto:ittipon.m@fte.kmutnb.ac.th", icon: "mail" }
   ]
 };
@@ -32,7 +36,7 @@ const COURSES_DATA = [
     color: "#8D5B4C",      // โทนน้ำตาลดินอบอุ่น
     lightBg: "#F7F1EF",
     icon: "layers",
-    description: "สมบัติทางกายภาพและวิศวกรรมของดิน การจำแนกประเภทดิน การไหลซึมของน้ำในดิน ความเค้นประสิทธิผล การอัดตัวคายน้ำ และกำลังรับแรงเฉือนของดิน"
+    description: "สมบัติทางกายภาพและวิศวกรรมของดิน การจำแนกประเภทดิน การไหลซึมของน้ำ ความเค้นประสิทธิผล การอัดตัวคายน้ำ และกำลังรับแรงเฉือนของดิน"
   },
   {
     id: "soil-mechanics-lab",
@@ -52,7 +56,7 @@ const COURSES_DATA = [
     color: "#1E40AF",      // โทนน้ำเงินกรมท่า
     lightBg: "#EFF4FF",
     icon: "landmark",
-    description: "การสำรวจชั้นดิน กำลังรับน้ำหนักบรรทุกของฐานรากตื้นและฐานรากเสาเข็ม การทรุดตัว โครงสร้างกันดิน และเสถียรภาพของลาดดิน"
+    description: "การสำรวจชั้นดิน กำลังรับน้ำหนักบรรทุกของฐานรากตื้นและเสาเข็ม การทรุดตัว โครงสร้างกันดิน และเสถียรภาพของลาดดิน"
   },
   {
     id: "pavement-design",
@@ -62,7 +66,7 @@ const COURSES_DATA = [
     color: "#334155",      // โทนเทาแอสฟัลต์
     lightBg: "#F1F5F9",
     icon: "route",
-    description: "การวิเคราะห์ปริมาณจราจรและค่า ESAL การออกแบบโครงสร้างชั้นทางแบบยืดหยุ่น (Flexible) และแบบแข็งเกร็ง (Rigid) ตามมาตรฐาน AASHTO 1993 และกรมทางหลวง"
+    description: "การวิเคราะห์ปริมาณจราจรและค่า ESAL การออกแบบโครงสร้างชั้นทางยืดหยุ่นและแข็งเกร็งตามมาตรฐาน AASHTO 1993 และกรมทางหลวง"
   },
   {
     id: "ground-improvement",
@@ -242,9 +246,6 @@ const MATERIALS_DATA = [
 
 // ============================================================================
 // รายการผลงานวิจัยและบทความวิชาการ (Research & Publications)
-// วิธีเพิ่มงานวิจัยใหม่:
-// 1. อัปโหลดไฟล์ PDF เข้าไปในโฟลเดอร์ papers/ บน GitHub (เช่น papers/my-paper.pdf)
-// 2. เพิ่มข้อมูลด้านล่าง โดยระบุ pdfUrl: "papers/my-paper.pdf"
 // ============================================================================
 const RESEARCH_DATA = [
   {
@@ -253,7 +254,7 @@ const RESEARCH_DATA = [
     title: "Development of Formaldehyde-Free Particleboards from Macadamia Shells Bound with Sucrose, Citric Acid, and Natural Rubber Latex",
     authors: "Ittipon Meepon, et al.",
     venue: "Journal of Sustainable Construction Materials / Conference Proceedings",
-    pdfUrl: "papers/sample-macadamia-particleboard.pdf", // เปลี่ยนเป็นชื่อไฟล์ PDF จริงที่อัปโหลดในโฟลเดอร์ papers/
+    pdfUrl: "#",
     doiUrl: ""
   },
   {
@@ -262,7 +263,7 @@ const RESEARCH_DATA = [
     title: "Characterization and Utilization of Calcined Cockle Shells (800–1,000 °C) Blended with Natural Shells for Coastal Wave-Protection Piles",
     authors: "Ittipon Meepon, et al.",
     venue: "Materials & Geotechnical Engineering Research",
-    pdfUrl: "papers/sample-calcined-cockle-shells.pdf",
+    pdfUrl: "#",
     doiUrl: ""
   },
   {
@@ -271,7 +272,7 @@ const RESEARCH_DATA = [
     title: "Interactive HTML5 & JavaScript Virtual Laboratories for Geotechnical Engineering Education (ASTM D4318, D698, D1556, and D6913)",
     authors: "Ittipon Meepon",
     venue: "Department of Civil Engineering Education, KMUTNB",
-    pdfUrl: "papers/sample-virtual-soil-labs.pdf",
+    pdfUrl: "#",
     doiUrl: ""
   },
   {
@@ -280,7 +281,7 @@ const RESEARCH_DATA = [
     title: "AASHTO 1993 Pavement Structural Design and Life-Cycle Cost Analysis (LCCA) Decision Support Tools",
     authors: "Ittipon Meepon, et al.",
     venue: "Civil & Highway Engineering Symposium",
-    pdfUrl: "papers/sample-aashto-pavement-lcca.pdf",
+    pdfUrl: "#",
     doiUrl: ""
   }
 ];
