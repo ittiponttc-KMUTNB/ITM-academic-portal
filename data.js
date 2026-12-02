@@ -214,7 +214,7 @@ const MATERIALS_DATA = [
   },
   {
   courseId: "foundation",
-  type: "Tool",
+  type: "Padlet",
   labCode: "PADLET",
   astmCode: "สื่อการสอน",
   title: "คลังสื่อและกรณีศึกษาวิศวกรรมฐานราก (Foundation Engineering Media)",
@@ -224,7 +224,7 @@ const MATERIALS_DATA = [
 },
 {
   courseId: "foundation",
-  type: "Tool",
+  type: "Padlet",
   labCode: "PADLET",
   astmCode: "Assignment รุ่น 69",
   title: "กระดานส่งงานวิศวกรรมฐานราก (Assignment Foundation 69)",
