@@ -212,7 +212,26 @@ const MATERIALS_DATA = [
     tag: "Video",
     url: "#"
   },
-
+  {
+  courseId: "foundation",
+  type: "Tool",
+  labCode: "PADLET",
+  astmCode: "สื่อการสอน",
+  title: "คลังสื่อและกรณีศึกษาวิศวกรรมฐานราก (Foundation Engineering Media)",
+  description: "รวมสื่อประกอบการเรียนการสอน ภาพตัวอย่าง และแหล่งเรียนรู้เพิ่มเติมสำหรับรายวิชา Foundation Engineering",
+  tag: "Padlet • สื่อ",
+  url: "https://padlet.com/ittiponm/foundation-engineering-s7is1ovh6hgwtbrn"
+},
+{
+  courseId: "foundation",
+  type: "Tool",
+  labCode: "PADLET",
+  astmCode: "Assignment รุ่น 69",
+  title: "กระดานส่งงานวิศวกรรมฐานราก (Assignment Foundation 69)",
+  description: "สำหรับส่งงาน มอบหมายงาน และติดตามความคืบหน้างานของนักศึกษาวิชา Foundation Engineering",
+  tag: "Padlet • Assignment",
+  url: "https://padlet.com/ittiponm/assignment-foundation-69-s0260a9iv4waqno1lr6e"
+}  
   // --- 4. Pavement Design ---
   {
     courseId: "pavement-design",
