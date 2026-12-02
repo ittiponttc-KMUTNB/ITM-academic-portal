@@ -22,6 +22,7 @@
     }
 
     * { box-sizing: border-box; margin: 0; padding: 0; }
+    html { scroll-behavior: smooth; }
 
     body {
       font-family: 'IBM Plex Sans Thai', 'Inter', sans-serif;
@@ -72,7 +73,7 @@
     }
     .nav-links a:hover { opacity: 1; text-decoration: underline; }
 
-    /* Hero Banner (Profile Left + 3 Institutional Logos Right) */
+    /* Hero Banner */
     .hero {
       background: linear-gradient(135deg, var(--faculty-green) 0%, #166534 100%);
       color: #FFFFFF;
@@ -141,47 +142,32 @@
       color: #FEF3C7;
     }
 
-    /* 3 Institutional Logos Card (University + Faculty + Department) */
+    /* Smart Institutional Logos Card (Hidden by default; shown automatically when 1-3 logos exist) */
     .logos-card {
-      background-color: rgba(255, 255, 255, 0.96);
+      display: none;
+      background-color: rgba(255, 255, 255, 0.97);
       padding: 0.75rem 1.15rem;
       border-radius: 14px;
-      display: flex;
       align-items: center;
       gap: 0.95rem;
       box-shadow: 0 6px 18px rgba(0, 0, 0, 0.16);
-      border: 1px solid rgba(255, 255, 255, 0.8);
+      border: 1px solid rgba(255, 255, 255, 0.85);
       flex-shrink: 0;
+    }
+    .logos-card.visible {
+      display: flex;
     }
     .logo-slot {
       display: flex;
-      flex-direction: column;
       align-items: center;
       justify-content: center;
-      text-align: center;
     }
     .logo-slot img {
       height: 58px;
       width: auto;
-      max-width: 78px;
+      max-width: 82px;
       object-fit: contain;
       display: block;
-    }
-    .logo-fallback {
-      height: 58px;
-      min-width: 62px;
-      padding: 0 0.45rem;
-      border-radius: 8px;
-      border: 1.5px dashed #94A3B8;
-      background-color: #F8FAFC;
-      color: #475569;
-      font-size: 0.68rem;
-      font-weight: 600;
-      line-height: 1.25;
-      display: none;
-      align-items: center;
-      justify-content: center;
-      text-align: center;
     }
     .logo-divider {
       width: 1px;
@@ -269,9 +255,9 @@
       color: var(--course-color);
     }
     .course-icon-box {
-      width: 44px;
-      height: 44px;
-      border-radius: 10px;
+      width: 48px;
+      height: 48px;
+      border-radius: 12px;
       background-color: var(--course-light);
       color: var(--course-color);
       display: flex;
@@ -294,14 +280,37 @@
     .course-desc {
       font-size: 0.86rem;
       color: var(--text-muted);
-      margin-bottom: 1.35rem;
+      margin-bottom: 1.15rem;
       line-height: 1.55;
     }
+
+    /* Resource Summary Pills inside Course Card */
+    .resource-summary {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.4rem;
+      margin-bottom: 1.15rem;
+    }
+    .res-pill {
+      font-size: 0.75rem;
+      font-weight: 600;
+      padding: 0.2rem 0.6rem;
+      border-radius: 6px;
+      background-color: #F8FAFC;
+      color: #475569;
+      border: 1px solid #E2E8F0;
+    }
+    .res-pill.highlight {
+      background-color: var(--course-light);
+      color: var(--course-color);
+      border-color: transparent;
+    }
+
     .course-footer {
       display: flex;
       justify-content: space-between;
       align-items: center;
-      padding-top: 1rem;
+      padding-top: 0.95rem;
       border-top: 1px solid #F1F5F9;
     }
     .material-count {
@@ -434,6 +443,7 @@
     .research-actions {
       display: flex;
       gap: 0.5rem;
+      flex-wrap: wrap;
       flex-shrink: 0;
     }
     .pdf-btn {
@@ -450,6 +460,25 @@
       transition: background-color 0.2s;
     }
     .pdf-btn:hover { background-color: var(--betel-orange-hover); }
+
+    .doi-btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.4rem;
+      background-color: #FFFFFF;
+      color: var(--faculty-green-dark);
+      border: 1.5px solid var(--faculty-green);
+      text-decoration: none;
+      padding: 0.45rem 0.9rem;
+      border-radius: 8px;
+      font-size: 0.85rem;
+      font-weight: 600;
+      transition: all 0.2s;
+    }
+    .doi-btn:hover {
+      background-color: var(--faculty-green);
+      color: #FFFFFF;
+    }
 
     /* Footer with Contact & Academic Links */
     footer {
@@ -497,9 +526,41 @@
       color: #BBF7D0;
     }
 
+    /* Floating Back-to-Top Button */
+    .back-to-top {
+      position: fixed;
+      bottom: 1.5rem;
+      right: 1.5rem;
+      width: 46px;
+      height: 46px;
+      border-radius: 50%;
+      background-color: var(--betel-orange);
+      color: #FFFFFF;
+      border: 2px solid #FFFFFF;
+      box-shadow: 0 6px 16px rgba(0, 0, 0, 0.22);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      cursor: pointer;
+      opacity: 0;
+      visibility: hidden;
+      transform: translateY(12px);
+      transition: all 0.25s ease;
+      z-index: 60;
+    }
+    .back-to-top.show {
+      opacity: 1;
+      visibility: visible;
+      transform: translateY(0);
+    }
+    .back-to-top:hover {
+      background-color: var(--betel-orange-hover);
+      transform: translateY(-2px);
+    }
+
     @media (max-width: 768px) {
       .hero-text h1 { font-size: 1.5rem; }
-      .logos-card { width: 100%; justify-content: center; }
+      .logos-card.visible { width: 100%; justify-content: center; }
       .courses-grid { grid-template-columns: 1fr; }
     }
   </style>
@@ -568,20 +629,81 @@
     </div>
   </footer>
 
+  <button id="back-to-top" class="back-to-top" title="กลับขึ้นด้านบน" aria-label="กลับขึ้นด้านบน">
+    <i data-lucide="arrow-up" style="width:20px;height:20px;"></i>
+  </button>
+
   <script src="data.js"></script>
   <script>
-    // 1. Render Hero Profile + 3 Institutional Logos (KMUTNB + Faculty + Department)
+    // Custom Civil & Geotechnical Engineering SVG Icons
+    const COURSE_SVGS = {
+      // 1. Soil Mechanics: Soil strata layers with groundwater table triangle
+      "soil-strata": `
+        <svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round">
+          <path d="M3 6h18" />
+          <path d="M3 11c3 0 3-1.5 6-1.5s3 1.5 6 1.5 3-1.5 6-1.5" />
+          <path d="M3 16c4 0 5 2 9 2s5-2 9-2" />
+          <path d="M3 20h18" />
+          <polygon points="17,3 20,3 18.5,5.5" fill="currentColor" stroke="none" />
+          <circle cx="7" cy="14" r="0.8" fill="currentColor" />
+          <circle cx="14" cy="14.5" r="0.8" fill="currentColor" />
+          <circle cx="10" cy="18.5" r="0.8" fill="currentColor" />
+        </svg>`,
+      // 2. Soil Mechanics LAB: Sieve analysis stack (3 sieves + receiver pan)
+      "sieve-lab": `
+        <svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round">
+          <ellipse cx="12" cy="5" rx="8" ry="2.2" />
+          <path d="M4 5v4c0 1.2 3.6 2.2 8 2.2s8-1 8-2.2V5" />
+          <path d="M4 9v4c0 1.2 3.6 2.2 8 2.2s8-1 8-2.2V9" />
+          <path d="M4 13v4c0 1.2 3.6 2.2 8 2.2s8-1 8-2.2V13" />
+          <line x1="9" y1="7.2" x2="9" y2="11.2" stroke-dasharray="1.5 1.5" />
+          <line x1="15" y1="7.2" x2="15" y2="11.2" stroke-dasharray="1.5 1.5" />
+        </svg>`,
+      // 3. Foundation Engineering: Column pier + spread footing + deep piles
+      "foundation-pile": `
+        <svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round">
+          <rect x="9.5" y="3" width="5" height="6" rx="0.5" />
+          <rect x="4" y="9" width="16" height="3.5" rx="0.8" />
+          <line x1="2" y1="12.5" x2="22" y2="12.5" />
+          <path d="M7 12.5v7.5l1.2 1.5 1.2-1.5v-7.5" />
+          <path d="M14.6 12.5v7.5l1.2 1.5 1.2-1.5v-7.5" />
+        </svg>`,
+      // 4. Pavement Design: Multi-layer road cross-section with crown & lane dash
+      "pavement-layers": `
+        <svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round">
+          <path d="M3 8l9-3 9 3" />
+          <path d="M3 12l9-3 9 3" />
+          <path d="M3 16l9-3 9 3" />
+          <path d="M3 20h18" />
+          <line x1="12" y1="5" x2="12" y2="9" />
+          <circle cx="8" cy="13.5" r="0.7" fill="currentColor" />
+          <circle cx="16" cy="13.5" r="0.7" fill="currentColor" />
+        </svg>`,
+      // 5. Ground Improvement: Deep soil-cement columns / PVD grid in soft ground
+      "ground-improvement": `
+        <svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round">
+          <line x1="2" y1="6" x2="22" y2="6" />
+          <path d="M12 2v3.5m0 0l-2-2m2 2l2-2" />
+          <rect x="5" y="6" width="3" height="14" rx="1" />
+          <rect x="10.5" y="6" width="3" height="14" rx="1" />
+          <rect x="16" y="6" width="3" height="14" rx="1" />
+          <line x1="2" y1="20" x2="22" y2="20" />
+        </svg>`,
+      // 6. Material Testing: Universal Testing Machine (UTM) compressing concrete specimen
+      "utm-testing": `
+        <svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round">
+          <rect x="4" y="3" width="16" height="2.5" rx="0.5" />
+          <line x1="6" y1="5.5" x2="6" y2="18.5" />
+          <line x1="18" y1="5.5" x2="18" y2="18.5" />
+          <rect x="3" y="18.5" width="18" height="2.5" rx="0.5" />
+          <path d="M12 5.5v3.5m0 0l-1.5-1.5m1.5 1.5l1.5-1.5" />
+          <rect x="9" y="11" width="6" height="7.5" rx="0.6" />
+        </svg>`
+    };
+
+    // 1. Render Hero Profile + Smart Auto-Detect Logos (0, 1, 2, or 3 logos)
     function renderHero() {
       const heroEl = document.getElementById("hero-section");
-      const logosHtml = (PROFILE_DATA.logos || []).map((logo, idx) => `
-        ${idx > 0 ? '<div class="logo-divider"></div>' : ''}
-        <div class="logo-slot" title="${logo.name}">
-          <img src="${logo.src}" alt="${logo.name}"
-               onerror="this.style.display='none'; this.nextElementSibling.style.display='flex';" />
-          <div class="logo-fallback">${logo.name}</div>
-        </div>
-      `).join("");
-
       heroEl.innerHTML = `
         <div class="hero-inner">
           <div class="hero-profile">
@@ -599,16 +721,54 @@
               <div class="expertise">${PROFILE_DATA.expertise}</div>
             </div>
           </div>
-          ${logosHtml ? `<div class="logos-card">${logosHtml}</div>` : ''}
+          <div class="logos-card" id="logos-card"></div>
         </div>
       `;
+
+      // Preload each configured logo; show container ONLY if at least 1 logo actually exists
+      const logoList = PROFILE_DATA.logos || [];
+      if (logoList.length === 0) return;
+
+      Promise.all(
+        logoList.map(item => new Promise(resolve => {
+          const img = new Image();
+          img.onload = () => resolve(item);
+          img.onerror = () => resolve(null);
+          img.src = item.src;
+        }))
+      ).then(results => {
+        const validLogos = results.filter(Boolean);
+        if (validLogos.length === 0) return; // Keep hidden if 0 images exist
+
+        const cardEl = document.getElementById("logos-card");
+        cardEl.innerHTML = validLogos.map((logo, idx) => `
+          ${idx > 0 ? '<div class="logo-divider"></div>' : ''}
+          <div class="logo-slot" title="${logo.name}">
+            <img src="${logo.src}" alt="${logo.name}" />
+          </div>
+        `).join("");
+        cardEl.classList.add("visible");
+      });
     }
 
-    // 2. Render 6 Color-Coded Course Cards
+    // 2. Render 6 Color-Coded Course Cards with Custom Engineering Icons & Resource Breakdown
     function renderCourses() {
       const grid = document.getElementById("courses-grid");
       grid.innerHTML = COURSES_DATA.map(course => {
-        const count = MATERIALS_DATA.filter(m => m.courseId === course.id).length;
+        const items = MATERIALS_DATA.filter(m => m.courseId === course.id);
+        const vlabCount = items.filter(m => m.type === "Virtual Lab").length;
+        const toolCount = items.filter(m => m.type === "Tool").length;
+        const docCount = items.filter(m => m.type === "Lecture Notes").length;
+        const vidCount = items.filter(m => m.type === "Video").length;
+
+        const pills = [];
+        if (vlabCount > 0) pills.push(`<span class="res-pill highlight">${vlabCount} Virtual Labs</span>`);
+        if (toolCount > 0) pills.push(`<span class="res-pill highlight">${toolCount} เครื่องมือคำนวณ</span>`);
+        if (docCount > 0) pills.push(`<span class="res-pill">${docCount} เอกสาร</span>`);
+        if (vidCount > 0) pills.push(`<span class="res-pill">${vidCount} วิดีโอ</span>`);
+
+        const svgIcon = COURSE_SVGS[course.iconKey] || COURSE_SVGS["soil-strata"];
+
         return `
           <a href="course.html?id=${encodeURIComponent(course.id)}"
              class="course-card"
@@ -616,16 +776,15 @@
             <div>
               <div class="course-top">
                 <span class="course-badge">รายวิชาที่ ${course.number}</span>
-                <div class="course-icon-box">
-                  <i data-lucide="${course.icon}" style="width:22px;height:22px;"></i>
-                </div>
+                <div class="course-icon-box">${svgIcon}</div>
               </div>
               <div class="course-title-en">${course.number}. ${course.titleEn}</div>
               <div class="course-title-th">${course.titleTh}</div>
               <p class="course-desc">${course.description}</p>
+              ${pills.length > 0 ? `<div class="resource-summary">${pills.join("")}</div>` : ""}
             </div>
             <div class="course-footer">
-              <span class="material-count">สื่อการสอน ${count} รายการ</span>
+              <span class="material-count">รวมสื่อ ${items.length} รายการ</span>
               <span class="enter-btn">
                 <span>เข้าสู่บทเรียน</span>
                 <i data-lucide="arrow-right" style="width:16px;height:16px;"></i>
@@ -636,7 +795,7 @@
       }).join("");
     }
 
-    // 3. Populate Filters & Render Research List
+    // 3. Populate Filters & Render Research List (with both PDF and DOI buttons)
     function initResearch() {
       const years = [...new Set(RESEARCH_DATA.map(r => r.year))].sort((a, b) => b - a);
       const cats = [...new Set(RESEARCH_DATA.map(r => r.category))];
@@ -697,6 +856,11 @@
             <div class="research-authors">${item.authors} • <em>${item.venue}</em></div>
           </div>
           <div class="research-actions">
+            ${item.doiUrl ? `
+              <a href="${item.doiUrl}" target="_blank" rel="noopener" class="doi-btn">
+                <i data-lucide="external-link" style="width:15px;height:15px;"></i>
+                <span>DOI / วารสาร</span>
+              </a>` : ""}
             ${item.pdfUrl ? `
               <a href="${item.pdfUrl}" target="_blank" rel="noopener" class="pdf-btn">
                 <i data-lucide="file-text" style="width:16px;height:16px;"></i>
@@ -726,6 +890,19 @@
         </p>
       `;
     }
+
+    // 5. Floating Back-to-Top Button Behavior
+    const backToTopBtn = document.getElementById("back-to-top");
+    window.addEventListener("scroll", () => {
+      if (window.scrollY > 320) {
+        backToTopBtn.classList.add("show");
+      } else {
+        backToTopBtn.classList.remove("show");
+      }
+    });
+    backToTopBtn.addEventListener("click", () => {
+      window.scrollTo({ top: 0, behavior: "smooth" });
+    });
 
     renderHero();
     renderCourses();
