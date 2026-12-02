@@ -110,6 +110,27 @@ function materialIcon(item, size = 20) {
   return icon(MATERIAL_TYPE_ICONS[item.type] || "file-text", size);
 }
 
+/** แบบทดสอบก่อน/หลังเรียนของรายวิชา — คืนเฉพาะรายการที่มีลิงก์จริง */
+function courseQuizzes(course) {
+  return [
+    { key: "pre", url: course.preTest, title: "แบบทดสอบก่อนเรียน", en: "Pre-test",
+      hint: "ทำก่อนเริ่มเรียน เพื่อประเมินความรู้พื้นฐาน", icon: "clipboard-pen" },
+    { key: "post", url: course.postTest, title: "แบบทดสอบหลังเรียน", en: "Post-test",
+      hint: "ทำหลังเรียนจบ เพื่อวัดผลสัมฤทธิ์การเรียนรู้", icon: "clipboard-check" }
+  ].filter(q => isReady(q.url));
+}
+
+/** บอกชื่อแพลตฟอร์มจากลิงก์ (แสดงเป็นป้ายบนการ์ด) */
+function quizPlatform(url) {
+  const u = String(url).toLowerCase();
+  if (u.includes("forms.gle") || u.includes("docs.google.com/forms")) return "Google Forms";
+  if (u.includes("forms.office.com") || u.includes("forms.microsoft.com")) return "Microsoft Forms";
+  if (u.includes("kahoot")) return "Kahoot!";
+  if (u.includes("quizizz") || u.includes("wayground")) return "Quizizz";
+  if (u.includes("classroom.google.com")) return "Google Classroom";
+  return "แบบทดสอบออนไลน์";
+}
+
 /** โหลดโลโก้ล่วงหน้า แสดงเฉพาะไฟล์ที่มีอยู่จริง (ไฟล์เสีย/ว่างจะถูกซ่อนอัตโนมัติ) */
 function renderLogos(containerId) {
   const logoList = (typeof PROFILE_DATA !== "undefined" && PROFILE_DATA.logos) || [];

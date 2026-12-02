@@ -10,7 +10,7 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+Thai:wght@400;500;600;700&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="assets/site.css" />
+  <link rel="stylesheet" href="assets/site.css?v=3" />
   <style>
     /* ---------- Course switcher (in navbar) ---------- */
     .course-tabs { display: flex; gap: .3rem; overflow-x: auto; scrollbar-width: none; }
@@ -103,7 +103,32 @@
     .other-courses .t { font-size: .9rem; font-weight: 600; line-height: 1.3; }
     .other-courses .s { font-size: .78rem; color: var(--muted); }
 
+    /* ---------- Pre/Post test ---------- */
+    .quiz-section { margin-top: 2rem; }
+    .quiz-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap: 1rem; }
+    .quiz-card {
+      position: relative; display: flex; align-items: center; gap: 1rem; text-decoration: none; overflow: hidden;
+      background: #fff; border: 1px solid var(--border); border-radius: var(--radius);
+      padding: 1.15rem 1.25rem; box-shadow: var(--shadow-sm);
+      transition: transform .2s, box-shadow .2s, border-color .2s;
+    }
+    .quiz-card::before { content: ""; position: absolute; inset: 0 auto 0 0; width: 5px; background: var(--q); }
+    .quiz-card:hover { transform: translateY(-3px); box-shadow: var(--shadow-md); border-color: var(--q); }
+    .quiz-card.pre  { --q: #0284C7; --ql: #E0F2FE; }
+    .quiz-card.post { --q: #16A34A; --ql: #DCFCE7; }
+    .quiz-ico { width: 52px; height: 52px; border-radius: 14px; flex-shrink: 0; display: grid; place-items: center; background: var(--ql); color: var(--q); }
+    .quiz-step { font-size: .72rem; font-weight: 700; letter-spacing: .06em; text-transform: uppercase; color: var(--q); }
+    .quiz-title { font-size: 1.05rem; font-weight: 700; line-height: 1.35; }
+    .quiz-hint { font-size: .83rem; color: var(--muted); }
+    .quiz-go {
+      margin-left: auto; flex-shrink: 0; display: inline-flex; align-items: center; gap: .35rem;
+      font-size: .85rem; font-weight: 600; color: #fff; background: var(--q); padding: .45rem .85rem; border-radius: 8px;
+    }
+    .quiz-platform { display: inline-block; margin-top: .3rem; font-size: .72rem; font-weight: 600; padding: .1rem .5rem; border-radius: 5px; background: #F1F5F9; color: #475569; }
+
     @media (max-width: 640px) {
+      .quiz-card { flex-wrap: wrap; }
+      .quiz-go { width: 100%; justify-content: center; margin-left: 0; }
       .course-hero-inner { padding: 1.1rem 1rem 1.75rem; }
       .hero-icon { width: 52px; height: 52px; }
       .controls { padding: 1rem; }
@@ -128,6 +153,12 @@
   <header class="course-hero" id="course-hero"></header>
 
   <main id="main" class="wrap">
+    <!-- แบบทดสอบก่อน/หลังเรียน: แสดงเฉพาะเมื่อใส่ลิงก์ preTest / postTest ใน data.js -->
+    <section class="quiz-section" id="quiz-section" hidden>
+      <h2 class="group-heading">แบบทดสอบก่อนเรียนและหลังเรียน</h2>
+      <div class="quiz-grid" id="quiz-grid"></div>
+    </section>
+
     <div class="controls">
       <div class="search-row">
         <div class="search-box">
@@ -159,7 +190,7 @@
 
   <script src="https://unpkg.com/lucide@1.86.0/dist/umd/lucide.min.js"></script>
   <script src="data.js"></script>
-  <script src="assets/site.js"></script>
+  <script src="assets/site.js?v=3"></script>
   <script>
     const params = new URLSearchParams(location.search);
     const course = COURSES_DATA.find(c => c.id === params.get("id")) || COURSES_DATA[0];
@@ -194,6 +225,25 @@
         <span class="teacher">${icon("user-round", 14)} อาจารย์ผู้สอน: ${esc(PROFILE_DATA.academicTitleTh)}</span>
       </div>`;
     renderLogos("logos-card");
+
+    // ---------- Pre/Post test (ซ่อนอัตโนมัติถ้าไม่มีลิงก์) ----------
+    function renderQuizzes() {
+      const quizzes = courseQuizzes(course);
+      const section = document.getElementById("quiz-section");
+      section.hidden = quizzes.length === 0;
+      if (!quizzes.length) return;
+      document.getElementById("quiz-grid").innerHTML = quizzes.map((q, i) => `
+        <a ${linkAttrs(q.url)} class="quiz-card ${q.key} rise" style="animation-delay:${i * 60}ms">
+          <span class="quiz-ico">${icon(q.icon, 26)}</span>
+          <span>
+            <span class="quiz-step">${q.key === "pre" ? "ขั้นที่ 1" : "ขั้นสุดท้าย"} • ${q.en}</span><br>
+            <span class="quiz-title">${q.title}</span><br>
+            <span class="quiz-hint">${q.hint}</span><br>
+            <span class="quiz-platform">${esc(quizPlatform(q.url))}</span>
+          </span>
+          <span class="quiz-go">เริ่มทำ ${icon("arrow-up-right", 15)}</span>
+        </a>`).join("");
+    }
 
     // ---------- Filters & search ----------
     const FILTERS = [
@@ -316,6 +366,7 @@
       <p class="footer-copy"><strong>${esc(PROFILE_DATA.academicTitleTh)}</strong> • ${esc(PROFILE_DATA.departmentTh)} ${esc(PROFILE_DATA.universityTh)}
         <small>© <span data-year></span> สงวนสิทธิ์</small></p>`;
 
+    renderQuizzes();
     renderPills();
     renderMaterials();
     setYear();
