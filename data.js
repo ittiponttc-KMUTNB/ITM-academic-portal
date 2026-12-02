@@ -150,7 +150,7 @@ const MATERIALS_DATA = [
     title: "Sieve Analysis Test (การวิเคราะห์ขนาดเม็ดดิน)",
     description: "จำลองการร่อนตะแกรงวิเคราะห์ขนาดเม็ดดิน พล็อตกราฟ Grain Size Distribution แบบโต้ตอบ",
     tag: "HTML5 Simulation",
-    url: "#" // เมื่ออัปโหลดไฟล์เข้า labs/ บน GitHub ให้เปลี่ยนเป็น "labs/ชื่อไฟล์.html"
+    url: "labs/sieve_analysis.html" // เมื่ออัปโหลดไฟล์เข้า labs/ บน GitHub ให้เปลี่ยนเป็น "labs/ชื่อไฟล์.html"
   },
   {
     courseId: "soil-mechanics-lab",
