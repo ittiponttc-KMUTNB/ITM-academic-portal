@@ -1,0 +1,286 @@
+// ============================================================================
+// ไฟล์ฐานข้อมูลกลางสำหรับเว็บไซต์วิชาการ (KMUTNB Academic Portal)
+// อาจารย์สามารถแก้ไข เพิ่ม ลบ รายวิชา สื่อการสอน และงานวิจัยได้ในไฟล์นี้โดยตรง
+// ============================================================================
+
+const PROFILE_DATA = {
+  academicTitleTh: "รองศาสตราจารย์ ดร. อิทธิพล มีผล",
+  academicTitleEn: "Assoc. Prof. Dr. Ittipon Meepon",
+  departmentTh: "ภาควิชาครุศาสตร์โยธา คณะครุศาสตร์อุตสาหกรรม",
+  universityTh: "มหาวิทยาลัยเทคโนโลยีพระจอมเกล้าพระนครเหนือ (KMUTNB)",
+  expertise: "Geotechnical Engineering • Pavement Design • Civil Engineering Materials • Educational Coding",
+  bio: "ศูนย์รวมสื่อการสอน ห้องปฏิบัติการเสมือนจริง (Virtual Labs) เครื่องมือคำนวณทางวิศวกรรม และผลงานวิจัยด้านวิศวกรรมปฐพี วิศวกรรมทาง และวัสดุวิศวกรรม",
+  profileImage: "images/profile.jpg", // นำรูปโปรไฟล์มาวางในโฟลเดอร์ images/ ชื่อ profile.jpg (หากไม่มีระบบจะแสดงไอคอนอัตโนมัติ)
+  logoImage: "images/logo.png",       // นำโลโก้ภาควิชา/มจพ. มาวางในโฟลเดอร์ images/ ชื่อ logo.png
+  links: [
+    { label: "Google Scholar", url: "#", icon: "graduation-cap" },
+    { label: "ResearchGate", url: "#", icon: "book-open" },
+    { label: "GitHub Repositories", url: "https://github.com", icon: "code" },
+    { label: "ติดต่อ / Email", url: "mailto:ittipon.m@fte.kmutnb.ac.th", icon: "mail" }
+  ]
+};
+
+// ============================================================================
+// ข้อมูลรายวิชาทั้ง 6 วิชา (ปรับชื่อ คำอธิบาย และโทนสีประจำวิชาได้ที่นี่)
+// ============================================================================
+const COURSES_DATA = [
+  {
+    id: "soil-mechanics",
+    number: "1",
+    titleEn: "Soil Mechanics",
+    titleTh: "ปฐพีกลศาสตร์",
+    color: "#8D5B4C",      // โทนน้ำตาลดินอบอุ่น
+    lightBg: "#F7F1EF",
+    icon: "layers",
+    description: "สมบัติทางกายภาพและวิศวกรรมของดิน การจำแนกประเภทดิน การไหลซึมของน้ำในดิน ความเค้นประสิทธิผล การอัดตัวคายน้ำ และกำลังรับแรงเฉือนของดิน"
+  },
+  {
+    id: "soil-mechanics-lab",
+    number: "2",
+    titleEn: "Soil Mechanics LAB",
+    titleTh: "ปฏิบัติการปฐพีกลศาสตร์",
+    color: "#C2410C",      // โทนส้มหมากสุก
+    lightBg: "#FFF3ED",
+    icon: "flask-conical",
+    description: "การทดสอบสมบัติของดินในห้องปฏิบัติการและภาคสนามตามมาตรฐาน ASTM และห้องปฏิบัติการเสมือนจริง (Interactive Virtual Labs)"
+  },
+  {
+    id: "foundation",
+    number: "3",
+    titleEn: "Foundation Engineering",
+    titleTh: "วิศวกรรมฐานราก",
+    color: "#1E40AF",      // โทนน้ำเงินกรมท่า
+    lightBg: "#EFF4FF",
+    icon: "landmark",
+    description: "การสำรวจชั้นดิน กำลังรับน้ำหนักบรรทุกของฐานรากตื้นและฐานรากเสาเข็ม การทรุดตัว โครงสร้างกันดิน และเสถียรภาพของลาดดิน"
+  },
+  {
+    id: "pavement-design",
+    number: "4",
+    titleEn: "Pavement Design",
+    titleTh: "การออกแบบผิวทาง",
+    color: "#334155",      // โทนเทาแอสฟัลต์
+    lightBg: "#F1F5F9",
+    icon: "route",
+    description: "การวิเคราะห์ปริมาณจราจรและค่า ESAL การออกแบบโครงสร้างชั้นทางแบบยืดหยุ่น (Flexible) และแบบแข็งเกร็ง (Rigid) ตามมาตรฐาน AASHTO 1993 และกรมทางหลวง"
+  },
+  {
+    id: "ground-improvement",
+    number: "5",
+    titleEn: "Ground Improvement",
+    titleTh: "เทคนิคการปรับปรุงคุณภาพดิน",
+    color: "#15803D",      // โทนเขียวคณะ
+    lightBg: "#ECFDF3",
+    icon: "sprout",
+    description: "การบดอัดดินระดับลึก การระบายน้ำแนวดิ่ง (PVD) การปรับปรุงคุณภาพดินด้วยปูนซีเมนต์ ปูนขาว และวัสดุเหลือใช้ทางอุตสาหกรรม"
+  },
+  {
+    id: "material-testing",
+    number: "6",
+    titleEn: "Material Testing",
+    titleTh: "ปฏิบัติการทดสอบวัสดุวิศวกรรม",
+    color: "#0F766E",      // โทนเขียวอมฟ้าเทอร์ควอยซ์เข้ม
+    lightBg: "#F0FDFA",
+    icon: "microscope",
+    description: "การทดสอบสมบัติทางกลและทางกายภาพของวัสดุก่อสร้าง มวลรวม คอนกรีต เหล็กเสริม และวัสดุทดแทนที่เป็นมิตรต่อสิ่งแวดล้อม"
+  }
+];
+
+// ============================================================================
+// รายการสื่อการสอนแยกตามรายวิชา
+// ประเภทสื่อ (type) ที่รองรับ: "Virtual Lab" | "Lecture Notes" | "Video" | "Tool"
+// ============================================================================
+const MATERIALS_DATA = [
+  // --- 1. Soil Mechanics ---
+  {
+    courseId: "soil-mechanics",
+    type: "Lecture Notes",
+    title: "บทที่ 1: กำเนิดดินและสมบัติทางกายภาพ (Index Properties)",
+    description: "เอกสารประกอบการบรรยายความสัมพันธ์ระหว่างเฟสของดิน (Phase Relationships) และโครงสร้างเม็ดดิน",
+    tag: "PDF / Slides",
+    url: "#"
+  },
+  {
+    courseId: "soil-mechanics",
+    type: "Lecture Notes",
+    title: "บทที่ 2: การจำแนกประเภทดินตามระบบ USCS และ AASHTO",
+    description: "หลักเกณฑ์การจำแนกดินเม็ดหยาบและดินเม็ดละเอียดพร้อมตัวอย่างแบบฝึกหัด",
+    tag: "PDF / Slides",
+    url: "#"
+  },
+  {
+    courseId: "soil-mechanics",
+    type: "Tool",
+    title: "โปรแกรมช่วยจำแนกประเภทดิน (Soil Classification Helper)",
+    description: "เครื่องมือคำนวณค่า Cu, Cc และจำแนกกลุ่มดินตามมาตรฐาน USCS อัตโนมัติ",
+    tag: "Web App",
+    url: "#"
+  },
+
+  // --- 2. Soil Mechanics LAB ---
+  {
+    courseId: "soil-mechanics-lab",
+    type: "Virtual Lab",
+    title: "Virtual Lab: Atterberg Limits Test (ASTM D4318)",
+    description: "ห้องปฏิบัติการเสมือนจริงการหาค่า Liquid Limit (Casagrande Cup) และ Plastic Limit พร้อมกราฟ Flow Curve",
+    tag: "HTML5 Simulation",
+    url: "#"
+  },
+  {
+    courseId: "soil-mechanics-lab",
+    type: "Virtual Lab",
+    title: "Virtual Lab: Sieve Analysis Test (ASTM D6913)",
+    description: "จำลองการร่อนตะแกรงวิเคราะห์ขนาดเม็ดดิน พล็อตกราฟ Grain Size Distribution แบบโต้ตอบ",
+    tag: "HTML5 Simulation",
+    url: "#"
+  },
+  {
+    courseId: "soil-mechanics-lab",
+    type: "Virtual Lab",
+    title: "Virtual Lab: Standard Proctor Compaction (ASTM D698)",
+    description: "การทดสอบหาความสัมพันธ์ระหว่างความชื้นและหน่วยน้ำหนักแห้งสูงสุด (OMC & MDD)",
+    tag: "HTML5 Simulation",
+    url: "#"
+  },
+  {
+    courseId: "soil-mechanics-lab",
+    type: "Virtual Lab",
+    title: "Virtual Lab: Sand Cone Field Density Test (ASTM D1556)",
+    description: "จำลองการทดสอบหาความหนาแน่นของดินในสนามด้วยวิธีกรวยทราย",
+    tag: "HTML5 Simulation",
+    url: "#"
+  },
+  {
+    courseId: "soil-mechanics-lab",
+    type: "Lecture Notes",
+    title: "คู่มือปฏิบัติการปฐพีกลศาสตร์ (ฉบับสมบูรณ์)",
+    description: "รวมขั้นตอนการทดสอบ ตารางบันทึกผล และสมการคำนวณสำหรับนักศึกษา",
+    tag: "Lab Manual",
+    url: "#"
+  },
+
+  // --- 3. Foundation Engineering ---
+  {
+    courseId: "foundation",
+    type: "Lecture Notes",
+    title: "บทที่ 1: การสำรวจชั้นดินและแปลผล Boring Log (มยผ.)",
+    description: "การเจาะสำรวจดิน การทดสอบ SPT และการประเมินพารามิเตอร์กำลังของดิน",
+    tag: "PDF / Slides",
+    url: "#"
+  },
+  {
+    courseId: "foundation",
+    type: "Lecture Notes",
+    title: "บทที่ 2: กำลังรับน้ำหนักบรรทุกของฐานรากตื้น (Bearing Capacity)",
+    description: "ทฤษฎีของ Terzaghi, Meyerhof และผลของระดับน้ำใต้ดินต่อกำลังรับน้ำหนักของฐานราก",
+    tag: "PDF / Slides",
+    url: "#"
+  },
+  {
+    courseId: "foundation",
+    type: "Video",
+    title: "วิดีโอสาธิต: ขั้นตอนการเจาะสำรวจดินและเก็บตัวอย่าง (Soil Boring)",
+    description: "สื่อวิดีทัศน์ประกอบการบรรยายการเก็บตัวอย่างดินแบบคงสภาพและเปลี่ยนสภาพ",
+    tag: "Video",
+    url: "#"
+  },
+
+  // --- 4. Pavement Design ---
+  {
+    courseId: "pavement-design",
+    type: "Tool",
+    title: "ITM-Pave System: AASHTO 1993 ESAL & Truck Factor Calculator",
+    description: "เครื่องมือคำนวณปริมาณเพลาเดี่ยวมาตรฐานเทียบเท่า (ESAL) สำหรับผิวทางยืดหยุ่นและผิวทางแข็งเกร็ง",
+    tag: "Web Calculator",
+    url: "#"
+  },
+  {
+    courseId: "pavement-design",
+    type: "Lecture Notes",
+    title: "การออกแบบโครงสร้างชั้นทางลาดยางตามมาตรฐาน AASHTO 1993",
+    description: "การหาค่า Structural Number (SN) ความหนาชั้นทาง และค่าสัมประสิทธิ์วัสดุ (Layer Coefficients)",
+    tag: "PDF / Slides",
+    url: "#"
+  },
+
+  // --- 5. Ground Improvement ---
+  {
+    courseId: "ground-improvement",
+    type: "Lecture Notes",
+    title: "การปรับปรุงคุณภาพดินอ่อนด้วยเสาเข็มดินซีเมนต์ (Deep Cement Mixing)",
+    description: "หลักการออกแบบ อัตราส่วนผสม และการควบคุมคุณภาพในสนาม",
+    tag: "PDF / Slides",
+    url: "#"
+  },
+  {
+    courseId: "ground-improvement",
+    type: "Lecture Notes",
+    title: "การประยุกต์ใช้เถ้าวัสดุเหลือใช้ทางการเกษตรและอุตสาหกรรมในงานปฐพี",
+    description: "แนวทางการใช้เถ้าชีวมวลและวัสดุประสานทางเลือกเพื่อปรับปรุงกำลังรับแรงอัดของดิน",
+    tag: "PDF / Slides",
+    url: "#"
+  },
+
+  // --- 6. Material Testing ---
+  {
+    courseId: "material-testing",
+    type: "Lecture Notes",
+    title: "การทดสอบกำลังอัดและสมบัติของคอนกรีตและมอร์ตาร์",
+    description: "มาตรฐานการเตรียมตัวอย่าง การบ่ม และการทดสอบกำลังรับแรงอัดแกนเดียว",
+    tag: "PDF / Slides",
+    url: "#"
+  },
+  {
+    courseId: "material-testing",
+    type: "Lecture Notes",
+    title: "การทดสอบวัสดุทางเลือกและวัสดุรีไซเคิลเพื่องานก่อสร้างที่ยั่งยืน",
+    description: "กรณีศึกษาการทดสอบแผ่นชิ้นไม้อัดจากวัสดุเหลือใช้ทางการเกษตรและเปลือกหอยแครงเผา",
+    tag: "PDF / Slides",
+    url: "#"
+  }
+];
+
+// ============================================================================
+// รายการผลงานวิจัยและบทความวิชาการ (Research & Publications)
+// วิธีเพิ่มงานวิจัยใหม่:
+// 1. อัปโหลดไฟล์ PDF เข้าไปในโฟลเดอร์ papers/ บน GitHub (เช่น papers/my-paper.pdf)
+// 2. เพิ่มข้อมูลด้านล่าง โดยระบุ pdfUrl: "papers/my-paper.pdf"
+// ============================================================================
+const RESEARCH_DATA = [
+  {
+    year: "2026",
+    category: "Civil Materials",
+    title: "Development of Formaldehyde-Free Particleboards from Macadamia Shells Bound with Sucrose, Citric Acid, and Natural Rubber Latex",
+    authors: "Ittipon Meepon, et al.",
+    venue: "Journal of Sustainable Construction Materials / Conference Proceedings",
+    pdfUrl: "papers/sample-macadamia-particleboard.pdf", // เปลี่ยนเป็นชื่อไฟล์ PDF จริงที่อัปโหลดในโฟลเดอร์ papers/
+    doiUrl: ""
+  },
+  {
+    year: "2026",
+    category: "Coastal & Materials",
+    title: "Characterization and Utilization of Calcined Cockle Shells (800–1,000 °C) Blended with Natural Shells for Coastal Wave-Protection Piles",
+    authors: "Ittipon Meepon, et al.",
+    venue: "Materials & Geotechnical Engineering Research",
+    pdfUrl: "papers/sample-calcined-cockle-shells.pdf",
+    doiUrl: ""
+  },
+  {
+    year: "2026",
+    category: "Educational Technology",
+    title: "Interactive HTML5 & JavaScript Virtual Laboratories for Geotechnical Engineering Education (ASTM D4318, D698, D1556, and D6913)",
+    authors: "Ittipon Meepon",
+    venue: "Department of Civil Engineering Education, KMUTNB",
+    pdfUrl: "papers/sample-virtual-soil-labs.pdf",
+    doiUrl: ""
+  },
+  {
+    year: "2025",
+    category: "Pavement Engineering",
+    title: "AASHTO 1993 Pavement Structural Design and Life-Cycle Cost Analysis (LCCA) Decision Support Tools",
+    authors: "Ittipon Meepon, et al.",
+    venue: "Civil & Highway Engineering Symposium",
+    pdfUrl: "papers/sample-aashto-pavement-lcca.pdf",
+    doiUrl: ""
+  }
+];

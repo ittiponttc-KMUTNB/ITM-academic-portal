@@ -1,0 +1,402 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>รายวิชา | KMUTNB Civil Engineering Portal</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+Thai:wght@300;400;500;600;700&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <script src="https://unpkg.com/lucide@latest"></script>
+  <style>
+    :root {
+      --course-color: #15803D;
+      --course-light: #ECFDF3;
+      --betel-orange: #C2410C;
+      --bg-cream: #FAF9F6;
+      --card-white: #FFFFFF;
+      --text-main: #1E293B;
+      --text-muted: #475569;
+      --border-soft: #E2E8F0;
+    }
+
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+
+    body {
+      font-family: 'IBM Plex Sans Thai', 'Inter', sans-serif;
+      background-color: var(--bg-cream);
+      color: var(--text-main);
+      line-height: 1.6;
+    }
+
+    /* Dynamic Course Banner */
+    .course-hero {
+      background-color: var(--course-color);
+      color: #FFFFFF;
+      padding: 2.25rem 1.5rem 2.5rem;
+      border-bottom: 6px solid var(--betel-orange);
+    }
+    .course-hero-inner {
+      max-width: 1120px;
+      margin: 0 auto;
+    }
+    .back-link {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.45rem;
+      color: #FFFFFF;
+      text-decoration: none;
+      font-size: 0.9rem;
+      font-weight: 600;
+      background-color: rgba(0,0,0,0.22);
+      padding: 0.45rem 0.95rem;
+      border-radius: 8px;
+      margin-bottom: 1.25rem;
+      transition: background-color 0.2s;
+    }
+    .back-link:hover { background-color: rgba(0,0,0,0.35); }
+
+    .course-hero h1 {
+      font-size: 1.95rem;
+      font-weight: 700;
+      line-height: 1.25;
+    }
+    .course-hero .sub-th {
+      font-size: 1.15rem;
+      font-weight: 500;
+      opacity: 0.95;
+      margin-top: 0.2rem;
+    }
+    .course-hero .desc {
+      margin-top: 0.75rem;
+      max-width: 820px;
+      font-size: 0.95rem;
+      opacity: 0.92;
+    }
+
+    .container {
+      max-width: 1120px;
+      margin: 0 auto;
+      padding: 2rem 1.5rem 4rem;
+    }
+
+    /* Filter Pills */
+    .filter-pills {
+      display: flex;
+      gap: 0.65rem;
+      flex-wrap: wrap;
+      margin-bottom: 2rem;
+    }
+    .pill-btn {
+      border: 1px solid var(--border-soft);
+      background-color: #FFFFFF;
+      color: var(--text-main);
+      padding: 0.5rem 1.1rem;
+      border-radius: 999px;
+      font-family: inherit;
+      font-size: 0.9rem;
+      font-weight: 600;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      gap: 0.4rem;
+      transition: all 0.2s;
+    }
+    .pill-btn:hover { border-color: var(--course-color); }
+    .pill-btn.active {
+      background-color: var(--course-color);
+      color: #FFFFFF;
+      border-color: var(--course-color);
+    }
+
+    .group-heading {
+      font-size: 1.2rem;
+      font-weight: 700;
+      margin: 1.75rem 0 1rem;
+      color: var(--text-main);
+      display: flex;
+      align-items: center;
+      gap: 0.5rem;
+    }
+    .group-heading span.bar {
+      width: 5px;
+      height: 22px;
+      background-color: var(--course-color);
+      border-radius: 3px;
+      display: inline-block;
+    }
+
+    /* Interactive Cards (Virtual Labs & Tools) */
+    .interactive-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(320px, 1fr));
+      gap: 1.25rem;
+      margin-bottom: 2rem;
+    }
+    .lab-card {
+      background-color: #FFFFFF;
+      border: 1px solid var(--border-soft);
+      border-left: 5px solid var(--course-color);
+      border-radius: 12px;
+      padding: 1.35rem;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      box-shadow: 0 3px 10px rgba(0,0,0,0.04);
+    }
+    .tag-badge {
+      display: inline-block;
+      background-color: var(--course-light);
+      color: var(--course-color);
+      font-size: 0.78rem;
+      font-weight: 700;
+      padding: 0.2rem 0.65rem;
+      border-radius: 6px;
+      margin-bottom: 0.6rem;
+    }
+    .lab-title {
+      font-size: 1.08rem;
+      font-weight: 700;
+      margin-bottom: 0.4rem;
+    }
+    .lab-desc {
+      font-size: 0.88rem;
+      color: var(--text-muted);
+      margin-bottom: 1.15rem;
+    }
+    .launch-btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 0.45rem;
+      background-color: var(--course-color);
+      color: #FFFFFF;
+      text-decoration: none;
+      padding: 0.55rem 1rem;
+      border-radius: 8px;
+      font-size: 0.88rem;
+      font-weight: 600;
+      transition: opacity 0.2s;
+    }
+    .launch-btn:hover { opacity: 0.9; }
+
+    /* Document & Video List */
+    .doc-list {
+      display: flex;
+      flex-direction: column;
+      gap: 0.85rem;
+    }
+    .doc-item {
+      background-color: #FFFFFF;
+      border: 1px solid var(--border-soft);
+      border-radius: 10px;
+      padding: 1rem 1.25rem;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 1rem;
+      flex-wrap: wrap;
+    }
+    .doc-info {
+      display: flex;
+      align-items: flex-start;
+      gap: 0.85rem;
+      flex: 1;
+      min-width: 240px;
+    }
+    .doc-icon {
+      width: 40px;
+      height: 40px;
+      border-radius: 8px;
+      background-color: var(--course-light);
+      color: var(--course-color);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+    }
+    .doc-title {
+      font-size: 1rem;
+      font-weight: 600;
+      color: var(--text-main);
+    }
+    .doc-desc {
+      font-size: 0.85rem;
+      color: var(--text-muted);
+    }
+    .open-btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.4rem;
+      border: 1.5px solid var(--course-color);
+      color: var(--course-color);
+      background-color: #FFFFFF;
+      text-decoration: none;
+      padding: 0.45rem 0.95rem;
+      border-radius: 8px;
+      font-size: 0.85rem;
+      font-weight: 600;
+      transition: all 0.2s;
+    }
+    .open-btn:hover {
+      background-color: var(--course-color);
+      color: #FFFFFF;
+    }
+
+    footer {
+      text-align: center;
+      padding: 2rem 1rem;
+      color: var(--text-muted);
+      font-size: 0.86rem;
+      border-top: 1px solid var(--border-soft);
+      background-color: #FFFFFF;
+    }
+  </style>
+</head>
+<body>
+
+  <header class="course-hero" id="course-hero"></header>
+
+  <main class="container">
+    <div class="filter-pills" id="filter-pills"></div>
+    <div id="materials-container"></div>
+  </main>
+
+  <footer>
+    <p><strong>รศ. ดร. อิทธิพล มีผล</strong> • ภาควิชาครุศาสตร์โยธา คณะครุศาสตร์อุตสาหกรรม มจพ. (KMUTNB)</p>
+  </footer>
+
+  <script src="data.js"></script>
+  <script>
+    const params = new URLSearchParams(window.location.search);
+    const courseId = params.get("id") || COURSES_DATA[0].id;
+    const course = COURSES_DATA.find(c => c.id === courseId) || COURSES_DATA[0];
+
+    // Apply Dynamic Course Color Theme
+    document.documentElement.style.setProperty("--course-color", course.color);
+    document.documentElement.style.setProperty("--course-light", course.lightBg);
+    document.title = `${course.number}. ${course.titleEn} | รศ. ดร. อิทธิพล มีผล`;
+
+    // Render Course Banner
+    document.getElementById("course-hero").innerHTML = `
+      <div class="course-hero-inner">
+        <a href="index.html" class="back-link">
+          <i data-lucide="arrow-left" style="width:16px;height:16px;"></i>
+          <span>กลับหน้าหลัก (All Courses)</span>
+        </a>
+        <h1>${course.number}. ${course.titleEn}</h1>
+        <div class="sub-th">${course.titleTh} • อาจารย์ผู้สอน: ${PROFILE_DATA.academicTitleTh}</div>
+        <p class="desc">${course.description}</p>
+      </div>
+    `;
+
+    const courseMaterials = MATERIALS_DATA.filter(m => m.courseId === course.id);
+    let currentFilter = "ALL";
+
+    const filterOptions = [
+      { key: "ALL", label: "ทั้งหมด (All)", icon: "layout-grid" },
+      { key: "Virtual Lab", label: "Virtual Lab", icon: "flask-conical" },
+      { key: "Tool", label: "เครื่องมือคำนวณ (Tools)", icon: "calculator" },
+      { key: "Lecture Notes", label: "เอกสารประกอบการสอน (PDF)", icon: "file-text" },
+      { key: "Video", label: "วิดีโอการสอน (Videos)", icon: "play-circle" }
+    ];
+
+    function renderFilterPills() {
+      const pillsEl = document.getElementById("filter-pills");
+      pillsEl.innerHTML = filterOptions.map(opt => {
+        const count = opt.key === "ALL"
+          ? courseMaterials.length
+          : courseMaterials.filter(m => m.type === opt.key).length;
+        if (opt.key !== "ALL" && count === 0) return "";
+        const activeClass = currentFilter === opt.key ? "active" : "";
+        return `
+          <button class="pill-btn ${activeClass}" onclick="setFilter('${opt.key}')">
+            <i data-lucide="${opt.icon}" style="width:16px;height:16px;"></i>
+            <span>${opt.label} (${count})</span>
+          </button>
+        `;
+      }).join("");
+    }
+
+    function setFilter(key) {
+      currentFilter = key;
+      renderFilterPills();
+      renderMaterials();
+    }
+
+    function renderMaterials() {
+      const container = document.getElementById("materials-container");
+      const items = currentFilter === "ALL"
+        ? courseMaterials
+        : courseMaterials.filter(m => m.type === currentFilter);
+
+      if (items.length === 0) {
+        container.innerHTML = `<p style="color:#64748B; padding:2rem; text-align:center;">ยังไม่มีสื่อการสอนในหมวดหมู่นี้</p>`;
+        lucide.createIcons();
+        return;
+      }
+
+      const interactiveItems = items.filter(m => m.type === "Virtual Lab" || m.type === "Tool");
+      const docItems = items.filter(m => m.type !== "Virtual Lab" && m.type !== "Tool");
+
+      let html = "";
+
+      if (interactiveItems.length > 0) {
+        html += `
+          <h2 class="group-heading"><span class="bar"></span>ห้องปฏิบัติการเสมือนจริงและเครื่องมือคำนวณ (Virtual Labs & Tools)</h2>
+          <div class="interactive-grid">
+            ${interactiveItems.map(item => `
+              <div class="lab-card">
+                <div>
+                  <span class="tag-badge">${item.type} • ${item.tag || "Interactive"}</span>
+                  <div class="lab-title">${item.title}</div>
+                  <p class="lab-desc">${item.description}</p>
+                </div>
+                <a href="${item.url}" target="_blank" rel="noopener" class="launch-btn">
+                  <i data-lucide="play" style="width:16px;height:16px;"></i>
+                  <span>เปิดใช้งาน (Launch)</span>
+                </a>
+              </div>
+            `).join("")}
+          </div>
+        `;
+      }
+
+      if (docItems.length > 0) {
+        html += `
+          <h2 class="group-heading"><span class="bar"></span>เอกสารประกอบการสอนและวิดีโอ (Documents & Videos)</h2>
+          <div class="doc-list">
+            ${docItems.map(item => {
+              const iconName = item.type === "Video" ? "video" : "file-text";
+              return `
+                <div class="doc-item">
+                  <div class="doc-info">
+                    <div class="doc-icon">
+                      <i data-lucide="${iconName}" style="width:20px;height:20px;"></i>
+                    </div>
+                    <div>
+                      <div class="doc-title">${item.title}</div>
+                      <div class="doc-desc">${item.description}</div>
+                    </div>
+                  </div>
+                  <a href="${item.url}" target="_blank" rel="noopener" class="open-btn">
+                    <span>เปิดไฟล์ / ลิงก์</span>
+                    <i data-lucide="external-link" style="width:15px;height:15px;"></i>
+                  </a>
+                </div>
+              `;
+            }).join("")}
+          </div>
+        `;
+      }
+
+      container.innerHTML = html;
+      lucide.createIcons();
+    }
+
+    renderFilterPills();
+    renderMaterials();
+    lucide.createIcons();
+  </script>
+</body>
+</html>
