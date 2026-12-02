@@ -11,7 +11,7 @@ const PROFILE_DATA = {
   expertise: "Geotechnical Engineering • Pavement Design • Civil Engineering Materials • Educational Coding",
   bio: "ศูนย์รวมสื่อการสอน ห้องปฏิบัติการเสมือนจริง (Virtual Labs) เครื่องมือคำนวณทางวิศวกรรม และผลงานวิจัยด้านวิศวกรรมปฐพี วิศวกรรมทาง และวัสดุวิศวกรรม",
   profileImage: "images/profile.jpg", // นำรูปโปรไฟล์มาวางในโฟลเดอร์ images/ ชื่อ profile.jpg
-  // โลโก้ 3 หน่วยงาน (นำไฟล์รูป .png พื้นหลังโปร่งใสมาวางในโฟลเดอร์ images/ ตามชื่อด้านล่าง)
+  // โลโก้หน่วยงาน (ระบบตรวจจับอัตโนมัติ: อัปโหลด 1, 2 หรือ 3 รูป ระบบจะแสดงเฉพาะรูปที่มีอยู่จริง หากยังไม่อัปโหลดจะซ่อนกล่องให้อัตโนมัติ)
   logos: [
     { name: "มจพ. (KMUTNB)", src: "images/logo-kmutnb.png" },
     { name: "คณะครุศาสตร์อุตสาหกรรม", src: "images/logo-fte.png" },
@@ -26,6 +26,8 @@ const PROFILE_DATA = {
 
 // ============================================================================
 // ข้อมูลรายวิชาทั้ง 6 วิชา (ปรับชื่อ คำอธิบาย และโทนสีประจำวิชาได้ที่นี่)
+// iconKey ใช้ไอคอนเวกเตอร์เฉพาะทางวิศวกรรมโยธา:
+// "soil-strata" | "sieve-lab" | "foundation-pile" | "pavement-layers" | "ground-improvement" | "utm-testing"
 // ============================================================================
 const COURSES_DATA = [
   {
@@ -35,7 +37,7 @@ const COURSES_DATA = [
     titleTh: "ปฐพีกลศาสตร์",
     color: "#8D5B4C",      // โทนน้ำตาลดินอบอุ่น
     lightBg: "#F7F1EF",
-    icon: "layers",
+    iconKey: "soil-strata",
     description: "สมบัติทางกายภาพและวิศวกรรมของดิน การจำแนกประเภทดิน การไหลซึมของน้ำ ความเค้นประสิทธิผล การอัดตัวคายน้ำ และกำลังรับแรงเฉือนของดิน"
   },
   {
@@ -45,7 +47,7 @@ const COURSES_DATA = [
     titleTh: "ปฏิบัติการปฐพีกลศาสตร์",
     color: "#C2410C",      // โทนส้มหมากสุก
     lightBg: "#FFF3ED",
-    icon: "flask-conical",
+    iconKey: "sieve-lab",
     description: "การทดสอบสมบัติของดินในห้องปฏิบัติการและภาคสนามตามมาตรฐาน ASTM และห้องปฏิบัติการเสมือนจริง (Interactive Virtual Labs)"
   },
   {
@@ -55,7 +57,7 @@ const COURSES_DATA = [
     titleTh: "วิศวกรรมฐานราก",
     color: "#1E40AF",      // โทนน้ำเงินกรมท่า
     lightBg: "#EFF4FF",
-    icon: "landmark",
+    iconKey: "foundation-pile",
     description: "การสำรวจชั้นดิน กำลังรับน้ำหนักบรรทุกของฐานรากตื้นและเสาเข็ม การทรุดตัว โครงสร้างกันดิน และเสถียรภาพของลาดดิน"
   },
   {
@@ -65,7 +67,7 @@ const COURSES_DATA = [
     titleTh: "การออกแบบผิวทาง",
     color: "#334155",      // โทนเทาแอสฟัลต์
     lightBg: "#F1F5F9",
-    icon: "route",
+    iconKey: "pavement-layers",
     description: "การวิเคราะห์ปริมาณจราจรและค่า ESAL การออกแบบโครงสร้างชั้นทางยืดหยุ่นและแข็งเกร็งตามมาตรฐาน AASHTO 1993 และกรมทางหลวง"
   },
   {
@@ -75,7 +77,7 @@ const COURSES_DATA = [
     titleTh: "เทคนิคการปรับปรุงคุณภาพดิน",
     color: "#15803D",      // โทนเขียวคณะ
     lightBg: "#ECFDF3",
-    icon: "sprout",
+    iconKey: "ground-improvement",
     description: "การบดอัดดินระดับลึก การระบายน้ำแนวดิ่ง (PVD) การปรับปรุงคุณภาพดินด้วยปูนซีเมนต์ ปูนขาว และวัสดุเหลือใช้ทางอุตสาหกรรม"
   },
   {
@@ -85,7 +87,7 @@ const COURSES_DATA = [
     titleTh: "ปฏิบัติการทดสอบวัสดุวิศวกรรม",
     color: "#0F766E",      // โทนเขียวอมฟ้าเทอร์ควอยซ์เข้ม
     lightBg: "#F0FDFA",
-    icon: "microscope",
+    iconKey: "utm-testing",
     description: "การทดสอบสมบัติทางกลและทางกายภาพของวัสดุก่อสร้าง มวลรวม คอนกรีต เหล็กเสริม และวัสดุทดแทนที่เป็นมิตรต่อสิ่งแวดล้อม"
   }
 ];
@@ -246,6 +248,7 @@ const MATERIALS_DATA = [
 
 // ============================================================================
 // รายการผลงานวิจัยและบทความวิชาการ (Research & Publications)
+// หมายเหตุ: สามารถใส่ทั้ง pdfUrl (ลิงก์ไฟล์ PDF จาก Google Drive) และ doiUrl (ลิงก์วารสาร/DOI)
 // ============================================================================
 const RESEARCH_DATA = [
   {
