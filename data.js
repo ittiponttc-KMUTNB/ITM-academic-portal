@@ -18,7 +18,7 @@ const PROFILE_DATA = {
     { name: "ภาควิชาครุศาสตร์โยธา", src: "images/logo-dept.png" }
   ],
   links: [
-    { label: "Google Scholar", url: "#", icon: "graduation-cap" },
+    { label: "Google Scholar", url: "https://scholar.google.com/citations?user=CwRzmmUAAAAJ&hl=th", icon: "graduation-cap" },
     { label: "ResearchGate", url: "#", icon: "book-open" },
     { label: "ติดต่อ / Email", url: "mailto:ittipon.m@fte.kmutnb.ac.th", icon: "mail" }
   ]
