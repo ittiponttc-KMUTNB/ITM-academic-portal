@@ -4,911 +4,413 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>รศ. ดร. อิทธิพล มีผล | KMUTNB Civil Engineering Portal</title>
+  <meta name="description" content="ศูนย์รวมสื่อการสอน ห้องปฏิบัติการเสมือนจริง (Virtual Labs) เครื่องมือคำนวณ และผลงานวิจัยด้านวิศวกรรมปฐพี วิศวกรรมทาง และวัสดุวิศวกรรม — ภาควิชาครุศาสตร์โยธา มจพ." />
+  <meta name="theme-color" content="#14532D" />
+  <meta property="og:type" content="website" />
+  <meta property="og:title" content="รศ. ดร. อิทธิพล มีผล | KMUTNB Civil Engineering Portal" />
+  <meta property="og:description" content="สื่อการสอน Virtual Labs เครื่องมือคำนวณ และผลงานวิจัย ภาควิชาครุศาสตร์โยธา มจพ." />
+  <meta property="og:image" content="https://ittiponttc-kmutnb.github.io/ITM-academic-portal/images/profile.jpg" />
+  <meta property="og:url" content="https://ittiponttc-kmutnb.github.io/ITM-academic-portal/" />
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Crect width='24' height='24' rx='6' fill='%2314532D'/%3E%3Cg fill='none' stroke='%23fff' stroke-width='2' stroke-linecap='round'%3E%3Cpath d='M5 8h14M5 12c2.3 0 2.3-1.2 4.7-1.2s2.3 1.2 4.6 1.2 2.4-1.2 4.7-1.2M5 16h14'/%3E%3C/g%3E%3C/svg%3E" />
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+Thai:wght@300;400;500;600;700&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
-  <script src="https://unpkg.com/lucide@latest"></script>
+  <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+Thai:wght@400;500;600;700&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="assets/site.css" />
   <style>
-    :root {
-      --faculty-green: #15803D;
-      --faculty-green-dark: #14532D;
-      --betel-orange: #C2410C;
-      --betel-orange-hover: #9A3412;
-      --bg-cream: #FAF9F6;
-      --card-white: #FFFFFF;
-      --text-main: #1E293B;
-      --text-muted: #475569;
-      --border-soft: #E2E8F0;
-    }
-
-    * { box-sizing: border-box; margin: 0; padding: 0; }
-    html { scroll-behavior: smooth; }
-
-    body {
-      font-family: 'IBM Plex Sans Thai', 'Inter', sans-serif;
-      background-color: var(--bg-cream);
-      color: var(--text-main);
-      line-height: 1.6;
-    }
-
-    /* Top Navigation Bar */
-    .navbar {
-      background-color: var(--faculty-green-dark);
-      color: #FFFFFF;
-      padding: 0.75rem 1.5rem;
-      position: sticky;
-      top: 0;
-      z-index: 50;
-      box-shadow: 0 2px 8px rgba(0,0,0,0.12);
-    }
-    .navbar-inner {
-      max-width: 1180px;
-      margin: 0 auto;
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-      flex-wrap: wrap;
-      gap: 0.75rem;
-    }
-    .brand-tag {
-      font-size: 0.875rem;
-      font-weight: 600;
-      letter-spacing: 0.02em;
-      display: flex;
-      align-items: center;
-      gap: 0.5rem;
-      color: #DCFCE7;
-    }
-    .nav-links {
-      display: flex;
-      gap: 1.25rem;
-    }
-    .nav-links a {
-      color: #FFFFFF;
-      text-decoration: none;
-      font-size: 0.9rem;
-      font-weight: 500;
-      opacity: 0.9;
-      transition: opacity 0.2s;
-    }
-    .nav-links a:hover { opacity: 1; text-decoration: underline; }
-
-    /* Hero Banner */
+    /* ---------- Hero ---------- */
     .hero {
-      background: linear-gradient(135deg, var(--faculty-green) 0%, #166534 100%);
-      color: #FFFFFF;
-      padding: 2.35rem 1.5rem 2.25rem;
-      border-bottom: 6px solid var(--betel-orange);
+      position: relative; overflow: hidden; color: #fff;
+      background:
+        radial-gradient(1200px 400px at 85% -10%, rgba(250, 204, 21, .14), transparent 60%),
+        radial-gradient(900px 500px at -10% 120%, rgba(194, 65, 12, .25), transparent 60%),
+        linear-gradient(135deg, #15803D 0%, #14532D 70%, var(--green-deep) 100%);
+      border-bottom: 6px solid var(--orange);
+    }
+    .hero::after {           /* เส้นชั้นดินจาง ๆ เป็นลวดลายพื้นหลัง */
+      content: ""; position: absolute; inset: 0; pointer-events: none; opacity: .08;
+      background-image: repeating-linear-gradient(170deg, #fff 0 1px, transparent 1px 38px);
     }
     .hero-inner {
-      max-width: 1180px;
-      margin: 0 auto;
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      gap: 1.75rem;
-      flex-wrap: wrap;
+      position: relative; z-index: 1; max-width: var(--maxw); margin: 0 auto;
+      padding: 3rem 1.5rem 2.5rem;
+      display: grid; grid-template-columns: 1fr auto; gap: 2rem; align-items: center;
     }
-    .hero-profile {
-      display: flex;
-      align-items: center;
-      gap: 1.65rem;
-      flex: 1;
-      min-width: 300px;
+    .hero-profile { display: flex; gap: 1.6rem; align-items: center; }
+    .avatar {
+      width: 132px; height: 132px; border-radius: 50%; flex-shrink: 0; overflow: hidden;
+      border: 4px solid rgba(255,255,255,.92); box-shadow: 0 10px 28px rgba(0,0,0,.28);
+      background: rgba(255,255,255,.15); display: grid; place-items: center;
     }
-    .avatar-wrap {
-      width: 120px;
-      height: 120px;
-      border-radius: 50%;
-      background-color: rgba(255,255,255,0.15);
-      border: 3.5px solid rgba(255,255,255,0.9);
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      overflow: hidden;
-      flex-shrink: 0;
-      box-shadow: 0 8px 20px rgba(0,0,0,0.2);
+    .avatar img { width: 100%; height: 100%; object-fit: cover; object-position: top center; }
+    .hero h1 { font-size: clamp(1.5rem, 3.4vw, 2.15rem); line-height: 1.25; font-weight: 700; }
+    .hero .en-name { font-size: 1.05rem; color: #DCFCE7; font-weight: 500; }
+    .hero .dept { font-size: .93rem; color: #F0FDF4; opacity: .92; margin-top: .2rem; }
+    .chips { display: flex; flex-wrap: wrap; gap: .4rem; margin-top: .85rem; }
+    .chip {
+      font-size: .8rem; padding: .22rem .75rem; border-radius: 999px;
+      background: rgba(0,0,0,.22); color: #FEF3C7; border: 1px solid rgba(255,255,255,.12);
     }
-    .avatar-wrap img {
-      width: 100%;
-      height: 100%;
-      object-fit: cover;
-      object-position: top center;
-    }
-    .hero-text h1 {
-      font-size: 1.9rem;
-      font-weight: 700;
-      line-height: 1.25;
-      margin-bottom: 0.15rem;
-    }
-    .hero-text .en-name {
-      font-size: 1.05rem;
-      font-weight: 500;
-      color: #DCFCE7;
-      margin-bottom: 0.35rem;
-    }
-    .hero-text .dept {
-      font-size: 0.94rem;
-      color: #F0FDF4;
-      opacity: 0.95;
-    }
-    .hero-text .expertise {
-      margin-top: 0.7rem;
-      display: inline-block;
-      background: rgba(0,0,0,0.22);
-      padding: 0.3rem 0.9rem;
-      border-radius: 999px;
-      font-size: 0.82rem;
-      color: #FEF3C7;
-    }
+    .hero .bio { margin-top: 1rem; max-width: 720px; font-size: .95rem; color: #ECFDF5; opacity: .95; }
+    .hero-cta { display: flex; flex-wrap: wrap; gap: .6rem; margin-top: 1.2rem; }
 
-    /* Smart Institutional Logos Card (Hidden by default; shown automatically when 1-3 logos exist) */
-    .logos-card {
-      display: none;
-      background-color: rgba(255, 255, 255, 0.97);
-      padding: 0.75rem 1.15rem;
-      border-radius: 14px;
-      align-items: center;
-      gap: 0.95rem;
-      box-shadow: 0 6px 18px rgba(0, 0, 0, 0.16);
-      border: 1px solid rgba(255, 255, 255, 0.85);
-      flex-shrink: 0;
+    .stats {
+      position: relative; z-index: 1; max-width: var(--maxw); margin: 0 auto; padding: 0 1.5rem 2.5rem;
+      display: grid; grid-template-columns: repeat(4, 1fr); gap: .85rem;
     }
-    .logos-card.visible {
-      display: flex;
+    .stat {
+      background: rgba(255,255,255,.1); border: 1px solid rgba(255,255,255,.16);
+      border-radius: 14px; padding: .9rem 1.1rem; display: flex; align-items: center; gap: .8rem;
+      backdrop-filter: blur(4px);
     }
-    .logo-slot {
-      display: flex;
-      align-items: center;
-      justify-content: center;
-    }
-    .logo-slot img {
-      height: 58px;
-      width: auto;
-      max-width: 82px;
-      object-fit: contain;
-      display: block;
-    }
-    .logo-divider {
-      width: 1px;
-      height: 44px;
-      background-color: #E2E8F0;
-    }
+    .stat-icon { width: 40px; height: 40px; border-radius: 10px; background: rgba(255,255,255,.14); display: grid; place-items: center; color: #FDE68A; }
+    .stat-num { font-size: 1.45rem; font-weight: 700; line-height: 1.1; font-family: 'Inter', sans-serif; }
+    .stat-label { font-size: .8rem; color: #D1FAE5; }
 
-    /* Main Container */
-    .container {
-      max-width: 1180px;
-      margin: 0 auto;
-      padding: 2.5rem 1.5rem 4rem;
+    /* ---------- Featured labs ---------- */
+    .labs-strip { display: grid; grid-template-columns: repeat(auto-fill, minmax(260px, 1fr)); gap: 1rem; }
+    .lab-tile {
+      display: flex; gap: .9rem; align-items: center; text-decoration: none;
+      background: var(--card); border: 1px solid var(--border); border-radius: 14px; padding: 1rem 1.1rem;
+      box-shadow: var(--shadow-sm); transition: transform .2s, box-shadow .2s, border-color .2s;
     }
+    .lab-tile:hover { transform: translateY(-3px); box-shadow: var(--shadow-md); border-color: var(--course-color); }
+    .lab-tile .ico { width: 46px; height: 46px; border-radius: 12px; display: grid; place-items: center; background: var(--course-light); color: var(--course-color); }
+    .lab-tile .t { font-weight: 600; font-size: .95rem; line-height: 1.4; }
+    .lab-tile .s { font-size: .8rem; color: var(--muted); }
+    .lab-tile .go { margin-left: auto; color: var(--course-color); }
 
-    .section-header {
-      display: flex;
-      justify-content: space-between;
-      align-items: flex-end;
-      margin-bottom: 1.5rem;
-      flex-wrap: wrap;
-      gap: 0.75rem;
-    }
-    .section-title {
-      font-size: 1.45rem;
-      font-weight: 700;
-      color: var(--text-main);
-      display: flex;
-      align-items: center;
-      gap: 0.6rem;
-    }
-    .section-title::before {
-      content: "";
-      display: inline-block;
-      width: 6px;
-      height: 26px;
-      background-color: var(--betel-orange);
-      border-radius: 3px;
-    }
-    .section-subtitle {
-      font-size: 0.92rem;
-      color: var(--text-muted);
-    }
-
-    /* 6 Course Cards Grid */
-    .courses-grid {
-      display: grid;
-      grid-template-columns: repeat(auto-fill, minmax(340px, 1fr));
-      gap: 1.5rem;
-      margin-bottom: 3.5rem;
-    }
+    /* ---------- Course cards ---------- */
+    .courses-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(330px, 1fr)); gap: 1.4rem; }
     .course-card {
-      background-color: var(--card-white);
-      border-radius: 14px;
-      border: 1px solid var(--border-soft);
-      border-top: 6px solid var(--course-color);
-      padding: 1.5rem;
-      display: flex;
-      flex-direction: column;
-      justify-content: space-between;
-      box-shadow: 0 4px 12px rgba(15, 23, 42, 0.04);
-      transition: transform 0.2s ease, box-shadow 0.2s ease;
-      text-decoration: none;
-      color: inherit;
+      position: relative; display: flex; flex-direction: column; text-decoration: none;
+      background: var(--card); border-radius: var(--radius); border: 1px solid var(--border);
+      padding: 1.5rem; box-shadow: var(--shadow-sm); overflow: hidden;
+      transition: transform .22s ease, box-shadow .22s ease;
     }
-    .course-card:hover {
-      transform: translateY(-4px);
-      box-shadow: 0 12px 24px rgba(15, 23, 42, 0.09);
-    }
-    .course-top {
-      display: flex;
-      justify-content: space-between;
-      align-items: flex-start;
-      gap: 1rem;
-      margin-bottom: 0.85rem;
-    }
-    .course-badge {
-      display: inline-flex;
-      align-items: center;
-      gap: 0.4rem;
-      font-size: 0.8rem;
-      font-weight: 700;
-      padding: 0.25rem 0.7rem;
-      border-radius: 999px;
-      background-color: var(--course-light);
-      color: var(--course-color);
-    }
-    .course-icon-box {
-      width: 48px;
-      height: 48px;
-      border-radius: 12px;
-      background-color: var(--course-light);
-      color: var(--course-color);
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      flex-shrink: 0;
-    }
-    .course-title-en {
-      font-size: 1.25rem;
-      font-weight: 700;
-      color: var(--text-main);
-      margin-bottom: 0.15rem;
-    }
-    .course-title-th {
-      font-size: 0.98rem;
-      font-weight: 600;
-      color: var(--course-color);
-      margin-bottom: 0.65rem;
-    }
-    .course-desc {
-      font-size: 0.86rem;
-      color: var(--text-muted);
-      margin-bottom: 1.15rem;
-      line-height: 1.55;
-    }
+    .course-card::before { content: ""; position: absolute; inset: 0 0 auto 0; height: 5px; background: var(--course-color); }
+    .course-card:hover { transform: translateY(-4px); box-shadow: var(--shadow-md); }
+    .course-top { display: flex; justify-content: space-between; align-items: flex-start; gap: 1rem; margin-bottom: .9rem; }
+    .course-icon { width: 52px; height: 52px; border-radius: 14px; background: var(--course-light); color: var(--course-color); display: grid; place-items: center; transition: transform .25s; }
+    .course-card:hover .course-icon { transform: rotate(-6deg) scale(1.06); }
+    .course-title-en { font-size: 1.22rem; font-weight: 700; line-height: 1.3; }
+    .course-title-th { font-size: .97rem; font-weight: 600; color: var(--course-color); margin-bottom: .6rem; }
+    .course-desc { font-size: .87rem; color: var(--muted); line-height: 1.6; margin-bottom: 1rem; flex: 1; }
+    .res-row { display: flex; flex-wrap: wrap; gap: .4rem; margin-bottom: 1.1rem; }
+    .res-pill { font-size: .75rem; font-weight: 600; padding: .2rem .6rem; border-radius: 6px; background: #F8FAFC; color: #475569; border: 1px solid #E2E8F0; display: inline-flex; gap: .3rem; align-items: center; }
+    .res-pill.hl { background: var(--course-light); color: var(--course-color); border-color: transparent; }
+    .course-foot { display: flex; justify-content: space-between; align-items: center; padding-top: .9rem; border-top: 1px solid #F1F5F9; }
+    .course-foot .n { font-size: .83rem; font-weight: 600; color: var(--muted); }
+    .course-foot .btn .lucide { transition: transform .2s; }
+    .course-card:hover .course-foot .btn { background: var(--orange-hover); }
+    .course-card:hover .course-foot .btn .lucide { transform: translateX(3px); }
 
-    /* Resource Summary Pills inside Course Card */
-    .resource-summary {
-      display: flex;
-      flex-wrap: wrap;
-      gap: 0.4rem;
-      margin-bottom: 1.15rem;
-    }
-    .res-pill {
-      font-size: 0.75rem;
-      font-weight: 600;
-      padding: 0.2rem 0.6rem;
-      border-radius: 6px;
-      background-color: #F8FAFC;
-      color: #475569;
-      border: 1px solid #E2E8F0;
-    }
-    .res-pill.highlight {
-      background-color: var(--course-light);
-      color: var(--course-color);
-      border-color: transparent;
-    }
-
-    .course-footer {
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-      padding-top: 0.95rem;
-      border-top: 1px solid #F1F5F9;
-    }
-    .material-count {
-      font-size: 0.83rem;
-      font-weight: 600;
-      color: var(--text-muted);
-    }
-    .enter-btn {
-      display: inline-flex;
-      align-items: center;
-      gap: 0.35rem;
-      background-color: var(--betel-orange);
-      color: #FFFFFF;
-      font-size: 0.85rem;
-      font-weight: 600;
-      padding: 0.45rem 0.95rem;
-      border-radius: 8px;
-      transition: background-color 0.2s;
-    }
-    .course-card:hover .enter-btn {
-      background-color: var(--betel-orange-hover);
-    }
-
-    /* Research & Publications Section */
-    .research-box {
-      background-color: var(--card-white);
-      border-radius: 16px;
-      border: 1px solid var(--border-soft);
-      padding: 1.75rem;
-      box-shadow: 0 4px 12px rgba(15, 23, 42, 0.04);
-    }
-    .filter-bar {
-      display: flex;
-      gap: 0.85rem;
-      margin-bottom: 1.5rem;
-      flex-wrap: wrap;
-    }
-    .search-input-wrap {
-      flex: 1;
-      min-width: 240px;
-      position: relative;
-    }
-    .search-input-wrap i {
-      position: absolute;
-      left: 0.9rem;
-      top: 50%;
-      transform: translateY(-50%);
-      color: #94A3B8;
-      width: 18px;
-      height: 18px;
-    }
-    .search-input {
-      width: 100%;
-      padding: 0.65rem 1rem 0.65rem 2.5rem;
-      border: 1px solid var(--border-soft);
-      border-radius: 10px;
-      font-family: inherit;
-      font-size: 0.92rem;
-      background-color: #F8FAFC;
-    }
-    .search-input:focus {
-      outline: none;
-      border-color: var(--faculty-green);
-      background-color: #FFFFFF;
-    }
-    .filter-select {
-      padding: 0.65rem 1rem;
-      border: 1px solid var(--border-soft);
-      border-radius: 10px;
-      font-family: inherit;
-      font-size: 0.9rem;
-      background-color: #F8FAFC;
-      color: var(--text-main);
-      cursor: pointer;
-    }
-    .research-list {
-      display: flex;
-      flex-direction: column;
-      gap: 1rem;
-    }
+    /* ---------- Research ---------- */
+    .panel { background: var(--card); border: 1px solid var(--border); border-radius: var(--radius); padding: 1.5rem; box-shadow: var(--shadow-sm); }
+    .filter-bar { display: flex; gap: .75rem; flex-wrap: wrap; align-items: center; margin-bottom: 1.25rem; }
+    .research-list { display: flex; flex-direction: column; gap: .85rem; }
     .research-item {
-      padding: 1.15rem 1.25rem;
-      border: 1px solid #F1F5F9;
-      border-left: 4px solid var(--faculty-green);
-      border-radius: 10px;
-      background-color: #FCFDFC;
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-      gap: 1.25rem;
-      flex-wrap: wrap;
-      transition: background-color 0.15s;
+      display: flex; gap: 1.25rem; align-items: center; justify-content: space-between; flex-wrap: wrap;
+      padding: 1.1rem 1.25rem; border-radius: 12px; border: 1px solid #EEF2F0; border-left: 4px solid var(--green);
+      background: #FCFDFC; transition: background-color .15s, border-color .15s;
     }
-    .research-item:hover {
-      background-color: #F4FBF7;
-    }
-    .research-meta {
-      display: flex;
-      align-items: center;
-      gap: 0.5rem;
-      margin-bottom: 0.35rem;
-      flex-wrap: wrap;
-    }
-    .year-pill {
-      background-color: var(--faculty-green);
-      color: #FFFFFF;
-      font-size: 0.78rem;
-      font-weight: 700;
-      padding: 0.15rem 0.6rem;
-      border-radius: 6px;
-    }
-    .cat-pill {
-      background-color: #FEF3C7;
-      color: #92400E;
-      font-size: 0.78rem;
-      font-weight: 600;
-      padding: 0.15rem 0.6rem;
-      border-radius: 6px;
-    }
-    .research-title {
-      font-size: 1.02rem;
-      font-weight: 600;
-      color: var(--text-main);
-      margin-bottom: 0.25rem;
-    }
-    .research-authors {
-      font-size: 0.86rem;
-      color: var(--text-muted);
-    }
-    .research-actions {
-      display: flex;
-      gap: 0.5rem;
-      flex-wrap: wrap;
-      flex-shrink: 0;
-    }
-    .pdf-btn {
-      display: inline-flex;
-      align-items: center;
-      gap: 0.4rem;
-      background-color: var(--betel-orange);
-      color: #FFFFFF;
-      text-decoration: none;
-      padding: 0.5rem 0.95rem;
-      border-radius: 8px;
-      font-size: 0.85rem;
-      font-weight: 600;
-      transition: background-color 0.2s;
-    }
-    .pdf-btn:hover { background-color: var(--betel-orange-hover); }
+    .research-item:hover { background: #F4FBF7; }
+    .research-meta { display: flex; gap: .45rem; flex-wrap: wrap; margin-bottom: .35rem; }
+    .research-title { font-weight: 600; font-size: 1rem; line-height: 1.45; }
+    .research-authors { font-size: .86rem; color: var(--muted); margin-top: .2rem; }
+    .research-actions { display: flex; gap: .5rem; flex-wrap: wrap; }
+    mark { background: #FEF08A; color: inherit; border-radius: 3px; padding: 0 1px; }
 
-    .doi-btn {
-      display: inline-flex;
-      align-items: center;
-      gap: 0.4rem;
-      background-color: #FFFFFF;
-      color: var(--faculty-green-dark);
-      border: 1.5px solid var(--faculty-green);
-      text-decoration: none;
-      padding: 0.45rem 0.9rem;
-      border-radius: 8px;
-      font-size: 0.85rem;
-      font-weight: 600;
-      transition: all 0.2s;
+    @media (max-width: 900px) {
+      .hero-inner { grid-template-columns: 1fr; }
+      .stats { grid-template-columns: repeat(2, 1fr); }
     }
-    .doi-btn:hover {
-      background-color: var(--faculty-green);
-      color: #FFFFFF;
-    }
-
-    /* Footer with Contact & Academic Links */
-    footer {
-      background-color: var(--faculty-green-dark);
-      color: #F0FDF4;
-      padding: 2.25rem 1.5rem;
-      border-top: 5px solid var(--betel-orange);
-    }
-    .footer-inner {
-      max-width: 1180px;
-      margin: 0 auto;
-      display: flex;
-      flex-direction: column;
-      align-items: center;
-      text-align: center;
-      gap: 1.15rem;
-    }
-    .footer-links {
-      display: flex;
-      flex-wrap: wrap;
-      justify-content: center;
-      gap: 0.75rem;
-    }
-    .footer-btn {
-      display: inline-flex;
-      align-items: center;
-      gap: 0.45rem;
-      padding: 0.5rem 1.1rem;
-      border-radius: 8px;
-      font-size: 0.88rem;
-      font-weight: 600;
-      text-decoration: none;
-      background-color: rgba(255,255,255,0.12);
-      color: #FFFFFF;
-      border: 1px solid rgba(255,255,255,0.3);
-      transition: background-color 0.2s, transform 0.15s;
-    }
-    .footer-btn:hover {
-      background-color: var(--betel-orange);
-      border-color: var(--betel-orange);
-      transform: translateY(-1px);
-    }
-    .footer-copy {
-      font-size: 0.86rem;
-      color: #BBF7D0;
-    }
-
-    /* Floating Back-to-Top Button */
-    .back-to-top {
-      position: fixed;
-      bottom: 1.5rem;
-      right: 1.5rem;
-      width: 46px;
-      height: 46px;
-      border-radius: 50%;
-      background-color: var(--betel-orange);
-      color: #FFFFFF;
-      border: 2px solid #FFFFFF;
-      box-shadow: 0 6px 16px rgba(0, 0, 0, 0.22);
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      cursor: pointer;
-      opacity: 0;
-      visibility: hidden;
-      transform: translateY(12px);
-      transition: all 0.25s ease;
-      z-index: 60;
-    }
-    .back-to-top.show {
-      opacity: 1;
-      visibility: visible;
-      transform: translateY(0);
-    }
-    .back-to-top:hover {
-      background-color: var(--betel-orange-hover);
-      transform: translateY(-2px);
-    }
-
-    @media (max-width: 768px) {
-      .hero-text h1 { font-size: 1.5rem; }
-      .logos-card.visible { width: 100%; justify-content: center; }
+    @media (max-width: 640px) {
+      .hero-inner { padding: 2rem 1rem 1.75rem; }
+      .hero-profile { flex-direction: column; text-align: center; }
+      .chips, .hero-cta { justify-content: center; }
+      .avatar { width: 112px; height: 112px; }
+      .logos-card { justify-self: center; }
+      .stats { padding: 0 1rem 1.75rem; gap: .6rem; }
+      .stat { padding: .75rem; gap: .6rem; }
+      .stat-icon { display: none; }
       .courses-grid { grid-template-columns: 1fr; }
+      .panel { padding: 1rem; }
+      .research-actions { width: 100%; }
     }
   </style>
 </head>
 <body>
+  <a href="#main" class="skip-link">ข้ามไปยังเนื้อหา</a>
 
-  <nav class="navbar">
+  <nav class="navbar" aria-label="เมนูหลัก">
     <div class="navbar-inner">
-      <div class="brand-tag">
-        <i data-lucide="building-2" style="width:18px;height:18px;"></i>
-        <span>KMUTNB • ภาควิชาครุศาสตร์โยธา</span>
-      </div>
-      <div class="nav-links">
-        <a href="#courses">รายวิชาที่สอน (6 วิชา)</a>
-        <a href="#research">ผลงานวิจัย (Publications)</a>
-        <a href="#contact">ช่องทางติดต่อ</a>
+      <a href="#top" class="brand">
+        <span class="brand-mark"><i data-lucide="building-2" style="width:17px;height:17px;"></i></span>
+        <span class="brand-text">KMUTNB • ภาควิชาครุศาสตร์โยธา</span>
+      </a>
+      <div class="nav-links" id="nav-links">
+        <a href="#labs">Virtual Labs</a>
+        <a href="#courses">รายวิชา</a>
+        <a href="#research">ผลงานวิจัย</a>
+        <a href="#contact">ติดต่อ</a>
       </div>
     </div>
   </nav>
 
-  <header class="hero" id="hero-section">
-    <!-- Rendered dynamically from data.js -->
+  <header class="hero" id="top">
+    <div class="hero-inner" id="hero-inner"></div>
+    <div class="stats" id="stats"></div>
   </header>
 
-  <main class="container">
-    <section id="courses">
-      <div class="section-header">
-        <div>
-          <h2 class="section-title">รายวิชาที่สอนและสื่อการสอน (Courses & Teaching Resources)</h2>
-          <p class="section-subtitle">เลือกรายวิชาเพื่อเข้าถึงเอกสารบรรยาย ห้องปฏิบัติการเสมือนจริง (Virtual Labs) และเครื่องมือคำนวณ</p>
-        </div>
+  <main id="main" class="wrap">
+    <section class="section" id="labs">
+      <div class="section-head">
+        <div class="eyebrow"><i data-lucide="sparkles" style="width:14px;height:14px;"></i> พร้อมใช้งาน</div>
+        <h2 class="section-title">ห้องปฏิบัติการเสมือนจริงและเครื่องมือ (Virtual Labs)</h2>
+        <p class="section-sub">เข้าใช้งานได้ทันทีผ่านเบราว์เซอร์ ทั้งบนคอมพิวเตอร์และมือถือ</p>
+      </div>
+      <div class="labs-strip" id="labs-strip"></div>
+    </section>
+
+    <section class="section" id="courses">
+      <div class="section-head">
+        <div class="eyebrow"><i data-lucide="book-open" style="width:14px;height:14px;"></i> Courses</div>
+        <h2 class="section-title">รายวิชาที่สอนและสื่อการสอน</h2>
+        <p class="section-sub">เลือกรายวิชาเพื่อเข้าถึงเอกสารบรรยาย ห้องปฏิบัติการเสมือนจริง และเครื่องมือคำนวณ</p>
       </div>
       <div class="courses-grid" id="courses-grid"></div>
     </section>
 
-    <section id="research">
-      <div class="section-header">
-        <div>
-          <h2 class="section-title">ผลงานวิจัยและบทความวิชาการ (Research & Publications)</h2>
-          <p class="section-subtitle">ค้นหาบทความวิชาการและดาวน์โหลดไฟล์เอกสารวิจัย (PDF)</p>
-        </div>
+    <section class="section" id="research">
+      <div class="section-head">
+        <div class="eyebrow"><i data-lucide="library" style="width:14px;height:14px;"></i> Publications</div>
+        <h2 class="section-title">ผลงานวิจัยและบทความวิชาการ</h2>
+        <p class="section-sub">ค้นหาบทความวิชาการ เปิดอ่านไฟล์ PDF หรือไปยังหน้าวารสาร (DOI)</p>
       </div>
 
-      <div class="research-box">
+      <div class="panel">
         <div class="filter-bar">
-          <div class="search-input-wrap">
-            <i data-lucide="search"></i>
-            <input type="text" id="research-search" class="search-input" placeholder="ค้นหาชื่อเรื่องงานวิจัย, คำสำคัญ, หรือชื่อผู้แต่ง..." />
+          <div class="search-box">
+            <i data-lucide="search" class="search-icon"></i>
+            <input type="search" id="research-search" class="search-input" autocomplete="off"
+                   placeholder="ค้นหาชื่อเรื่อง คำสำคัญ หรือชื่อผู้แต่ง..." aria-label="ค้นหาผลงานวิจัย" />
+            <button type="button" class="clear-btn" id="research-clear" aria-label="ล้างคำค้นหา"><i data-lucide="x" style="width:14px;height:14px;"></i></button>
           </div>
-          <select id="year-filter" class="filter-select">
-            <option value="ALL">ทุกปีที่ตีพิมพ์</option>
-          </select>
-          <select id="category-filter" class="filter-select">
-            <option value="ALL">ทุกหมวดหมู่วิจัย</option>
-          </select>
+          <select id="year-filter" class="select" aria-label="กรองตามปี"><option value="ALL">ทุกปีที่ตีพิมพ์</option></select>
+          <select id="category-filter" class="select" aria-label="กรองตามหมวดหมู่"><option value="ALL">ทุกหมวดหมู่</option></select>
+          <span class="result-count" id="research-count" aria-live="polite"></span>
         </div>
-
         <div class="research-list" id="research-list"></div>
       </div>
     </section>
   </main>
 
-  <footer id="contact">
-    <div class="footer-inner" id="footer-inner">
-      <!-- Rendered dynamically from data.js -->
-    </div>
+  <footer class="site-footer" id="contact">
+    <div class="footer-inner" id="footer-inner"></div>
   </footer>
 
-  <button id="back-to-top" class="back-to-top" title="กลับขึ้นด้านบน" aria-label="กลับขึ้นด้านบน">
+  <button id="back-to-top" class="back-to-top" aria-label="กลับขึ้นด้านบน">
     <i data-lucide="arrow-up" style="width:20px;height:20px;"></i>
   </button>
 
+  <script src="https://unpkg.com/lucide@1.86.0/dist/umd/lucide.min.js"></script>
   <script src="data.js"></script>
+  <script src="assets/site.js"></script>
   <script>
-    // Custom Civil & Geotechnical Engineering SVG Icons
-    const COURSE_SVGS = {
-      // 1. Soil Mechanics: Soil strata layers with groundwater table triangle
-      "soil-strata": `
-        <svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round">
-          <path d="M3 6h18" />
-          <path d="M3 11c3 0 3-1.5 6-1.5s3 1.5 6 1.5 3-1.5 6-1.5" />
-          <path d="M3 16c4 0 5 2 9 2s5-2 9-2" />
-          <path d="M3 20h18" />
-          <polygon points="17,3 20,3 18.5,5.5" fill="currentColor" stroke="none" />
-          <circle cx="7" cy="14" r="0.8" fill="currentColor" />
-          <circle cx="14" cy="14.5" r="0.8" fill="currentColor" />
-          <circle cx="10" cy="18.5" r="0.8" fill="currentColor" />
-        </svg>`,
-      // 2. Soil Mechanics LAB: Sieve analysis stack (3 sieves + receiver pan)
-      "sieve-lab": `
-        <svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round">
-          <ellipse cx="12" cy="5" rx="8" ry="2.2" />
-          <path d="M4 5v4c0 1.2 3.6 2.2 8 2.2s8-1 8-2.2V5" />
-          <path d="M4 9v4c0 1.2 3.6 2.2 8 2.2s8-1 8-2.2V9" />
-          <path d="M4 13v4c0 1.2 3.6 2.2 8 2.2s8-1 8-2.2V13" />
-          <line x1="9" y1="7.2" x2="9" y2="11.2" stroke-dasharray="1.5 1.5" />
-          <line x1="15" y1="7.2" x2="15" y2="11.2" stroke-dasharray="1.5 1.5" />
-        </svg>`,
-      // 3. Foundation Engineering: Column pier + spread footing + deep piles
-      "foundation-pile": `
-        <svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round">
-          <rect x="9.5" y="3" width="5" height="6" rx="0.5" />
-          <rect x="4" y="9" width="16" height="3.5" rx="0.8" />
-          <line x1="2" y1="12.5" x2="22" y2="12.5" />
-          <path d="M7 12.5v7.5l1.2 1.5 1.2-1.5v-7.5" />
-          <path d="M14.6 12.5v7.5l1.2 1.5 1.2-1.5v-7.5" />
-        </svg>`,
-      // 4. Pavement Design: Multi-layer road cross-section with crown & lane dash
-      "pavement-layers": `
-        <svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round">
-          <path d="M3 8l9-3 9 3" />
-          <path d="M3 12l9-3 9 3" />
-          <path d="M3 16l9-3 9 3" />
-          <path d="M3 20h18" />
-          <line x1="12" y1="5" x2="12" y2="9" />
-          <circle cx="8" cy="13.5" r="0.7" fill="currentColor" />
-          <circle cx="16" cy="13.5" r="0.7" fill="currentColor" />
-        </svg>`,
-      // 5. Ground Improvement: Deep soil-cement columns / PVD grid in soft ground
-      "ground-improvement": `
-        <svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round">
-          <line x1="2" y1="6" x2="22" y2="6" />
-          <path d="M12 2v3.5m0 0l-2-2m2 2l2-2" />
-          <rect x="5" y="6" width="3" height="14" rx="1" />
-          <rect x="10.5" y="6" width="3" height="14" rx="1" />
-          <rect x="16" y="6" width="3" height="14" rx="1" />
-          <line x1="2" y1="20" x2="22" y2="20" />
-        </svg>`,
-      // 6. Material Testing: Universal Testing Machine (UTM) compressing concrete specimen
-      "utm-testing": `
-        <svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round">
-          <rect x="4" y="3" width="16" height="2.5" rx="0.5" />
-          <line x1="6" y1="5.5" x2="6" y2="18.5" />
-          <line x1="18" y1="5.5" x2="18" y2="18.5" />
-          <rect x="3" y="18.5" width="18" height="2.5" rx="0.5" />
-          <path d="M12 5.5v3.5m0 0l-1.5-1.5m1.5 1.5l1.5-1.5" />
-          <rect x="9" y="11" width="6" height="7.5" rx="0.6" />
-        </svg>`
-    };
+    const P = PROFILE_DATA;
 
-    // 1. Render Hero Profile + Smart Auto-Detect Logos (0, 1, 2, or 3 logos)
+    // ---------- Hero ----------
     function renderHero() {
-      const heroEl = document.getElementById("hero-section");
-      heroEl.innerHTML = `
-        <div class="hero-inner">
-          <div class="hero-profile">
-            <div class="avatar-wrap">
-              <img src="${PROFILE_DATA.profileImage}" alt="${PROFILE_DATA.academicTitleTh}"
-                   onerror="this.style.display='none'; this.nextElementSibling.style.display='flex';" />
-              <div style="display:none; width:100%; height:100%; align-items:center; justify-content:center;">
-                <i data-lucide="user-check" style="width:52px;height:52px;color:#FFFFFF;"></i>
-              </div>
-            </div>
-            <div class="hero-text">
-              <h1>${PROFILE_DATA.academicTitleTh}</h1>
-              <div class="en-name">${PROFILE_DATA.academicTitleEn}</div>
-              <div class="dept">${PROFILE_DATA.departmentTh} • ${PROFILE_DATA.universityTh}</div>
-              <div class="expertise">${PROFILE_DATA.expertise}</div>
+      const chips = (P.expertise || "").split("•").map(s => s.trim()).filter(Boolean)
+        .map(s => `<span class="chip">${esc(s)}</span>`).join("");
+      const scholar = (P.links || []).find(l => /scholar/i.test(l.label) && isReady(l.url));
+
+      document.getElementById("hero-inner").innerHTML = `
+        <div class="hero-profile rise">
+          <div class="avatar">
+            <img src="${esc(P.profileImage)}" alt="${esc(P.academicTitleTh)}" width="132" height="132"
+                 onerror="this.style.display='none'" />
+          </div>
+          <div>
+            <h1>${esc(P.academicTitleTh)}</h1>
+            <div class="en-name">${esc(P.academicTitleEn)}</div>
+            <div class="dept">${esc(P.departmentTh)} • ${esc(P.universityTh)}</div>
+            <div class="chips">${chips}</div>
+            ${P.bio ? `<p class="bio">${esc(P.bio)}</p>` : ""}
+            <div class="hero-cta">
+              <a href="#courses" class="btn btn-primary">${icon("book-open", 17)} ดูรายวิชาทั้งหมด</a>
+              ${scholar ? `<a ${linkAttrs(scholar.url)} class="btn btn-ghost-light">${icon("graduation-cap", 17)} Google Scholar</a>` : ""}
             </div>
           </div>
-          <div class="logos-card" id="logos-card"></div>
         </div>
+        <div class="logos-card" id="logos-card"></div>
       `;
+      renderLogos("logos-card");
 
-      // Preload each configured logo; show container ONLY if at least 1 logo actually exists
-      const logoList = PROFILE_DATA.logos || [];
-      if (logoList.length === 0) return;
-
-      Promise.all(
-        logoList.map(item => new Promise(resolve => {
-          const img = new Image();
-          img.onload = () => resolve(item);
-          img.onerror = () => resolve(null);
-          img.src = item.src;
-        }))
-      ).then(results => {
-        const validLogos = results.filter(Boolean);
-        if (validLogos.length === 0) return; // Keep hidden if 0 images exist
-
-        const cardEl = document.getElementById("logos-card");
-        cardEl.innerHTML = validLogos.map((logo, idx) => `
-          ${idx > 0 ? '<div class="logo-divider"></div>' : ''}
-          <div class="logo-slot" title="${logo.name}">
-            <img src="${logo.src}" alt="${logo.name}" />
-          </div>
-        `).join("");
-        cardEl.classList.add("visible");
-      });
+      const labs = MATERIALS_DATA.filter(m => m.type === "Virtual Lab");
+      const stats = [
+        { n: COURSES_DATA.length, label: "รายวิชาที่สอน", ic: "book-open" },
+        { n: labs.filter(m => isReady(m.url)).length, label: "Virtual Labs พร้อมใช้", ic: "flask-conical" },
+        { n: MATERIALS_DATA.length, label: "สื่อการสอนทั้งหมด", ic: "layout-grid" },
+        { n: RESEARCH_DATA.length, label: "ผลงานวิจัย", ic: "library" }
+      ];
+      document.getElementById("stats").innerHTML = stats.map((s, i) => `
+        <div class="stat rise" style="animation-delay:${80 + i * 60}ms">
+          <div class="stat-icon">${icon(s.ic, 20)}</div>
+          <div><div class="stat-num">${s.n}</div><div class="stat-label">${s.label}</div></div>
+        </div>`).join("");
     }
 
-    // 2. Render 6 Color-Coded Course Cards with Custom Engineering Icons & Resource Breakdown
-    function renderCourses() {
-      const grid = document.getElementById("courses-grid");
-      grid.innerHTML = COURSES_DATA.map(course => {
-        const items = MATERIALS_DATA.filter(m => m.courseId === course.id);
-        const vlabCount = items.filter(m => m.type === "Virtual Lab").length;
-        const toolCount = items.filter(m => m.type === "Tool").length;
-        const docCount = items.filter(m => m.type === "Lecture Notes").length;
-        const vidCount = items.filter(m => m.type === "Video").length;
-
-        const pills = [];
-        if (vlabCount > 0) pills.push(`<span class="res-pill highlight">${vlabCount} Virtual Labs</span>`);
-        if (toolCount > 0) pills.push(`<span class="res-pill highlight">${toolCount} เครื่องมือคำนวณ</span>`);
-        if (docCount > 0) pills.push(`<span class="res-pill">${docCount} เอกสาร</span>`);
-        if (vidCount > 0) pills.push(`<span class="res-pill">${vidCount} วิดีโอ</span>`);
-
-        const svgIcon = COURSE_SVGS[course.iconKey] || COURSE_SVGS["soil-strata"];
-
+    // ---------- Featured (ready) Virtual Labs & Tools ----------
+    function renderFeaturedLabs() {
+      const ready = MATERIALS_DATA.filter(m => (m.type === "Virtual Lab" || m.type === "Tool") && isReady(m.url));
+      const section = document.getElementById("labs");
+      if (ready.length === 0) { section.remove(); document.querySelector('a[href="#labs"]')?.remove(); return; }
+      document.getElementById("labs-strip").innerHTML = ready.map(m => {
+        const c = COURSES_DATA.find(x => x.id === m.courseId) || {};
         return `
-          <a href="course.html?id=${encodeURIComponent(course.id)}"
-             class="course-card"
-             style="--course-color: ${course.color}; --course-light: ${course.lightBg};">
-            <div>
-              <div class="course-top">
-                <span class="course-badge">รายวิชาที่ ${course.number}</span>
-                <div class="course-icon-box">${svgIcon}</div>
-              </div>
-              <div class="course-title-en">${course.number}. ${course.titleEn}</div>
-              <div class="course-title-th">${course.titleTh}</div>
-              <p class="course-desc">${course.description}</p>
-              ${pills.length > 0 ? `<div class="resource-summary">${pills.join("")}</div>` : ""}
-            </div>
-            <div class="course-footer">
-              <span class="material-count">รวมสื่อ ${items.length} รายการ</span>
-              <span class="enter-btn">
-                <span>เข้าสู่บทเรียน</span>
-                <i data-lucide="arrow-right" style="width:16px;height:16px;"></i>
-              </span>
-            </div>
-          </a>
-        `;
+          <a ${linkAttrs(m.url)} class="lab-tile" style="--course-color:${esc(c.color)};--course-light:${esc(c.lightBg)}">
+            <span class="ico">${materialIcon(m, 22)}</span>
+            <span>
+              <span class="t">${esc(m.title.split("(")[0].trim())}</span><br>
+              <span class="s">${esc([m.labCode, m.astmCode].filter(Boolean).join(" • "))}</span>
+            </span>
+            <span class="go">${icon("arrow-up-right", 18)}</span>
+          </a>`;
       }).join("");
     }
 
-    // 3. Populate Filters & Render Research List (with both PDF and DOI buttons)
-    function initResearch() {
-      const years = [...new Set(RESEARCH_DATA.map(r => r.year))].sort((a, b) => b - a);
-      const cats = [...new Set(RESEARCH_DATA.map(r => r.category))];
+    // ---------- Course cards ----------
+    function renderCourses() {
+      document.getElementById("courses-grid").innerHTML = COURSES_DATA.map((course, i) => {
+        const items = MATERIALS_DATA.filter(m => m.courseId === course.id);
+        const count = t => items.filter(m => m.type === t).length;
+        const pills = [
+          [count("Virtual Lab"), "Virtual Labs", "flask-conical", true],
+          [count("Tool"), "เครื่องมือคำนวณ", "calculator", true],
+          [count("Padlet"), "Padlet", "layout-grid", true],
+          [count("Lecture Notes"), "เอกสาร", "file-text", false],
+          [count("Video"), "วิดีโอ", "circle-play", false]
+        ].filter(p => p[0] > 0)
+         .map(([n, label, ic, hl]) => `<span class="res-pill ${hl ? "hl" : ""}">${icon(ic, 13)} ${n} ${label}</span>`).join("");
 
-      const yearSel = document.getElementById("year-filter");
-      years.forEach(y => {
-        const opt = document.createElement("option");
-        opt.value = y;
-        opt.textContent = `ปี ${y}`;
-        yearSel.appendChild(opt);
-      });
-
-      const catSel = document.getElementById("category-filter");
-      cats.forEach(c => {
-        const opt = document.createElement("option");
-        opt.value = c;
-        opt.textContent = c;
-        catSel.appendChild(opt);
-      });
-
-      renderResearchList();
-
-      document.getElementById("research-search").addEventListener("input", renderResearchList);
-      yearSel.addEventListener("change", renderResearchList);
-      catSel.addEventListener("change", renderResearchList);
+        return `
+          <a href="course.html?id=${encodeURIComponent(course.id)}" class="course-card rise"
+             style="--course-color:${esc(course.color)};--course-light:${esc(course.lightBg)};animation-delay:${i * 50}ms">
+            <div class="course-top">
+              <span class="badge badge-soft">รายวิชาที่ ${esc(course.number)}</span>
+              <span class="course-icon">${courseSvg(course.iconKey, 28)}</span>
+            </div>
+            <div class="course-title-en">${esc(course.titleEn)}</div>
+            <div class="course-title-th">${esc(course.titleTh)}</div>
+            <p class="course-desc">${esc(course.description)}</p>
+            ${pills ? `<div class="res-row">${pills}</div>` : ""}
+            <div class="course-foot">
+              <span class="n">สื่อทั้งหมด ${items.length} รายการ</span>
+              <span class="btn btn-primary btn-sm">เข้าสู่บทเรียน ${icon("arrow-right", 16)}</span>
+            </div>
+          </a>`;
+      }).join("");
     }
 
-    function renderResearchList() {
-      const q = document.getElementById("research-search").value.trim().toLowerCase();
-      const yearVal = document.getElementById("year-filter").value;
-      const catVal = document.getElementById("category-filter").value;
+    // ---------- Research ----------
+    const $q = document.getElementById("research-search");
+    const $year = document.getElementById("year-filter");
+    const $cat = document.getElementById("category-filter");
+    const $clear = document.getElementById("research-clear");
 
-      const filtered = RESEARCH_DATA.filter(item => {
-        const matchYear = yearVal === "ALL" || item.year === yearVal;
-        const matchCat = catVal === "ALL" || item.category === catVal;
-        const matchText = !q ||
-          item.title.toLowerCase().includes(q) ||
-          item.authors.toLowerCase().includes(q) ||
-          item.venue.toLowerCase().includes(q) ||
-          item.category.toLowerCase().includes(q);
-        return matchYear && matchCat && matchText;
-      });
+    function highlight(text, q) {
+      const safe = esc(text);
+      if (!q) return safe;
+      const re = new RegExp(esc(q).replace(/[.*+?^${}()|[\]\\]/g, "\\$&"), "gi");
+      return safe.replace(re, m => `<mark>${m}</mark>`);
+    }
 
-      const listEl = document.getElementById("research-list");
-      if (filtered.length === 0) {
-        listEl.innerHTML = `<p style="text-align:center; color:#64748B; padding:1.5rem;">ไม่พบรายการผลงานวิจัยที่ตรงกับเงื่อนไขการค้นหา</p>`;
+    function initResearch() {
+      [...new Set(RESEARCH_DATA.map(r => r.year))].sort((a, b) => b - a)
+        .forEach(y => $year.add(new Option(`ปี ${y}`, y)));
+      [...new Set(RESEARCH_DATA.map(r => r.category))].sort()
+        .forEach(c => $cat.add(new Option(c, c)));
+
+      $q.addEventListener("input", renderResearch);
+      $year.addEventListener("change", renderResearch);
+      $cat.addEventListener("change", renderResearch);
+      $clear.addEventListener("click", () => { $q.value = ""; renderResearch(); $q.focus(); });
+      renderResearch();
+    }
+
+    function renderResearch() {
+      const q = $q.value.trim().toLowerCase();
+      $clear.classList.toggle("visible", q.length > 0);
+      const list = RESEARCH_DATA.filter(r =>
+        ($year.value === "ALL" || String(r.year) === $year.value) &&
+        ($cat.value === "ALL" || r.category === $cat.value) &&
+        (!q || [r.title, r.authors, r.venue, r.category].join(" ").toLowerCase().includes(q))
+      ).sort((a, b) => b.year - a.year);
+
+      document.getElementById("research-count").textContent = `${list.length} จาก ${RESEARCH_DATA.length} รายการ`;
+      const el = document.getElementById("research-list");
+
+      if (list.length === 0) {
+        el.innerHTML = `<div class="empty">ไม่พบผลงานวิจัยที่ตรงกับเงื่อนไขการค้นหา
+          <div><button type="button" class="btn btn-outline btn-sm" onclick="resetResearch()">ล้างตัวกรองทั้งหมด</button></div></div>`;
         return;
       }
 
-      listEl.innerHTML = filtered.map(item => `
-        <div class="research-item">
-          <div style="flex:1; min-width:260px;">
-            <div class="research-meta">
-              <span class="year-pill">${item.year}</span>
-              <span class="cat-pill">${item.category}</span>
+      el.innerHTML = list.map(r => {
+        const actions = [];
+        if (isReady(r.doiUrl)) actions.push(`<a ${linkAttrs(r.doiUrl)} class="btn btn-outline btn-sm">${icon("external-link", 15)} DOI / วารสาร</a>`);
+        if (isReady(r.pdfUrl)) actions.push(`<a ${linkAttrs(r.pdfUrl)} class="btn btn-primary btn-sm">${icon("file-text", 15)} เปิด PDF</a>`);
+        if (actions.length === 0) actions.push(`<span class="soon">${icon("clock", 14)} PDF เร็ว ๆ นี้</span>`);
+        return `
+          <article class="research-item">
+            <div style="flex:1; min-width:260px;">
+              <div class="research-meta">
+                <span class="badge badge-green">${esc(r.year)}</span>
+                <span class="badge badge-amber">${esc(r.category)}</span>
+              </div>
+              <h3 class="research-title">${highlight(r.title, q)}</h3>
+              <div class="research-authors">${highlight(r.authors, q)} • <em>${highlight(r.venue, q)}</em></div>
             </div>
-            <div class="research-title">${item.title}</div>
-            <div class="research-authors">${item.authors} • <em>${item.venue}</em></div>
-          </div>
-          <div class="research-actions">
-            ${item.doiUrl ? `
-              <a href="${item.doiUrl}" target="_blank" rel="noopener" class="doi-btn">
-                <i data-lucide="external-link" style="width:15px;height:15px;"></i>
-                <span>DOI / วารสาร</span>
-              </a>` : ""}
-            ${item.pdfUrl ? `
-              <a href="${item.pdfUrl}" target="_blank" rel="noopener" class="pdf-btn">
-                <i data-lucide="file-text" style="width:16px;height:16px;"></i>
-                <span>เปิด PDF</span>
-              </a>` : ""}
-          </div>
-        </div>
-      `).join("");
-
-      lucide.createIcons();
+            <div class="research-actions">${actions.join("")}</div>
+          </article>`;
+      }).join("");
+      refreshIcons();
     }
 
-    // 4. Render Footer Links
+    function resetResearch() { $q.value = ""; $year.value = "ALL"; $cat.value = "ALL"; renderResearch(); }
+
+    // ---------- Footer ----------
     function renderFooter() {
-      const footerEl = document.getElementById("footer-inner");
-      const linksHtml = PROFILE_DATA.links.map(link => `
-        <a href="${link.url}" target="_blank" rel="noopener" class="footer-btn">
-          <i data-lucide="${link.icon}" style="width:16px;height:16px;"></i>
-          <span>${link.label}</span>
-        </a>
-      `).join("");
-
-      footerEl.innerHTML = `
-        <div class="footer-links">${linksHtml}</div>
-        <p class="footer-copy">
-          <strong>${PROFILE_DATA.academicTitleTh}</strong> • ${PROFILE_DATA.departmentTh} ${PROFILE_DATA.universityTh}
-        </p>
-      `;
+      const links = (P.links || []).filter(l => isReady(l.url)).map(l =>
+        `<a ${linkAttrs(l.url)} class="btn btn-ghost-light btn-sm">${icon(l.icon, 16)} ${esc(l.label)}</a>`).join("");
+      document.getElementById("footer-inner").innerHTML = `
+        <div class="footer-links">${links}</div>
+        <p class="footer-copy"><strong>${esc(P.academicTitleTh)}</strong> • ${esc(P.departmentTh)} ${esc(P.universityTh)}
+          <small>© <span data-year></span> สงวนสิทธิ์ • ปรับปรุงเนื้อหาได้ที่ไฟล์ data.js</small></p>`;
     }
 
-    // 5. Floating Back-to-Top Button Behavior
-    const backToTopBtn = document.getElementById("back-to-top");
-    window.addEventListener("scroll", () => {
-      if (window.scrollY > 320) {
-        backToTopBtn.classList.add("show");
-      } else {
-        backToTopBtn.classList.remove("show");
-      }
-    });
-    backToTopBtn.addEventListener("click", () => {
-      window.scrollTo({ top: 0, behavior: "smooth" });
-    });
+    // ---------- Highlight current section in navbar ----------
+    function initScrollSpy() {
+      const links = [...document.querySelectorAll("#nav-links a")];
+      const sections = links.map(a => document.querySelector(a.getAttribute("href"))).filter(Boolean);
+      const io = new IntersectionObserver(entries => {
+        entries.forEach(e => {
+          if (e.isIntersecting) links.forEach(a => a.classList.toggle("active", a.getAttribute("href") === "#" + e.target.id));
+        });
+      }, { rootMargin: "-45% 0px -50% 0px" });
+      sections.forEach(s => io.observe(s));
+    }
 
     renderHero();
+    renderFeaturedLabs();
     renderCourses();
     initResearch();
     renderFooter();
-    lucide.createIcons();
+    setYear();
+    initBackToTop();
+    initScrollSpy();
+    refreshIcons();
   </script>
 </body>
 </html>
