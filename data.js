@@ -65,7 +65,7 @@ const COURSES_DATA = [
     preTest: "",           // ลิงก์แบบทดสอบก่อนเรียน (ว่าง = ซ่อน)
     postTest: "",          // ลิงก์แบบทดสอบหลังเรียน (ว่าง = ซ่อน)
     quizApp: {
-      url: "",             // ← วางลิงก์ Web app ที่ลงท้ายด้วย /exec ตรงนี้ (ห้ามใช้ /dev)
+      url: "https://script.google.com/macros/s/AKfycbwymrlenx6A6mb7uB1pswW--78UgXN2h9loVaZ63kgFPACvROhK8xN8zVzajfCXsSwG/exec", // ลิงก์ Web app (/exec เท่านั้น ห้ามใช้ /dev)
       title: "แบบทดสอบ Pre-test & Post-test (13 LAB)",
       hint: "กรอกรหัสนักศึกษา เลือก LAB แล้วปลดล็อกด้วย Lab PIN จากอาจารย์ • ชุดละ 15 ข้อสุ่ม พร้อมสรุปคะแนน Learning Gain"
     },
