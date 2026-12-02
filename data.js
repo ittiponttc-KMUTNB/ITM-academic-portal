@@ -95,9 +95,10 @@ const COURSES_DATA = [
 // ============================================================================
 // รายการสื่อการสอนแยกตามรายวิชา
 // ประเภทสื่อ (type) ที่รองรับ: "Virtual Lab" | "Lecture Notes" | "Video" | "Tool"
-// ช่องเสริม (ไม่บังคับใส่):
-//   labCode:  "LAB 01" (ลำดับการทดลองหรือสัปดาห์ที่สอน)
-//   astmCode: "ASTM D4318" (รหัสมาตรฐานการทดสอบ จะแสดงคู่กับ labCode เช่น LAB 01 • ASTM D4318)
+// หลักการใส่ลิงก์ (url):
+//   - ไฟล์โปรแกรมจำลอง (.html): วางในโฟลเดอร์ labs/ บน GitHub แล้วใส่ "labs/ชื่อไฟล์.html"
+//   - ไฟล์เอกสาร (.pdf): วางใน Google Drive (เปิดแชร์สาธารณะ) แล้วใส่ลิงก์ Drive
+//   - แอป Google Apps Script: ใส่ลิงก์ Web App URL ที่ลงท้ายด้วย /exec
 // ============================================================================
 const MATERIALS_DATA = [
   // --- 1. Soil Mechanics ---
@@ -139,7 +140,7 @@ const MATERIALS_DATA = [
     title: "Atterberg Limits Test (Liquid Limit & Plastic Limit)",
     description: "ห้องปฏิบัติการเสมือนจริงการหาค่า Liquid Limit (Casagrande Cup) และ Plastic Limit พร้อมกราฟ Flow Curve",
     tag: "HTML5 Simulation",
-    url: "https://drive.google.com/file/d/1ZLl4i64jGtCuqbHrcSBe5SPKS2W4rFvN/view?usp=drive_link"
+    url: "labs/atterberg_limits_virtual_lab.html"
   },
   {
     courseId: "soil-mechanics-lab",
@@ -149,7 +150,7 @@ const MATERIALS_DATA = [
     title: "Sieve Analysis Test (การวิเคราะห์ขนาดเม็ดดิน)",
     description: "จำลองการร่อนตะแกรงวิเคราะห์ขนาดเม็ดดิน พล็อตกราฟ Grain Size Distribution แบบโต้ตอบ",
     tag: "HTML5 Simulation",
-    url: "#"
+    url: "#" // เมื่ออัปโหลดไฟล์เข้า labs/ บน GitHub ให้เปลี่ยนเป็น "labs/ชื่อไฟล์.html"
   },
   {
     courseId: "soil-mechanics-lab",
@@ -159,7 +160,7 @@ const MATERIALS_DATA = [
     title: "Standard Proctor Compaction Test (การบดอัดดิน)",
     description: "การทดสอบหาความสัมพันธ์ระหว่างความชื้นและหน่วยน้ำหนักแห้งสูงสุด (OMC & MDD)",
     tag: "HTML5 Simulation",
-    url: "#"
+    url: "#" // เมื่ออัปโหลดไฟล์เข้า labs/ บน GitHub ให้เปลี่ยนเป็น "labs/ชื่อไฟล์.html"
   },
   {
     courseId: "soil-mechanics-lab",
@@ -169,7 +170,7 @@ const MATERIALS_DATA = [
     title: "Sand Cone Field Density Test (ความหนาแน่นในสนาม)",
     description: "จำลองการทดสอบหาความหนาแน่นของดินในสนามด้วยวิธีกรวยทราย",
     tag: "HTML5 Simulation",
-    url: "#"
+    url: "#" // เมื่ออัปโหลดไฟล์เข้า labs/ บน GitHub ให้เปลี่ยนเป็น "labs/ชื่อไฟล์.html"
   },
   {
     courseId: "soil-mechanics-lab",
