@@ -1,0 +1,2944 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Standard Proctor Compaction Test (ASTM D698) - Virtual Lab | TTC KMUTNB</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Prompt:wght@400;500;600;700;800&family=Sarabun:wght@400;500;600;700&family=JetBrains+Mono:wght@500;600;700&display=swap" rel="stylesheet" />
+  <style>
+    /* === COMPLETE SELF-CONTAINED STANDALONE CSS (NO EXTERNAL TAILWIND CDN REQUIRED) === */
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+    html { scroll-behavior: smooth; }
+    body {
+      font-family: 'Sarabun', 'Prompt', system-ui, -apple-system, sans-serif;
+      background-color: #f1f5f9;
+      color: #0f172a;
+      line-height: 1.55;
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
+    }
+    h1, h2, h3, h4, .font-display {
+      font-family: 'Prompt', 'Sarabun', system-ui, sans-serif;
+    }
+    .font-mono { font-family: 'JetBrains Mono', ui-monospace, SFMono-Regular, monospace; }
+    button { font-family: inherit; cursor: pointer; border: none; background: none; }
+    input, select { font-family: inherit; }
+    table { border-collapse: collapse; width: 100%; }
+
+    .hidden { display: none !important; }
+    .flex { display: flex; }
+    .inline-flex { display: inline-flex; }
+    .grid { display: grid; }
+    .block { display: block; }
+    .flex-col { flex-direction: column; }
+    .flex-wrap { flex-wrap: wrap; }
+    .flex-1 { flex: 1 1 0%; }
+    .shrink-0 { flex-shrink: 0; }
+    .items-center { align-items: center; }
+    .items-start { align-items: flex-start; }
+    .items-baseline { align-items: baseline; }
+    .justify-center { justify-content: center; }
+    .justify-between { justify-content: space-between; }
+    .text-left { text-align: left; }
+    .text-center { text-align: center; }
+    .text-right { text-align: right; }
+
+    .w-full { width: 100%; }
+    .w-7 { width: 1.75rem; }
+    .w-16 { width: 4rem; }
+    .w-20 { width: 5rem; }
+    .w-28 { width: 7rem; }
+    .h-2\.5 { height: 0.625rem; }
+    .h-7 { height: 1.75rem; }
+    .h-16 { height: 4rem; }
+    .h-full { height: 100%; }
+    .min-h-screen { min-height: 100vh; }
+    .min-w-\[1260px\] { min-width: 1260px; }
+    .max-w-\[1440px\] { max-width: 1440px; }
+    .max-w-2xl { max-width: 42rem; }
+    .max-h-\[80vh\] { max-height: 80vh; }
+
+    .mx-auto { margin-left: auto; margin-right: auto; }
+    .mt-0\.5 { margin-top: 0.125rem; }
+    .mt-1 { margin-top: 0.25rem; }
+    .mt-1\.5 { margin-top: 0.375rem; }
+    .mt-2 { margin-top: 0.5rem; }
+    .mt-2\.5 { margin-top: 0.625rem; }
+    .mt-3 { margin-top: 0.75rem; }
+    .mt-6 { margin-top: 1.5rem; }
+    .mb-1 { margin-bottom: 0.25rem; }
+    .mb-2 { margin-bottom: 0.5rem; }
+    .mb-2\.5 { margin-bottom: 0.625rem; }
+    .pb-1 { padding-bottom: 0.25rem; }
+    .pb-2 { padding-bottom: 0.5rem; }
+    .p-1 { padding: 0.25rem; }
+    .p-1\.5 { padding: 0.375rem; }
+    .p-2 { padding: 0.5rem; }
+    .p-2\.5 { padding: 0.625rem; }
+    .p-3 { padding: 0.75rem; }
+    .p-3\.5 { padding: 0.875rem; }
+    .p-4 { padding: 1rem; }
+    .p-5 { padding: 1.25rem; }
+    .px-2 { padding-left: 0.5rem; padding-right: 0.5rem; }
+    .px-2\.5 { padding-left: 0.625rem; padding-right: 0.625rem; }
+    .px-3 { padding-left: 0.75rem; padding-right: 0.75rem; }
+    .px-3\.5 { padding-left: 0.875rem; padding-right: 0.875rem; }
+    .px-4 { padding-left: 1rem; padding-right: 1rem; }
+    .py-0\.5 { padding-top: 0.125rem; padding-bottom: 0.125rem; }
+    .py-1 { padding-top: 0.25rem; padding-bottom: 0.25rem; }
+    .py-1\.5 { padding-top: 0.375rem; padding-bottom: 0.375rem; }
+    .py-2 { padding-top: 0.5rem; padding-bottom: 0.5rem; }
+    .py-2\.5 { padding-top: 0.625rem; padding-bottom: 0.625rem; }
+    .py-3\.5 { padding-top: 0.875rem; padding-bottom: 0.875rem; }
+    .py-4 { padding-top: 1rem; padding-bottom: 1rem; }
+    .py-5 { padding-top: 1.25rem; padding-bottom: 1.25rem; }
+
+    .gap-1\.5 { gap: 0.375rem; }
+    .gap-2 { gap: 0.5rem; }
+    .gap-2\.5 { gap: 0.625rem; }
+    .gap-3 { gap: 0.75rem; }
+    .gap-3\.5 { gap: 0.875rem; }
+    .gap-4 { gap: 1rem; }
+    .gap-5 { gap: 1.25rem; }
+    .gap-6 { gap: 1.5rem; }
+    .space-y-1 > * + * { margin-top: 0.25rem; }
+    .space-y-1\.5 > * + * { margin-top: 0.375rem; }
+    .space-y-2 > * + * { margin-top: 0.5rem; }
+    .space-y-2\.5 > * + * { margin-top: 0.625rem; }
+    .space-y-3 > * + * { margin-top: 0.75rem; }
+    .space-y-3\.5 > * + * { margin-top: 0.875rem; }
+    .space-y-4 > * + * { margin-top: 1rem; }
+    .space-y-5 > * + * { margin-top: 1.25rem; }
+    .space-y-6 > * + * { margin-top: 1.5rem; }
+
+    .grid-cols-1 { grid-template-columns: repeat(1, minmax(0, 1fr)); }
+    .grid-cols-2 { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+    .grid-cols-3 { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+
+    .sticky { position: sticky; }
+    .fixed { position: fixed; }
+    .relative { position: relative; }
+    .absolute { position: absolute; }
+    .top-0 { top: 0; }
+    .top-3 { top: 0.75rem; }
+    .right-3 { right: 0.75rem; }
+    .inset-0 { top: 0; right: 0; bottom: 0; left: 0; }
+    .z-30 { z-index: 30; }
+    .z-40 { z-index: 40; }
+    .z-50 { z-index: 50; }
+
+    .rounded { border-radius: 0.25rem; }
+    .rounded-lg { border-radius: 0.5rem; }
+    .rounded-xl { border-radius: 0.75rem; }
+    .rounded-2xl { border-radius: 1rem; }
+    .rounded-full { border-radius: 9999px; }
+
+    .border { border: 1px solid #e2e8f0; }
+    .border-2 { border: 2px solid #e2e8f0; }
+    .border-t { border-top: 1px solid #e2e8f0; }
+    .border-b { border-bottom: 1px solid #e2e8f0; }
+    .border-slate-100 { border-color: #f1f5f9; }
+    .border-slate-200 { border-color: #e2e8f0; }
+    .border-slate-300 { border-color: #cbd5e1; }
+    .border-slate-500 { border-color: #64748b; }
+    .border-slate-700 { border-color: #334155; }
+    .border-slate-800 { border-color: #1e293b; }
+    .border-blue-200 { border-color: #bfdbfe; }
+    .border-blue-300 { border-color: #93c5fd; }
+    .border-emerald-200 { border-color: #a7f3d0; }
+    .border-emerald-300 { border-color: #6ee7b7; }
+    .border-emerald-600 { border-color: #059669; }
+    .border-amber-200 { border-color: #fde68a; }
+    .border-amber-300 { border-color: #fcd34d; }
+    .border-orange-200 { border-color: #fed7aa; }
+    .border-orange-300 { border-color: #fdba74; }
+    .border-rose-400 { border-color: #fb7185; }
+    .border-rose-500 { border-color: #f43f5e; }
+
+    .bg-white { background-color: #ffffff; }
+    .bg-slate-50 { background-color: #f8fafc; }
+    .bg-slate-100 { background-color: #f1f5f9; }
+    .bg-slate-200 { background-color: #e2e8f0; }
+    .bg-slate-700 { background-color: #334155; }
+    .bg-slate-800 { background-color: #1e293b; }
+    .bg-slate-900 { background-color: #0f172a; }
+    .bg-slate-900\/60 { background-color: rgba(15, 23, 42, 0.65); }
+    .bg-slate-900\/95 { background-color: rgba(15, 23, 42, 0.96); }
+    .bg-slate-800\/90 { background-color: rgba(30, 41, 59, 0.92); }
+    .bg-orange-50 { background-color: #fff7ed; }
+    .bg-orange-100 { background-color: #ffedd5; }
+    .bg-orange-500 { background-color: #f97316; }
+    .bg-orange-600 { background-color: #ea580c; }
+    .bg-amber-50 { background-color: #fffbeb; }
+    .bg-amber-50\/60 { background-color: rgba(255, 251, 235, 0.65); }
+    .bg-amber-50\/80 { background-color: rgba(255, 251, 235, 0.85); }
+    .bg-amber-500 { background-color: #f59e0b; }
+    .bg-amber-600 { background-color: #d97706; }
+    .bg-amber-800\/60 { background-color: rgba(146, 64, 14, 0.6); }
+    .bg-emerald-50 { background-color: #ecfdf5; }
+    .bg-emerald-50\/70 { background-color: rgba(236, 253, 245, 0.75); }
+    .bg-emerald-600 { background-color: #059669; }
+    .bg-indigo-600 { background-color: #4f46e5; }
+    .bg-indigo-700 { background-color: #4338ca; }
+    .bg-indigo-800\/60 { background-color: rgba(55, 48, 163, 0.6); }
+    .bg-blue-50 { background-color: #eff6ff; }
+    .bg-blue-50\/70 { background-color: rgba(239, 246, 255, 0.75); }
+    .bg-sky-50\/80 { background-color: rgba(240, 249, 255, 0.85); }
+    .bg-rose-50 { background-color: #fff1f2; }
+
+    .text-white { color: #ffffff; }
+    .text-slate-300 { color: #cbd5e1; }
+    .text-slate-400 { color: #94a3b8; }
+    .text-slate-500 { color: #64748b; }
+    .text-slate-600 { color: #475569; }
+    .text-slate-700 { color: #334155; }
+    .text-slate-800 { color: #1e293b; }
+    .text-slate-900 { color: #0f172a; }
+    .text-slate-950 { color: #020617; }
+    .text-orange-300 { color: #fdba74; }
+    .text-orange-400 { color: #fb923c; }
+    .text-orange-600 { color: #ea580c; }
+    .text-orange-800 { color: #9a3412; }
+    .text-orange-900 { color: #7c2d12; }
+    .text-amber-300 { color: #fcd34d; }
+    .text-amber-900 { color: #78350f; }
+    .text-amber-950 { color: #451a03; }
+    .text-emerald-200 { color: #a7f3d0; }
+    .text-emerald-400 { color: #34d399; }
+    .text-emerald-700 { color: #047857; }
+    .text-emerald-900 { color: #064e3b; }
+    .text-emerald-950 { color: #022c22; }
+    .text-blue-700 { color: #1d4ed8; }
+    .text-blue-800 { color: #1e40af; }
+    .text-blue-900 { color: #1e3a8a; }
+    .text-blue-950 { color: #172554; }
+    .text-sky-300 { color: #7dd3fc; }
+    .text-rose-700 { color: #be123c; }
+    .text-rose-900 { color: #881337; }
+
+    .text-\[10px\] { font-size: 10px; line-height: 1.3; }
+    .text-\[11px\] { font-size: 11px; line-height: 1.35; }
+    .text-xs { font-size: 0.75rem; line-height: 1rem; }
+    .text-sm { font-size: 0.875rem; line-height: 1.25rem; }
+    .text-base { font-size: 1rem; line-height: 1.5rem; }
+    .text-lg { font-size: 1.125rem; line-height: 1.75rem; }
+    .text-xl { font-size: 1.25rem; line-height: 1.75rem; }
+    .text-2xl { font-size: 1.5rem; line-height: 2rem; }
+    .font-normal { font-weight: 400; }
+    .font-medium { font-weight: 500; }
+    .font-semibold { font-weight: 600; }
+    .font-bold { font-weight: 700; }
+    .font-extrabold { font-weight: 800; }
+    .uppercase { text-transform: uppercase; }
+    .tracking-wider { letter-spacing: 0.05em; }
+    .leading-none { line-height: 1; }
+    .leading-tight { line-height: 1.25; }
+    .leading-relaxed { line-height: 1.625; }
+
+    .overflow-hidden { overflow: hidden; }
+    .overflow-x-auto { overflow-x: auto; }
+    .overflow-y-auto { overflow-y: auto; }
+    .object-contain { object-fit: contain; }
+    .shadow-sm { box-shadow: 0 1px 3px rgba(0,0,0,0.08); }
+    .shadow { box-shadow: 0 2px 6px rgba(0,0,0,0.12); }
+    .shadow-md { box-shadow: 0 4px 12px rgba(0,0,0,0.14); }
+    .shadow-2xl { box-shadow: 0 25px 50px -12px rgba(0,0,0,0.35); }
+    .shadow-inner { box-shadow: inset 0 2px 4px rgba(0,0,0,0.08); }
+    .transition { transition: all 0.15s ease; }
+    .transition-all { transition: all 0.2s ease; }
+
+    button:hover { opacity: 0.94; }
+    .tab-btn { color: #334155; }
+    .tab-btn:hover { background-color: #ffffff; }
+    .tab-btn.active {
+      background-color: #0f172a;
+      color: #ffffff;
+      box-shadow: 0 4px 12px rgba(15, 23, 42, 0.18);
+    }
+    .method-card { background-color: #ffffff; }
+    .method-card:hover { border-color: #fb923c; }
+    .method-card.active {
+      border-color: #F37021;
+      background-color: #FFF3EB;
+      box-shadow: 0 0 0 2px rgba(243, 112, 33, 0.25);
+    }
+
+    .apparatus-canvas-box { height: 390px; }
+    .chart-canvas-box { height: 380px; }
+    .logo-btn-box { width: 64px; height: 64px; }
+    .hidden-md-note { display: none; }
+
+    @media (min-width: 640px) {
+      .sm\:flex-row { flex-direction: row; }
+      .sm\:items-center { align-items: center; }
+      .sm\:justify-between { justify-content: space-between; }
+      .sm\:grid-cols-2 { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+      .sm\:grid-cols-3 { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+      .sm\:col-span-2 { grid-column: span 2 / span 2; }
+      .sm\:px-6 { padding-left: 1.5rem; padding-right: 1.5rem; }
+      .sm\:p-6 { padding: 1.5rem; }
+      .sm\:text-sm { font-size: 0.875rem; line-height: 1.25rem; }
+      .sm\:text-base { font-size: 1rem; line-height: 1.5rem; }
+      .sm\:text-2xl { font-size: 1.5rem; line-height: 2rem; }
+      .apparatus-canvas-box { height: 440px; }
+      .chart-canvas-box { height: 450px; }
+      .logo-btn-box { width: 76px; height: 76px; }
+    }
+    @media (min-width: 768px) {
+      .md\:flex-row { flex-direction: row; }
+      .md\:items-center { align-items: center; }
+      .md\:justify-between { justify-content: space-between; }
+      .md\:self-center { align-self: center; }
+      .md\:grid-cols-3 { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+      .hidden-md-note { display: block; }
+    }
+    @media (min-width: 1024px) {
+      .lg\:flex-row { flex-direction: row; }
+      .lg\:items-center { align-items: center; }
+      .lg\:items-start { align-items: flex-start; }
+      .lg\:justify-between { justify-content: space-between; }
+      .lg\:self-center { align-self: center; }
+      .lg\:grid-cols-12 { grid-template-columns: repeat(12, minmax(0, 1fr)); }
+      .lg\:col-span-4 { grid-column: span 4 / span 4; }
+      .lg\:col-span-5 { grid-column: span 5 / span 5; }
+      .lg\:col-span-7 { grid-column: span 7 / span 7; }
+      .lg\:col-span-8 { grid-column: span 8 / span 8; }
+    }
+    @media (min-width: 1280px) {
+      .xl\:flex-row { flex-direction: row; }
+      .xl\:items-center { align-items: center; }
+      .xl\:justify-between { justify-content: space-between; }
+    }
+
+    input[type="range"] { accent-color: #ea580c; }
+    #gsSlider { accent-color: #2563eb; }
+    #rcSlider, #moistureTolSlider { accent-color: #059669; }
+    .table-scroll::-webkit-scrollbar { height: 8px; }
+    .table-scroll::-webkit-scrollbar-track { background: #e2e8f0; border-radius: 4px; }
+    .table-scroll::-webkit-scrollbar-thumb { background: #94a3b8; border-radius: 4px; }
+  </style>
+</head>
+<body class="min-h-screen flex flex-col">
+
+  <!-- ==================== TOP HEADER & BRANDING ==================== -->
+  <header class="bg-white border-b border-slate-200 shadow-sm sticky top-0 z-40">
+    <div class="max-w-[1440px] mx-auto px-3 sm:px-6 py-2.5 flex flex-col lg:flex-row lg:items-center lg:justify-between gap-3">
+
+      <!-- Logo + Title + Instructor Credit -->
+      <div class="flex items-center gap-3.5">
+        <div class="relative shrink-0">
+          <button type="button" id="logoTriggerBtn" title="คลิกเพื่ออัปโหลดรูปภาพโลโก้ภาควิชา" class="logo-btn-box rounded-2xl bg-white border-2 border-slate-200 shadow-sm flex items-center justify-center overflow-hidden transition-all">
+            <svg id="defaultTtcSvg" viewBox="0 0 140 140" class="w-full h-full p-1" style="width:68px;height:68px;" xmlns="http://www.w3.org/2000/svg" aria-label="โลโก้ภาควิชาครุศาสตร์โยธา มจพ.">
+              <defs>
+                <path id="ttcBottomArc" d="M 16,80 A 54,54 0 0,0 124,80" fill="none" />
+              </defs>
+              <circle cx="70" cy="70" r="67" fill="#FFFFFF" />
+              <g stroke="#F37021" stroke-width="2.5" stroke-linecap="round">
+                <line x1="70" y1="10" x2="32" y2="44" />
+                <line x1="70" y1="10" x2="45" y2="48" />
+                <line x1="70" y1="10" x2="57" y2="50" />
+                <line x1="70" y1="10" x2="83" y2="50" />
+                <line x1="70" y1="10" x2="95" y2="48" />
+                <line x1="70" y1="10" x2="108" y2="44" />
+              </g>
+              <g fill="#F37021">
+                <polygon points="70,13 65.5,43 74.5,43" />
+                <polygon points="70,41 55,48 85,48" />
+                <rect x="52" y="48.5" width="36" height="4.5" rx="1.5" />
+                <path d="M52,49 Q45,45 47,38 Q49,43 53,46 Z" />
+                <path d="M88,49 Q95,45 93,38 Q91,43 87,46 Z" />
+                <path d="M54,53 L56,67 L61,67 L61,57 L79,57 L79,67 L84,67 L86,53 Z" />
+                <path d="M66,64 C66,60 72,59 72,62 C72,64 68,64 69,66 C70,68 74,67 74,64" fill="none" stroke="#F37021" stroke-width="2.2" stroke-linecap="round" />
+                <path d="M53,68 Q70,71 87,68 L85,71 Q70,74 55,71 Z" />
+              </g>
+              <text x="70" y="94" text-anchor="middle" font-family="Prompt, Arial, sans-serif" font-weight="800" font-size="25" letter-spacing="1" fill="#0F172A">TTC</text>
+              <text x="70" y="109" text-anchor="middle" font-family="Prompt, Arial, sans-serif" font-weight="800" font-size="13.5" letter-spacing="0.8" fill="#0F172A">KMUTNB</text>
+              <text font-family="Prompt, Sarabun, sans-serif" font-weight="700" font-size="11.2" fill="#0F172A" letter-spacing="0.4">
+                <textPath href="#ttcBottomArc" startOffset="50%" text-anchor="middle">
+                  ภาควิชาครุศาสตร์โยธา
+                </textPath>
+              </text>
+            </svg>
+            <img id="customLogoImg" alt="Custom Department Logo" class="hidden w-full h-full object-contain p-1" />
+          </button>
+          <input type="file" id="logoFileInput" accept="image/*" class="hidden" />
+        </div>
+
+        <div>
+          <div class="flex flex-wrap items-center gap-2">
+            <span class="inline-flex items-center px-2.5 py-0.5 rounded-full text-xs font-bold bg-orange-100 text-orange-800 border border-orange-300">
+              VIRTUAL GEOTECHNICAL LAB
+            </span>
+            <span class="inline-flex items-center px-2.5 py-0.5 rounded-full text-xs font-bold bg-slate-900 text-white font-mono">
+              ASTM D698
+            </span>
+          </div>
+          <h1 class="text-lg sm:text-2xl font-bold text-slate-900 leading-tight mt-0.5">
+            Virtual Lab: การทดสอบการบดอัดดินแบบมาตรฐาน <span class="text-orange-600">(Standard Proctor Compaction Test)</span>
+          </h1>
+          <p class="text-xs sm:text-sm font-medium text-slate-600 mt-0.5">
+            พัฒนาสื่อการสอนโดย รศ.ดร.อิทธิพล มีผล ภาควิชาครุศาสตร์โยธา มจพ.
+          </p>
+        </div>
+      </div>
+
+      <!-- Right Quick Controls -->
+      <div class="flex flex-wrap items-center gap-2 lg:self-center">
+        <button type="button" id="soundToggleBtn" class="inline-flex items-center gap-1.5 px-3 py-2 rounded-lg text-xs sm:text-sm font-semibold bg-slate-100 text-slate-800 border border-slate-300 transition">
+          <span id="soundIcon">🔊</span>
+          <span id="soundLabel">เสียงบดอัด: เปิด</span>
+        </button>
+        <button type="button" id="formulaModalBtn" class="inline-flex items-center gap-1.5 px-3 py-2 rounded-lg text-xs sm:text-sm font-semibold bg-blue-50 text-blue-800 border border-blue-200 transition">
+          <span>📐</span>
+          <span>สมการและมาตรฐาน ASTM D698</span>
+        </button>
+      </div>
+    </div>
+
+    <!-- View Filter Tabs -->
+    <div class="bg-slate-100 border-t border-slate-200">
+      <div class="max-w-[1440px] mx-auto px-3 sm:px-6 py-2 flex flex-wrap items-center justify-between gap-2">
+        <div class="flex flex-wrap items-center gap-1.5" role="tablist">
+          <button type="button" data-view="all" class="tab-btn active px-3.5 py-1.5 rounded-lg text-xs sm:text-sm font-semibold transition">
+            🖥️ แสดงทั้งหมด 3 ส่วน
+          </button>
+          <button type="button" data-view="part1" class="tab-btn px-3.5 py-1.5 rounded-lg text-xs sm:text-sm font-semibold transition">
+            1. อุปกรณ์จำลอง
+          </button>
+          <button type="button" data-view="part2" class="tab-btn px-3.5 py-1.5 rounded-lg text-xs sm:text-sm font-semibold transition">
+            2. ตารางบันทึกผล
+          </button>
+          <button type="button" data-view="part3" class="tab-btn px-3.5 py-1.5 rounded-lg text-xs sm:text-sm font-semibold transition">
+            3. กราฟวิเคราะห์
+          </button>
+        </div>
+        <div class="text-xs text-slate-600 font-medium hidden-md-note">
+          หน่วยมาตรฐานคู่ขนาน: <span class="font-bold text-slate-900">kN/m³</span> และ <span class="font-bold text-slate-900">g/cm³</span> (<span class="font-mono">1 g/cm³ = 9.81 kN/m³</span>)
+        </div>
+      </div>
+    </div>
+  </header>
+
+  <!-- ==================== MAIN WORKSPACE ==================== -->
+  <main class="flex-1 max-w-[1440px] w-full mx-auto px-3 sm:px-6 py-5 space-y-6">
+
+    <!-- ==================== PART 1: VIRTUAL EQUIPMENT & KINEMATIC RAMMER SIMULATION ==================== -->
+    <section id="section-part1" class="bg-white rounded-2xl border border-slate-200 shadow-sm overflow-hidden">
+      <div class="bg-slate-900 text-white px-4 sm:px-6 py-3.5 flex flex-col sm:flex-row sm:items-center sm:justify-between gap-2">
+        <div class="flex items-center gap-2.5">
+          <span class="w-7 h-7 rounded-lg bg-orange-500 text-white font-bold flex items-center justify-center text-sm">1</span>
+          <div>
+            <h2 class="text-base sm:text-lg font-bold">ส่วนที่ 1: จำลองอุปกรณ์และการบดอัดตามมาตรฐาน ASTM D698</h2>
+            <p class="text-xs text-slate-300">ลากพลั่วใส่ดิน → คลิกค้อนตอก → ลากเหล็กปาดหน้า → ลาก Mold วางบนแท่นชั่งครบวงจร</p>
+          </div>
+        </div>
+        <div class="flex flex-wrap items-center gap-2">
+          <button type="button" id="toggleRammerLiftBtn" class="px-3 py-1.5 rounded-lg bg-slate-700 text-white text-xs sm:text-sm font-semibold border border-slate-500 transition flex items-center gap-1.5">
+            <span>↕️</span>
+            <span id="toggleRammerLiftLabel">ยกค้อนขึ้น / วางค้อนบนผิวดิน</span>
+          </button>
+          <button type="button" id="quickDemoBtn" class="px-3 py-1.5 rounded-lg bg-orange-500 text-white text-xs sm:text-sm font-semibold shadow transition flex items-center gap-1.5">
+            <span>⚡</span>
+            <span>สาธิตอัตโนมัติ 1 จุด</span>
+          </button>
+        </div>
+      </div>
+
+      <div class="p-4 sm:p-6 space-y-5">
+        <!-- Method Selector (ASTM D698) -->
+        <div>
+          <label class="block text-xs font-bold uppercase tracking-wider text-slate-500 mb-2">
+            เลือกวิธีทดสอบตามมาตรฐาน ASTM D698 (Test Method Selection)
+          </label>
+          <div class="grid grid-cols-1 md:grid-cols-3 gap-3" id="methodSelectorGrid">
+            <button type="button" data-method="A" class="method-card active text-left p-3.5 rounded-xl border-2 border-slate-200 transition">
+              <div class="flex items-center justify-between">
+                <span class="font-display font-bold text-base text-slate-900">Method A</span>
+                <span class="px-2 py-0.5 rounded bg-orange-600 text-white text-xs font-bold">Mold 4 in. (101.6 mm)</span>
+              </div>
+              <div class="mt-1.5 text-xs text-slate-700 space-y-0.5">
+                <p>• ปริมาตร Mold: <strong class="font-mono">V = 944 cm³</strong> | บดอัด <strong>3 ชั้น × 25 ครั้ง/ชั้น</strong></p>
+                <p>• ขนาดเม็ดดิน: ผ่านตะแกรง <strong>No. 4 (4.75 mm)</strong></p>
+                <p>• ลูกตุ้ม: <strong>2.5 kg (5.5 lbf)</strong> | ระยะตก: <strong>305 mm (12 in.)</strong></p>
+              </div>
+            </button>
+
+            <button type="button" data-method="B" class="method-card text-left p-3.5 rounded-xl border-2 border-slate-200 transition">
+              <div class="flex items-center justify-between">
+                <span class="font-display font-bold text-base text-slate-900">Method B</span>
+                <span class="px-2 py-0.5 rounded bg-slate-700 text-white text-xs font-bold">Mold 4 in. (101.6 mm)</span>
+              </div>
+              <div class="mt-1.5 text-xs text-slate-700 space-y-0.5">
+                <p>• ปริมาตร Mold: <strong class="font-mono">V = 944 cm³</strong> | บดอัด <strong>3 ชั้น × 25 ครั้ง/ชั้น</strong></p>
+                <p>• ขนาดเม็ดดิน: ผ่านตะแกรง <strong>3/8 in. (9.5 mm)</strong></p>
+                <p>• ลูกตุ้ม: <strong>2.5 kg (5.5 lbf)</strong> | ระยะตก: <strong>305 mm (12 in.)</strong></p>
+              </div>
+            </button>
+
+            <button type="button" data-method="C" class="method-card text-left p-3.5 rounded-xl border-2 border-slate-200 transition">
+              <div class="flex items-center justify-between">
+                <span class="font-display font-bold text-base text-slate-900">Method C</span>
+                <span class="px-2 py-0.5 rounded bg-indigo-700 text-white text-xs font-bold">Mold 6 in. (152.4 mm)</span>
+              </div>
+              <div class="mt-1.5 text-xs text-slate-700 space-y-0.5">
+                <p>• ปริมาตร Mold: <strong class="font-mono">V = 2,124 cm³</strong> | บดอัด <strong>3 ชั้น × 56 ครั้ง/ชั้น</strong></p>
+                <p>• ขนาดเม็ดดิน: ผ่านตะแกรง <strong>3/4 in. (19.0 mm)</strong></p>
+                <p>• ลูกตุ้ม: <strong>2.5 kg (5.5 lbf)</strong> | ระยะตก: <strong>305 mm (12 in.)</strong></p>
+              </div>
+            </button>
+          </div>
+        </div>
+
+        <!-- Simulation Stage: Left Cutaway Canvas + Right Step Controls -->
+        <div class="grid grid-cols-1 lg:grid-cols-12 gap-5 items-stretch">
+
+          <!-- Left 7 Cols: Cutaway Apparatus Canvas -->
+          <div class="lg:col-span-7 bg-slate-50 rounded-xl border border-slate-200 p-3 sm:p-4 flex flex-col justify-between">
+            <div class="flex flex-wrap items-center justify-between gap-2 mb-2">
+              <div class="flex items-center gap-2">
+                <span class="inline-block w-2.5 h-2.5 rounded-full bg-emerald-600" style="width:10px;height:10px;border-radius:9999px;background:#059669;"></span>
+                <span class="text-xs sm:text-sm font-bold text-slate-800" id="apparatusSpecBadge">
+                  ASTM D698 Method A | Mold Ø 101.6 mm (944 cm³) | 25 Blows/Layer
+                </span>
+              </div>
+              <span class="text-xs font-mono font-semibold px-2.5 py-0.5 rounded bg-slate-200 text-slate-800" id="rammerPosBadge">
+                ตำแหน่งค้อน: ยกพักเหนือปาก Collar
+              </span>
+            </div>
+
+            <!-- Responsive High-DPI Canvas Container -->
+            <div id="apparatusCanvasContainer" class="apparatus-canvas-box relative w-full bg-white rounded-xl border border-slate-200 overflow-hidden shadow-inner">
+              <canvas id="apparatusCanvas" class="block w-full h-full"></canvas>
+              <!-- Floating Digital Lab Balance Readout -->
+              <div class="absolute top-3 right-3 bg-slate-900/95 text-emerald-400 border border-slate-700 rounded-xl px-3 py-2 shadow-md">
+                <div class="text-[10px] uppercase tracking-wider text-slate-400 font-semibold">Digital Balance (เครื่องชั่ง)</div>
+                <div class="font-mono text-lg sm:text-xl font-bold leading-tight" id="balanceReadout">4,250.0 g</div>
+                <div class="text-[11px] text-slate-300" id="balanceStatusText">Mold เปล่า (W₁)</div>
+              </div>
+            </div>
+
+            <!-- Validation & Feedback Banner -->
+            <div id="simFeedbackBanner" class="mt-3 p-3 rounded-xl bg-blue-50 border border-blue-200 text-blue-900 text-xs sm:text-sm flex items-start gap-2.5">
+              <span class="text-base leading-none mt-0.5">ℹ️</span>
+              <div id="simFeedbackText">
+                <strong>พร้อมเริ่มการทดลอง:</strong> ลาก <strong>พลั่วตักดิน (Soil Scoop)</strong> ด้านซ้ายไปเทใส่ Mold หรือกดปุ่ม <strong>"1. ใส่ดินลงใน Mold (ชั้นที่ 1)"</strong> จากนั้นคลิกที่ภาพค้อนเพื่อตอกบดอัด
+              </div>
+            </div>
+          </div>
+
+          <!-- Right 5 Cols: Strictly ASTM D698 Step-by-Step Controls -->
+          <div class="lg:col-span-5 bg-slate-50 rounded-xl border border-slate-200 p-4 flex flex-col justify-between space-y-3.5">
+
+            <!-- Sample Moisture Preparation -->
+            <div class="bg-white p-3.5 rounded-xl border border-slate-200 space-y-2.5">
+              <div class="flex items-center justify-between">
+                <h3 class="font-bold text-sm text-slate-900">เตรียมตัวอย่างดินผสมน้ำ (Soil Mixing)</h3>
+                <span class="text-xs font-semibold text-orange-600" id="activeSoilLabel">ดินเหนียวปนทราย (CL / SC)</span>
+              </div>
+
+              <div class="grid grid-cols-2 gap-2.5">
+                <div>
+                  <label for="simTrialSelect" class="block text-xs font-semibold text-slate-600 mb-1">บันทึกผลลงจุดที่ (Trial)</label>
+                  <select id="simTrialSelect" class="w-full rounded-lg border border-slate-300 bg-slate-50 px-2.5 py-2 text-sm font-semibold text-slate-900">
+                    <option value="0">จุดที่ 1 (Trial 1 - แห้ง)</option>
+                    <option value="1" selected>จุดที่ 2 (Trial 2 - ใกล้ OMC)</option>
+                    <option value="2">จุดที่ 3 (Trial 3)</option>
+                    <option value="3">จุดที่ 4 (Trial 4 - เปียก)</option>
+                  </select>
+                </div>
+                <div>
+                  <label for="simTargetWater" class="block text-xs font-semibold text-slate-600 mb-1">ความชื้นที่ผสม <span id="simWaterDisplay" class="font-mono font-bold text-blue-700">14.5%</span></label>
+                  <input type="range" id="simTargetWater" min="5" max="32" step="0.5" value="14.5" class="w-full mt-2" />
+                </div>
+              </div>
+            </div>
+
+            <!-- Live Compaction Progress & Energy Counter -->
+            <div class="bg-white p-3.5 rounded-xl border border-slate-200 space-y-2">
+              <div class="flex items-center justify-between text-xs font-bold">
+                <span class="text-slate-700">สถานะการบดอัด (3 ชั้น):</span>
+                <span id="layerProgressBadge" class="px-2 py-0.5 rounded bg-slate-800 text-white font-mono">
+                  ยังไม่ใส่ดิน (0 / 3 ชั้น)
+                </span>
+              </div>
+              <div class="w-full bg-slate-200 rounded-full h-2.5 overflow-hidden">
+                <div id="blowProgressBar" class="bg-orange-500 h-2.5 rounded-full transition-all" style="width: 0%;"></div>
+              </div>
+              <div class="flex justify-between text-[11px] text-slate-600 font-mono">
+                <span id="blowCounterText">ชั้นนี้: 0 / 25 ครั้ง</span>
+                <span id="energyCounterText">พลังงานสะสม: 0 / 594 kN·m/m³</span>
+              </div>
+            </div>
+
+            <!-- 4 Strictly ASTM D698 Action Steps -->
+            <div class="space-y-2">
+              <button type="button" id="btnAddLayer" class="w-full py-2.5 px-3.5 rounded-xl bg-amber-600 text-white font-semibold text-sm shadow-sm transition flex items-center justify-between">
+                <span>1. ใส่ดินลงใน Mold (ชั้นที่ 1)</span>
+                <span class="text-xs bg-amber-800/60 px-2 py-0.5 rounded">ชั้นที่ 1–3</span>
+              </button>
+
+              <div class="grid grid-cols-2 gap-2">
+                <button type="button" id="btnFiveBlows" class="py-2.5 px-3 rounded-xl bg-slate-800 text-white font-semibold text-xs sm:text-sm shadow-sm transition">
+                  2ก. +5 ครั้ง
+                </button>
+                <button type="button" id="btnAutoLayerBlow" class="py-2.5 px-3 rounded-xl bg-orange-600 text-white font-semibold text-xs sm:text-sm shadow-sm transition">
+                  <span id="btnAutoLayerLabel">2ข. บดอัดครบชั้น</span>
+                </button>
+              </div>
+
+              <button type="button" id="btnTrimMold" class="w-full py-2.5 px-3.5 rounded-xl bg-indigo-600 text-white font-semibold text-sm shadow-sm transition flex items-center justify-between">
+                <span>3. ถอด Collar และปาดหน้าดินเรียบ (Trim)</span>
+                <span class="text-xs bg-indigo-800/60 px-2 py-0.5 rounded">หลังครบ 3 ชั้น</span>
+              </button>
+
+              <div class="grid grid-cols-1 sm:grid-cols-3 gap-2">
+                <button type="button" id="btnRecordTrial" class="sm:col-span-2 py-2.5 px-3 rounded-xl bg-emerald-600 text-white font-bold text-xs sm:text-sm shadow transition flex items-center justify-center gap-1.5">
+                  <span>⚖️</span>
+                  <span>4. ชั่ง W₂ &amp; ส่งค่าลงตาราง</span>
+                </button>
+                <button type="button" id="btnResetMold" class="py-2.5 px-3 rounded-xl bg-slate-200 text-slate-800 font-semibold text-xs sm:text-sm transition">
+                  เริ่มจุดทดสอบใหม่
+                </button>
+              </div>
+            </div>
+
+            <div class="p-2.5 rounded-xl bg-slate-100 border border-slate-300 text-[11px] sm:text-xs text-slate-700 leading-relaxed">
+              <strong>ข้อกำหนดมาตรฐาน ASTM D698:</strong> แบ่งใส่ดิน <strong>3 ชั้น</strong> ที่มีความหนาใกล้เคียงกัน วางขอบล่างของ Guide Sleeve แนบผิวดินในแต่ละชั้นเพื่อให้ระยะยกตก <strong>305 mm</strong> คงที่ โดยชั้นที่ 3 เมื่อบดอัดเสร็จต้องสูงล้นขอบ Mold เข้าไปใน Collar ประมาณ 6 mm ก่อนถอด Collar และปาดหน้าดินเรียบ
+            </div>
+
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== PART 2: DUAL-MODE DATA SHEET ==================== -->
+    <section id="section-part2" class="bg-white rounded-2xl border border-slate-200 shadow-sm overflow-hidden">
+      <div class="bg-slate-900 text-white px-4 sm:px-6 py-3.5 flex flex-col md:flex-row md:items-center md:justify-between gap-3">
+        <div class="flex items-center gap-2.5">
+          <span class="w-7 h-7 rounded-lg bg-orange-500 text-white font-bold flex items-center justify-center text-sm">2</span>
+          <div>
+            <h2 class="text-base sm:text-lg font-bold">ส่วนที่ 2: ตารางบันทึกและคำนวณผลการทดลอง (Dual-Mode Data Sheet)</h2>
+            <p class="text-xs text-slate-300">แสดงหน่วยคู่ขนาน kN/m³ และ g/cm³ พร้อมสลับโหมดสอนหน้าชั้นและโหมดฝึกหัดนักศึกษา</p>
+          </div>
+        </div>
+
+        <div class="inline-flex rounded-xl bg-slate-800 p-1 border border-slate-700 md:self-center">
+          <button type="button" id="modeInstructorBtn" class="px-3.5 py-1.5 rounded-lg text-xs sm:text-sm font-bold bg-orange-500 text-white shadow transition">
+            👨‍🏫 โหมดสอนหน้าชั้น (Instructor Mode)
+          </button>
+          <button type="button" id="modeStudentBtn" class="px-3.5 py-1.5 rounded-lg text-xs sm:text-sm font-bold text-slate-300 transition">
+            ✍️ โหมดฝึกหัดนักศึกษา (Student Practice Mode)
+          </button>
+        </div>
+      </div>
+
+      <div class="p-4 sm:p-6 space-y-4">
+        <!-- Weight Sanity Alert Banner -->
+        <div id="weightValidationBanner" class="hidden p-3 rounded-xl bg-rose-50 border border-rose-400 text-rose-900 text-xs sm:text-sm flex items-start gap-2.5">
+          <span>⚠️</span>
+          <div id="weightValidationText"></div>
+        </div>
+
+        <!-- Soil Preset, Mold Constants, Randomize & Grading Controls -->
+        <div class="bg-slate-50 p-3.5 rounded-xl border border-slate-200 flex flex-col xl:flex-row xl:items-center xl:justify-between gap-3">
+          <div class="flex flex-wrap items-center gap-2.5">
+            <div>
+              <label for="soilPresetSelect" class="block text-[11px] font-bold text-slate-500 uppercase">ชนิดดินตัวอย่าง (Soil Presets)</label>
+              <select id="soilPresetSelect" class="mt-0.5 rounded-lg border border-slate-300 bg-white px-3 py-1.5 text-xs sm:text-sm font-bold text-slate-900">
+                <option value="CL">1. ดินเหนียวปนทรายความเหนียวต่ำ (CL / SC)</option>
+                <option value="SM">2. ดินทรายปนตะกอน (SM - Silty Sand)</option>
+                <option value="CH">3. ดินเหนียวความเหนียวสูง (CH - Fat Clay)</option>
+              </select>
+            </div>
+
+            <div>
+              <label for="trialCountSelect" class="block text-[11px] font-bold text-slate-500 uppercase">จำนวนจุดทดสอบ (Trials)</label>
+              <select id="trialCountSelect" class="mt-0.5 rounded-lg border border-slate-300 bg-white px-3 py-1.5 text-xs sm:text-sm font-bold text-slate-900">
+                <option value="4" selected>4 จุด (เริ่มต้น)</option>
+                <option value="5">5 จุด</option>
+                <option value="6">6 จุด</option>
+              </select>
+            </div>
+
+            <div>
+              <label for="moldMassInput" class="block text-[11px] font-bold text-slate-500 uppercase">มวล Mold เปล่า W₁ (g)</label>
+              <input type="number" id="moldMassInput" step="0.5" min="1000" max="12000" value="4250.0" class="mt-0.5 w-28 rounded-lg border border-slate-300 bg-white px-2.5 py-1.5 font-mono text-xs sm:text-sm font-bold text-slate-900" />
+            </div>
+
+            <div>
+              <label class="block text-[11px] font-bold text-slate-500 uppercase">ปริมาตร Mold (V)</label>
+              <div id="moldVolBadge" class="mt-0.5 px-3 py-1.5 rounded-lg bg-slate-200 font-mono text-xs sm:text-sm font-bold text-slate-800">
+                944 cm³ (0.000944 m³)
+              </div>
+            </div>
+          </div>
+
+          <div class="flex flex-wrap items-center gap-2">
+            <button type="button" id="randomizeDataBtn" class="px-3.5 py-2 rounded-lg bg-slate-800 text-white text-xs sm:text-sm font-semibold shadow-sm transition inline-flex items-center gap-1.5">
+              <span>🎲</span>
+              <span>สุ่มค่าใหม่ (Randomize)</span>
+            </button>
+
+            <div id="studentActionGroup" class="hidden flex-wrap items-center gap-2">
+              <button type="button" id="checkStudentBtn" class="px-3.5 py-2 rounded-lg bg-emerald-600 text-white text-xs sm:text-sm font-bold shadow-sm transition inline-flex items-center gap-1.5">
+                <span>✅</span>
+                <span>ตรวจคำตอบ (Check Answers)</span>
+              </button>
+              <button type="button" id="revealSolutionBtn" class="px-3.5 py-2 rounded-lg bg-amber-500 text-slate-950 text-xs sm:text-sm font-bold shadow-sm transition inline-flex items-center gap-1.5">
+                <span>💡</span>
+                <span>เฉลย (Show Solution)</span>
+              </button>
+            </div>
+          </div>
+        </div>
+
+        <!-- Student Practice Banner -->
+        <div id="studentBanner" class="hidden p-3.5 rounded-xl bg-amber-50 border border-amber-300 text-amber-950 text-xs sm:text-sm flex flex-col sm:flex-row sm:items-center sm:justify-between gap-2">
+          <div>
+            <strong>โหมดฝึกหัดนักศึกษา:</strong> คำนวณค่าในช่องสีเหลืองจากข้อมูลน้ำหนักที่วัดได้ (เกณฑ์ยอมรับความคลาดเคลื่อน <span class="font-mono font-bold">±1.5%</span>) และอ่านค่า <span class="font-mono font-bold">OMC</span> กับ <span class="font-mono font-bold">γd,max</span> จากกราฟด้านล่าง
+          </div>
+          <div id="studentScoreBadge" class="shrink-0 px-3 py-1 rounded-lg bg-white border border-amber-300 font-bold text-slate-800">
+            คะแนน: รอตรวจคำตอบ
+          </div>
+        </div>
+
+        <!-- Data Sheet Table -->
+        <div class="table-scroll overflow-x-auto rounded-xl border border-slate-300">
+          <table class="text-xs sm:text-sm text-left min-w-[1260px]">
+            <thead>
+              <tr class="bg-slate-800 text-white text-center">
+                <th class="p-2 border border-slate-700" style="width:64px;">จุดที่<br/><span class="text-[11px] font-normal text-slate-300">(Trial)</span></th>
+                <th class="p-2 border border-slate-700">Mold + ดินชื้น<br/><span class="font-mono text-[11px] text-orange-300">W₂ (g)</span></th>
+                <th class="p-2 border border-slate-700">มวล Mold<br/><span class="font-mono text-[11px] text-slate-300">W₁ (g)</span></th>
+                <th class="p-2 border border-slate-700 bg-slate-700">น้ำหนักดินชื้น<br/><span class="font-mono text-[11px] text-emerald-300">W₂ - W₁ (g)</span></th>
+                <th class="p-2 border border-slate-700 bg-slate-700">ความหนาแน่นเปียก<br/><span class="font-mono text-[11px] text-emerald-300">ρ (g/cm³)</span></th>
+                <th class="p-2 border border-slate-700 bg-slate-700">หน่วยน้ำหนักเปียก<br/><span class="font-mono text-[11px] text-emerald-300">γ (kN/m³)</span></th>
+                <th class="p-2 border border-slate-700">กระป๋อง + ดินเปียก<br/><span class="font-mono text-[11px] text-sky-300">Wcs (g)</span></th>
+                <th class="p-2 border border-slate-700">กระป๋อง + ดินแห้ง<br/><span class="font-mono text-[11px] text-sky-300">Wcd (g)</span></th>
+                <th class="p-2 border border-slate-700">กระป๋องเปล่า<br/><span class="font-mono text-[11px] text-sky-300">Wc (g)</span></th>
+                <th class="p-2 border border-slate-700 bg-slate-700">ความชื้น<br/><span class="font-mono text-[11px] text-amber-300">w (%)</span></th>
+                <th class="p-2 border border-slate-700 bg-slate-700">ความหนาแน่นแห้ง<br/><span class="font-mono text-[11px] text-amber-300">ρd (g/cm³)</span></th>
+                <th class="p-2 border border-slate-700 bg-slate-700">หน่วยน้ำหนักแห้ง<br/><span class="font-mono text-[11px] text-amber-300">γd (kN/m³)</span></th>
+              </tr>
+            </thead>
+            <tbody id="dataTableBody" class="bg-white"></tbody>
+          </table>
+        </div>
+
+        <!-- Student Summary Inputs -->
+        <div id="studentSummaryBox" class="hidden bg-slate-50 p-4 rounded-xl border border-slate-300">
+          <h4 class="font-bold text-sm text-slate-900 mb-2.5">สรุปค่าพารามิเตอร์จากการอ่านกราฟ Compaction Curve (กรอกคำตอบของนักศึกษา)</h4>
+          <div class="grid grid-cols-1 sm:grid-cols-3 gap-3">
+            <div>
+              <label class="block text-xs font-bold text-slate-700 mb-1">Optimum Moisture Content, OMC (%)</label>
+              <input type="number" step="0.1" id="stuOmcInput" placeholder="เช่น 14.5" class="w-full rounded-lg border-2 border-amber-300 bg-amber-50/60 px-3 py-2 font-mono font-bold text-sm" />
+            </div>
+            <div>
+              <label class="block text-xs font-bold text-slate-700 mb-1">Max Dry Unit Weight, γd,max (kN/m³)</label>
+              <input type="number" step="0.01" id="stuGammadKnInput" placeholder="เช่น 18.20" class="w-full rounded-lg border-2 border-amber-300 bg-amber-50/60 px-3 py-2 font-mono font-bold text-sm" />
+            </div>
+            <div>
+              <label class="block text-xs font-bold text-slate-700 mb-1">Max Dry Density, ρd,max (g/cm³)</label>
+              <input type="number" step="0.001" id="stuGammadGcmInput" placeholder="เช่น 1.855" class="w-full rounded-lg border-2 border-amber-300 bg-amber-50/60 px-3 py-2 font-mono font-bold text-sm" />
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== PART 3: LIVE ENGINEERING CHARTS & FIELD CONTROL ==================== -->
+    <section id="section-part3" class="bg-white rounded-2xl border border-slate-200 shadow-sm overflow-hidden">
+      <div class="bg-slate-900 text-white px-4 sm:px-6 py-3.5 flex flex-col sm:flex-row sm:items-center sm:justify-between gap-2">
+        <div class="flex items-center gap-2.5">
+          <span class="w-7 h-7 rounded-lg bg-orange-500 text-white font-bold flex items-center justify-center text-sm">3</span>
+          <div>
+            <h2 class="text-base sm:text-lg font-bold">ส่วนที่ 3: กราฟวิเคราะห์ผลการบดอัดและเกณฑ์ควบคุมงานสนาม (Compaction Curve &amp; Field Control)</h2>
+            <p class="text-xs text-slate-300">แสดงเส้นโค้งการบดอัด (แกน Y คู่ kN/m³ และ g/cm³), เส้น Zero Air Voids (ZAV), S = 80% และพื้นที่ผ่านเกณฑ์งานสนาม</p>
+          </div>
+        </div>
+      </div>
+
+      <div class="p-4 sm:p-6 grid grid-cols-1 lg:grid-cols-12 gap-6 lg:items-start">
+
+        <!-- Left 8 Cols: Dual-Y-Axis High-DPI Compaction Curve Canvas -->
+        <div class="lg:col-span-8 space-y-3">
+          <div class="flex flex-wrap items-center justify-between gap-2">
+            <div class="flex flex-wrap items-center gap-3 text-xs font-semibold">
+              <span class="inline-flex items-center gap-1.5"><span class="inline-block" style="width:12px;height:12px;border-radius:9999px;background:#ea580c;"></span> จุดทดสอบ &amp; Compaction Curve</span>
+              <span class="inline-flex items-center gap-1.5"><span class="inline-block" style="width:16px;height:2px;background:#2563eb;"></span> Zero Air Voids (S = 100%)</span>
+              <span class="inline-flex items-center gap-1.5"><span class="inline-block" style="width:16px;border-bottom:2px dashed #0891b2;"></span> S = 80%</span>
+              <span class="inline-flex items-center gap-1.5"><span class="inline-block" style="width:12px;height:12px;border-radius:3px;background:rgba(16,185,129,0.25);border:1px solid #059669;"></span> โซนผ่านเกณฑ์งานสนาม</span>
+            </div>
+            <button type="button" id="exportChartBtn" class="px-2.5 py-1 rounded-lg bg-slate-100 text-slate-700 text-xs font-semibold border border-slate-300 transition">
+              💾 บันทึกภาพกราฟ (.PNG)
+            </button>
+          </div>
+
+          <div id="chartCanvasContainer" class="chart-canvas-box relative w-full bg-white rounded-xl border border-slate-300 shadow-inner overflow-hidden">
+            <canvas id="compactionChartCanvas" class="block w-full h-full"></canvas>
+          </div>
+
+          <!-- Dry Side vs Wet Side Engineering Comparison -->
+          <div class="grid grid-cols-1 sm:grid-cols-2 gap-3 text-xs">
+            <div class="p-3 rounded-xl bg-amber-50/80 border border-amber-200">
+              <div class="font-bold text-amber-900 mb-1">◀ ฝั่งแห้งกว่าจุดเหมาะสม (Dry Side of Optimum)</div>
+              <p class="text-slate-700 leading-relaxed">
+                เม็ดดินเหนียวจัดเรียงตัวแบบ <strong>Flocculated</strong> มีช่องว่างอากาศสูง กำลังรับแรงเฉือนเริ่มต้นสูง แต่หากได้รับน้ำภายหลังอาจเกิดการบวมตัว (Swelling) หรือยุบตัว (Collapse) ได้มากกว่า
+              </p>
+            </div>
+            <div class="p-3 rounded-xl bg-sky-50/80 border border-sky-200">
+              <div class="font-bold text-sky-900 mb-1">▶ ฝั่งเปียกกว่าจุดเหมาะสม (Wet Side of Optimum)</div>
+              <p class="text-slate-700 leading-relaxed">
+                น้ำช่วยหล่อลื่นให้เม็ดดินจัดเรียงตัวขนานกันแบบ <strong>Dispersed</strong> ค่าสัมประสิทธิ์การซึมผ่านน้ำ (Permeability) ต่ำ จึงนิยมใช้ในงานแกนเขื่อนดินเหนียว (Clay Core)
+              </p>
+            </div>
+          </div>
+        </div>
+
+        <!-- Right 4 Cols: Peak Summary, Gs Input & Field Compaction Control -->
+        <div class="lg:col-span-4 space-y-4">
+
+          <!-- Peak Results Card -->
+          <div class="bg-slate-900 text-white rounded-xl p-4 shadow-md space-y-3">
+            <div class="flex items-center justify-between border-b border-slate-700 pb-2">
+              <span class="text-xs font-bold uppercase tracking-wider text-orange-400">ผลการวิเคราะห์จุดยอดกราฟ (Peak)</span>
+              <span class="text-[11px] font-mono text-slate-400">ASTM D698</span>
+            </div>
+
+            <div class="grid grid-cols-1 gap-2.5">
+              <div class="bg-slate-800/90 rounded-lg p-3 border border-slate-700">
+                <div class="text-xs text-slate-300">ความชื้นที่เหมาะสม (Optimum Moisture Content, <strong>OMC</strong>)</div>
+                <div class="font-mono text-2xl font-bold text-orange-400 mt-0.5" id="peakOmcDisplay">14.5 %</div>
+              </div>
+
+              <div class="bg-slate-800/90 rounded-lg p-3 border border-slate-700">
+                <div class="text-xs text-slate-300">หน่วยน้ำหนักแห้งสูงสุด (Max Dry Unit Weight, <strong>γd,max</strong>)</div>
+                <div class="flex items-baseline justify-between mt-0.5">
+                  <span class="font-mono text-xl sm:text-2xl font-bold text-emerald-400" id="peakGammadKnDisplay">18.20 kN/m³</span>
+                  <span class="font-mono text-sm sm:text-base font-bold text-emerald-200" id="peakGammadGcmDisplay">(1.855 g/cm³)</span>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <!-- Specific Gravity (Gs) Control for ZAV & S=80% -->
+          <div class="bg-blue-50/70 rounded-xl p-3.5 border border-blue-200 space-y-2">
+            <div class="flex items-center justify-between text-xs font-bold text-blue-950">
+              <label for="gsNumberInput">ความถ่วงจำเพาะของเม็ดดิน (Specific Gravity, Gₛ)</label>
+              <input type="number" id="gsNumberInput" min="2.40" max="3.00" step="0.01" value="2.68" class="w-20 text-center font-mono text-sm font-bold text-blue-800 bg-white border border-blue-300 rounded-lg px-2 py-1" />
+            </div>
+            <input type="range" id="gsSlider" min="2.55" max="2.85" step="0.01" value="2.68" class="w-full" />
+            <div class="flex justify-between text-[10px] text-slate-500 font-mono">
+              <span>2.55</span>
+              <span>2.68 (ค่าเริ่มต้น)</span>
+              <span>2.85</span>
+            </div>
+          </div>
+
+          <!-- Field Compaction Control Simulator -->
+          <div class="bg-emerald-50/70 rounded-xl p-4 border-2 border-emerald-200 space-y-3.5">
+            <div class="flex items-center justify-between">
+              <h3 class="font-bold text-sm text-emerald-950">🏗️ จำลองเกณฑ์ควบคุมงานสนาม (Field Control)</h3>
+              <span class="px-2 py-0.5 rounded bg-emerald-600 text-white text-[11px] font-bold">Spec</span>
+            </div>
+
+            <div>
+              <div class="flex justify-between text-xs font-bold text-slate-800 mb-1">
+                <label for="rcSlider">เกณฑ์ % Relative Compaction (%R)</label>
+                <span id="rcValueLabel" class="font-mono text-emerald-700">≥ 95% of γd,max</span>
+              </div>
+              <input type="range" id="rcSlider" min="90" max="100" step="1" value="95" class="w-full" />
+              <div class="flex justify-between text-[10px] text-slate-500 font-mono">
+                <span>90% (ถมทั่วไป)</span>
+                <span>95% (ชั้นทาง)</span>
+                <span>100%</span>
+              </div>
+            </div>
+
+            <div>
+              <div class="flex justify-between text-xs font-bold text-slate-800 mb-1">
+                <label for="moistureTolSlider">ช่วงความชื้นที่ยอมรับได้ (±Δw%)</label>
+                <span id="moistureTolLabel" class="font-mono text-emerald-700">OMC ± 2.0%</span>
+              </div>
+              <input type="range" id="moistureTolSlider" min="1.0" max="4.0" step="0.5" value="2.0" class="w-full" />
+            </div>
+
+            <!-- Field Target Summary Card + Pass/Fail Badge per Trial -->
+            <div class="bg-white rounded-lg p-3 border border-emerald-300 space-y-2 text-xs">
+              <div class="font-bold text-slate-800 border-b border-slate-100 pb-1">เกณฑ์ตรวจรับงานบดอัดสนาม (Field Target):</div>
+              <div class="flex justify-between items-center">
+                <span class="text-slate-600">หน่วยน้ำหนักแห้งขั้นต่ำ (γd,min):</span>
+                <span class="font-mono font-bold text-emerald-700" id="fieldReqGammad">≥ 17.29 kN/m³ (1.762 g/cm³)</span>
+              </div>
+              <div class="flex justify-between items-center">
+                <span class="text-slate-600">ช่วงความชื้นหน้างาน [w_min, w_max]:</span>
+                <span class="font-mono font-bold text-blue-700" id="fieldReqWater">12.5% – 16.5%</span>
+              </div>
+              <div class="pt-1 border-t border-slate-100">
+                <div class="text-[11px] font-semibold text-slate-600 mb-1.5">สถานะผ่านเกณฑ์ของแต่ละจุดทดสอบ:</div>
+                <div id="fieldTrialStatusList" class="flex flex-wrap gap-1.5"></div>
+              </div>
+            </div>
+          </div>
+
+        </div>
+      </div>
+    </section>
+
+  </main>
+
+  <!-- ==================== FOOTER WITH EXACT INSTRUCTOR CREDIT ==================== -->
+  <footer class="bg-slate-900 text-slate-300 border-t border-slate-800 py-4 px-4 sm:px-6 mt-6">
+    <div class="max-w-[1440px] mx-auto flex flex-col sm:flex-row items-center justify-between gap-2 text-xs sm:text-sm">
+      <div class="font-semibold text-white">
+        พัฒนาสื่อการสอนโดย รศ.ดร.อิทธิพล มีผล ภาควิชาครุศาสตร์โยธา มจพ.
+      </div>
+      <div class="text-slate-400 font-mono text-xs">
+        Standard Proctor Compaction Test (ASTM D698) | Virtual Laboratory
+      </div>
+    </div>
+  </footer>
+
+  <!-- ==================== FORMULA & STANDARD MODAL ==================== -->
+  <div id="formulaModal" class="hidden fixed inset-0 z-50 bg-slate-900/60 flex items-center justify-center p-4">
+    <div class="bg-white rounded-2xl max-w-2xl w-full shadow-2xl border border-slate-200 overflow-hidden">
+      <div class="bg-slate-900 text-white px-5 py-3.5 flex items-center justify-between">
+        <h3 class="font-bold text-base">สมการคำนวณและรายละเอียดมาตรฐาน ASTM D698</h3>
+        <button type="button" id="closeFormulaModalBtn" class="text-slate-300 text-xl font-bold leading-none">&times;</button>
+      </div>
+      <div class="p-5 space-y-3 text-xs sm:text-sm text-slate-700 max-h-[80vh] overflow-y-auto">
+        <div class="p-3 rounded-xl bg-slate-50 border border-slate-200 space-y-1.5">
+          <div class="font-bold text-slate-900">1. ความหนาแน่นเปียก (ρ) และหน่วยน้ำหนักเปียก (γ)</div>
+          <p class="font-mono bg-white p-2 rounded border border-slate-200">
+            ρ = (W₂ - W₁) / V &nbsp;[g/cm³] &nbsp;&nbsp;|&nbsp;&nbsp; γ = ρ × 9.81 &nbsp;[kN/m³]
+          </p>
+        </div>
+        <div class="p-3 rounded-xl bg-slate-50 border border-slate-200 space-y-1.5">
+          <div class="font-bold text-slate-900">2. ปริมาณความชื้น (Moisture Content, w)</div>
+          <p class="font-mono bg-white p-2 rounded border border-slate-200">
+            w (%) = [(Wcs - Wcd) / (Wcd - Wc)] × 100
+          </p>
+        </div>
+        <div class="p-3 rounded-xl bg-slate-50 border border-slate-200 space-y-1.5">
+          <div class="font-bold text-slate-900">3. ความหนาแน่นแห้ง (ρd) และหน่วยน้ำหนักแห้ง (γd)</div>
+          <p class="font-mono bg-white p-2 rounded border border-slate-200">
+            ρd = ρ / (1 + w/100) &nbsp;[g/cm³] &nbsp;&nbsp;|&nbsp;&nbsp; γd = γ / (1 + w/100) &nbsp;[kN/m³]
+          </p>
+        </div>
+        <div class="p-3 rounded-xl bg-slate-50 border border-slate-200 space-y-1.5">
+          <div class="font-bold text-slate-900">4. เส้นความอิ่มตัว (Zero Air Voids Curve, S = 100% และ S = 80%)</div>
+          <p class="font-mono bg-white p-2 rounded border border-slate-200">
+            γd = (Gs · γw) / (1 + (w · Gs) / S) &nbsp;&nbsp;(โดย γw = 9.81 kN/m³ หรือ 1.00 g/cm³)
+          </p>
+        </div>
+        <div class="p-3 rounded-xl bg-orange-50 border border-orange-200 space-y-1">
+          <div class="font-bold text-orange-900">5. พลังงานการบดอัดมาตรฐาน ASTM D698 (Compactive Effort)</div>
+          <p class="font-mono text-xs text-slate-800">
+            E = (จำนวนชั้น × จำนวนครั้ง/ชั้น × 2.5 kg × 9.81 m/s² × 0.305 m) / V(m³)
+          </p>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ==================== APPLICATION SCRIPT ==================== -->
+  <script>
+    document.addEventListener('DOMContentLoaded', () => {
+      const G_CONV = 9.81; // 1 g/cm³ = 9.81 kN/m³
+      const RAMMER_MASS_KG = 2.5;
+      const DROP_HEIGHT_M = 0.305;
+
+      const METHODS = {
+        A: {
+          code: 'A',
+          name: 'Method A',
+          moldDiaMm: 101.6,
+          moldHeightMm: 116.4,
+          volumeCm3: 944,
+          layers: 3,
+          blowsPerLayer: 25,
+          baseMoldMassG: 4250.0,
+          sieveSpec: 'No. 4 (4.75 mm)'
+        },
+        B: {
+          code: 'B',
+          name: 'Method B',
+          moldDiaMm: 101.6,
+          moldHeightMm: 116.4,
+          volumeCm3: 944,
+          layers: 3,
+          blowsPerLayer: 25,
+          baseMoldMassG: 4265.0,
+          sieveSpec: '3/8 in. (9.5 mm)'
+        },
+        C: {
+          code: 'C',
+          name: 'Method C',
+          moldDiaMm: 152.4,
+          moldHeightMm: 116.4,
+          volumeCm3: 2124,
+          layers: 3,
+          blowsPerLayer: 56,
+          baseMoldMassG: 6480.0,
+          sieveSpec: '3/4 in. (19.0 mm)'
+        }
+      };
+
+      const SOIL_PRESETS = {
+        CL: {
+          code: 'CL',
+          label: 'ดินเหนียวปนทรายความเหนียวต่ำ (CL / SC)',
+          gs: 2.68,
+          omc: 14.5,
+          gammadMaxKn: 18.20,
+          curvature: 0.055,
+          trialWaters: [9.5, 12.0, 14.5, 17.0, 19.5, 21.8],
+          soilHue: '#8B5A2B'
+        },
+        SM: {
+          code: 'SM',
+          label: 'ดินทรายปนตะกอน (SM)',
+          gs: 2.66,
+          omc: 11.2,
+          gammadMaxKn: 19.30,
+          curvature: 0.068,
+          trialWaters: [6.5, 8.8, 11.2, 13.5, 15.8, 17.5],
+          soilHue: '#A67B5B'
+        },
+        CH: {
+          code: 'CH',
+          label: 'ดินเหนียวความเหนียวสูง (CH)',
+          gs: 2.72,
+          omc: 21.0,
+          gammadMaxKn: 16.10,
+          curvature: 0.040,
+          trialWaters: [15.0, 18.0, 21.0, 24.0, 27.0, 29.5],
+          soilHue: '#6B4423'
+        }
+      };
+
+      const state = {
+        methodKey: 'A',
+        presetKey: 'CL',
+        numTrials: 4,
+        moldMassW1: 4250.0,
+        gs: 2.68,
+        mode: 'instructor',
+        soundEnabled: true,
+        trials: [],
+        studentInputs: {},
+        peak: { omc: 14.5, gammadKn: 18.20, gammadGcm: 1.855, coeffs: null },
+        fieldQC: {
+          rcPercent: 95,
+          moistureTol: 2.0
+        },
+        sim: {
+          trialIndex: 1,
+          targetWater: 13.0,
+          currentLayer: 0,
+          blowsInLayer: 0,
+          trimmed: false,
+          weighed: false,
+          rammerParked: true,
+          sleeveBottomY: null,
+          rammerDropOffset: 0,
+          impactFlash: 0,
+          demoRunning: false,
+          rammerHovered: false,
+          rammerHitBox: { x: 0, y: 0, w: 0, h: 0 },
+          scoop: {
+            dragging: false,
+            hovered: false,
+            x: null,
+            y: null,
+            homeX: 0,
+            homeY: 0,
+            hitBox: { x: 0, y: 0, w: 0, h: 0 },
+            pouring: false,
+            pourProgress: 0
+          },
+          straightedge: {
+            dragging: false,
+            hovered: false,
+            x: null,
+            y: null,
+            homeX: 0,
+            homeY: 0,
+            hitBox: { x: 0, y: 0, w: 0, h: 0 },
+            trimProgress: 0,
+            lastSweepX: null,
+            lastSweepDir: 0
+          },
+          moldDrag: {
+            dragging: false,
+            hovered: false,
+            onScale: false,
+            x: null,
+            y: null,
+            hitBox: { x: 0, y: 0, w: 0, h: 0 },
+            scaleZone: { x: 0, y: 0, w: 0, h: 0 },
+            displayWeight: 4250.0,
+            targetWeight: 4250.0
+          }
+        }
+      };
+
+      function getMethodEnergyKnM3(blowCount) {
+        const method = METHODS[state.methodKey];
+        const volM3 = method.volumeCm3 / 1e6;
+        return (blowCount * RAMMER_MASS_KG * G_CONV * DROP_HEIGHT_M) / volM3 / 1000;
+      }
+
+      let audioCtx = null;
+      function playCompactionSound(type = 'thud') {
+        if (!state.soundEnabled) return;
+        try {
+          if (!audioCtx) {
+            const AudioContextClass = window.AudioContext || window.webkitAudioContext;
+            if (!AudioContextClass) return;
+            audioCtx = new AudioContextClass();
+          }
+          if (audioCtx.state === 'suspended') audioCtx.resume();
+          const now = audioCtx.currentTime;
+          const osc = audioCtx.createOscillator();
+          const gain = audioCtx.createGain();
+          if (type === 'thud') {
+            osc.type = 'triangle';
+            osc.frequency.setValueAtTime(145, now);
+            osc.frequency.exponentialRampToValueAtTime(42, now + 0.12);
+            gain.gain.setValueAtTime(0.35, now);
+            gain.gain.exponentialRampToValueAtTime(0.001, now + 0.14);
+            osc.connect(gain);
+            gain.connect(audioCtx.destination);
+            osc.start(now);
+            osc.stop(now + 0.15);
+          } else if (type === 'pour') {
+            osc.type = 'sine';
+            osc.frequency.setValueAtTime(320, now);
+            osc.frequency.linearRampToValueAtTime(210, now + 0.18);
+            gain.gain.setValueAtTime(0.12, now);
+            gain.gain.exponentialRampToValueAtTime(0.001, now + 0.2);
+            osc.connect(gain);
+            gain.connect(audioCtx.destination);
+            osc.start(now);
+            osc.stop(now + 0.21);
+          } else if (type === 'trim') {
+            osc.type = 'sawtooth';
+            osc.frequency.setValueAtTime(520, now);
+            osc.frequency.linearRampToValueAtTime(380, now + 0.08);
+            gain.gain.setValueAtTime(0.08, now);
+            gain.gain.exponentialRampToValueAtTime(0.001, now + 0.09);
+            osc.connect(gain);
+            gain.connect(audioCtx.destination);
+            osc.start(now);
+            osc.stop(now + 0.1);
+          } else if (type === 'chime') {
+            osc.type = 'sine';
+            osc.frequency.setValueAtTime(587.33, now);
+            osc.frequency.setValueAtTime(880, now + 0.09);
+            gain.gain.setValueAtTime(0.16, now);
+            gain.gain.exponentialRampToValueAtTime(0.001, now + 0.28);
+            osc.connect(gain);
+            gain.connect(audioCtx.destination);
+            osc.start(now);
+            osc.stop(now + 0.3);
+          }
+        } catch (err) {}
+      }
+
+      function buildTrialFromWater(waterPercent, jitterScale = 0) {
+        const preset = SOIL_PRESETS[state.presetKey];
+        const method = METHODS[state.methodKey];
+        const V = method.volumeCm3;
+        const W1 = state.moldMassW1;
+
+        const dw = waterPercent - preset.omc;
+        const wetPenalty = dw > 0 ? 1.15 : 1.0;
+        let gammadKn = preset.gammadMaxKn - preset.curvature * wetPenalty * dw * dw;
+        if (jitterScale > 0) gammadKn += (Math.random() - 0.5) * jitterScale;
+
+        const zavKn = (state.gs * G_CONV) / (1 + (waterPercent / 100) * state.gs);
+        gammadKn = Math.min(gammadKn, zavKn - 0.18);
+
+        const rhoDry = gammadKn / G_CONV;
+        const rhoWet = rhoDry * (1 + waterPercent / 100);
+        const wetSoilMass = rhoWet * V;
+        const w2 = Math.round((W1 + wetSoilMass) * 10) / 10;
+
+        const wc = Math.round((24.0 + Math.random() * 6.0) * 100) / 100;
+        const drySample = Math.round((55.0 + Math.random() * 15.0) * 100) / 100;
+        const wcd = Math.round((wc + drySample) * 100) / 100;
+        const wcs = Math.round((wcd + drySample * (waterPercent / 100)) * 100) / 100;
+
+        return { w2, wc, wcd, wcs };
+      }
+
+      function computeTrialDerived(trial) {
+        const V = METHODS[state.methodKey].volumeCm3;
+        const W1 = state.moldMassW1;
+        const invalidMold = trial.w2 <= W1;
+        const invalidWater = (trial.wcd <= trial.wc) || (trial.wcs < trial.wcd);
+
+        const wetMass = Math.max(0, trial.w2 - W1);
+        const rhoWet = wetMass / V;
+        const gammaWet = rhoWet * G_CONV;
+
+        const dryCanSoil = Math.max(0.01, trial.wcd - trial.wc);
+        const waterMass = Math.max(0, trial.wcs - trial.wcd);
+        const wPercent = (waterMass / dryCanSoil) * 100;
+
+        const rhoDry = rhoWet / (1 + wPercent / 100);
+        const gammadKn = gammaWet / (1 + wPercent / 100);
+
+        return {
+          wetMass,
+          rhoWet,
+          gammaWet,
+          wPercent,
+          rhoDry,
+          gammadKn,
+          invalidMold,
+          invalidWater,
+          hasError: invalidMold || invalidWater
+        };
+      }
+
+      function fitQuadratic(points) {
+        if (!points || points.length < 3) return null;
+        let s0 = 0, s1 = 0, s2 = 0, s3 = 0, s4 = 0;
+        let sy = 0, sxy = 0, sx2y = 0;
+
+        for (const pt of points) {
+          const x = pt.x, y = pt.y, x2 = x * x;
+          s0 += 1; s1 += x; s2 += x2; s3 += x2 * x; s4 += x2 * x2;
+          sy += y; sxy += x * y; sx2y += x2 * y;
+        }
+
+        const det = (m) =>
+          m[0][0] * (m[1][1] * m[2][2] - m[1][2] * m[2][1]) -
+          m[0][1] * (m[1][0] * m[2][2] - m[1][2] * m[2][0]) +
+          m[0][2] * (m[1][0] * m[2][1] - m[1][1] * m[2][0]);
+
+        const D = det([[s4, s3, s2], [s3, s2, s1], [s2, s1, s0]]);
+        if (Math.abs(D) < 1e-10) return null;
+
+        const Da = det([[sx2y, s3, s2], [sxy, s2, s1], [sy, s1, s0]]);
+        const Db = det([[s4, sx2y, s2], [s3, sxy, s1], [s2, sy, s0]]);
+        const Dc = det([[s4, s3, sx2y], [s3, s2, sxy], [s2, s1, sy]]);
+        return { a: Da / D, b: Db / D, c: Dc / D };
+      }
+
+      function updateFieldControlDisplay(derivedList = null) {
+        const rc = state.fieldQC.rcPercent;
+        const tol = state.fieldQC.moistureTol;
+        const reqKn = state.peak.gammadKn * (rc / 100);
+        const reqGcm = reqKn / G_CONV;
+        const wMin = Math.max(0, state.peak.omc - tol);
+        const wMax = state.peak.omc + tol;
+
+        document.getElementById('rcValueLabel').textContent = `≥ ${rc}% of γd,max`;
+        document.getElementById('moistureTolLabel').textContent = `OMC ± ${tol.toFixed(1)}%`;
+        document.getElementById('fieldReqGammad').textContent =
+          `≥ ${reqKn.toFixed(2)} kN/m³ (${reqGcm.toFixed(3)} g/cm³)`;
+        document.getElementById('fieldReqWater').textContent =
+          `${wMin.toFixed(1)}% – ${wMax.toFixed(1)}%`;
+
+        const listEl = document.getElementById('fieldTrialStatusList');
+        if (listEl) {
+          const items = derivedList || state.trials.map(computeTrialDerived);
+          listEl.innerHTML = items.map((d, idx) => {
+            const passDensity = d.gammadKn >= reqKn - 1e-6;
+            const passMoisture = d.wPercent >= wMin - 1e-6 && d.wPercent <= wMax + 1e-6;
+            const passed = !d.hasError && passDensity && passMoisture;
+            const badgeStyle = passed
+              ? 'background:#dcfce7;color:#166534;border:1px solid #86efac;'
+              : 'background:#fee2e2;color:#991b1b;border:1px solid #fca5a5;';
+            return `<span style="padding:2px 8px;border-radius:6px;font-family:'JetBrains Mono',monospace;font-size:11px;font-weight:700;${badgeStyle}">#${idx + 1}: ${passed ? 'PASS' : 'FAIL'}</span>`;
+          }).join('');
+        }
+      }
+
+      function recalculateAll() {
+        const derivedList = state.trials.map(computeTrialDerived);
+        const validPts = derivedList
+          .filter((d) => !d.hasError && d.wPercent > 0 && d.gammadKn > 5)
+          .map((d) => ({ x: d.wPercent, y: d.gammadKn }));
+
+        const coeffs = fitQuadratic(validPts);
+        if (coeffs && coeffs.a < -0.0005) {
+          const omc = -coeffs.b / (2 * coeffs.a);
+          const gammadKn = coeffs.a * omc * omc + coeffs.b * omc + coeffs.c;
+          state.peak = { omc, gammadKn, gammadGcm: gammadKn / G_CONV, coeffs };
+        } else if (validPts.length > 0) {
+          const best = validPts.reduce((acc, p) => (p.y > acc.y ? p : acc), validPts[0]);
+          state.peak = { omc: best.x, gammadKn: best.y, gammadGcm: best.y / G_CONV, coeffs: null };
+        }
+
+        document.getElementById('peakOmcDisplay').textContent = `${state.peak.omc.toFixed(1)} %`;
+        document.getElementById('peakGammadKnDisplay').textContent = `${state.peak.gammadKn.toFixed(2)} kN/m³`;
+        document.getElementById('peakGammadGcmDisplay').textContent = `(${state.peak.gammadGcm.toFixed(3)} g/cm³)`;
+
+        // Update Weight Validation Banner
+        const alertBanner = document.getElementById('weightValidationBanner');
+        const alertText = document.getElementById('weightValidationText');
+        const badRows = [];
+        derivedList.forEach((d, idx) => {
+          if (d.invalidMold) badRows.push(`จุดที่ ${idx + 1} (W₂ ≤ W₁)`);
+          if (d.invalidWater) badRows.push(`จุดที่ ${idx + 1} (มวลกระป๋อง/ดินแห้งไม่สอดคล้อง)`);
+        });
+        if (badRows.length > 0) {
+          alertBanner.classList.remove('hidden');
+          alertText.innerHTML = `<strong>ตรวจพบค่าน้ำหนักผิดปกติใน:</strong> ${badRows.join(', ')} — กรุณาตรวจสอบค่า W₂ &gt; W₁ และ Wcs ≥ Wcd &gt; Wc`;
+        } else {
+          alertBanner.classList.add('hidden');
+        }
+
+        updateFieldControlDisplay(derivedList);
+        renderDataTable(derivedList);
+        drawCompactionChart(derivedList);
+      }
+
+      function renderDataTable(derivedList) {
+        const tbody = document.getElementById('dataTableBody');
+        const isStudent = state.mode === 'student';
+        tbody.innerHTML = '';
+
+        state.trials.forEach((tr, idx) => {
+          const d = derivedList[idx];
+          const row = document.createElement('tr');
+          row.style.borderBottom = '1px solid #e2e8f0';
+          row.className = idx === state.sim.trialIndex ? 'bg-orange-50' : '';
+
+          const calcFields = [
+            { key: 'wetMass', val: d.wetMass.toFixed(1), step: '0.1' },
+            { key: 'rhoWet', val: d.rhoWet.toFixed(3), step: '0.001' },
+            { key: 'gammaWet', val: d.gammaWet.toFixed(2), step: '0.01' },
+            { key: 'wPercent', val: d.wPercent.toFixed(2), step: '0.01' },
+            { key: 'rhoDry', val: d.rhoDry.toFixed(3), step: '0.001' },
+            { key: 'gammadKn', val: d.gammadKn.toFixed(2), step: '0.01' }
+          ];
+
+          const renderCalcCell = (cf) => {
+            if (!isStudent) {
+              return `<td class="p-2 border border-slate-200 text-right font-mono font-bold text-slate-900 bg-slate-50">${cf.val}</td>`;
+            }
+            const cellKey = `${idx}_${cf.key}`;
+            const savedVal = state.studentInputs[cellKey] ?? '';
+            return `
+              <td class="p-1.5 border border-slate-200 bg-amber-50">
+                <input
+                  type="number"
+                  step="${cf.step}"
+                  data-stu-key="${cellKey}"
+                  data-target-val="${cf.val}"
+                  value="${savedVal}"
+                  placeholder="?"
+                  class="stu-cell-input w-20 text-right font-mono text-xs font-bold rounded border border-amber-300 bg-white px-1.5 py-1"
+                />
+              </td>
+            `;
+          };
+
+          const moldErrCls = d.invalidMold ? 'border-rose-500 bg-rose-50' : 'border-slate-300';
+          const waterErrCls = d.invalidWater ? 'border-rose-500 bg-rose-50' : 'border-slate-300';
+
+          row.innerHTML = `
+            <td class="p-2 border border-slate-200 text-center font-bold text-slate-800">#${idx + 1}</td>
+            <td class="p-1.5 border border-slate-200">
+              <input type="number" step="0.1" data-trial="${idx}" data-field="w2" value="${tr.w2.toFixed(1)}" class="raw-input w-20 text-right font-mono text-xs font-semibold rounded border ${moldErrCls} px-1.5 py-1" />
+            </td>
+            <td class="p-2 border border-slate-200 text-right font-mono text-slate-600">${state.moldMassW1.toFixed(1)}</td>
+            ${renderCalcCell(calcFields[0])}
+            ${renderCalcCell(calcFields[1])}
+            ${renderCalcCell(calcFields[2])}
+            <td class="p-1.5 border border-slate-200">
+              <input type="number" step="0.01" data-trial="${idx}" data-field="wcs" value="${tr.wcs.toFixed(2)}" class="raw-input w-20 text-right font-mono text-xs font-semibold rounded border ${waterErrCls} px-1.5 py-1" />
+            </td>
+            <td class="p-1.5 border border-slate-200">
+              <input type="number" step="0.01" data-trial="${idx}" data-field="wcd" value="${tr.wcd.toFixed(2)}" class="raw-input w-20 text-right font-mono text-xs font-semibold rounded border ${waterErrCls} px-1.5 py-1" />
+            </td>
+            <td class="p-1.5 border border-slate-200">
+              <input type="number" step="0.01" data-trial="${idx}" data-field="wc" value="${tr.wc.toFixed(2)}" class="raw-input w-20 text-right font-mono text-xs font-semibold rounded border ${waterErrCls} px-1.5 py-1" />
+            </td>
+            ${renderCalcCell(calcFields[3])}
+            ${renderCalcCell(calcFields[4])}
+            ${renderCalcCell(calcFields[5])}
+          `;
+          tbody.appendChild(row);
+        });
+
+        tbody.querySelectorAll('.raw-input').forEach((inp) => {
+          inp.addEventListener('change', (e) => {
+            const idx = parseInt(e.target.dataset.trial, 10);
+            const field = e.target.dataset.field;
+            const val = parseFloat(e.target.value);
+            if (!Number.isNaN(val)) {
+              state.trials[idx][field] = val;
+              recalculateAll();
+            }
+          });
+        });
+
+        tbody.querySelectorAll('.stu-cell-input').forEach((inp) => {
+          inp.addEventListener('input', (e) => {
+            state.studentInputs[e.target.dataset.stuKey] = e.target.value;
+          });
+        });
+      }
+
+      function gradeStudentAnswers() {
+        const inputs = document.querySelectorAll('.stu-cell-input');
+        let total = 0, correct = 0;
+
+        const isWithinTol = (userVal, actualVal) => {
+          if (Number.isNaN(userVal)) return false;
+          const tol = Math.max(0.02, Math.abs(actualVal) * 0.015);
+          return Math.abs(userVal - actualVal) <= tol;
+        };
+
+        inputs.forEach((inp) => {
+          total += 1;
+          const userVal = parseFloat(inp.value);
+          const targetVal = parseFloat(inp.dataset.targetVal);
+          if (isWithinTol(userVal, targetVal)) {
+            correct += 1;
+            inp.style.borderColor = '#059669';
+            inp.style.backgroundColor = '#ecfdf5';
+            inp.style.color = '#064e3b';
+          } else {
+            inp.style.borderColor = '#f43f5e';
+            inp.style.backgroundColor = '#fff1f2';
+            inp.style.color = '#881337';
+          }
+        });
+
+        const summaryChecks = [
+          { el: document.getElementById('stuOmcInput'), target: state.peak.omc },
+          { el: document.getElementById('stuGammadKnInput'), target: state.peak.gammadKn },
+          { el: document.getElementById('stuGammadGcmInput'), target: state.peak.gammadGcm }
+        ];
+
+        summaryChecks.forEach((sc) => {
+          total += 1;
+          const userVal = parseFloat(sc.el.value);
+          if (isWithinTol(userVal, sc.target)) {
+            correct += 1;
+            sc.el.style.borderColor = '#059669';
+            sc.el.style.backgroundColor = '#ecfdf5';
+          } else {
+            sc.el.style.borderColor = '#f43f5e';
+            sc.el.style.backgroundColor = '#fff1f2';
+          }
+        });
+
+        const pct = total > 0 ? Math.round((correct / total) * 100) : 0;
+        document.getElementById('studentScoreBadge').textContent = `คะแนน: ${correct} / ${total} ช่อง (${pct}%)`;
+        playCompactionSound('chime');
+      }
+
+      function revealStudentSolutions() {
+        document.querySelectorAll('.stu-cell-input').forEach((inp) => {
+          inp.value = inp.dataset.targetVal;
+          state.studentInputs[inp.dataset.stuKey] = inp.dataset.targetVal;
+          inp.style.borderColor = '#059669';
+          inp.style.backgroundColor = '#ecfdf5';
+          inp.style.color = '#064e3b';
+        });
+
+        const summaryPairs = [
+          { el: document.getElementById('stuOmcInput'), val: state.peak.omc.toFixed(1) },
+          { el: document.getElementById('stuGammadKnInput'), val: state.peak.gammadKn.toFixed(2) },
+          { el: document.getElementById('stuGammadGcmInput'), val: state.peak.gammadGcm.toFixed(3) }
+        ];
+
+        summaryPairs.forEach((sp) => {
+          sp.el.value = sp.val;
+          sp.el.style.borderColor = '#059669';
+          sp.el.style.backgroundColor = '#ecfdf5';
+        });
+
+        document.getElementById('studentScoreBadge').textContent = 'แสดงเฉลยครบทุกช่องแล้ว';
+      }
+
+      function getWaterScheduleForCount(preset, count) {
+        if (count === 4) {
+          return [
+            Math.round((preset.omc - 4.5) * 10) / 10,
+            Math.round((preset.omc - 1.5) * 10) / 10,
+            Math.round((preset.omc + 1.5) * 10) / 10,
+            Math.round((preset.omc + 4.5) * 10) / 10
+          ];
+        }
+        if (count === 5) {
+          return [
+            Math.round((preset.omc - 5.0) * 10) / 10,
+            Math.round((preset.omc - 2.5) * 10) / 10,
+            Math.round(preset.omc * 10) / 10,
+            Math.round((preset.omc + 2.5) * 10) / 10,
+            Math.round((preset.omc + 5.0) * 10) / 10
+          ];
+        }
+        return [...preset.trialWaters];
+      }
+
+      function syncSimTrialSelectOptions(waters) {
+        const sel = document.getElementById('simTrialSelect');
+        if (!sel) return;
+        const n = waters.length;
+        if (state.sim.trialIndex >= n) {
+          state.sim.trialIndex = Math.max(0, Math.floor((n - 1) / 2));
+        }
+        sel.innerHTML = '';
+        waters.forEach((w, idx) => {
+          const opt = document.createElement('option');
+          opt.value = String(idx);
+          let tag = '';
+          if (idx === 0) tag = ' - แห้ง';
+          else if (idx === n - 1) tag = ' - เปียก';
+          else if (idx === Math.floor((n - 1) / 2)) tag = ' - ใกล้ OMC';
+          opt.textContent = `จุดที่ ${idx + 1} (Trial ${idx + 1}${tag})`;
+          if (idx === state.sim.trialIndex) opt.selected = true;
+          sel.appendChild(opt);
+        });
+      }
+
+      function adjustTrialCountPreservingData(newCount) {
+        const preset = SOIL_PRESETS[state.presetKey];
+        const schedule = getWaterScheduleForCount(preset, newCount);
+        state.numTrials = newCount;
+
+        if (state.trials.length < newCount) {
+          for (let i = state.trials.length; i < newCount; i++) {
+            state.trials.push(buildTrialFromWater(schedule[i] ?? preset.omc, 0));
+          }
+        } else if (state.trials.length > newCount) {
+          state.trials = state.trials.slice(0, newCount);
+        }
+
+        syncSimTrialSelectOptions(schedule);
+        recalculateAll();
+      }
+
+      function loadPresetDataset(presetKey, randomize = false) {
+        state.presetKey = presetKey;
+        const preset = SOIL_PRESETS[presetKey];
+        const method = METHODS[state.methodKey];
+
+        state.gs = randomize
+          ? Math.round((preset.gs + (Math.random() - 0.5) * 0.06) * 100) / 100
+          : preset.gs;
+
+        document.getElementById('gsSlider').value = state.gs.toFixed(2);
+        document.getElementById('gsNumberInput').value = state.gs.toFixed(2);
+        document.getElementById('activeSoilLabel').textContent = preset.label;
+
+        const wOffset = randomize ? (Math.random() - 0.5) * 1.4 : 0;
+        const jitter = randomize ? 0.14 : 0;
+        const baseWaters = getWaterScheduleForCount(preset, state.numTrials);
+        const adjustedWaters = baseWaters.map((w) => Math.round((w + wOffset) * 10) / 10);
+
+        syncSimTrialSelectOptions(adjustedWaters);
+        state.trials = adjustedWaters.map((w) => buildTrialFromWater(w, jitter));
+
+        state.studentInputs = {};
+        document.getElementById('stuOmcInput').value = '';
+        document.getElementById('stuGammadKnInput').value = '';
+        document.getElementById('stuGammadGcmInput').value = '';
+        document.getElementById('studentScoreBadge').textContent = 'คะแนน: รอตรวจคำตอบ';
+
+        const activeW = adjustedWaters[state.sim.trialIndex] ?? preset.omc;
+        state.sim.targetWater = activeW;
+        document.getElementById('simTargetWater').value = state.sim.targetWater;
+        document.getElementById('simWaterDisplay').textContent = `${state.sim.targetWater.toFixed(1)}%`;
+
+        document.getElementById('apparatusSpecBadge').textContent =
+          `ASTM D698 ${method.name} | Mold Ø ${method.moldDiaMm} mm (${method.volumeCm3.toLocaleString()} cm³) | ${method.blowsPerLayer} Blows/Layer`;
+
+        resetSimulationMold(false);
+        recalculateAll();
+      }
+
+      // =========================================================================
+      // 6. PART 1: APPARATUS CANVAS & INTERACTIVE TOOL SIMULATION
+      // =========================================================================
+      const appCanvas = document.getElementById('apparatusCanvas');
+      const appCtx = appCanvas.getContext('2d');
+
+      function setSimFeedback(type, htmlMsg) {
+        const banner = document.getElementById('simFeedbackBanner');
+        const textEl = document.getElementById('simFeedbackText');
+        const styles = {
+          info: 'mt-3 p-3 rounded-xl bg-blue-50 border border-blue-200 text-blue-900 text-xs sm:text-sm flex items-start gap-2.5',
+          warn: 'mt-3 p-3 rounded-xl bg-amber-50 border border-amber-300 text-amber-950 text-xs sm:text-sm flex items-start gap-2.5',
+          success: 'mt-3 p-3 rounded-xl bg-emerald-50 border border-emerald-300 text-emerald-950 text-xs sm:text-sm flex items-start gap-2.5'
+        };
+        banner.className = styles[type] || styles.info;
+        textEl.innerHTML = htmlMsg;
+      }
+
+      function resetSimulationMold(announce = true) {
+        const sim = state.sim;
+        sim.currentLayer = 0;
+        sim.blowsInLayer = 0;
+        sim.trimmed = false;
+        sim.weighed = false;
+        sim.rammerParked = true;
+        sim.rammerDropOffset = 0;
+        sim.impactFlash = 0;
+        sim.demoRunning = false;
+
+        sim.scoop.dragging = false;
+        sim.scoop.hovered = false;
+        sim.scoop.pouring = false;
+        sim.scoop.pourProgress = 0;
+
+        sim.straightedge.dragging = false;
+        sim.straightedge.hovered = false;
+        sim.straightedge.trimProgress = 0;
+        sim.straightedge.lastSweepX = null;
+        sim.straightedge.lastSweepDir = 0;
+
+        sim.moldDrag.dragging = false;
+        sim.moldDrag.hovered = false;
+        sim.moldDrag.onScale = false;
+        sim.moldDrag.x = null;
+        sim.moldDrag.y = null;
+        sim.moldDrag.displayWeight = state.moldMassW1;
+        sim.moldDrag.targetWeight = state.moldMassW1;
+
+        updateApparatusUI();
+        if (announce) {
+          setSimFeedback('info', 'ล้าง Mold เรียบร้อย พร้อมเริ่มการทดลอง: ลาก <strong>พลั่วตักดิน</strong> ด้านซ้ายไปเทใส่ Mold หรือกดปุ่ม <strong>"1. ใส่ดินลงใน Mold (ชั้นที่ 1)"</strong>');
+        }
+      }
+
+      function canTransferMoldToScale() {
+        const sim = state.sim;
+        return sim.trimmed && !sim.moldDrag.onScale && !sim.demoRunning;
+      }
+
+      function executeWeighAndRecord() {
+        const sim = state.sim;
+        if (!sim.trimmed) {
+          setSimFeedback('warn', 'กรุณาดำเนินการบดอัดให้ครบ 3 ชั้น และปาดหน้าดินให้เรียบก่อนชั่งน้ำหนัก W₂');
+          return false;
+        }
+
+        const newTrial = buildTrialFromWater(sim.targetWater, 0);
+        state.trials[sim.trialIndex] = newTrial;
+        sim.weighed = true;
+        sim.moldDrag.onScale = true;
+        sim.moldDrag.dragging = false;
+        sim.moldDrag.displayWeight = 0;
+        sim.moldDrag.targetWeight = newTrial.w2;
+
+        playCompactionSound('chime');
+        recalculateAll();
+        updateApparatusUI();
+
+        setSimFeedback(
+          'success',
+          `ย้าย Mold วางบนแท่นเครื่องชั่งเรียบร้อย! อ่านค่า <strong>W₂ = ${newTrial.w2.toFixed(1)} g</strong> และส่งลง <strong>จุดที่ ${sim.trialIndex + 1} (w = ${sim.targetWater.toFixed(1)}%)</strong> ครบจบกระบวนการ 1 จุดทดสอบ`
+        );
+        return true;
+      }
+
+      function canAddSoilLayer() {
+        const sim = state.sim;
+        const reqBlows = METHODS[state.methodKey].blowsPerLayer;
+        if (sim.trimmed || sim.demoRunning || sim.currentLayer >= 3) return false;
+        if (sim.currentLayer > 0 && sim.blowsInLayer < reqBlows) return false;
+        return true;
+      }
+
+      function canTrimSoilSurface() {
+        const sim = state.sim;
+        const reqBlows = METHODS[state.methodKey].blowsPerLayer;
+        return !sim.trimmed && !sim.demoRunning && sim.currentLayer === 3 && sim.blowsInLayer >= reqBlows;
+      }
+
+      function updateApparatusUI() {
+        const sim = state.sim;
+        const method = METHODS[state.methodKey];
+        const reqBlows = method.blowsPerLayer;
+        const totalReqBlows = reqBlows * 3;
+        const completedBlows = sim.currentLayer === 0
+          ? 0
+          : (sim.currentLayer - 1) * reqBlows + sim.blowsInLayer;
+
+        const pct = Math.min(100, Math.round((completedBlows / totalReqBlows) * 100));
+        document.getElementById('blowProgressBar').style.width = `${pct}%`;
+
+        if (sim.currentLayer === 0) {
+          document.getElementById('layerProgressBadge').textContent = 'ยังไม่ใส่ดิน (0 / 3 ชั้น)';
+          document.getElementById('blowCounterText').textContent = `ชั้นนี้: 0 / ${reqBlows} ครั้ง`;
+        } else {
+          document.getElementById('layerProgressBadge').textContent =
+            `ชั้นที่ ${sim.currentLayer} / 3 (${sim.blowsInLayer}/${reqBlows} ครั้ง)`;
+          document.getElementById('blowCounterText').textContent =
+            `ชั้นนี้: ${sim.blowsInLayer} / ${reqBlows} ครั้ง`;
+        }
+
+        const energyCurrent = Math.round(getMethodEnergyKnM3(completedBlows));
+        const energyMax = Math.round(getMethodEnergyKnM3(totalReqBlows));
+        document.getElementById('energyCounterText').textContent =
+          `พลังงานสะสม: ${energyCurrent} / ${energyMax} kN·m/m³`;
+
+        const nextLayer = Math.min(3, sim.currentLayer + 1);
+        document.getElementById('btnAddLayer').firstElementChild.textContent =
+          sim.currentLayer >= 3
+            ? '1. ใส่ดินครบ 3 ชั้นแล้ว'
+            : `1. ใส่ดินลงใน Mold (ชั้นที่ ${nextLayer})`;
+
+        document.getElementById('btnAutoLayerLabel').textContent =
+          `2ข. บดอัดครบชั้น (${reqBlows} ครั้ง)`;
+
+        const posBadge = document.getElementById('rammerPosBadge');
+        if (sim.rammerParked || sim.currentLayer === 0 || sim.trimmed) {
+          posBadge.textContent = 'ตำแหน่งค้อน: ยกพักเหนือปาก Collar';
+          posBadge.className = 'text-xs font-mono font-semibold px-2.5 py-0.5 rounded bg-slate-200 text-slate-800';
+        } else {
+          posBadge.textContent = `ตำแหน่งค้อน: ปลอกวางแนบผิวดินชั้นที่ ${sim.currentLayer}`;
+          posBadge.className = 'text-xs font-mono font-semibold px-2.5 py-0.5 rounded bg-orange-100 text-orange-800 border border-orange-300';
+        }
+
+        const balReadout = document.getElementById('balanceReadout');
+        const balStatus = document.getElementById('balanceStatusText');
+        if (sim.moldDrag.onScale) {
+          balStatus.textContent = `ชั่งน้ำหนัก Mold + ดินชื้น (W₂) จุดที่ ${sim.trialIndex + 1}`;
+        } else if (sim.currentLayer === 0) {
+          balReadout.textContent = `${state.moldMassW1.toFixed(1)} g`;
+          balStatus.textContent = 'Mold เปล่า (W₁)';
+        } else if (!sim.trimmed) {
+          const estTrial = buildTrialFromWater(sim.targetWater, 0);
+          const layerFrac = (sim.currentLayer + 0.12) / 3;
+          const approxMass = state.moldMassW1 + (estTrial.w2 - state.moldMassW1) * layerFrac;
+          balReadout.textContent = `~${approxMass.toFixed(1)} g`;
+          balStatus.textContent = 'ยังไม่ปาดหน้าดิน (มี Collar)';
+        } else {
+          balReadout.textContent = '0.0 g';
+          balStatus.textContent = 'พร้อมชั่ง: ลาก Mold วางบนแท่นชั่ง';
+        }
+      }
+
+      function renderApparatusCanvas() {
+        const container = document.getElementById('apparatusCanvasContainer');
+        if (!container) return;
+        const rect = container.getBoundingClientRect();
+        const dpr = window.devicePixelRatio || 1;
+        const W = Math.max(300, rect.width);
+        const H = Math.max(360, rect.height);
+
+        if (appCanvas.width !== Math.round(W * dpr) || appCanvas.height !== Math.round(H * dpr)) {
+          appCanvas.width = Math.round(W * dpr);
+          appCanvas.height = Math.round(H * dpr);
+        }
+
+        const ctx = appCtx;
+        ctx.save();
+        ctx.scale(dpr, dpr);
+        ctx.clearRect(0, 0, W, H);
+
+        ctx.strokeStyle = '#f1f5f9';
+        ctx.lineWidth = 1;
+        for (let gx = 0; gx < W; gx += 20) {
+          ctx.beginPath(); ctx.moveTo(gx, 0); ctx.lineTo(gx, H); ctx.stroke();
+        }
+        for (let gy = 0; gy < H; gy += 20) {
+          ctx.beginPath(); ctx.moveTo(0, gy); ctx.lineTo(W, gy); ctx.stroke();
+        }
+
+        const method = METHODS[state.methodKey];
+        const preset = SOIL_PRESETS[state.presetKey];
+        const sim = state.sim;
+        const homeCenterX = W * 0.43;
+        const baseY = H - 24;
+
+        const innerW = method.code === 'C' ? 136 : 98;
+        const wallT = 10;
+        const moldH = 142;
+        const collarH = 42;
+
+        ctx.fillStyle = '#cbd5e1';
+        ctx.fillRect(14, baseY, W - 28, 6);
+
+        // Digital Scale Platform
+        const scaleW = Math.max(116, innerW + 34);
+        const scaleH = 22;
+        const scaleCenterX = Math.min(W - scaleW / 2 - 14, Math.max(homeCenterX + innerW / 2 + 86, W * 0.78));
+        const scaleTopY = baseY - scaleH;
+
+        sim.moldDrag.scaleZone = {
+          x: scaleCenterX - scaleW / 2 - 16,
+          y: scaleTopY - moldH - 45,
+          w: scaleW + 32,
+          h: moldH + scaleH + 55
+        };
+
+        ctx.fillStyle = '#1e293b';
+        ctx.strokeStyle = '#0f172a';
+        ctx.lineWidth = 1.6;
+        ctx.beginPath();
+        ctx.roundRect(scaleCenterX - scaleW / 2 + 8, scaleTopY + 5, scaleW - 16, scaleH - 5, 4);
+        ctx.fill(); ctx.stroke();
+
+        ctx.fillStyle = '#cbd5e1';
+        ctx.strokeStyle = '#475569';
+        ctx.lineWidth = 1.5;
+        ctx.beginPath();
+        ctx.roundRect(scaleCenterX - scaleW / 2, scaleTopY, scaleW, 6, 2);
+        ctx.fill(); ctx.stroke();
+
+        ctx.fillStyle = '#0f172a';
+        ctx.fillRect(scaleCenterX - 28, scaleTopY + 9, 56, 10);
+        ctx.fillStyle = '#10b981';
+        ctx.font = 'bold 8.5px JetBrains Mono, monospace';
+        ctx.textAlign = 'center';
+        const ledVal = sim.moldDrag.onScale ? `${sim.moldDrag.displayWeight.toFixed(1)}g` : '0.0g';
+        ctx.fillText(ledVal, scaleCenterX, scaleTopY + 17);
+        ctx.textAlign = 'left';
+
+        if (sim.moldDrag.onScale) {
+          const diff = sim.moldDrag.targetWeight - sim.moldDrag.displayWeight;
+          if (Math.abs(diff) > 0.2) sim.moldDrag.displayWeight += diff * 0.18;
+          else sim.moldDrag.displayWeight = sim.moldDrag.targetWeight;
+          document.getElementById('balanceReadout').textContent = `${sim.moldDrag.displayWeight.toFixed(1)} g`;
+        }
+
+        let centerX = homeCenterX;
+        let moldBaseY = baseY;
+        if (sim.moldDrag.dragging && sim.moldDrag.x !== null) {
+          centerX = sim.moldDrag.x;
+          moldBaseY = sim.moldDrag.y;
+        } else if (sim.moldDrag.onScale) {
+          centerX = scaleCenterX;
+          moldBaseY = scaleTopY;
+        }
+
+        const moldTopY = moldBaseY - 14 - moldH;
+        const collarTopY = moldTopY - collarH;
+
+        const transferReady = canTransferMoldToScale();
+        const overScaleZone = sim.moldDrag.dragging && isPointInBox(centerX, moldBaseY, sim.moldDrag.scaleZone);
+
+        if (transferReady || sim.moldDrag.dragging) {
+          ctx.save();
+          ctx.strokeStyle = overScaleZone ? '#10b981' : '#059669';
+          ctx.fillStyle = overScaleZone ? 'rgba(16, 185, 129, 0.18)' : 'rgba(16, 185, 129, 0.08)';
+          ctx.lineWidth = 2;
+          ctx.setLineDash([5, 4]);
+          ctx.beginPath();
+          ctx.roundRect(scaleCenterX - scaleW / 2 - 4, scaleTopY - moldH - 12, scaleW + 8, moldH + 10, 8);
+          ctx.fill(); ctx.stroke();
+          ctx.setLineDash([]);
+          ctx.fillStyle = '#065f46';
+          ctx.font = 'bold 10.5px Prompt, Sarabun, sans-serif';
+          ctx.textAlign = 'center';
+          ctx.fillText(overScaleZone ? 'ปล่อยเพื่อชั่ง W₂!' : 'วาง Mold บนแท่นชั่ง', scaleCenterX, scaleTopY - moldH / 2);
+          ctx.textAlign = 'left';
+          ctx.restore();
+        }
+
+        // Left Mixing Pan
+        const panCenterX = Math.max(54, homeCenterX - innerW / 2 - 78);
+        const panW = 80, panH = 22, panTopY = baseY - panH;
+
+        ctx.fillStyle = preset.soilHue;
+        ctx.beginPath();
+        ctx.moveTo(panCenterX - panW / 2 + 6, panTopY + 4);
+        ctx.quadraticCurveTo(panCenterX, panTopY - 14, panCenterX + panW / 2 - 6, panTopY + 4);
+        ctx.closePath(); ctx.fill();
+
+        ctx.fillStyle = '#94a3b8';
+        ctx.strokeStyle = '#334155';
+        ctx.lineWidth = 1.5;
+        ctx.beginPath();
+        ctx.moveTo(panCenterX - panW / 2, panTopY);
+        ctx.lineTo(panCenterX + panW / 2, panTopY);
+        ctx.lineTo(panCenterX + panW / 2 - 10, baseY);
+        ctx.lineTo(panCenterX - panW / 2 + 10, baseY);
+        ctx.closePath(); ctx.fill(); ctx.stroke();
+
+        ctx.fillStyle = '#334155';
+        ctx.font = 'bold 10px Prompt, Sarabun, sans-serif';
+        ctx.textAlign = 'center';
+        ctx.fillText('ถาดดินผสมน้ำ', panCenterX, panTopY + 15);
+        ctx.textAlign = 'left';
+
+        sim.moldDrag.hitBox = {
+          x: centerX - innerW / 2 - 22,
+          y: moldTopY - 6,
+          w: innerW + 44,
+          h: moldH + 20
+        };
+
+        if (transferReady && (sim.moldDrag.hovered || sim.moldDrag.dragging)) {
+          ctx.save();
+          ctx.strokeStyle = '#10b981';
+          ctx.lineWidth = 2.5;
+          ctx.setLineDash([4, 3]);
+          ctx.beginPath();
+          ctx.roundRect(sim.moldDrag.hitBox.x - 4, sim.moldDrag.hitBox.y - 4, sim.moldDrag.hitBox.w + 8, sim.moldDrag.hitBox.h + 8, 8);
+          ctx.stroke();
+          ctx.restore();
+        }
+
+        ctx.fillStyle = '#334155';
+        ctx.strokeStyle = '#0f172a';
+        ctx.lineWidth = 1.8;
+        ctx.beginPath();
+        ctx.roundRect(centerX - innerW / 2 - 20, moldBaseY - 14, innerW + 40, 14, 4);
+        ctx.fill(); ctx.stroke();
+
+        ctx.fillStyle = '#94a3b8';
+        ctx.fillRect(centerX - innerW / 2 - 15, moldBaseY - 22, 6, 8);
+        ctx.fillRect(centerX + innerW / 2 + 9, moldBaseY - 22, 6, 8);
+
+        const moldBottomInnerY = moldBaseY - 14;
+        const reqBlows = method.blowsPerLayer;
+        let soilSurfaceY = moldBottomInnerY;
+
+        if (sim.currentLayer > 0) {
+          const trimRatio = sim.trimmed ? 1 : sim.straightedge.trimProgress;
+          const layer3Excess = 10 * (1 - trimRatio);
+          const layerTargets = [moldH / 3, (moldH * 2) / 3, moldH + layer3Excess];
+          let currentTopY = moldBottomInnerY;
+
+          for (let l = 1; l <= sim.currentLayer; l++) {
+            const isTopActiveLayer = l === sim.currentLayer;
+            const blowsRatio = isTopActiveLayer ? Math.min(1, sim.blowsInLayer / reqBlows) : 1;
+            const prevTopY = l === 1 ? moldBottomInnerY : moldBottomInnerY - layerTargets[l - 2];
+            const compactedTopY = moldBottomInnerY - layerTargets[l - 1];
+            const looseStartY = compactedTopY - 22;
+            let layerTopY = isTopActiveLayer ? looseStartY + (compactedTopY - looseStartY) * blowsRatio : compactedTopY;
+            if (sim.trimmed && l === 3) layerTopY = moldTopY;
+
+            const shade = l === 1 ? '#7c4d25' : l === 2 ? '#8f5b2e' : preset.soilHue;
+            ctx.fillStyle = shade;
+            ctx.fillRect(centerX - innerW / 2, layerTopY, innerW, prevTopY - layerTopY);
+
+            ctx.fillStyle = 'rgba(255, 255, 255, 0.14)';
+            for (let sx = centerX - innerW / 2 + 8; sx < centerX + innerW / 2 - 6; sx += 14) {
+              for (let sy = layerTopY + 6; sy < prevTopY - 4; sy += 11) {
+                ctx.fillRect(sx + ((l * 5 + sy) % 5), sy, 2.5, 2.5);
+              }
+            }
+
+            if (l < sim.currentLayer) {
+              ctx.strokeStyle = 'rgba(15, 23, 42, 0.35)';
+              ctx.lineWidth = 1;
+              ctx.beginPath();
+              ctx.moveTo(centerX - innerW / 2, layerTopY);
+              ctx.lineTo(centerX + innerW / 2, layerTopY);
+              ctx.stroke();
+            }
+            currentTopY = layerTopY;
+          }
+          soilSurfaceY = currentTopY;
+        }
+
+        if (sim.scoop.pouring && sim.scoop.pourProgress > 0) {
+          ctx.save();
+          ctx.fillStyle = preset.soilHue;
+          const streamTopY = collarTopY - 6;
+          const streamBotY = Math.max(moldTopY, soilSurfaceY);
+          for (let i = 0; i < 14; i++) {
+            const px = centerX - 18 + ((i * 19 + Math.round(sim.scoop.pourProgress * 40)) % 36);
+            const py = streamTopY + ((i * 23 + (1 - sim.scoop.pourProgress) * 120) % Math.max(20, streamBotY - streamTopY));
+            ctx.beginPath(); ctx.arc(px, py, 3, 0, Math.PI * 2); ctx.fill();
+          }
+          ctx.restore();
+          sim.scoop.pourProgress = Math.max(0, sim.scoop.pourProgress - 0.045);
+          if (sim.scoop.pourProgress <= 0) sim.scoop.pouring = false;
+        }
+
+        if (sim.impactFlash > 0.02 && sim.currentLayer > 0) {
+          ctx.save();
+          ctx.strokeStyle = `rgba(243, 112, 33, ${sim.impactFlash * 0.85})`;
+          ctx.lineWidth = 2.5;
+          ctx.beginPath();
+          ctx.moveTo(centerX - innerW / 2 + 3, soilSurfaceY);
+          ctx.lineTo(centerX + innerW / 2 - 3, soilSurfaceY);
+          ctx.stroke();
+          ctx.restore();
+          sim.impactFlash *= 0.86;
+        }
+
+        ctx.fillStyle = '#64748b';
+        ctx.strokeStyle = '#1e293b';
+        ctx.lineWidth = 1.6;
+        ctx.fillRect(centerX - innerW / 2 - wallT, moldTopY, wallT, moldH);
+        ctx.strokeRect(centerX - innerW / 2 - wallT, moldTopY, wallT, moldH);
+        ctx.fillRect(centerX + innerW / 2, moldTopY, wallT, moldH);
+        ctx.strokeRect(centerX + innerW / 2, moldTopY, wallT, moldH);
+
+        const collarRemoved = sim.trimmed || sim.straightedge.trimProgress > 0.05;
+        if (!collarRemoved) {
+          ctx.fillStyle = '#94a3b8';
+          ctx.fillRect(centerX - innerW / 2 - wallT, collarTopY, wallT, collarH);
+          ctx.strokeRect(centerX - innerW / 2 - wallT, collarTopY, wallT, collarH);
+          ctx.fillRect(centerX + innerW / 2, collarTopY, wallT, collarH);
+          ctx.strokeRect(centerX + innerW / 2, collarTopY, wallT, collarH);
+
+          ctx.save();
+          ctx.strokeStyle = '#ea580c';
+          ctx.lineWidth = 1.5;
+          ctx.setLineDash([4, 3]);
+          ctx.beginPath();
+          ctx.moveTo(centerX - innerW / 2 - wallT - 4, moldTopY);
+          ctx.lineTo(centerX + innerW / 2 + wallT + 4, moldTopY);
+          ctx.stroke();
+          ctx.restore();
+        } else if (transferReady && !sim.moldDrag.dragging) {
+          const moveTxt = sim.moldDrag.hovered ? 'ลาก Mold ไปวางบนแท่นชั่ง →' : '✔ ปาดเรียบแล้ว (ลากไปชั่ง)';
+          ctx.font = 'bold 10.5px Prompt, Sarabun, sans-serif';
+          const mw = ctx.measureText(moveTxt).width + 12;
+          ctx.fillStyle = '#059669';
+          ctx.beginPath();
+          ctx.roundRect(centerX - mw / 2, moldTopY - 26, mw, 20, 5);
+          ctx.fill();
+          ctx.fillStyle = '#ffffff';
+          ctx.textAlign = 'center';
+          ctx.fillText(moveTxt, centerX, moldTopY - 12);
+          ctx.textAlign = 'left';
+        } else if (sim.moldDrag.onScale) {
+          ctx.fillStyle = '#059669';
+          ctx.font = 'bold 11px Prompt, Sarabun, sans-serif';
+          ctx.textAlign = 'center';
+          ctx.fillText(`✔ บันทึก W₂ จุดที่ ${sim.trialIndex + 1} แล้ว`, centerX, moldTopY - 10);
+          ctx.textAlign = 'left';
+        }
+
+        if (!sim.moldDrag.onScale && !sim.moldDrag.dragging) {
+          ctx.fillStyle = '#64748b';
+          ctx.font = '600 10.5px Sarabun, sans-serif';
+          ctx.fillText('ชั้น 1', centerX + innerW / 2 + 14, moldBottomInnerY - moldH * 0.16);
+          ctx.fillText('ชั้น 2', centerX + innerW / 2 + 14, moldBottomInnerY - moldH * 0.50);
+          ctx.fillText('ชั้น 3', centerX + innerW / 2 + 14, moldBottomInnerY - moldH * 0.83);
+
+          ctx.fillStyle = '#334155';
+          ctx.font = 'bold 11.5px Prompt, Sarabun, sans-serif';
+          ctx.textAlign = 'right';
+          ctx.fillText(`Ø ${method.moldDiaMm} mm`, homeCenterX - innerW / 2 - 14, moldTopY + moldH * 0.34);
+          ctx.font = '500 10.5px JetBrains Mono, monospace';
+          ctx.fillText(`V = ${method.volumeCm3} cm³`, homeCenterX - innerW / 2 - 14, moldTopY + moldH * 0.34 + 14);
+          ctx.textAlign = 'left';
+        }
+
+        // Rammer & Guide Sleeve
+        const stationMoldTopY = baseY - 14 - moldH;
+        const stationCollarTopY = stationMoldTopY - collarH;
+        const parkedBottomY = stationCollarTopY - 18;
+        const targetSleeveBottomY = (sim.rammerParked || sim.currentLayer === 0 || sim.trimmed)
+          ? parkedBottomY
+          : soilSurfaceY;
+
+        if (sim.sleeveBottomY === null) sim.sleeveBottomY = targetSleeveBottomY;
+        else sim.sleeveBottomY += (targetSleeveBottomY - sim.sleeveBottomY) * 0.22;
+
+        const sleeveBottomY = sim.sleeveBottomY;
+        const sleeveH = 114, sleeveTopY = sleeveBottomY - sleeveH, sleeveW = 48;
+        const rammerHeadW = 40, rammerHeadH = 26;
+        const rammerBottomY = sleeveBottomY - sim.rammerDropOffset;
+        const rammerTopY = rammerBottomY - rammerHeadH;
+
+        const canClickRammer = sim.currentLayer > 0 && !sim.trimmed && !sim.demoRunning;
+        sim.rammerHitBox = {
+          x: homeCenterX - sleeveW / 2 - 10,
+          y: Math.max(4, sleeveTopY - 46),
+          w: sleeveW + 20,
+          h: sleeveBottomY - Math.max(4, sleeveTopY - 46) + 8
+        };
+
+        if (canClickRammer && sim.rammerHovered) {
+          ctx.save();
+          ctx.fillStyle = 'rgba(243, 112, 33, 0.08)';
+          ctx.strokeStyle = '#F37021';
+          ctx.lineWidth = 1.8;
+          ctx.setLineDash([4, 3]);
+          ctx.beginPath();
+          ctx.roundRect(sim.rammerHitBox.x, sim.rammerHitBox.y, sim.rammerHitBox.w, sim.rammerHitBox.h, 8);
+          ctx.fill(); ctx.stroke();
+          ctx.restore();
+        }
+
+        ctx.fillStyle = 'rgba(148, 163, 184, 0.24)';
+        ctx.strokeStyle = (canClickRammer && sim.rammerHovered) ? '#F37021' : '#475569';
+        ctx.lineWidth = (canClickRammer && sim.rammerHovered) ? 2 : 1.5;
+        ctx.fillRect(homeCenterX - sleeveW / 2, sleeveTopY, sleeveW, sleeveH);
+        ctx.strokeRect(homeCenterX - sleeveW / 2, sleeveTopY, sleeveW, sleeveH);
+
+        ctx.fillStyle = '#ffffff';
+        ctx.strokeStyle = '#64748b';
+        ctx.lineWidth = 1;
+        [0.25, 0.5, 0.75].forEach((frac) => {
+          ctx.beginPath();
+          ctx.arc(homeCenterX - sleeveW / 2 + 7, sleeveTopY + sleeveH * frac, 2.5, 0, Math.PI * 2);
+          ctx.fill(); ctx.stroke();
+        });
+
+        const rodTopY = Math.max(12, rammerTopY - 82);
+        ctx.fillStyle = '#1e293b';
+        ctx.fillRect(homeCenterX - 3.5, rodTopY, 7, rammerTopY - rodTopY);
+        ctx.fillRect(homeCenterX - 24, rodTopY - 5, 48, 6);
+
+        ctx.fillStyle = '#F37021';
+        ctx.strokeStyle = '#9a3412';
+        ctx.lineWidth = 1.6;
+        ctx.fillRect(homeCenterX - rammerHeadW / 2, rammerTopY, rammerHeadW, rammerHeadH);
+        ctx.strokeRect(homeCenterX - rammerHeadW / 2, rammerTopY, rammerHeadW, rammerHeadH);
+
+        if (canClickRammer && sim.rammerHovered) {
+          const tipText = 'คลิกที่ค้อนเพื่อตอก +1 ครั้ง';
+          ctx.font = 'bold 11px Prompt, Sarabun, sans-serif';
+          const tw = ctx.measureText(tipText).width + 14;
+          const tx = Math.max(8, homeCenterX - tw / 2);
+          const ty = Math.max(6, rodTopY - 28);
+          ctx.fillStyle = '#0f172a';
+          ctx.beginPath(); ctx.roundRect(tx, ty, tw, 20, 5); ctx.fill();
+          ctx.fillStyle = '#ffffff';
+          ctx.textAlign = 'center';
+          ctx.fillText(tipText, tx + tw / 2, ty + 14);
+          ctx.textAlign = 'left';
+        }
+
+        const dimX = homeCenterX + sleeveW / 2 + 10;
+        ctx.strokeStyle = '#F37021';
+        ctx.lineWidth = 1.2;
+        ctx.beginPath();
+        ctx.moveTo(dimX, sleeveTopY + 12);
+        ctx.lineTo(dimX, sleeveBottomY);
+        ctx.moveTo(dimX - 4, sleeveTopY + 12); ctx.lineTo(dimX + 4, sleeveTopY + 12);
+        ctx.moveTo(dimX - 4, sleeveBottomY); ctx.lineTo(dimX + 4, sleeveBottomY);
+        ctx.stroke();
+
+        ctx.fillStyle = '#1e293b';
+        ctx.font = 'bold 11.5px Prompt, Sarabun, sans-serif';
+        ctx.fillText('ค้อนบดอัด 2.5 kg (5.5 lbf)', dimX + 7, sleeveTopY + 36);
+        ctx.font = '500 10.5px Sarabun, sans-serif';
+        ctx.fillStyle = '#475569';
+        ctx.fillText('ระยะยกตก 305 mm (12 in.)', dimX + 7, sleeveTopY + 51);
+
+        // Soil Scoop
+        const scoop = sim.scoop;
+        scoop.homeX = panCenterX;
+        scoop.homeY = panTopY - 12;
+        if (!scoop.dragging) { scoop.x = scoop.homeX; scoop.y = scoop.homeY; }
+
+        const addReady = canAddSoilLayer();
+        const isPourZone = scoop.dragging && Math.abs(scoop.x - homeCenterX) < innerW * 0.65 && scoop.y < stationCollarTopY + 25;
+
+        ctx.save();
+        ctx.translate(scoop.x, scoop.y);
+        ctx.rotate(isPourZone ? 0.58 : -0.18);
+        if (addReady && (scoop.hovered || scoop.dragging)) {
+          ctx.shadowColor = 'rgba(243, 112, 33, 0.55)';
+          ctx.shadowBlur = 12;
+        }
+        if (addReady || scoop.dragging) {
+          ctx.fillStyle = preset.soilHue;
+          ctx.beginPath();
+          ctx.ellipse(6, -3, 20, 8, 0, Math.PI, Math.PI * 2);
+          ctx.fill();
+        }
+        ctx.fillStyle = '#e2e8f0';
+        ctx.strokeStyle = addReady ? '#ea580c' : '#334155';
+        ctx.lineWidth = addReady ? 2 : 1.5;
+        ctx.beginPath();
+        ctx.moveTo(-16, -4); ctx.lineTo(28, -4);
+        ctx.quadraticCurveTo(32, 7, 16, 8); ctx.lineTo(-12, 8);
+        ctx.quadraticCurveTo(-18, 4, -16, -4);
+        ctx.closePath(); ctx.fill(); ctx.stroke();
+
+        ctx.fillStyle = '#c2410c';
+        ctx.strokeStyle = '#7c2d12';
+        ctx.lineWidth = 1.3;
+        ctx.beginPath(); ctx.roundRect(-38, -3, 23, 6, 3); ctx.fill(); ctx.stroke();
+        ctx.restore();
+
+        scoop.hitBox = { x: scoop.x - 42, y: scoop.y - 20, w: 78, h: 36 };
+
+        if (scoop.dragging) {
+          ctx.save();
+          ctx.strokeStyle = isPourZone ? '#10b981' : '#F37021';
+          ctx.fillStyle = isPourZone ? 'rgba(16, 185, 129, 0.16)' : 'rgba(243, 112, 33, 0.10)';
+          ctx.lineWidth = 2; ctx.setLineDash([5, 4]);
+          ctx.beginPath();
+          ctx.roundRect(homeCenterX - innerW / 2 - 8, stationCollarTopY - 38, innerW + 16, 40, 8);
+          ctx.fill(); ctx.stroke();
+          ctx.setLineDash([]);
+          ctx.fillStyle = isPourZone ? '#065f46' : '#9a3412';
+          ctx.font = 'bold 11px Prompt, Sarabun, sans-serif';
+          ctx.textAlign = 'center';
+          ctx.fillText(isPourZone ? 'ปล่อยเมาส์เพื่อเทดิน!' : 'ลากมาวางเหนือปาก Collar', homeCenterX, stationCollarTopY - 14);
+          ctx.textAlign = 'left';
+          ctx.restore();
+        } else if (addReady) {
+          const badgeTxt = scoop.hovered ? 'ลากไปเทใส่ Mold (1 ชั้น)' : `ตักดินใส่ชั้นที่ ${sim.currentLayer + 1}`;
+          ctx.font = 'bold 10.5px Prompt, Sarabun, sans-serif';
+          const bw = ctx.measureText(badgeTxt).width + 12;
+          const bx = Math.max(8, scoop.homeX - bw / 2);
+          const by = scoop.homeY - 34;
+          ctx.fillStyle = scoop.hovered ? '#ea580c' : '#0f172a';
+          ctx.beginPath(); ctx.roundRect(bx, by, bw, 19, 5); ctx.fill();
+          ctx.fillStyle = '#ffffff';
+          ctx.textAlign = 'center';
+          ctx.fillText(badgeTxt, bx + bw / 2, by + 13);
+          ctx.textAlign = 'left';
+        }
+
+        // Straightedge
+        const se = sim.straightedge;
+        const seWidth = innerW + 42, seHeight = 9;
+        se.homeX = homeCenterX + innerW / 2 + 48;
+        se.homeY = baseY - 14;
+        if (!se.dragging) { se.x = se.homeX; se.y = se.homeY; }
+
+        const trimReady = canTrimSoilSurface();
+        ctx.save();
+        if (trimReady && (se.hovered || se.dragging)) {
+          ctx.shadowColor = 'rgba(79, 70, 229, 0.55)';
+          ctx.shadowBlur = 12;
+        }
+        ctx.fillStyle = se.dragging ? '#312e81' : '#1e293b';
+        ctx.strokeStyle = trimReady ? '#6366f1' : '#0f172a';
+        ctx.lineWidth = trimReady ? 2 : 1.5;
+        ctx.beginPath();
+        ctx.roundRect(se.x - seWidth / 2, se.y - seHeight / 2, seWidth, seHeight, 2.5);
+        ctx.fill(); ctx.stroke();
+        ctx.fillStyle = '#cbd5e1';
+        ctx.fillRect(se.x - seWidth / 2 + 2, se.y + seHeight / 2 - 2.5, seWidth - 4, 2);
+        ctx.restore();
+
+        se.hitBox = { x: se.x - seWidth / 2 - 8, y: se.y - 16, w: seWidth + 16, h: 32 };
+
+        if (se.dragging) {
+          ctx.save();
+          ctx.strokeStyle = '#4f46e5'; ctx.lineWidth = 2; ctx.setLineDash([5, 4]);
+          ctx.beginPath();
+          ctx.moveTo(homeCenterX - innerW / 2 - 26, stationMoldTopY);
+          ctx.lineTo(homeCenterX + innerW / 2 + 26, stationMoldTopY);
+          ctx.stroke(); ctx.setLineDash([]);
+
+          const pctTrim = Math.round(se.trimProgress * 100);
+          const barW = 120, barX = homeCenterX - barW / 2, barY = stationMoldTopY - 36;
+          ctx.fillStyle = '#0f172a';
+          ctx.beginPath(); ctx.roundRect(barX - 8, barY - 16, barW + 16, 30, 6); ctx.fill();
+          ctx.fillStyle = '#ffffff';
+          ctx.font = 'bold 10.5px Prompt, Sarabun, sans-serif';
+          ctx.textAlign = 'center';
+          ctx.fillText(`ขยับซ้าย-ขวาบนขอบ Mold (${pctTrim}%)`, homeCenterX, barY - 3);
+          ctx.fillStyle = '#334155'; ctx.fillRect(barX, barY + 3, barW, 5);
+          ctx.fillStyle = '#10b981'; ctx.fillRect(barX, barY + 3, barW * se.trimProgress, 5);
+          ctx.textAlign = 'left';
+          ctx.restore();
+        } else if (trimReady) {
+          const seTxt = se.hovered ? 'ลากขยับซ้าย-ขวาบนขอบ Mold' : 'เหล็กปาดหน้าดิน';
+          ctx.font = 'bold 10.5px Prompt, Sarabun, sans-serif';
+          const sw = ctx.measureText(seTxt).width + 12;
+          const sx = Math.min(W - sw - 8, Math.max(8, se.homeX - sw / 2));
+          const sy = se.homeY - 28;
+          ctx.fillStyle = se.hovered ? '#4f46e5' : '#0f172a';
+          ctx.beginPath(); ctx.roundRect(sx, sy, sw, 19, 5); ctx.fill();
+          ctx.fillStyle = '#ffffff';
+          ctx.textAlign = 'center';
+          ctx.fillText(seTxt, sx + sw / 2, sy + 13);
+          ctx.textAlign = 'left';
+        }
+
+        ctx.restore();
+        requestAnimationFrame(renderApparatusCanvas);
+      }
+
+      document.getElementById('toggleRammerLiftBtn').addEventListener('click', () => {
+        const sim = state.sim;
+        if (sim.currentLayer === 0 || sim.trimmed) {
+          setSimFeedback('warn', 'ขณะนี้ยังไม่ได้ใส่ดินหรือปาดหน้าดินเรียบร้อยแล้ว ค้อนจึงยกพักอยู่เหนือปาก Collar');
+          return;
+        }
+        sim.rammerParked = !sim.rammerParked;
+        updateApparatusUI();
+        setSimFeedback('info', sim.rammerParked
+          ? 'ยกชุดค้อนและปลอกนำร่องขึ้นพักเหนือปาก Collar เพื่อตรวจดูระดับผิวดิน'
+          : `วางปลอกนำร่อง (Guide Sleeve) แนบผิวดินชั้นที่ ${sim.currentLayer} พร้อมตอกบดอัด (ระยะยกตก 305 mm)`);
+      });
+
+      function executeAddSoilLayer() {
+        const sim = state.sim;
+        const reqBlows = METHODS[state.methodKey].blowsPerLayer;
+
+        if (sim.trimmed) {
+          setSimFeedback('warn', 'ปาดหน้าดินเรียบร้อยแล้ว กรุณากด <strong>"4. ชั่ง W₂ &amp; ส่งค่าลงตาราง"</strong> หรือกด <strong>"เริ่มจุดทดสอบใหม่"</strong>');
+          return false;
+        }
+        if (sim.currentLayer >= 3) {
+          setSimFeedback('warn', 'ใส่ดินครบทั้ง <strong>3 ชั้น</strong> ตามมาตรฐาน ASTM D698 แล้ว กรุณาบดอัดให้ครบและปาดหน้าดิน');
+          return false;
+        }
+        if (sim.currentLayer > 0 && sim.blowsInLayer < reqBlows) {
+          setSimFeedback('warn', `<strong>ขั้นตอนไม่ถูกต้องตาม ASTM D698:</strong> ชั้นที่ ${sim.currentLayer} เพิ่งบดอัดไป ${sim.blowsInLayer}/${reqBlows} ครั้ง กรุณาบดอัดให้ครบ <strong>${reqBlows} ครั้ง</strong> ก่อนใส่ดินชั้นถัดไป`);
+          return false;
+        }
+
+        sim.rammerParked = true;
+        sim.currentLayer += 1;
+        sim.blowsInLayer = 0;
+        sim.scoop.pouring = true;
+        sim.scoop.pourProgress = 1.0;
+        playCompactionSound('pour');
+        updateApparatusUI();
+
+        setSimFeedback('info', `ตักดินใส่ <strong>ชั้นที่ ${sim.currentLayer} / 3</strong> เรียบร้อย วางปลอกนำร่องแนบผิวดินแล้ว <strong>คลิกที่ภาพค้อนเพื่อตอก +1 ครั้ง</strong> หรือใช้ปุ่มลัดด้านขวา`);
+
+        setTimeout(() => {
+          if (sim.currentLayer > 0 && !sim.trimmed) {
+            sim.rammerParked = false;
+            updateApparatusUI();
+          }
+        }, 420);
+        return true;
+      }
+
+      document.getElementById('btnAddLayer').addEventListener('click', executeAddSoilLayer);
+
+      function applyBlows(count) {
+        const sim = state.sim;
+        const reqBlows = METHODS[state.methodKey].blowsPerLayer;
+
+        if (sim.currentLayer === 0) {
+          setSimFeedback('warn', 'ยังไม่มีดินใน Mold กรุณากด <strong>"1. ใส่ดินลงใน Mold (ชั้นที่ 1)"</strong> ก่อนเริ่มบดอัด');
+          return;
+        }
+        if (sim.trimmed) {
+          setSimFeedback('warn', 'ตัวอย่างดินถูกปาดหน้าเรียบร้อยแล้ว ไม่สามารถบดอัดเพิ่มได้');
+          return;
+        }
+        if (sim.blowsInLayer >= reqBlows) {
+          setSimFeedback('success', sim.currentLayer < 3
+            ? `ชั้นที่ ${sim.currentLayer} บดอัดครบ <strong>${reqBlows} ครั้ง</strong> แล้ว กรุณากด <strong>"1. ใส่ดินลงใน Mold (ชั้นที่ ${sim.currentLayer + 1})"</strong>`
+            : `ชั้นที่ 3 บดอัดครบ <strong>${reqBlows} ครั้ง</strong> แล้ว กรุณากด <strong>"3. ถอด Collar และปาดหน้าดินเรียบ (Trim)"</strong>`);
+          return;
+        }
+
+        sim.rammerParked = false;
+        const actualAdd = Math.min(count, reqBlows - sim.blowsInLayer);
+        sim.blowsInLayer += actualAdd;
+        sim.impactFlash = 1.0;
+        sim.rammerDropOffset = 68;
+        playCompactionSound('thud');
+        updateApparatusUI();
+
+        setTimeout(() => { sim.rammerDropOffset = 0; }, 120);
+
+        if (sim.blowsInLayer >= reqBlows) {
+          setSimFeedback('success', sim.currentLayer < 3
+            ? `บดอัดชั้นที่ ${sim.currentLayer} ครบ <strong>${reqBlows} ครั้ง</strong> เรียบร้อย! ลาก <strong>พลั่วตักดิน</strong> หรือกดปุ่ม <strong>"1. ใส่ดินลงใน Mold (ชั้นที่ ${sim.currentLayer + 1})"</strong> ต่อได้เลย`
+            : `บดอัดครบทั้ง <strong>3 ชั้น (${3 * reqBlows} ครั้ง)</strong> เรียบร้อย! ลาก <strong>เหล็กปาดหน้าดิน</strong> ด้านขวาขยับซ้าย-ขวาบนขอบ Mold หรือกดปุ่ม <strong>"3. ถอด Collar และปาดหน้าดินเรียบ"</strong>`);
+        } else {
+          setSimFeedback('info', `กำลังบดอัดชั้นที่ ${sim.currentLayer}: <strong>${sim.blowsInLayer} / ${reqBlows} ครั้ง</strong> (คลิกที่ภาพค้อนเพื่อตอกต่อหรือกดปุ่มลัด)`);
+        }
+      }
+
+      function getCanvasCoords(clientX, clientY) {
+        const rect = appCanvas.getBoundingClientRect();
+        return { x: clientX - rect.left, y: clientY - rect.top, w: rect.width, h: rect.height };
+      }
+
+      function isPointInBox(px, py, box) {
+        return px >= box.x && px <= box.x + box.w && py >= box.y && py <= box.y + box.h;
+      }
+
+      function handlePointerDown(clientX, clientY) {
+        const sim = state.sim;
+        if (sim.demoRunning) return;
+        const pt = getCanvasCoords(clientX, clientY);
+
+        if (isPointInBox(pt.x, pt.y, sim.scoop.hitBox)) {
+          if (!canAddSoilLayer()) { executeAddSoilLayer(); return; }
+          sim.scoop.dragging = true; sim.scoop.x = pt.x; sim.scoop.y = pt.y;
+          appCanvas.style.cursor = 'grabbing'; return;
+        }
+
+        if (isPointInBox(pt.x, pt.y, sim.straightedge.hitBox)) {
+          if (sim.trimmed) {
+            setSimFeedback('info', 'ปาดหน้าดินเรียบเสมอขอบ Mold เรียบร้อยแล้ว ลาก <strong>Mold</strong> ไปวางบนแท่นเครื่องชั่งด้านขวา หรือกดปุ่ม <strong>"4. ชั่ง W₂"</strong>');
+            return;
+          }
+          if (!canTrimSoilSurface()) {
+            const reqBlows = METHODS[state.methodKey].blowsPerLayer;
+            setSimFeedback('warn', `<strong>ยังไม่สามารถปาดหน้าดินได้:</strong> ต้องใส่ดินและบดอัดให้ครบทั้ง <strong>3 ชั้น (ชั้นละ ${reqBlows} ครั้ง)</strong> ก่อนใช้เหล็กปาดหน้าดิน`);
+            return;
+          }
+          sim.straightedge.dragging = true; sim.straightedge.x = pt.x; sim.straightedge.y = pt.y;
+          sim.straightedge.lastSweepX = pt.x; sim.rammerParked = true;
+          updateApparatusUI(); appCanvas.style.cursor = 'grabbing'; return;
+        }
+
+        if (canTransferMoldToScale() && isPointInBox(pt.x, pt.y, sim.moldDrag.hitBox)) {
+          sim.moldDrag.dragging = true; sim.moldDrag.x = pt.x; sim.moldDrag.y = Math.min(pt.h - 24, pt.y + 70);
+          appCanvas.style.cursor = 'grabbing'; return;
+        }
+
+        if (isPointInBox(pt.x, pt.y, sim.rammerHitBox)) {
+          applyBlows(1);
+        }
+      }
+
+      function handlePointerMove(clientX, clientY) {
+        const sim = state.sim;
+        const pt = getCanvasCoords(clientX, clientY);
+        const homeCenterX = pt.w * 0.43;
+        const baseY = pt.h - 24;
+        const moldH = 142, moldTopY = baseY - 14 - moldH;
+        const innerW = METHODS[state.methodKey].code === 'C' ? 136 : 98;
+
+        if (sim.scoop.dragging) {
+          sim.scoop.x = Math.max(36, Math.min(pt.w - 36, pt.x));
+          sim.scoop.y = Math.max(28, Math.min(pt.h - 28, pt.y));
+          return;
+        }
+
+        if (sim.moldDrag.dragging) {
+          sim.moldDrag.x = Math.max(innerW / 2 + 24, Math.min(pt.w - innerW / 2 - 24, pt.x));
+          sim.moldDrag.y = Math.max(moldH + 30, Math.min(baseY - 22, pt.y + 70));
+          return;
+        }
+
+        if (sim.straightedge.dragging) {
+          sim.straightedge.x = Math.max(55, Math.min(pt.w - 55, pt.x));
+          sim.straightedge.y = Math.max(moldTopY - 24, Math.min(moldTopY + 24, pt.y));
+
+          const nearRimY = Math.abs(sim.straightedge.y - moldTopY) <= 18;
+          const overMoldX = Math.abs(sim.straightedge.x - homeCenterX) <= innerW * 0.65;
+          if (nearRimY && overMoldX && sim.straightedge.lastSweepX !== null) {
+            const dx = sim.straightedge.x - sim.straightedge.lastSweepX;
+            if (Math.abs(dx) >= 4) {
+              const dir = dx > 0 ? 1 : -1;
+              if (dir !== sim.straightedge.lastSweepDir) {
+                playCompactionSound('trim');
+                sim.straightedge.lastSweepDir = dir;
+              }
+              sim.straightedge.trimProgress = Math.min(1, sim.straightedge.trimProgress + Math.abs(dx) / 240);
+              if (sim.straightedge.trimProgress >= 1 && !sim.trimmed) {
+                sim.trimmed = true;
+                sim.straightedge.dragging = false;
+                sim.rammerParked = true;
+                playCompactionSound('chime');
+                updateApparatusUI();
+                setSimFeedback('success', 'ปาดหน้าดินเรียบเสมอขอบบนของ Mold เรียบร้อย! ลาก <strong>Mold</strong> ไปวางบนแท่นเครื่องชั่งด้านขวา หรือกดปุ่ม <strong>"4. ชั่ง W₂ &amp; ส่งค่าลงตาราง"</strong>');
+              }
+            }
+          }
+          sim.straightedge.lastSweepX = sim.straightedge.x;
+          return;
+        }
+
+        const canScoop = canAddSoilLayer();
+        const canTrim = canTrimSoilSurface();
+        const canMoveMold = canTransferMoldToScale();
+        const canRam = sim.currentLayer > 0 && !sim.trimmed && !sim.demoRunning;
+
+        sim.scoop.hovered = canScoop && isPointInBox(pt.x, pt.y, sim.scoop.hitBox);
+        sim.straightedge.hovered = canTrim && isPointInBox(pt.x, pt.y, sim.straightedge.hitBox);
+        sim.moldDrag.hovered = canMoveMold && isPointInBox(pt.x, pt.y, sim.moldDrag.hitBox);
+        sim.rammerHovered = !sim.scoop.hovered && !sim.straightedge.hovered && !sim.moldDrag.hovered && canRam && isPointInBox(pt.x, pt.y, sim.rammerHitBox);
+
+        if (sim.scoop.hovered || sim.straightedge.hovered || sim.moldDrag.hovered) appCanvas.style.cursor = 'grab';
+        else if (sim.rammerHovered) appCanvas.style.cursor = 'pointer';
+        else appCanvas.style.cursor = 'default';
+      }
+
+      function handlePointerUp() {
+        const sim = state.sim;
+        if (sim.scoop.dragging) {
+          const rect = appCanvas.getBoundingClientRect();
+          const homeCenterX = rect.width * 0.43;
+          const baseY = rect.height - 24;
+          const collarTopY = baseY - 14 - 142 - 42;
+          const innerW = METHODS[state.methodKey].code === 'C' ? 136 : 98;
+
+          const droppedOverCollar = Math.abs(sim.scoop.x - homeCenterX) < innerW * 0.65 && sim.scoop.y < collarTopY + 25;
+          sim.scoop.dragging = false;
+          if (droppedOverCollar && canAddSoilLayer()) executeAddSoilLayer();
+        }
+
+        if (sim.moldDrag.dragging) {
+          const sz = sim.moldDrag.scaleZone;
+          const droppedOnScale = isPointInBox(sim.moldDrag.x, sim.moldDrag.y, sz);
+          sim.moldDrag.dragging = false;
+          if (droppedOnScale && canTransferMoldToScale()) executeWeighAndRecord();
+        }
+
+        if (sim.straightedge.dragging) {
+          sim.straightedge.dragging = false;
+          sim.straightedge.lastSweepX = null;
+        }
+        appCanvas.style.cursor = 'default';
+      }
+
+      appCanvas.addEventListener('mousedown', (e) => handlePointerDown(e.clientX, e.clientY));
+      window.addEventListener('mousemove', (e) => handlePointerMove(e.clientX, e.clientY));
+      window.addEventListener('mouseup', handlePointerUp);
+
+      appCanvas.addEventListener('touchstart', (e) => {
+        if (e.touches.length > 0) {
+          const t = e.touches[0];
+          const pt = getCanvasCoords(t.clientX, t.clientY);
+          if (isPointInBox(pt.x, pt.y, state.sim.scoop.hitBox) ||
+              isPointInBox(pt.x, pt.y, state.sim.straightedge.hitBox) ||
+              isPointInBox(pt.x, pt.y, state.sim.moldDrag.hitBox) ||
+              isPointInBox(pt.x, pt.y, state.sim.rammerHitBox)) {
+            e.preventDefault();
+          }
+          handlePointerDown(t.clientX, t.clientY);
+        }
+      }, { passive: false });
+
+      window.addEventListener('touchmove', (e) => {
+        if (state.sim.scoop.dragging || state.sim.straightedge.dragging || state.sim.moldDrag.dragging) {
+          e.preventDefault();
+          const t = e.touches[0];
+          handlePointerMove(t.clientX, t.clientY);
+        }
+      }, { passive: false });
+
+      window.addEventListener('touchend', handlePointerUp);
+
+      document.getElementById('btnFiveBlows').addEventListener('click', () => applyBlows(5));
+      document.getElementById('btnAutoLayerBlow').addEventListener('click', () => applyBlows(METHODS[state.methodKey].blowsPerLayer));
+
+      document.getElementById('btnTrimMold').addEventListener('click', () => {
+        const sim = state.sim;
+        const reqBlows = METHODS[state.methodKey].blowsPerLayer;
+        if (sim.currentLayer < 3 || sim.blowsInLayer < reqBlows) {
+          setSimFeedback('warn', `<strong>ยังไม่สามารถปาดหน้าดินได้:</strong> ตามมาตรฐาน ASTM D698 ต้องใส่ดินและบดอัดให้ครบทั้ง <strong>3 ชั้น (ชั้นละ ${reqBlows} ครั้ง)</strong> ก่อนถอด Collar และปาดหน้าดิน`);
+          return;
+        }
+        if (sim.trimmed) {
+          setSimFeedback('info', 'ถอด Collar และปาดหน้าดินเรียบเสมอขอบ Mold แล้ว ลาก Mold ไปวางบนแท่นเครื่องชั่งหรือกดปุ่ม <strong>"4. ชั่ง W₂"</strong>');
+          return;
+        }
+        sim.trimmed = true;
+        sim.straightedge.trimProgress = 1;
+        sim.rammerParked = true;
+        playCompactionSound('trim');
+        updateApparatusUI();
+        setSimFeedback('success', 'ถอด Collar และปาดหน้าดินเรียบเสมอขอบบนของ Mold เรียบร้อย ลาก <strong>Mold</strong> ไปวางบนแท่นเครื่องชั่งด้านขวา หรือกดปุ่ม <strong>"4. ชั่ง W₂ &amp; ส่งค่าลงตาราง"</strong>');
+      });
+
+      document.getElementById('btnRecordTrial').addEventListener('click', executeWeighAndRecord);
+      document.getElementById('btnResetMold').addEventListener('click', () => resetSimulationMold(true));
+
+      document.getElementById('quickDemoBtn').addEventListener('click', () => {
+        if (state.sim.demoRunning) return;
+        resetSimulationMold(false);
+        state.sim.demoRunning = true;
+        const reqBlows = METHODS[state.methodKey].blowsPerLayer;
+
+        const runLayer = (layerNum) => {
+          if (!state.sim.demoRunning) return;
+          state.sim.rammerParked = true;
+          state.sim.currentLayer = layerNum;
+          state.sim.blowsInLayer = 0;
+          updateApparatusUI();
+          setSimFeedback('info', `[สาธิตอัตโนมัติ] ใส่ดินชั้นที่ ${layerNum}/3 และวางปลอกนำร่องแนบผิวดิน...`);
+
+          setTimeout(() => {
+            state.sim.rammerParked = false;
+            state.sim.blowsInLayer = reqBlows;
+            state.sim.rammerDropOffset = 58;
+            state.sim.impactFlash = 1.0;
+            playCompactionSound('thud');
+            updateApparatusUI();
+
+            setTimeout(() => {
+              state.sim.rammerDropOffset = 0;
+              if (layerNum < 3) runLayer(layerNum + 1);
+              else {
+                setTimeout(() => {
+                  state.sim.trimmed = true;
+                  state.sim.straightedge.trimProgress = 1;
+                  state.sim.rammerParked = true;
+                  playCompactionSound('trim');
+                  updateApparatusUI();
+                  setTimeout(() => {
+                    state.sim.demoRunning = false;
+                    executeWeighAndRecord();
+                  }, 420);
+                }, 450);
+              }
+            }, 180);
+          }, 420);
+        };
+        runLayer(1);
+      });
+
+      // =========================================================================
+      // 8. PART 3: HIGH-DPI DUAL-Y-AXIS COMPACTION CURVE CHART
+      // =========================================================================
+      const chartCanvas = document.getElementById('compactionChartCanvas');
+      const chartCtx = chartCanvas.getContext('2d');
+
+      function drawCompactionChart(derivedList) {
+        const container = document.getElementById('chartCanvasContainer');
+        if (!container) return;
+        const rect = container.getBoundingClientRect();
+        const dpr = window.devicePixelRatio || 1;
+        const W = Math.max(320, rect.width);
+        const H = Math.max(340, rect.height);
+
+        if (chartCanvas.width !== Math.round(W * dpr) || chartCanvas.height !== Math.round(H * dpr)) {
+          chartCanvas.width = Math.round(W * dpr);
+          chartCanvas.height = Math.round(H * dpr);
+        }
+
+        const ctx = chartCtx;
+        ctx.save();
+        ctx.scale(dpr, dpr);
+        ctx.clearRect(0, 0, W, H);
+        ctx.fillStyle = '#ffffff';
+        ctx.fillRect(0, 0, W, H);
+
+        const pad = { left: 66, right: 68, top: 28, bottom: 52 };
+        const plotW = W - pad.left - pad.right;
+        const plotH = H - pad.top - pad.bottom;
+
+        const validPts = derivedList.filter((d) => !d.hasError && d.wPercent > 0 && d.gammadKn > 5);
+        const wVals = validPts.map((p) => p.wPercent);
+        const minWData = wVals.length ? Math.min(...wVals) : 6;
+        const maxWData = wVals.length ? Math.max(...wVals) : 24;
+
+        const xMin = Math.max(0, Math.floor((minWData - 3) / 2) * 2);
+        const xMax = Math.ceil((maxWData + 4) / 2) * 2;
+
+        const yVals = validPts.map((p) => p.gammadKn);
+        const minYData = yVals.length ? Math.min(...yVals) : 14;
+        const maxYData = Math.max(state.peak.gammadKn + 1.5, yVals.length ? Math.max(...yVals) + 1.5 : 21);
+
+        const yMinKn = Math.floor(minYData - 0.8);
+        const yMaxKn = Math.ceil(maxYData + 0.5);
+
+        const toX = (w) => pad.left + ((w - xMin) / (xMax - xMin)) * plotW;
+        const toY = (gdKn) => pad.top + plotH - ((gdKn - yMinKn) / (yMaxKn - yMinKn)) * plotH;
+
+        ctx.strokeStyle = '#e2e8f0';
+        ctx.lineWidth = 1;
+        ctx.font = '500 11px JetBrains Mono, monospace';
+
+        for (let yKn = Math.ceil(yMinKn); yKn <= yMaxKn; yKn += 1.0) {
+          const py = toY(yKn);
+          ctx.beginPath(); ctx.moveTo(pad.left, py); ctx.lineTo(pad.left + plotW, py); ctx.stroke();
+          ctx.fillStyle = '#0f172a'; ctx.textAlign = 'right';
+          ctx.fillText(yKn.toFixed(1), pad.left - 8, py + 4);
+          ctx.fillStyle = '#475569'; ctx.textAlign = 'left';
+          ctx.fillText((yKn / G_CONV).toFixed(2), pad.left + plotW + 8, py + 4);
+        }
+
+        const xStep = (xMax - xMin) > 16 ? 2 : 1;
+        for (let w = xMin; w <= xMax; w += xStep) {
+          const px = toX(w);
+          ctx.beginPath(); ctx.moveTo(px, pad.top); ctx.lineTo(px, pad.top + plotH); ctx.stroke();
+          ctx.fillStyle = '#0f172a'; ctx.textAlign = 'center';
+          ctx.fillText(w.toFixed(0), px, pad.top + plotH + 18);
+        }
+
+        ctx.strokeStyle = '#64748b';
+        ctx.lineWidth = 1.5;
+        ctx.strokeRect(pad.left, pad.top, plotW, plotH);
+
+        ctx.save();
+        ctx.beginPath();
+        ctx.rect(pad.left, pad.top, plotW, plotH);
+        ctx.clip();
+
+        // Field Compaction Control Acceptance Zone
+        const reqKn = state.peak.gammadKn * (state.fieldQC.rcPercent / 100);
+        const wLow = state.peak.omc - state.fieldQC.moistureTol;
+        const wHigh = state.peak.omc + state.fieldQC.moistureTol;
+        const boxX1 = toX(wLow);
+        const boxX2 = toX(wHigh);
+        const boxY1 = pad.top;
+        const boxY2 = Math.min(pad.top + plotH, toY(reqKn));
+
+        if (boxY2 > pad.top) {
+          ctx.fillStyle = 'rgba(16, 185, 129, 0.14)';
+          ctx.fillRect(boxX1, boxY1, boxX2 - boxX1, boxY2 - boxY1);
+          ctx.strokeStyle = '#059669'; ctx.lineWidth = 1.5; ctx.setLineDash([5, 4]);
+          ctx.strokeRect(boxX1, boxY1, boxX2 - boxX1, boxY2 - boxY1);
+          ctx.setLineDash([]);
+
+          ctx.fillStyle = '#065f46';
+          ctx.font = 'bold 11px Prompt, Sarabun, sans-serif';
+          ctx.textAlign = 'center';
+          const specLabelY = Math.min(pad.top + plotH - 6, boxY2 - 6);
+          ctx.fillText(`Spec ≥ ${state.fieldQC.rcPercent}%`, (boxX1 + boxX2) / 2, specLabelY);
+        }
+
+        // Saturation Curves
+        const drawSatCurve = (S_val, color, dashed, labelText) => {
+          ctx.save();
+          ctx.strokeStyle = color; ctx.lineWidth = 2;
+          if (dashed) ctx.setLineDash([6, 4]);
+          ctx.beginPath();
+          let started = false, labelPos = null;
+          for (let w = xMin; w <= xMax; w += 0.25) {
+            const gd = (state.gs * G_CONV) / (1 + ((w / 100) * state.gs) / S_val);
+            const px = toX(w), py = toY(gd);
+            if (!started) { ctx.moveTo(px, py); started = true; }
+            else ctx.lineTo(px, py);
+            if (py >= pad.top + 18 && py <= pad.top + plotH - 18 && px <= pad.left + plotW - 65) {
+              labelPos = { x: px, y: py };
+            }
+          }
+          ctx.stroke(); ctx.restore();
+          if (labelPos) {
+            ctx.fillStyle = color;
+            ctx.font = 'bold 11px JetBrains Mono, monospace';
+            ctx.textAlign = 'left';
+            ctx.fillText(labelText, labelPos.x + 6, labelPos.y - 6);
+          }
+        };
+
+        drawSatCurve(1.0, '#2563eb', false, `ZAV (S=100%, Gs=${state.gs.toFixed(2)})`);
+        drawSatCurve(0.8, '#0891b2', true, 'S=80%');
+
+        // Fitted Parabolic Curve
+        if (state.peak.coeffs && state.peak.coeffs.a < -0.0005) {
+          const { a, b, c } = state.peak.coeffs;
+          const curveStartW = Math.max(xMin, minWData - 1.2);
+          const curveEndW = Math.min(xMax, maxWData + 1.2);
+          ctx.strokeStyle = '#ea580c'; ctx.lineWidth = 3; ctx.beginPath();
+          let first = true;
+          for (let w = curveStartW; w <= curveEndW; w += 0.15) {
+            const gd = a * w * w + b * w + c;
+            const px = toX(w), py = toY(gd);
+            if (first) { ctx.moveTo(px, py); first = false; }
+            else ctx.lineTo(px, py);
+          }
+          ctx.stroke();
+        } else if (validPts.length >= 2) {
+          const sorted = [...validPts].sort((p1, p2) => p1.wPercent - p2.wPercent);
+          ctx.strokeStyle = '#ea580c'; ctx.lineWidth = 2.5; ctx.beginPath();
+          sorted.forEach((p, i) => {
+            const px = toX(p.wPercent), py = toY(p.gammadKn);
+            if (i === 0) ctx.moveTo(px, py); else ctx.lineTo(px, py);
+          });
+          ctx.stroke();
+        }
+
+        // Peak Crosshairs
+        const peakX = toX(state.peak.omc);
+        const peakY = toY(state.peak.gammadKn);
+
+        ctx.save();
+        ctx.strokeStyle = '#0f172a'; ctx.lineWidth = 1.4; ctx.setLineDash([4, 3]);
+        ctx.beginPath(); ctx.moveTo(peakX, peakY); ctx.lineTo(peakX, pad.top + plotH); ctx.stroke();
+        ctx.beginPath(); ctx.moveTo(pad.left, peakY); ctx.lineTo(peakX, peakY); ctx.stroke();
+        ctx.restore();
+
+        ctx.fillStyle = '#0f172a';
+        ctx.beginPath();
+        ctx.moveTo(peakX, peakY - 7); ctx.lineTo(peakX + 7, peakY);
+        ctx.lineTo(peakX, peakY + 7); ctx.lineTo(peakX - 7, peakY);
+        ctx.closePath(); ctx.fill();
+
+        const peakTag = `OMC=${state.peak.omc.toFixed(1)}%, γd,max=${state.peak.gammadKn.toFixed(2)}`;
+        ctx.font = 'bold 11px JetBrains Mono, monospace';
+        const tagW = ctx.measureText(peakTag).width + 12;
+        const tagX = Math.min(pad.left + plotW - tagW - 6, Math.max(pad.left + 6, peakX - tagW / 2));
+        const tagY = Math.max(pad.top + 6, peakY - 28);
+
+        ctx.fillStyle = 'rgba(15, 23, 42, 0.9)';
+        ctx.beginPath(); ctx.roundRect(tagX, tagY, tagW, 20, 5); ctx.fill();
+        ctx.fillStyle = '#ffffff'; ctx.textAlign = 'center';
+        ctx.fillText(peakTag, tagX + tagW / 2, tagY + 14);
+
+        validPts.forEach((p, idx) => {
+          const px = toX(p.wPercent), py = toY(p.gammadKn);
+          ctx.fillStyle = '#F37021'; ctx.strokeStyle = '#ffffff'; ctx.lineWidth = 2;
+          ctx.beginPath(); ctx.arc(px, py, 5.5, 0, Math.PI * 2); ctx.fill(); ctx.stroke();
+          ctx.fillStyle = '#1e293b'; ctx.font = 'bold 10px JetBrains Mono, monospace'; ctx.textAlign = 'left';
+          ctx.fillText(`#${idx + 1}`, px + 7, py - 5);
+        });
+
+        ctx.restore();
+
+        ctx.fillStyle = '#0f172a'; ctx.font = 'bold 12px Prompt, Sarabun, sans-serif'; ctx.textAlign = 'center';
+        ctx.fillText('ปริมาณความชื้น, Water Content, w (%)', pad.left + plotW / 2, H - 12);
+
+        ctx.save(); ctx.translate(18, pad.top + plotH / 2); ctx.rotate(-Math.PI / 2);
+        ctx.fillStyle = '#0f172a'; ctx.fillText('หน่วยน้ำหนักแห้ง, Dry Unit Weight, γd (kN/m³)', 0, 0); ctx.restore();
+
+        ctx.save(); ctx.translate(W - 14, pad.top + plotH / 2); ctx.rotate(Math.PI / 2);
+        ctx.fillStyle = '#475569'; ctx.fillText('ความหนาแน่นแห้ง, Dry Density, ρd (g/cm³)', 0, 0); ctx.restore();
+
+        ctx.restore();
+      }
+
+      document.querySelectorAll('#methodSelectorGrid .method-card').forEach((btn) => {
+        btn.addEventListener('click', () => {
+          document.querySelectorAll('#methodSelectorGrid .method-card').forEach((b) => b.classList.remove('active'));
+          btn.classList.add('active');
+          state.methodKey = btn.dataset.method;
+          const m = METHODS[state.methodKey];
+          state.moldMassW1 = m.baseMoldMassG;
+          document.getElementById('moldMassInput').value = m.baseMoldMassG.toFixed(1);
+          document.getElementById('moldVolBadge').textContent =
+            `${m.volumeCm3.toLocaleString()} cm³ (${(m.volumeCm3 / 1e6).toFixed(6)} m³)`;
+          loadPresetDataset(state.presetKey, false);
+        });
+      });
+
+      document.getElementById('simTrialSelect').addEventListener('change', (e) => {
+        state.sim.trialIndex = parseInt(e.target.value, 10);
+        const derived = state.trials[state.sim.trialIndex] ? computeTrialDerived(state.trials[state.sim.trialIndex]) : null;
+        const w = derived && derived.wPercent > 0 ? Math.round(derived.wPercent * 10) / 10 : SOIL_PRESETS[state.presetKey].omc;
+        state.sim.targetWater = w;
+        document.getElementById('simTargetWater').value = w;
+        document.getElementById('simWaterDisplay').textContent = w.toFixed(1) + '%';
+        resetSimulationMold(false);
+      });
+
+      document.getElementById('simTargetWater').addEventListener('input', (e) => {
+        const w = parseFloat(e.target.value);
+        state.sim.targetWater = w;
+        document.getElementById('simWaterDisplay').textContent = w.toFixed(1) + '%';
+        updateApparatusUI();
+      });
+
+      document.getElementById('soilPresetSelect').addEventListener('change', (e) => loadPresetDataset(e.target.value, false));
+
+      document.getElementById('trialCountSelect').addEventListener('change', (e) => {
+        const count = parseInt(e.target.value, 10);
+        if ([4, 5, 6].includes(count)) adjustTrialCountPreservingData(count);
+      });
+
+      document.getElementById('moldMassInput').addEventListener('change', (e) => {
+        const v = parseFloat(e.target.value);
+        if (!Number.isNaN(v) && v > 500) {
+          state.moldMassW1 = v;
+          updateApparatusUI();
+          recalculateAll();
+        }
+      });
+
+      document.getElementById('randomizeDataBtn').addEventListener('click', () => {
+        loadPresetDataset(state.presetKey, true);
+        playCompactionSound('chime');
+      });
+
+      const modeInstBtn = document.getElementById('modeInstructorBtn');
+      const modeStuBtn = document.getElementById('modeStudentBtn');
+
+      function setAppMode(newMode) {
+        state.mode = newMode;
+        const isStu = newMode === 'student';
+        modeInstBtn.className = isStu
+          ? 'px-3.5 py-1.5 rounded-lg text-xs sm:text-sm font-bold text-slate-300 transition'
+          : 'px-3.5 py-1.5 rounded-lg text-xs sm:text-sm font-bold bg-orange-500 text-white shadow transition';
+        modeStuBtn.className = isStu
+          ? 'px-3.5 py-1.5 rounded-lg text-xs sm:text-sm font-bold bg-orange-500 text-white shadow transition'
+          : 'px-3.5 py-1.5 rounded-lg text-xs sm:text-sm font-bold text-slate-300 transition';
+
+        document.getElementById('studentActionGroup').classList.toggle('hidden', !isStu);
+        document.getElementById('studentActionGroup').classList.toggle('flex', isStu);
+        document.getElementById('studentBanner').classList.toggle('hidden', !isStu);
+        document.getElementById('studentSummaryBox').classList.toggle('hidden', !isStu);
+        recalculateAll();
+      }
+
+      modeInstBtn.addEventListener('click', () => setAppMode('instructor'));
+      modeStuBtn.addEventListener('click', () => setAppMode('student'));
+      document.getElementById('checkStudentBtn').addEventListener('click', gradeStudentAnswers);
+      document.getElementById('revealSolutionBtn').addEventListener('click', revealStudentSolutions);
+
+      document.getElementById('gsSlider').addEventListener('input', (e) => {
+        state.gs = parseFloat(e.target.value);
+        document.getElementById('gsNumberInput').value = state.gs.toFixed(2);
+        recalculateAll();
+      });
+
+      document.getElementById('gsNumberInput').addEventListener('change', (e) => {
+        let v = parseFloat(e.target.value);
+        if (Number.isNaN(v)) return;
+        v = Math.min(3.1, Math.max(2.3, v));
+        state.gs = v;
+        document.getElementById('gsNumberInput').value = v.toFixed(2);
+        document.getElementById('gsSlider').value = Math.min(2.85, Math.max(2.55, v)).toFixed(2);
+        recalculateAll();
+      });
+
+      document.getElementById('rcSlider').addEventListener('input', (e) => {
+        state.fieldQC.rcPercent = parseInt(e.target.value, 10);
+        const derivedList = state.trials.map(computeTrialDerived);
+        updateFieldControlDisplay(derivedList);
+        drawCompactionChart(derivedList);
+      });
+
+      document.getElementById('moistureTolSlider').addEventListener('input', (e) => {
+        state.fieldQC.moistureTol = parseFloat(e.target.value);
+        const derivedList = state.trials.map(computeTrialDerived);
+        updateFieldControlDisplay(derivedList);
+        drawCompactionChart(derivedList);
+      });
+
+      document.querySelectorAll('.tab-btn').forEach((btn) => {
+        btn.addEventListener('click', () => {
+          document.querySelectorAll('.tab-btn').forEach((b) => b.classList.remove('active'));
+          btn.classList.add('active');
+          const view = btn.dataset.view;
+          ['part1', 'part2', 'part3'].forEach((p) => {
+            document.getElementById(`section-${p}`).classList.toggle('hidden', view !== 'all' && view !== p);
+          });
+          drawCompactionChart(state.trials.map(computeTrialDerived));
+        });
+      });
+
+      document.getElementById('soundToggleBtn').addEventListener('click', () => {
+        state.soundEnabled = !state.soundEnabled;
+        document.getElementById('soundIcon').textContent = state.soundEnabled ? '🔊' : '🔇';
+        document.getElementById('soundLabel').textContent = state.soundEnabled ? 'เสียงบดอัด: เปิด' : 'เสียงบดอัด: ปิด';
+      });
+
+      const formulaModal = document.getElementById('formulaModal');
+      document.getElementById('formulaModalBtn').addEventListener('click', () => formulaModal.classList.remove('hidden'));
+      document.getElementById('closeFormulaModalBtn').addEventListener('click', () => formulaModal.classList.add('hidden'));
+      formulaModal.addEventListener('click', (e) => {
+        if (e.target === formulaModal) formulaModal.classList.add('hidden');
+      });
+
+      const logoFileInput = document.getElementById('logoFileInput');
+      document.getElementById('logoTriggerBtn').addEventListener('click', () => logoFileInput.click());
+      logoFileInput.addEventListener('change', (e) => {
+        const file = e.target.files && e.target.files[0];
+        if (!file) return;
+        const reader = new FileReader();
+        reader.onload = (ev) => {
+          const img = document.getElementById('customLogoImg');
+          img.src = ev.target.result;
+          img.classList.remove('hidden');
+          document.getElementById('defaultTtcSvg').classList.add('hidden');
+        };
+        reader.readAsDataURL(file);
+      });
+
+      document.getElementById('exportChartBtn').addEventListener('click', () => {
+        const link = document.createElement('a');
+        link.download = `ASTM_D698_Proctor_Curve_${state.presetKey}.png`;
+        link.href = chartCanvas.toDataURL('image/png');
+        link.click();
+      });
+
+      window.addEventListener('resize', () => {
+        drawCompactionChart(state.trials.map(computeTrialDerived));
+      });
+
+      loadPresetDataset('CL', false);
+      requestAnimationFrame(renderApparatusCanvas);
+    });
+  </script>
+</body>
+</html>
