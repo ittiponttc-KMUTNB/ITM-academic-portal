@@ -1,0 +1,2149 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Soil Mechanics Virtual Lab: Sieve Analysis Test (ASTM D6913)</title>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;600;700&family=Sarabun:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css" />
+  <style>
+    /* === COMPLETE SELF-CONTAINED STANDALONE CSS (NO EXTERNAL TAILWIND CDN REQUIRED) === */
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+    body {
+      font-family: 'Sarabun', 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+      background-color: #f1f5f9;
+      color: #0f172a;
+      line-height: 1.5;
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
+    }
+    button, input, select { font-family: inherit; }
+    button { cursor: pointer; border: none; background: none; }
+    button:disabled { opacity: 0.4; cursor: not-allowed; }
+    table { border-collapse: collapse; width: 100%; }
+    .math-var { font-family: 'Times New Roman', Times, serif; font-style: italic; font-weight: 600; }
+    .font-mono { font-family: 'JetBrains Mono', ui-monospace, SFMono-Regular, monospace; }
+
+    ::-webkit-scrollbar { width: 7px; height: 7px; }
+    ::-webkit-scrollbar-track { background: #e2e8f0; }
+    ::-webkit-scrollbar-thumb { background: #94a3b8; border-radius: 4px; }
+    ::-webkit-scrollbar-thumb:hover { background: #64748b; }
+
+    .input-cell { transition: all 0.15s ease-in-out; }
+    .input-cell:focus { outline: none; box-shadow: 0 0 0 2px #3b82f6; background-color: #eff6ff; }
+
+    @keyframes shakeWarning {
+      0%, 100% { transform: translateX(0); }
+      20% { transform: translateX(-4px); }
+      40% { transform: translateX(4px); }
+      60% { transform: translateX(-3px); }
+      80% { transform: translateX(3px); }
+    }
+    .animate-shake-warn { animation: shakeWarning 0.35s ease-in-out; }
+
+    .hidden { display: none !important; }
+    .block { display: block; }
+    .flex { display: flex; }
+    .grid { display: grid; }
+    .flex-col { flex-direction: column; }
+    .flex-wrap { flex-wrap: wrap; }
+    .flex-1 { flex: 1 1 0%; }
+    .shrink-0 { flex-shrink: 0; }
+    .items-center { align-items: center; }
+    .items-start { align-items: flex-start; }
+    .items-baseline { align-items: baseline; }
+    .justify-center { justify-content: center; }
+    .justify-between { justify-content: space-between; }
+    .grid-cols-1 { grid-template-columns: repeat(1, minmax(0, 1fr)); }
+    .grid-cols-2 { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+    .grid-cols-3 { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+
+    @media (min-width: 640px) {
+      .sm\:inline { display: inline; }
+      .sm\:flex-row { flex-direction: row; }
+      .sm\:grid-cols-3 { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+      .sm\:grid-cols-4 { grid-template-columns: repeat(4, minmax(0, 1fr)); }
+      .sm\:text-sm { font-size: 0.875rem; line-height: 1.25rem; }
+    }
+    @media (min-width: 768px) {
+      .md\:text-base { font-size: 1rem; line-height: 1.5rem; }
+      .md\:text-xl { font-size: 1.25rem; line-height: 1.75rem; }
+    }
+    @media (min-width: 1024px) {
+      .lg\:flex-row { flex-direction: row; }
+      .lg\:items-center { align-items: center; }
+      .lg\:justify-between { justify-content: space-between; }
+      .lg\:grid-cols-2 { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+      .lg\:grid-cols-12 { grid-template-columns: repeat(12, minmax(0, 1fr)); }
+      .lg\:col-span-3 { grid-column: span 3 / span 3; }
+      .lg\:col-span-4 { grid-column: span 4 / span 4; }
+      .lg\:col-span-5 { grid-column: span 5 / span 5; }
+      .lg\:col-span-8 { grid-column: span 8 / span 8; }
+    }
+
+    .relative { position: relative; }
+    .absolute { position: absolute; }
+    .sticky { position: sticky; }
+    .fixed { position: fixed; }
+    .inset-0 { top: 0; right: 0; bottom: 0; left: 0; }
+    .top-0 { top: 0; }
+    .bottom-2 { bottom: 0.5rem; }
+    .left-2 { left: 0.5rem; }
+    .right-2 { right: 0.5rem; }
+    .z-30 { z-index: 30; }
+    .z-50 { z-index: 50; }
+    .pointer-events-none { pointer-events: none; }
+
+    .w-full { width: 100%; }
+    .w-2\.5 { width: 0.625rem; }
+    .w-3 { width: 0.75rem; }
+    .w-4 { width: 1rem; }
+    .w-6 { width: 1.5rem; }
+    .w-8 { width: 2rem; }
+    .w-16 { width: 4rem; }
+    .w-20 { width: 5rem; }
+    .w-24 { width: 6rem; }
+    .w-40 { width: 10rem; }
+    .max-w-2xl { max-width: 42rem; }
+    .max-w-7xl { max-width: 80rem; }
+    .h-0\.5 { height: 0.125rem; }
+    .h-1\.5 { height: 0.375rem; }
+    .h-3 { height: 0.75rem; }
+    .h-6 { height: 1.5rem; }
+    .h-8 { height: 2rem; }
+    .h-20 { height: 5rem; }
+    .h-40 { height: 10rem; }
+    .h-\[390px\] { height: 390px; }
+    .h-auto { height: auto; }
+    .h-full { height: 100%; }
+    .max-h-\[85vh\] { max-height: 85vh; }
+    .min-h-screen { min-height: 100vh; }
+
+    .mx-auto { margin-left: auto; margin-right: auto; }
+    .mt-0\.5 { margin-top: 0.125rem; }
+    .mt-1 { margin-top: 0.25rem; }
+    .mt-1\.5 { margin-top: 0.375rem; }
+    .mt-2 { margin-top: 0.5rem; }
+    .mb-1 { margin-bottom: 0.25rem; }
+    .mb-2 { margin-bottom: 0.5rem; }
+    .mb-2\.5 { margin-bottom: 0.625rem; }
+    .ml-1 { margin-left: 0.25rem; }
+    .mr-1 { margin-right: 0.25rem; }
+    .pb-1 { padding-bottom: 0.25rem; }
+    .pb-2 { padding-bottom: 0.5rem; }
+    .pt-1 { padding-top: 0.25rem; }
+    .p-1 { padding: 0.25rem; }
+    .p-1\.5 { padding: 0.375rem; }
+    .p-2 { padding: 0.5rem; }
+    .p-2\.5 { padding: 0.625rem; }
+    .p-3 { padding: 0.75rem; }
+    .p-3\.5 { padding: 0.875rem; }
+    .p-4 { padding: 1rem; }
+    .p-5 { padding: 1.25rem; }
+    .px-1 { padding-left: 0.25rem; padding-right: 0.25rem; }
+    .px-1\.5 { padding-left: 0.375rem; padding-right: 0.375rem; }
+    .px-2 { padding-left: 0.5rem; padding-right: 0.5rem; }
+    .px-2\.5 { padding-left: 0.625rem; padding-right: 0.625rem; }
+    .px-3 { padding-left: 0.75rem; padding-right: 0.75rem; }
+    .px-3\.5 { padding-left: 0.875rem; padding-right: 0.875rem; }
+    .px-4 { padding-left: 1rem; padding-right: 1rem; }
+    .px-5 { padding-left: 1.25rem; padding-right: 1.25rem; }
+    .py-0\.5 { padding-top: 0.125rem; padding-bottom: 0.125rem; }
+    .py-1 { padding-top: 0.25rem; padding-bottom: 0.25rem; }
+    .py-1\.5 { padding-top: 0.375rem; padding-bottom: 0.375rem; }
+    .py-2 { padding-top: 0.5rem; padding-bottom: 0.5rem; }
+    .py-2\.5 { padding-top: 0.625rem; padding-bottom: 0.625rem; }
+    .py-3 { padding-top: 0.75rem; padding-bottom: 0.75rem; }
+    .py-3\.5 { padding-top: 0.875rem; padding-bottom: 0.875rem; }
+    .py-4 { padding-top: 1rem; padding-bottom: 1rem; }
+    .py-5 { padding-top: 1.25rem; padding-bottom: 1.25rem; }
+
+    .gap-1\.5 { gap: 0.375rem; }
+    .gap-2 { gap: 0.5rem; }
+    .gap-2\.5 { gap: 0.625rem; }
+    .gap-3 { gap: 0.75rem; }
+    .gap-3\.5 { gap: 0.875rem; }
+    .gap-4 { gap: 1rem; }
+    .gap-5 { gap: 1.25rem; }
+    .gap-6 { gap: 1.5rem; }
+    .space-y-0\.5 > * + * { margin-top: 0.125rem; }
+    .space-y-1 > * + * { margin-top: 0.25rem; }
+    .space-y-1\.5 > * + * { margin-top: 0.375rem; }
+    .space-y-2 > * + * { margin-top: 0.5rem; }
+    .space-y-2\.5 > * + * { margin-top: 0.625rem; }
+    .space-y-3 > * + * { margin-top: 0.75rem; }
+    .space-y-4 > * + * { margin-top: 1rem; }
+    .space-y-6 > * + * { margin-top: 1.5rem; }
+
+    .text-\[10px\] { font-size: 10px; line-height: 1.3; }
+    .text-\[11px\] { font-size: 11px; line-height: 1.35; }
+    .text-xs { font-size: 0.75rem; line-height: 1rem; }
+    .text-sm { font-size: 0.875rem; line-height: 1.25rem; }
+    .text-base { font-size: 1rem; line-height: 1.5rem; }
+    .text-lg { font-size: 1.125rem; line-height: 1.75rem; }
+    .font-medium { font-weight: 500; }
+    .font-semibold { font-weight: 600; }
+    .font-bold { font-weight: 700; }
+    .uppercase { text-transform: uppercase; }
+    .tracking-tight { letter-spacing: -0.025em; }
+    .tracking-wider { letter-spacing: 0.05em; }
+    .leading-tight { line-height: 1.25; }
+    .leading-relaxed { line-height: 1.625; }
+    .text-left { text-align: left; }
+    .text-center { text-align: center; }
+    .truncate { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+    .select-none { user-select: none; }
+    .cursor-pointer { cursor: pointer; }
+    .list-disc { list-style-type: disc; }
+    .list-inside { list-style-position: inside; }
+
+    .border { border: 1px solid #e2e8f0; }
+    .border-2 { border: 2px solid #e2e8f0; }
+    .border-4 { border: 4px solid #e2e8f0; }
+    .border-t { border-top: 1px solid #e2e8f0; }
+    .border-b { border-bottom: 1px solid #e2e8f0; }
+    .border-b-2 { border-bottom: 2px solid #e2e8f0; }
+    .border-r { border-right: 1px solid rgba(255,255,255,0.4); }
+    .divide-y > * + * { border-top: 1px solid #e2e8f0; }
+    .rounded { border-radius: 0.25rem; }
+    .rounded-md { border-radius: 0.375rem; }
+    .rounded-lg { border-radius: 0.5rem; }
+    .rounded-xl { border-radius: 0.75rem; }
+    .rounded-2xl { border-radius: 1rem; }
+    .rounded-full { border-radius: 9999px; }
+    .overflow-hidden { overflow: hidden; }
+    .overflow-x-auto { overflow-x: auto; }
+    .overflow-y-auto { overflow-y: auto; }
+    .object-contain { object-fit: contain; }
+    .shadow-sm { box-shadow: 0 1px 3px rgba(0,0,0,0.08); }
+    .shadow { box-shadow: 0 2px 6px rgba(0,0,0,0.12); }
+    .shadow-lg { box-shadow: 0 10px 20px rgba(0,0,0,0.18); }
+    .shadow-2xl { box-shadow: 0 25px 50px -12px rgba(0,0,0,0.35); }
+    .shadow-inner { box-shadow: inset 0 2px 4px rgba(0,0,0,0.12); }
+    .transition { transition: all 0.15s ease; }
+
+    .bg-white { background-color: #ffffff; }
+    .bg-slate-50 { background-color: #f8fafc; }
+    .bg-slate-100 { background-color: #f1f5f9; }
+    .bg-slate-600 { background-color: #475569; }
+    .bg-slate-700 { background-color: #334155; }
+    .bg-slate-800 { background-color: #1e293b; }
+    .bg-slate-900 { background-color: #0f172a; }
+    .bg-slate-950 { background-color: #020617; }
+    .bg-slate-950\/60 { background-color: rgba(2, 6, 23, 0.65); }
+    .bg-slate-700\/80 { background-color: rgba(51, 65, 85, 0.8); }
+    .bg-blue-50 { background-color: #eff6ff; }
+    .bg-blue-50\/40 { background-color: rgba(239, 246, 255, 0.45); }
+    .bg-blue-50\/60 { background-color: rgba(239, 246, 255, 0.65); }
+    .bg-blue-100 { background-color: #dbeafe; }
+    .bg-blue-500 { background-color: #3b82f6; }
+    .bg-blue-500\/20 { background-color: rgba(59, 130, 246, 0.2); }
+    .bg-blue-600 { background-color: #2563eb; }
+    .bg-blue-950 { background-color: #172554; }
+    .bg-emerald-50 { background-color: #ecfdf5; }
+    .bg-emerald-50\/40 { background-color: rgba(236, 253, 245, 0.45); }
+    .bg-emerald-100 { background-color: #d1fae5; }
+    .bg-emerald-200 { background-color: #a7f3d0; }
+    .bg-emerald-400 { background-color: #34d399; }
+    .bg-emerald-500 { background-color: #10b981; }
+    .bg-emerald-500\/20 { background-color: rgba(16, 185, 129, 0.2); }
+    .bg-emerald-600 { background-color: #059669; }
+    .bg-emerald-950 { background-color: #022c22; }
+    .bg-amber-50 { background-color: #fffbeb; }
+    .bg-amber-200 { background-color: #fde68a; }
+    .bg-amber-500 { background-color: #f59e0b; }
+    .bg-amber-500\/20 { background-color: rgba(245, 158, 11, 0.2); }
+    .bg-amber-700 { background-color: #b45309; }
+    .bg-amber-950 { background-color: #451a03; }
+    .bg-orange-500\/20 { background-color: rgba(249, 115, 22, 0.2); }
+    .bg-rose-50 { background-color: #fff1f2; }
+    .bg-rose-100 { background-color: #ffe4e6; }
+    .bg-rose-200 { background-color: #fecdd3; }
+    .bg-rose-500 { background-color: #f43f5e; }
+    .bg-rose-600 { background-color: #e11d48; }
+    .bg-rose-950 { background-color: #4c0519; }
+
+    button:hover { opacity: 0.94; }
+    .text-white { color: #ffffff; }
+    .text-slate-200 { color: #e2e8f0; }
+    .text-slate-300 { color: #cbd5e1; }
+    .text-slate-400 { color: #94a3b8; }
+    .text-slate-500 { color: #64748b; }
+    .text-slate-600 { color: #475569; }
+    .text-slate-700 { color: #334155; }
+    .text-slate-800 { color: #1e293b; }
+    .text-slate-900 { color: #0f172a; }
+    .text-slate-950 { color: #020617; }
+    .text-blue-300 { color: #93c5fd; }
+    .text-blue-600 { color: #2563eb; }
+    .text-blue-700 { color: #1d4ed8; }
+    .text-blue-800 { color: #1e40af; }
+    .text-emerald-300 { color: #6ee7b7; }
+    .text-emerald-400 { color: #34d399; }
+    .text-emerald-700 { color: #047857; }
+    .text-emerald-800 { color: #065f46; }
+    .text-emerald-900 { color: #064e3b; }
+    .text-amber-200 { color: #fde68a; }
+    .text-amber-300 { color: #fcd34d; }
+    .text-amber-600 { color: #d97706; }
+    .text-amber-800 { color: #92400e; }
+    .text-amber-900 { color: #78350f; }
+    .text-amber-950 { color: #451a03; }
+    .text-orange-200 { color: #fed7aa; }
+    .text-orange-400 { color: #fb923c; }
+    .text-rose-300 { color: #fda4af; }
+    .text-rose-700 { color: #be123c; }
+    .text-rose-800 { color: #9f1239; }
+    .text-rose-900 { color: #881337; }
+    .text-sky-300 { color: #7dd3fc; }
+
+    .border-slate-200 { border-color: #e2e8f0; }
+    .border-slate-300 { border-color: #cbd5e1; }
+    .border-slate-700 { border-color: #334155; }
+    .border-slate-800 { border-color: #1e293b; }
+    .border-blue-300 { border-color: #93c5fd; }
+    .border-blue-400\/30 { border-color: rgba(96, 165, 250, 0.3); }
+    .border-blue-500 { border-color: #3b82f6; }
+    .border-blue-500\/50 { border-color: rgba(59, 130, 246, 0.5); }
+    .border-emerald-300 { border-color: #6ee7b7; }
+    .border-emerald-400\/40 { border-color: rgba(52, 211, 153, 0.4); }
+    .border-emerald-500\/50 { border-color: rgba(16, 185, 129, 0.5); }
+    .border-amber-200 { border-color: #fde68a; }
+    .border-amber-300 { border-color: #fcd34d; }
+    .border-amber-400 { border-color: #fbbf24; }
+    .border-amber-500\/30 { border-color: rgba(245, 158, 11, 0.3); }
+    .border-amber-500\/40 { border-color: rgba(245, 158, 11, 0.4); }
+    .border-amber-500\/50 { border-color: rgba(245, 158, 11, 0.5); }
+    .border-amber-500\/80 { border-color: rgba(245, 158, 11, 0.8); }
+    .border-orange-400\/40 { border-color: rgba(251, 146, 60, 0.4); }
+    .border-orange-500\/80 { border-color: rgba(249, 115, 22, 0.8); }
+    .border-rose-300 { border-color: #fda4af; }
+    .border-rose-500 { border-color: #f43f5e; }
+    .border-rose-500\/50 { border-color: rgba(244, 63, 94, 0.5); }
+
+    input[type="range"] { accent-color: #f59e0b; cursor: pointer; }
+  </style>
+</head>
+<body class="min-h-screen flex flex-col">
+
+  <!-- TOP NAVIGATION & DEPARTMENT BRANDING HEADER -->
+  <header class="bg-slate-900 text-white shadow-lg sticky top-0 z-30 border-b border-slate-700">
+    <div class="max-w-7xl mx-auto px-4 py-3 flex flex-col lg:flex-row lg:items-center lg:justify-between gap-3">
+      <div class="flex items-center gap-3.5">
+        <label for="logoUploadInput" class="cursor-pointer relative bg-white rounded-xl p-1.5 shadow-md border-2 border-orange-500/80 transition shrink-0 flex items-center justify-center w-16 h-20" style="width:64px;height:80px;" title="โลโก้ภาควิชาครุศาสตร์โยธา มจพ. (คลิกเพื่อเปลี่ยนไฟล์รูปภาพได้)">
+          <input id="logoUploadInput" type="file" accept="image/*" class="hidden" onchange="handleCustomLogoUpload(event)" />
+          <img id="customLogoImg" class="hidden w-full h-full object-contain" alt="TTC KMUTNB Logo" />
+          <svg id="defaultLogoSvg" width="52" height="68" viewBox="0 0 120 145" class="w-full h-full select-none">
+            <g stroke="#ff5500" stroke-width="3.2" stroke-linecap="round">
+              <line x1="60" y1="8" x2="10" y2="42" />
+              <line x1="60" y1="8" x2="8" y2="62" />
+              <line x1="60" y1="8" x2="14" y2="80" />
+              <line x1="60" y1="8" x2="24" y2="94" />
+              <line x1="60" y1="8" x2="110" y2="42" />
+              <line x1="60" y1="8" x2="112" y2="62" />
+              <line x1="60" y1="8" x2="106" y2="80" />
+              <line x1="60" y1="8" x2="96" y2="94" />
+            </g>
+            <polygon points="60,6 54,54 66,54" fill="#ff5500" />
+            <polygon points="43,64 49,53 71,53 77,64 85,60 79,88 70,88 73,68 47,68 50,88 41,88 35,60" fill="#ff5500" />
+            <path d="M 38,89 L 51,89 L 47,82 L 42,86 Z" fill="#ff5500" />
+            <path d="M 82,89 L 69,89 L 73,82 L 78,86 Z" fill="#ff5500" />
+            <path d="M 55,84 C 51,84 50,78 55,76 C 60,74 65,78 63,83 C 61,86 54,86 53,81 C 52,75 61,72 60,69 C 59,66 55,68 56,71" fill="none" stroke="#ff5500" stroke-width="2.8" stroke-linecap="round" />
+            <text x="60" y="121" text-anchor="middle" fill="#18181b" font-family="Inter, Arial, sans-serif" font-weight="900" font-size="34" letter-spacing="1">TTC</text>
+            <text x="60" y="139" text-anchor="middle" fill="#18181b" font-family="Inter, Arial, sans-serif" font-weight="800" font-size="16" letter-spacing="0.8">KMUTNB</text>
+          </svg>
+        </label>
+
+        <div>
+          <div class="flex items-center gap-2 flex-wrap">
+            <span class="text-xs font-mono uppercase tracking-wider px-2.5 py-0.5 rounded-md bg-amber-500/20 text-amber-300 border border-amber-500/30 font-semibold">ASTM D6913</span>
+            <h1 class="text-lg md:text-xl font-bold tracking-tight text-white">ปฏิบัติการทดสอบการวิเคราะห์ขนาดเม็ดดินด้วยตะแกรง (Sieve Analysis Test)</h1>
+          </div>
+          <p class="text-xs text-slate-300 mt-0.5">การร่อนคัดขนาดเม็ดดินด้วยเครื่องเขย่าตะแกรงมาตรฐาน การสร้างกราฟ Grain Size Distribution และหาค่า <span class="math-var">D<sub>10</sub>, D<sub>30</sub>, D<sub>60</sub>, C<sub>u</sub>, C<sub>c</sub></span></p>
+          <div class="mt-1.5 inline-flex items-center gap-1.5 px-2.5 py-0.5 rounded-md bg-orange-500/20 border border-orange-400/40 text-orange-200 text-xs font-medium">
+            <i class="fa-solid fa-award text-orange-400"></i>
+            <span>พัฒนาสื่อการสอนโดย <strong class="text-white">รศ.ดร.อิทธิพล มีผล</strong> ภาควิชาครุศาสตร์โยธา มจพ.</span>
+          </div>
+        </div>
+      </div>
+
+      <div class="flex flex-wrap items-center gap-2 sm:gap-3">
+        <div class="bg-slate-800 p-1 rounded-xl border border-slate-700 flex items-center text-xs sm:text-sm">
+          <button id="btnModeInstructor" onclick="setAppMode('instructor')" class="px-3 py-1.5 rounded-lg font-medium transition flex items-center gap-1.5 bg-blue-600 text-white shadow">
+            <i class="fa-solid fa-chalkboard-user"></i>
+            <span>โหมดสอนหน้าชั้น (คำนวณอัตโนมัติ)</span>
+          </button>
+          <button id="btnModeStudent" onclick="setAppMode('student')" class="px-3 py-1.5 rounded-lg font-medium transition flex items-center gap-1.5 text-slate-300">
+            <i class="fa-solid fa-user-graduate"></i>
+            <span>โหมดฝึกหัดนักศึกษา (ตรวจคำตอบ)</span>
+          </button>
+        </div>
+
+        <button id="btnSoundToggle" onclick="toggleSound()" class="px-3 py-2 rounded-xl bg-slate-800 border border-slate-700 text-xs text-slate-300 flex items-center gap-1.5 transition" title="เปิด/ปิดเสียงเครื่องเขย่าตะแกรง">
+          <i id="iconSound" class="fa-solid fa-volume-high text-emerald-400"></i>
+          <span class="hidden sm:inline">เสียงเครื่อง</span>
+        </button>
+
+        <button onclick="toggleFormulaModal()" class="px-3 py-2 rounded-xl bg-amber-500/20 border border-amber-500/40 text-amber-300 text-xs font-medium flex items-center gap-1.5 transition">
+          <i class="fa-solid fa-square-root-variable"></i>
+          <span>สูตรคำนวณ &amp; ทฤษฎี</span>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <!-- SOIL SAMPLE PRESET BAR -->
+  <section class="bg-white border-b border-slate-200 shadow-sm">
+    <div class="max-w-7xl mx-auto px-4 py-2.5 flex flex-wrap items-center justify-between gap-2">
+      <div class="flex items-center gap-2 flex-wrap">
+        <span class="text-xs font-semibold uppercase tracking-wider text-slate-500 flex items-center gap-1">
+          <i class="fa-solid fa-mound text-amber-600"></i> ตัวอย่างดินทดสอบ (~500 g):
+        </span>
+        <button onclick="loadSoilPreset('SW')" id="preset-SW" class="preset-btn px-3 py-1 rounded-lg text-xs font-semibold border transition bg-blue-50 border-blue-500 text-blue-700">
+          ทรายคละขนาดดี (SW)
+        </button>
+        <button onclick="loadSoilPreset('SP')" id="preset-SP" class="preset-btn px-3 py-1 rounded-lg text-xs font-semibold border border-slate-200 text-slate-600 transition">
+          ทรายคละขนาดไม่ดี (SP)
+        </button>
+        <button onclick="loadSoilPreset('GW')" id="preset-GW" class="preset-btn px-3 py-1 rounded-lg text-xs font-semibold border border-slate-200 text-slate-600 transition">
+          กรวดปนทรายคละดี (GW)
+        </button>
+        <button onclick="loadSoilPreset('SM')" id="preset-SM" class="preset-btn px-3 py-1 rounded-lg text-xs font-semibold border border-slate-200 text-slate-600 transition">
+          ทรายปนตะกอน (SM)
+        </button>
+        <button onclick="loadSoilPreset('GAP')" id="preset-GAP" class="preset-btn px-3 py-1 rounded-lg text-xs font-semibold border border-slate-200 text-slate-600 transition">
+          ดินขาดช่วงขนาด (Gap-Graded)
+        </button>
+      </div>
+
+      <div class="flex items-center gap-2">
+        <button onclick="randomizeSoilSample()" class="px-3 py-1 rounded-lg text-xs font-semibold bg-emerald-600 text-white shadow-sm flex items-center gap-1.5 transition">
+          <i class="fa-solid fa-dice"></i>
+          <span>สุ่มตัวอย่างดินใหม่ (Randomize)</span>
+        </button>
+      </div>
+    </div>
+  </section>
+
+  <!-- MAIN WORKSPACE -->
+  <main class="max-w-7xl mx-auto w-full px-4 py-5 space-y-6 flex-1">
+
+    <!-- MODULE 1: SIEVE RACK + OCTAGON SHAKER SIMULATOR + RETAINED SOIL INSPECTOR -->
+    <section class="bg-white rounded-2xl shadow-sm border border-slate-200 overflow-hidden">
+      <div class="bg-slate-800 text-white px-4 py-3 flex flex-wrap items-center justify-between gap-2">
+        <div class="flex items-center gap-2">
+          <span class="w-6 h-6 rounded-full bg-amber-500 text-slate-950 font-bold text-xs flex items-center justify-center">1</span>
+          <h2 class="font-bold text-sm md:text-base">จัดเรียงชุดตะแกรง &amp; จำลองเครื่องเขย่า Octagon Sieve Shaker</h2>
+        </div>
+        <div class="flex flex-wrap items-center gap-2 text-xs">
+          <button onclick="quickLoadStandardSieves()" class="px-2.5 py-1 rounded-lg bg-blue-600 text-white font-semibold transition flex items-center gap-1">
+            <i class="fa-solid fa-layer-group"></i> โหลดชุดมาตรฐาน (8 ชั้น + Pan)
+          </button>
+          <button onclick="clearAllSieves()" class="px-2.5 py-1 rounded-lg bg-slate-700 text-slate-200 font-semibold transition flex items-center gap-1">
+            <i class="fa-solid fa-trash-can"></i> ล้างตะแกรงทั้งหมด
+          </button>
+        </div>
+      </div>
+
+      <!-- REAL-TIME SIEVE ORDER & MASS VALIDATION WARNING BANNER -->
+      <div id="sieveWarningBanner" class="hidden bg-rose-50 border-b-2 border-rose-500 px-4 py-3 text-rose-900 flex items-start gap-3">
+        <div class="w-8 h-8 rounded-full bg-rose-600 text-white flex items-center justify-center shrink-0 mt-0.5">
+          <i class="fa-solid fa-triangle-exclamation"></i>
+        </div>
+        <div class="flex-1 text-xs sm:text-sm">
+          <div class="font-bold text-rose-800 flex items-center gap-2">
+            <span>แจ้งเตือน: การจัดเรียงลำดับตะแกรงหรือข้อมูลน้ำหนักไม่ถูกต้อง!</span>
+            <span id="warningTagBadge" class="px-2 py-0.5 rounded bg-rose-200 text-rose-900 font-mono text-[11px]">STACKING ERROR</span>
+          </div>
+          <p id="sieveWarningMessage" class="mt-0.5 text-rose-700 leading-relaxed"></p>
+        </div>
+      </div>
+
+      <!-- 3-COLUMN INTERACTIVE LAB BENCH -->
+      <div class="p-4 grid grid-cols-1 lg:grid-cols-12 gap-5 items-stretch">
+
+        <!-- COLUMN A (4 COLS): SIEVE STORAGE RACK -->
+        <div class="lg:col-span-4 bg-slate-50 rounded-xl border border-slate-200 p-3.5 flex flex-col justify-between space-y-3">
+          <div>
+            <div class="flex items-center justify-between border-b border-slate-200 pb-2 mb-2.5">
+              <h3 class="text-xs font-bold uppercase tracking-wider text-slate-700 flex items-center gap-1.5">
+                <i class="fa-solid fa-boxes-stacked text-amber-600"></i> ชั้นวางตะแกรงมาตรฐาน (Sieve Rack)
+              </h3>
+              <span class="text-[11px] text-slate-500">คลิกเพื่อหยิบวางในเครื่อง</span>
+            </div>
+
+            <div id="sieveRackGrid" class="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-2 gap-2"></div>
+          </div>
+
+          <div class="bg-white p-2.5 rounded-lg border border-slate-200 text-[11px] text-slate-600 space-y-1">
+            <div class="font-bold text-slate-800"><i class="fa-solid fa-circle-info text-blue-600 mr-1"></i>หลักการเรียงตะแกรง (จากบนลงล่าง):</div>
+            <ul class="list-disc list-inside space-y-0.5 text-slate-600">
+              <li>วางตะแกรง <strong>รูเปิดใหญ่สุดไว้บนสุด</strong> และเรียงขนาดเล็กลงตามลำดับ</li>
+              <li>วางถาดรองทึบ (<strong>Pan</strong>) ไว้ที่ <strong>ล่างสุดเสมอ</strong> เพื่อรองรับดินละเอียด</li>
+              <li>คลิกที่ตะแกรงบนตัวเครื่องเพื่อหยิบออกแก้ไขได้ (ขณะปลดล็อก)</li>
+            </ul>
+          </div>
+        </div>
+
+        <!-- COLUMN B (5 COLS): OCTAGON SIEVE SHAKER CANVAS & CONTROLS -->
+        <div class="lg:col-span-5 bg-slate-900 rounded-xl border border-slate-700 p-3.5 text-white flex flex-col justify-between space-y-3">
+          <div class="flex flex-wrap items-center justify-between gap-2">
+            <div class="flex items-center gap-1.5 bg-slate-800 p-1 rounded-lg border border-slate-700 text-xs">
+              <button id="btnViewExternal" onclick="setShakerView('external')" class="px-2.5 py-1 rounded-md font-semibold bg-amber-500 text-slate-950 transition">
+                <i class="fa-solid fa-eye mr-1"></i>มุมมองภายนอก
+              </button>
+              <button id="btnViewCutaway" onclick="setShakerView('cutaway')" class="px-2.5 py-1 rounded-md font-semibold text-slate-300 transition">
+                <i class="fa-solid fa-layer-group mr-1"></i>ผ่าครึ่งเห็นภายใน
+              </button>
+            </div>
+            <span id="shakerPhaseBadge" class="px-2.5 py-1 rounded-md text-[11px] font-mono bg-slate-800 text-amber-300 border border-slate-700">
+              สถานะ: รอจัดเรียงตะแกรง
+            </span>
+          </div>
+
+          <div class="relative w-full rounded-xl border border-slate-700 overflow-hidden flex items-center justify-center" style="background:linear-gradient(to bottom,#1e293b,#020617);">
+            <canvas id="shakerCanvas" class="w-full h-[390px] cursor-pointer block"></canvas>
+            <div class="absolute bottom-2 left-2 right-2 flex justify-between items-center pointer-events-none text-[10px] text-slate-400 px-2">
+              <span>* คลิกที่ชั้นตะแกรงบนเครื่องเพื่อหยิบออก หรือดูดินค้าง</span>
+              <span id="canvasStackCountLabel" class="font-mono text-amber-300">วางแล้ว: 9 ชั้น</span>
+            </div>
+          </div>
+
+          <div class="grid grid-cols-3 gap-2">
+            <button id="btnClampToggle" onclick="toggleClampLock()" class="px-2.5 py-2 rounded-xl bg-amber-500 text-slate-950 font-bold text-xs shadow flex flex-col items-center justify-center gap-0.5 transition">
+              <i id="iconClamp" class="fa-solid fa-lock"></i>
+              <span id="txtClamp">1. ล็อกแป้นฝาบน</span>
+            </button>
+            <button id="btnStartShake" onclick="toggleShakerRun()" class="px-2.5 py-2 rounded-xl bg-emerald-500 text-slate-950 font-bold text-xs shadow flex flex-col items-center justify-center gap-0.5 transition">
+              <i id="iconShake" class="fa-solid fa-play"></i>
+              <span id="txtShake">2. เปิดเครื่องเขย่า</span>
+            </button>
+            <div class="bg-slate-800 border border-slate-700 rounded-xl px-2 py-1.5 flex flex-col justify-center">
+              <div class="flex justify-between text-[10px] text-slate-400">
+                <span>ความแรงสั่น</span>
+                <span id="ampValLabel" class="font-mono text-amber-300 font-bold">Lv.7</span>
+              </div>
+              <input id="sliderAmplitude" type="range" min="1" max="10" value="7" oninput="updateAmplitude(this.value)" class="w-full h-1.5 mt-1" />
+            </div>
+          </div>
+        </div>
+
+        <!-- COLUMN C (3 COLS): TOP-DOWN SIEVE LAYER INSPECTOR & GRADATION SUMMARY -->
+        <div class="lg:col-span-3 bg-slate-50 rounded-xl border border-slate-200 p-3.5 flex flex-col justify-between space-y-3">
+          <div class="space-y-2.5">
+            <div class="flex items-center justify-between border-b border-slate-200 pb-2">
+              <h3 class="text-xs font-bold uppercase tracking-wider text-slate-700 flex items-center gap-1.5">
+                <i class="fa-solid fa-magnifying-glass text-blue-600"></i> ตรวจสอบดินค้างแต่ละชั้น
+              </h3>
+              <span id="inspectedSieveBadge" class="px-2 py-0.5 rounded bg-blue-100 text-blue-800 font-mono text-[11px] font-bold">No. 4</span>
+            </div>
+
+            <div>
+              <label for="selectInspectSieve" class="text-[11px] text-slate-500 block mb-1">เลือกชั้นตะแกรงที่ต้องการส่องดูเม็ดดิน:</label>
+              <select id="selectInspectSieve" onchange="selectInspectLayer(this.value)" class="w-full text-xs font-mono font-semibold bg-white border border-slate-300 rounded-lg px-2.5 py-1.5 text-slate-800"></select>
+            </div>
+
+            <div class="bg-slate-900 rounded-xl p-2.5 flex flex-col items-center border border-slate-700">
+              <canvas id="inspectMeshCanvas" width="200" height="200" class="w-40 h-40 rounded-full border-4 border-amber-500/80 shadow-inner bg-slate-950" style="width:160px;height:160px;"></canvas>
+              <div class="mt-2 w-full flex justify-between items-center text-[11px] px-1">
+                <span class="text-slate-400">น้ำหนักค้างชั้นนี้:</span>
+                <span id="inspectedMassText" class="font-mono font-bold text-amber-300">42.5 g (8.5%)</span>
+              </div>
+              <div class="w-full flex justify-between items-center text-[11px] px-1">
+                <span class="text-slate-400">ขนาดรูตะแกรง:</span>
+                <span id="inspectedOpeningText" class="font-mono text-slate-200">4.75 mm</span>
+              </div>
+            </div>
+          </div>
+
+          <div class="bg-slate-900 text-white p-3 rounded-xl space-y-2 border border-slate-700">
+            <div class="flex items-center justify-between">
+              <span class="text-[11px] text-slate-400">การประเมินการคละขนาด:</span>
+              <span id="uscsGradationBadge" class="px-2 py-0.5 rounded text-xs font-mono font-bold bg-emerald-500/20 text-emerald-300 border border-emerald-400/40">SW</span>
+            </div>
+            <div id="uscsGradationDesc" class="text-xs font-bold text-amber-300">Well-Graded Sand (ทรายคละขนาดดี)</div>
+            <div class="grid grid-cols-2 gap-1.5 pt-1 border-t border-slate-800 font-mono text-[11px]">
+              <div><span class="text-slate-400">C<sub>u</sub>:</span> <strong id="quickCu" class="text-sky-300">7.80</strong></div>
+              <div><span class="text-slate-400">C<sub>c</sub>:</span> <strong id="quickCc" class="text-emerald-300">1.35</strong></div>
+              <div><span class="text-slate-400">Gravel:</span> <strong id="quickGravel" class="text-amber-200">12.0%</strong></div>
+              <div><span class="text-slate-400">Sand:</span> <strong id="quickSand" class="text-amber-200">85.5%</strong></div>
+            </div>
+          </div>
+        </div>
+
+      </div>
+    </section>
+
+    <!-- MODULE 2: INTERACTIVE LABORATORY DATA SHEET (2 MODES) -->
+    <section class="bg-white rounded-2xl shadow-sm border border-slate-200 overflow-hidden">
+      <div class="bg-slate-800 text-white px-4 py-3 flex flex-wrap items-center justify-between gap-3">
+        <div class="flex items-center gap-2">
+          <span class="w-6 h-6 rounded-full bg-blue-500 text-white font-bold text-xs flex items-center justify-center">2</span>
+          <div>
+            <h2 class="font-bold text-sm md:text-base">ตารางบันทึกผลการร่อนตะแกรงและคำนวณ (Sieve Analysis Data Sheet)</h2>
+          </div>
+        </div>
+
+        <div class="flex flex-wrap items-center gap-2">
+          <span id="modeStatusPill" class="px-3 py-1 rounded-lg text-xs font-semibold bg-blue-500/20 text-blue-300 border border-blue-400/30">
+            <i class="fa-solid fa-bolt mr-1"></i> โหมดสาธิต: แก้ไขน้ำหนักดินค้าง (g) ในตารางเพื่อดูกราฟเปลี่ยนทันที
+          </span>
+
+          <div id="studentActionButtons" class="hidden items-center gap-2">
+            <button onclick="checkStudentAnswers()" class="px-3.5 py-1.5 rounded-lg bg-emerald-500 text-slate-950 font-bold text-xs shadow transition flex items-center gap-1.5">
+              <i class="fa-solid fa-circle-check"></i>
+              <span>ตรวจคำตอบ (Check Answers)</span>
+            </button>
+            <button onclick="fillStudentSolutions()" class="px-3.5 py-1.5 rounded-lg bg-amber-500/20 text-amber-300 border border-amber-400/40 font-semibold text-xs transition flex items-center gap-1">
+              <i class="fa-solid fa-key"></i>
+              <span>ดูเฉลยละเอียด</span>
+            </button>
+          </div>
+        </div>
+      </div>
+
+      <div id="studentFeedbackBar" class="hidden bg-amber-50 border-b border-amber-200 px-4 py-2.5 text-xs text-amber-900 flex flex-wrap items-center justify-between gap-2">
+        <div class="flex items-center gap-2">
+          <i class="fa-solid fa-calculator text-amber-600 text-base"></i>
+          <span><strong>คำแนะนำโหมดฝึกหัด:</strong> คำนวณ <strong>% ค้าง</strong>, <strong>% ค้างสะสม</strong>, <strong>% ผ่านตะแกรง</strong> และอ่านค่า <strong>D<sub>10</sub>, D<sub>30</sub>, D<sub>60</sub>, C<sub>u</sub>, C<sub>c</sub></strong> ลงในช่องสีเหลือง (ยอมรับคลาดเคลื่อน &plusmn;0.5%)</span>
+        </div>
+        <div id="studentScoreBadge" class="font-mono font-bold text-sm text-slate-800"></div>
+      </div>
+
+      <div class="bg-slate-50 border-b border-slate-200 px-4 py-2.5 flex flex-wrap items-center justify-between gap-3 text-xs">
+        <div class="flex flex-wrap items-center gap-4">
+          <div class="flex items-center gap-1.5">
+            <span class="font-semibold text-slate-600">น้ำหนักดินแห้งเริ่มต้น (<span class="math-var">W<sub>total,initial</sub></span>):</span>
+            <input id="inputInitialMass" type="number" step="0.1" value="500.0" onchange="updateInitialMass(this.value)" class="input-cell w-24 text-center font-mono font-bold bg-white border border-slate-300 rounded-lg py-1 text-slate-900" />
+            <span class="text-slate-500">g</span>
+          </div>
+          <div>
+            <span class="font-semibold text-slate-600">น้ำหนักรวมหลังร่อน (<span class="math-var">&Sigma;W<sub>retained</sub></span>):</span>
+            <span id="displaySumRetained" class="font-mono font-bold text-blue-700 ml-1">498.5 g</span>
+          </div>
+        </div>
+        <div id="massLossBadge" class="px-2.5 py-1 rounded-lg bg-emerald-100 text-emerald-800 border border-emerald-300 font-mono font-semibold">
+          Mass Loss = 0.30% &le; 2.0% (ผ่านเกณฑ์ ASTM D6913)
+        </div>
+      </div>
+
+      <div class="p-4 space-y-4">
+        <div class="overflow-x-auto border border-slate-200 rounded-xl">
+          <table class="w-full text-xs text-left">
+            <thead class="bg-slate-100 text-slate-700 border-b border-slate-200">
+              <tr>
+                <th class="py-2.5 px-3 font-bold">ลำดับ</th>
+                <th class="py-2.5 px-3 font-bold">เบอร์ตะแกรง (Sieve No.)</th>
+                <th class="py-2.5 px-3 text-center font-bold">ขนาดรูเปิด (mm)</th>
+                <th class="py-2.5 px-3 text-center font-bold bg-blue-50/60">น้ำหนักดินค้าง (g)</th>
+                <th class="py-2.5 px-3 text-center font-bold">% ค้าง (% Retained)</th>
+                <th class="py-2.5 px-3 text-center font-bold">% ค้างสะสม (Cum. %)</th>
+                <th class="py-2.5 px-3 text-center font-bold bg-emerald-50/60">% ผ่านตะแกรง (% Passing)</th>
+              </tr>
+            </thead>
+            <tbody id="tbodySieveData" class="divide-y divide-slate-200"></tbody>
+          </table>
+        </div>
+
+        <div class="bg-slate-50 p-3.5 rounded-xl border border-slate-200 space-y-2.5">
+          <div class="flex flex-wrap items-center justify-between gap-2">
+            <h4 class="text-xs font-bold uppercase tracking-wider text-slate-700">สรุปค่าพารามิเตอร์ขนาดเม็ดดินและสัมประสิทธิ์การคละขนาด (Gradation Parameters)</h4>
+            <span class="text-[11px] text-slate-500 font-mono">C<sub>u</sub> = D<sub>60</sub> / D<sub>10</sub> &nbsp;|&nbsp; C<sub>c</sub> = (D<sub>30</sub>)<sup>2</sup> / (D<sub>10</sub> &times; D<sub>60</sub>)</span>
+          </div>
+          <div id="summaryGradationGrid" class="grid grid-cols-2 sm:grid-cols-4 lg:grid-cols-8 gap-2.5"></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- MODULE 3: LIVE SEMI-LOG GRAIN SIZE DISTRIBUTION CURVE & PROPORTION BAR -->
+    <section class="grid grid-cols-1 lg:grid-cols-12 gap-6">
+
+      <div class="lg:col-span-8 bg-white rounded-2xl shadow-sm border border-slate-200 overflow-hidden flex flex-col">
+        <div class="bg-slate-800 text-white px-4 py-3 flex flex-wrap items-center justify-between gap-2">
+          <div class="flex items-center gap-2">
+            <span class="w-6 h-6 rounded-full bg-amber-500 text-slate-950 font-bold text-xs flex items-center justify-center">3A</span>
+            <h2 class="font-bold text-sm md:text-base">กราฟการกระจายขนาดเม็ดดิน (Semi-Log Grain Size Distribution Curve)</h2>
+          </div>
+          <span id="curveSummaryBadge" class="text-xs font-mono text-amber-300 bg-slate-900 px-2.5 py-1 rounded border border-slate-700">
+            D₁₀ = 0.18 mm | D₃₀ = 0.45 mm | D₆₀ = 1.40 mm
+          </span>
+        </div>
+
+        <div class="p-4 flex-1 flex flex-col justify-between space-y-3">
+          <p class="text-xs text-slate-600">
+            ความสัมพันธ์ระหว่าง <strong>ขนาดเม็ดดิน (Particle Diameter, mm)</strong> บนแกนแนวนอนสเกลลอการิทึม (เรียงจากเม็ดใหญ่ซ้ายไปเม็ดเล็กขวา) กับ <strong>ร้อยละที่ผ่านตะแกรง (% Finer / % Passing)</strong> พร้อมเส้นประอ่านค่า <span class="math-var">D<sub>10</sub>, D<sub>30</sub>, D<sub>60</sub></span>
+          </p>
+
+          <div class="w-full bg-slate-50 rounded-xl border border-slate-200 p-2 flex items-center justify-center">
+            <svg id="svgGrainCurve" viewBox="0 0 680 390" class="w-full h-auto select-none"></svg>
+          </div>
+
+          <div class="flex flex-wrap items-center justify-between text-xs text-slate-600 bg-slate-50 px-3 py-2 rounded-lg border border-slate-200 gap-2">
+            <div class="flex flex-wrap items-center gap-4">
+              <span class="flex items-center gap-1.5"><span class="w-3 h-3 rounded-full bg-blue-600 inline-block"></span> จุดข้อมูลตะแกรง</span>
+              <span class="flex items-center gap-1.5"><span class="w-4 h-0.5 bg-blue-600 inline-block"></span> เส้นโค้ง Grain Size Curve</span>
+              <span class="flex items-center gap-1.5"><span class="w-3 h-3 rounded-full bg-rose-600 inline-block"></span> พิกัด D₁₀, D₃₀, D₆₀</span>
+            </div>
+            <span class="font-mono text-slate-500">ขอบเขต USCS: Gravel &gt; 4.75 mm | Fines &lt; 0.075 mm</span>
+          </div>
+        </div>
+      </div>
+
+      <div class="lg:col-span-4 bg-white rounded-2xl shadow-sm border border-slate-200 overflow-hidden flex flex-col justify-between">
+        <div class="bg-slate-800 text-white px-4 py-3 flex items-center gap-2">
+          <span class="w-6 h-6 rounded-full bg-emerald-400 text-slate-950 font-bold text-xs flex items-center justify-center">3B</span>
+          <h2 class="font-bold text-sm md:text-base">สัดส่วนองค์ประกอบและการแปลผล</h2>
+        </div>
+
+        <div class="p-4 space-y-4 flex-1 flex flex-col justify-between">
+          <div class="bg-slate-50 p-3.5 rounded-xl border border-slate-200 space-y-2.5">
+            <div class="flex justify-between items-center text-xs font-bold text-slate-700">
+              <span>สัดส่วนขนาดเม็ดดินตามมาตรฐาน USCS</span>
+              <span class="font-mono text-slate-500">100%</span>
+            </div>
+
+            <div class="h-8 w-full rounded-lg overflow-hidden flex text-[11px] font-bold text-white shadow-inner">
+              <div id="barPctGravel" style="width: 12%;" class="bg-amber-700 flex items-center justify-center border-r truncate px-1">12%</div>
+              <div id="barPctSand" style="width: 85%;" class="bg-amber-500 text-slate-950 flex items-center justify-center border-r truncate px-1">85%</div>
+              <div id="barPctFines" style="width: 3%;" class="bg-slate-600 flex items-center justify-center truncate px-1">3%</div>
+            </div>
+
+            <div class="space-y-1.5 text-xs pt-1">
+              <div class="flex justify-between items-center">
+                <span class="flex items-center gap-1.5 text-slate-700"><span class="w-3 h-3 rounded bg-amber-700 inline-block"></span> กรวด (Gravel, &gt; 4.75 mm)</span>
+                <span id="txtPctGravel" class="font-mono font-bold text-slate-900">12.0%</span>
+              </div>
+              <div class="flex justify-between items-center">
+                <span class="flex items-center gap-1.5 text-slate-700"><span class="w-3 h-3 rounded bg-amber-500 inline-block"></span> ทราย (Sand, 4.75 – 0.075 mm)</span>
+                <span id="txtPctSand" class="font-mono font-bold text-slate-900">85.5%</span>
+              </div>
+              <div class="flex justify-between items-center">
+                <span class="flex items-center gap-1.5 text-slate-700"><span class="w-3 h-3 rounded bg-slate-600 inline-block"></span> เม็ดละเอียด (Fines, &lt; 0.075 mm)</span>
+                <span id="txtPctFines" class="font-mono font-bold text-slate-900">2.5%</span>
+              </div>
+            </div>
+          </div>
+
+          <div class="bg-slate-50 p-3.5 rounded-xl border border-slate-200 space-y-2 text-xs">
+            <h4 class="font-bold text-slate-800 flex items-center gap-1.5">
+              <i class="fa-solid fa-clipboard-check text-blue-600"></i> เกณฑ์ตรวจสอบการคละขนาด (USCS Criteria)
+            </h4>
+            <div class="bg-white p-2.5 rounded-lg border border-slate-200 space-y-1 text-[11px] text-slate-600">
+              <div><strong>ทรายคละขนาดดี (SW):</strong> ต้องมี <span class="font-mono text-slate-900">C<sub>u</sub> &ge; 6</span> และ <span class="font-mono text-slate-900">1 &le; C<sub>c</sub> &le; 3</span> (Fines &lt; 5%)</div>
+              <div><strong>กรวดคละขนาดดี (GW):</strong> ต้องมี <span class="font-mono text-slate-900">C<sub>u</sub> &ge; 4</span> และ <span class="font-mono text-slate-900">1 &le; C<sub>c</sub> &le; 3</span> (Fines &lt; 5%)</div>
+            </div>
+            <div id="gradationDiagnosisBox" class="p-2.5 rounded-lg bg-emerald-50 border border-emerald-300 text-emerald-900 font-medium leading-relaxed">
+              ผลการประเมิน: ดินตัวอย่างนี้มีค่า <strong>C<sub>u</sub> = 7.80</strong> และ <strong>C<sub>c</sub> = 1.35</strong> จัดอยู่ในกลุ่ม <strong>Well-Graded Sand (SW)</strong>
+            </div>
+          </div>
+
+          <div class="bg-slate-900 text-white p-3 rounded-xl text-xs space-y-1">
+            <div class="text-slate-400 text-[11px]">ขนาดประสิทธิผล (Effective Size, <span class="math-var">D<sub>10</sub></span>) และค่าประมาณ Hazen:</div>
+            <div class="flex items-baseline justify-between">
+              <span id="cardEffectiveD10" class="font-mono text-lg font-bold text-amber-300">0.180 mm</span>
+              <span id="cardHazenK" class="font-mono text-[11px] text-sky-300">Hazen k &approx; 0.032 cm/s</span>
+            </div>
+            <div id="cardHazenNote" class="text-[10px] text-slate-400">สูตร Hazen: k ≈ C·(D₁₀ in cm)² (เหมาะกับทรายสะอาด D₁₀ ≈ 0.1–3.0 mm)</div>
+          </div>
+        </div>
+      </div>
+
+    </section>
+
+  </main>
+
+  <!-- FORMULA & THEORY MODAL -->
+  <div id="formulaModal" class="fixed inset-0 bg-slate-950/60 z-50 hidden items-center justify-center p-4">
+    <div class="bg-white rounded-2xl max-w-2xl w-full max-h-[85vh] overflow-y-auto shadow-2xl border border-slate-200">
+      <div class="bg-slate-900 text-white px-5 py-3.5 flex items-center justify-between sticky top-0">
+        <h3 class="font-bold text-base flex items-center gap-2">
+          <i class="fa-solid fa-book-open text-amber-400"></i>
+          สรุปสูตรคำนวณและมาตรฐานการทดสอบ Sieve Analysis (ASTM D6913)
+        </h3>
+        <button onclick="toggleFormulaModal()" class="text-slate-400 text-lg">
+          <i class="fa-solid fa-xmark"></i>
+        </button>
+      </div>
+      <div class="p-5 space-y-4 text-xs sm:text-sm text-slate-700 leading-relaxed">
+        <div class="bg-slate-50 p-3.5 rounded-xl border border-slate-200 space-y-1.5">
+          <h4 class="font-bold text-slate-900">1. การคำนวณร้อยละค้างและร้อยละผ่านตะแกรง (% Retained &amp; % Passing)</h4>
+          <p class="font-mono bg-white p-2 rounded border border-slate-200 text-slate-800 text-xs">
+            % Retained (i) = (W<sub>retained, i</sub> / W<sub>total</sub>) &times; 100<br/>
+            Cumulative % Retained (i) = &Sigma; (% Retained จากบนถึงชั้น i)<br/>
+            % Passing (i) = 100 &minus; Cumulative % Retained (i)<br/>
+            % Mass Loss = [ (W<sub>initial</sub> &minus; &Sigma;W<sub>retained</sub>) / W<sub>initial</sub> ] &times; 100 &le; 2.0%
+          </p>
+        </div>
+
+        <div class="bg-slate-50 p-3.5 rounded-xl border border-slate-200 space-y-1.5">
+          <h4 class="font-bold text-slate-900">2. การหาค่า D<sub>10</sub>, D<sub>30</sub>, D<sub>60</sub> ด้วยการประมาณค่าในช่วงเชิงลอการิทึม (Log-Linear Interpolation)</h4>
+          <p class="text-xs text-slate-600">เมื่อขนาดเม็ดดิน <span class="math-var">D<sub>x</sub></span> อยู่ระหว่างตะแกรงคู่ <span class="math-var">(D<sub>1</sub>, P<sub>1</sub>)</span> และ <span class="math-var">(D<sub>2</sub>, P<sub>2</sub>)</span>:</p>
+          <p class="font-mono bg-white p-2 rounded border border-slate-200 text-slate-800 text-xs">
+            log<sub>10</sub>(D<sub>x</sub>) = log<sub>10</sub>(D<sub>1</sub>) + [ (P<sub>x</sub> &minus; P<sub>1</sub>) / (P<sub>2</sub> &minus; P<sub>1</sub>) ] &times; [ log<sub>10</sub>(D<sub>2</sub>) &minus; log<sub>10</sub>(D<sub>1</sub>) ]
+          </p>
+        </div>
+
+        <div class="bg-slate-50 p-3.5 rounded-xl border border-slate-200 space-y-1.5">
+          <h4 class="font-bold text-slate-900">3. สัมประสิทธิ์ความสม่ำเสมอ (C<sub>u</sub>) และสัมประสิทธิ์ความโค้ง (C<sub>c</sub>)</h4>
+          <p class="font-mono bg-white p-2 rounded border border-slate-200 text-slate-800 text-xs">
+            C<sub>u</sub> = D<sub>60</sub> / D<sub>10</sub> &nbsp;&nbsp;(Uniformity Coefficient)<br/>
+            C<sub>c</sub> = (D<sub>30</sub>)<sup>2</sup> / (D<sub>10</sub> &times; D<sub>60</sub>) &nbsp;&nbsp;(Coefficient of Curvature / Gradation)
+          </p>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- FOOTER -->
+  <footer class="bg-slate-900 text-slate-300 border-t border-slate-800 py-4 px-4">
+    <div class="max-w-7xl mx-auto flex flex-col sm:flex-row items-center justify-between gap-2 text-xs">
+      <div class="flex items-center gap-2">
+        <span class="px-2 py-0.5 rounded bg-orange-500 text-white font-bold font-mono">TTC KMUTNB</span>
+        <span>สื่อการสอนปฏิบัติการปฐพีกลศาสตร์แบบอินเทอร์แอคทีฟ (Interactive Soil Mechanics Laboratory) &bull; มาตรฐาน ASTM D6913</span>
+      </div>
+      <div class="font-semibold text-amber-300 flex items-center gap-1.5">
+        <i class="fa-solid fa-user-tie text-orange-400"></i>
+        <span>พัฒนาสื่อการสอนโดย รศ.ดร.อิทธิพล มีผล ภาควิชาครุศาสตร์โยธา มจพ.</span>
+      </div>
+    </div>
+  </footer>
+
+  <!-- JAVASCRIPT ENGINE -->
+  <script>
+    function handleCustomLogoUpload(event) {
+      const file = event.target.files && event.target.files[0];
+      if (!file) return;
+      const reader = new FileReader();
+      reader.onload = function(e) {
+        const img = document.getElementById('customLogoImg');
+        const svg = document.getElementById('defaultLogoSvg');
+        img.src = e.target.result;
+        img.classList.remove('hidden');
+        svg.classList.add('hidden');
+      };
+      reader.readAsDataURL(file);
+    }
+
+    const ALL_SIEVES = [
+      { id: '3_4', label: '3/4"', opening: 19.0, isPan: false },
+      { id: '3_8', label: '3/8"', opening: 9.5, isPan: false },
+      { id: 'No4', label: 'No. 4', opening: 4.75, isPan: false },
+      { id: 'No10', label: 'No. 10', opening: 2.00, isPan: false },
+      { id: 'No20', label: 'No. 20', opening: 0.85, isPan: false },
+      { id: 'No30', label: 'No. 30', opening: 0.60, isPan: false },
+      { id: 'No40', label: 'No. 40', opening: 0.425, isPan: false },
+      { id: 'No60', label: 'No. 60', opening: 0.25, isPan: false },
+      { id: 'No100', label: 'No. 100', opening: 0.15, isPan: false },
+      { id: 'No200', label: 'No. 200', opening: 0.075, isPan: false },
+      { id: 'Pan', label: 'Pan', opening: 0.0, isPan: true }
+    ];
+
+    const DEFAULT_STACK_IDS = ['3_8', 'No4', 'No10', 'No20', 'No40', 'No60', 'No100', 'No200', 'Pan'];
+
+    const SOIL_MODELS = {
+      'SW': {
+        name: 'Well-Graded Sand (SW)',
+        cdf: (d) => {
+          if (d >= 19.0) return 100;
+          if (d >= 9.5) return 96 + ((d - 9.5) / 9.5) * 4;
+          if (d >= 4.75) return 88 + ((d - 4.75) / 4.75) * 8;
+          if (d >= 2.00) return 68 + ((d - 2.00) / 2.75) * 20;
+          if (d >= 0.85) return 46 + ((d - 0.85) / 1.15) * 22;
+          if (d >= 0.425) return 28 + ((d - 0.425) / 0.425) * 18;
+          if (d >= 0.25) return 16 + ((d - 0.25) / 0.175) * 12;
+          if (d >= 0.15) return 8 + ((d - 0.15) / 0.10) * 8;
+          if (d >= 0.075) return 2.5 + ((d - 0.075) / 0.075) * 5.5;
+          return 0;
+        }
+      },
+      'SP': {
+        name: 'Poorly-Graded Sand (SP)',
+        cdf: (d) => {
+          if (d >= 4.75) return 100;
+          if (d >= 2.00) return 97 + ((d - 2.00) / 2.75) * 3;
+          if (d >= 0.85) return 91 + ((d - 0.85) / 1.15) * 6;
+          if (d >= 0.60) return 62 + ((d - 0.60) / 0.25) * 29;
+          if (d >= 0.425) return 22 + ((d - 0.425) / 0.175) * 40;
+          if (d >= 0.25) return 6 + ((d - 0.25) / 0.175) * 16;
+          if (d >= 0.15) return 2.5 + ((d - 0.15) / 0.10) * 3.5;
+          if (d >= 0.075) return 1.0 + ((d - 0.075) / 0.075) * 1.5;
+          return 0;
+        }
+      },
+      'GW': {
+        name: 'Well-Graded Gravel with Sand (GW)',
+        cdf: (d) => {
+          if (d >= 19.0) return 95;
+          if (d >= 9.5) return 68 + ((d - 9.5) / 9.5) * 27;
+          if (d >= 4.75) return 44 + ((d - 4.75) / 4.75) * 24;
+          if (d >= 2.00) return 28 + ((d - 2.00) / 2.75) * 16;
+          if (d >= 0.85) return 17 + ((d - 0.85) / 1.15) * 11;
+          if (d >= 0.425) return 10 + ((d - 0.425) / 0.425) * 7;
+          if (d >= 0.25) return 6 + ((d - 0.25) / 0.175) * 4;
+          if (d >= 0.15) return 3.5 + ((d - 0.15) / 0.10) * 2.5;
+          if (d >= 0.075) return 1.5 + ((d - 0.075) / 0.075) * 2.0;
+          return 0;
+        }
+      },
+      'SM': {
+        name: 'Silty Sand (SM)',
+        cdf: (d) => {
+          if (d >= 9.5) return 100;
+          if (d >= 4.75) return 95 + ((d - 4.75) / 4.75) * 5;
+          if (d >= 2.00) return 86 + ((d - 2.00) / 2.75) * 9;
+          if (d >= 0.85) return 72 + ((d - 0.85) / 1.15) * 14;
+          if (d >= 0.425) return 54 + ((d - 0.425) / 0.425) * 18;
+          if (d >= 0.25) return 38 + ((d - 0.25) / 0.175) * 16;
+          if (d >= 0.15) return 26 + ((d - 0.15) / 0.10) * 12;
+          if (d >= 0.075) return 16.5 + ((d - 0.075) / 0.075) * 9.5;
+          return 0;
+        }
+      },
+      'GAP': {
+        name: 'Gap-Graded Gravel-Sand (GP)',
+        cdf: (d) => {
+          if (d >= 19.0) return 100;
+          if (d >= 9.5) return 82 + ((d - 9.5) / 9.5) * 18;
+          if (d >= 4.75) return 56 + ((d - 4.75) / 4.75) * 26;
+          if (d >= 2.00) return 53 + ((d - 2.00) / 2.75) * 3;
+          if (d >= 0.85) return 51 + ((d - 0.85) / 1.15) * 2;
+          if (d >= 0.425) return 32 + ((d - 0.425) / 0.425) * 19;
+          if (d >= 0.25) return 12 + ((d - 0.25) / 0.175) * 20;
+          if (d >= 0.15) return 4 + ((d - 0.15) / 0.10) * 8;
+          if (d >= 0.075) return 1.5 + ((d - 0.075) / 0.075) * 2.5;
+          return 0;
+        }
+      }
+    };
+
+    let appMode = 'instructor';
+    let soundEnabled = true;
+    let audioCtx = null;
+
+    let currentPresetKey = 'SW';
+    let initialDryMass = 500.0;
+    let stackedSieveIds = [...DEFAULT_STACK_IDS];
+    let retainedMassMap = {};
+    let inspectedSieveId = 'No4';
+
+    let shakerState = {
+      isClamped: true,
+      isRunning: false,
+      viewMode: 'external',
+      amplitude: 7,
+      progress: 1.0,
+      timerSec: 0,
+      shakeOffsetX: 0,
+      shakeOffsetY: 0,
+      particles: [],
+      sieveRects: []
+    };
+
+    let studentInputs = {
+      rows: {},
+      summary: { d10: '', d30: '', d60: '', cu: '', cc: '' }
+    };
+
+    let shakerSoundInterval = null;
+    function startShakerAudio() {
+      if (!soundEnabled) return;
+      stopShakerAudio();
+      shakerSoundInterval = setInterval(() => {
+        if (!soundEnabled || !shakerState.isRunning) return;
+        try {
+          if (!audioCtx) audioCtx = new (window.AudioContext || window.webkitAudioContext)();
+          if (audioCtx.state === 'suspended') audioCtx.resume();
+          const now = audioCtx.currentTime;
+          const osc = audioCtx.createOscillator();
+          const gain = audioCtx.createGain();
+          osc.type = 'sawtooth';
+          osc.frequency.setValueAtTime(95 + Math.random() * 25, now);
+          gain.gain.setValueAtTime(0.06 * (shakerState.amplitude / 10), now);
+          gain.gain.exponentialRampToValueAtTime(0.001, now + 0.07);
+          osc.connect(gain);
+          gain.connect(audioCtx.destination);
+          osc.start(now);
+          osc.stop(now + 0.075);
+        } catch (e) {}
+      }, 90);
+    }
+
+    function stopShakerAudio() {
+      if (shakerSoundInterval) {
+        clearInterval(shakerSoundInterval);
+        shakerSoundInterval = null;
+      }
+    }
+
+    function toggleSound() {
+      soundEnabled = !soundEnabled;
+      const icon = document.getElementById('iconSound');
+      icon.className = soundEnabled ? 'fa-solid fa-volume-high text-emerald-400' : 'fa-solid fa-volume-xmark text-slate-500';
+      if (!soundEnabled) stopShakerAudio();
+      else if (shakerState.isRunning) startShakerAudio();
+    }
+
+    function toggleFormulaModal() {
+      const m = document.getElementById('formulaModal');
+      if (m.classList.contains('hidden')) {
+        m.classList.remove('hidden');
+        m.classList.add('flex');
+      } else {
+        m.classList.add('hidden');
+        m.classList.remove('flex');
+      }
+    }
+
+    function getSieveObj(id) {
+      return ALL_SIEVES.find(s => s.id === id);
+    }
+
+    function validateSieveStack() {
+      if (stackedSieveIds.length === 0) {
+        return { valid: false, tag: 'EMPTY STACK', message: 'ยังไม่ได้วางตะแกรงบนเครื่องเขย่า กรุณาเลือกตะแกรงจากชั้นวางด้านซ้ายมาเรียงซ้อนกัน (โดยเริ่มจากเบอร์ใหญ่สุดไว้ด้านบน และปิดท้ายด้วย Pan ด้านล่างสุด)' };
+      }
+      const panIdx = stackedSieveIds.indexOf('Pan');
+      if (panIdx === -1) {
+        return { valid: false, tag: 'MISSING PAN', message: 'ขาดถาดรองก้น (Pan)! กรุณาคลิกเลือก "Pan (ถาดรอง)" จากชั้นวางมาวางไว้ที่ชั้นล่างสุด เพื่อรองรับเม็ดดินละเอียดที่ผ่านตะแกรงชั้นสุดท้าย' };
+      }
+      if (panIdx !== stackedSieveIds.length - 1) {
+        const belowPan = getSieveObj(stackedSieveIds[panIdx + 1]);
+        return { valid: false, tag: 'PAN POSITION ERROR', message: `วางถาดรอง (Pan) ผิดตำแหน่ง! ถาดรองทึบจะต้องอยู่ชั้นล่างสุดเสมอ แต่ขณะนี้วางอยู่เหนือตะแกรง ${belowPan.label} (${belowPan.opening} mm)` };
+      }
+      if (stackedSieveIds.length < 3) {
+        return { valid: false, tag: 'TOO FEW SIEVES', message: 'จำนวนตะแกรงน้อยเกินไป กรุณาเลือกตะแกรงมาตรฐานอย่างน้อย 2 ชั้น ร่วมกับถาดรอง (Pan)' };
+      }
+      for (let i = 0; i < stackedSieveIds.length - 2; i++) {
+        const upper = getSieveObj(stackedSieveIds[i]);
+        const lower = getSieveObj(stackedSieveIds[i + 1]);
+        if (upper.opening <= lower.opening) {
+          return {
+            valid: false,
+            tag: 'STACKING ERROR',
+            message: `วางลำดับผิด! ตะแกรงชั้นบน "${upper.label}" (รูเปิด ${upper.opening} mm) มีขนาดรูเล็กกว่าตะแกรงชั้นล่าง "${lower.label}" (รูเปิด ${lower.opening} mm) จะทำให้เม็ดดินขนาดใหญ่ค้างผิดชั้น`
+          };
+        }
+      }
+
+      const sumRet = stackedSieveIds.reduce((acc, id) => acc + (parseFloat(retainedMassMap[id]) || 0), 0);
+      if (sumRet > initialDryMass * 1.001) {
+        return {
+          valid: false,
+          tag: 'MASS OVERFLOW',
+          message: `ผลรวมน้ำหนักดินค้าง (${sumRet.toFixed(1)} g) สูงกว่าน้ำหนักดินแห้งเริ่มต้น (${initialDryMass.toFixed(1)} g) กรุณาตรวจสอบค่าที่กรอกในตาราง`
+        };
+      }
+
+      return { valid: true, tag: '', message: '' };
+    }
+
+    function renderSieveRack() {
+      const grid = document.getElementById('sieveRackGrid');
+      grid.innerHTML = ALL_SIEVES.map(s => {
+        const inStack = stackedSieveIds.includes(s.id);
+        const swatchStyle = s.isPan
+          ? 'background:#475569;'
+          : 'background:linear-gradient(to bottom,#fde047,#f59e0b,#ca8a04);';
+        return `
+          <button onclick="toggleSieveInStack('${s.id}')"
+            class="flex items-center justify-between px-2.5 py-2 rounded-lg border text-left transition ${
+              inStack
+                ? 'bg-amber-50 border-amber-400 text-amber-950 shadow'
+                : 'bg-white border-slate-200 text-slate-700'
+            }">
+            <div class="flex items-center gap-2">
+              <span class="w-2.5 h-6 rounded border border-slate-400 shrink-0" style="${swatchStyle}"></span>
+              <div>
+                <div class="font-mono font-bold text-xs leading-tight">${s.label}</div>
+                <div class="font-mono text-[10px] text-slate-500">${s.isPan ? 'ถาดรองทึบ' : s.opening + ' mm'}</div>
+              </div>
+            </div>
+            <span class="text-[10px] font-bold px-1.5 py-0.5 rounded ${inStack ? 'bg-amber-500 text-slate-950' : 'bg-slate-100 text-slate-500'}">
+              ${inStack ? 'วางแล้ว' : '+ ใส่'}
+            </span>
+          </button>
+        `;
+      }).join('');
+    }
+
+    function toggleSieveInStack(id) {
+      if (shakerState.isRunning) return;
+      if (shakerState.isClamped) shakerState.isClamped = false;
+
+      const idx = stackedSieveIds.indexOf(id);
+      if (idx !== -1) {
+        stackedSieveIds.splice(idx, 1);
+      } else {
+        const panIdx = stackedSieveIds.indexOf('Pan');
+        if (id !== 'Pan' && panIdx !== -1 && panIdx === stackedSieveIds.length - 1) {
+          stackedSieveIds.splice(panIdx, 0, id);
+        } else {
+          stackedSieveIds.push(id);
+        }
+      }
+
+      if (stackedSieveIds.length > 0 && !stackedSieveIds.includes(inspectedSieveId)) {
+        inspectedSieveId = stackedSieveIds[0];
+      }
+      onStackChanged();
+    }
+
+    function quickLoadStandardSieves() {
+      if (shakerState.isRunning) stopShakerRun();
+      stackedSieveIds = [...DEFAULT_STACK_IDS];
+      inspectedSieveId = stackedSieveIds[0];
+      shakerState.isClamped = true;
+      shakerState.progress = 1.0;
+      onStackChanged();
+    }
+
+    function clearAllSieves() {
+      if (shakerState.isRunning) stopShakerRun();
+      stackedSieveIds = [];
+      inspectedSieveId = '';
+      shakerState.isClamped = false;
+      shakerState.progress = 0.0;
+      onStackChanged();
+    }
+
+    function onStackChanged() {
+      renderSieveRack();
+      distributeMassAcrossCurrentStack();
+      initShakerParticles();
+
+      const validation = validateSieveStack();
+      const warnBanner = document.getElementById('sieveWarningBanner');
+      const warnMsg = document.getElementById('sieveWarningMessage');
+      const warnTag = document.getElementById('warningTagBadge');
+      const btnClamp = document.getElementById('btnClampToggle');
+      const btnStart = document.getElementById('btnStartShake');
+
+      document.getElementById('canvasStackCountLabel').textContent = `วางแล้ว: ${stackedSieveIds.length} ชั้น`;
+
+      if (!validation.valid) {
+        warnBanner.classList.remove('hidden');
+        warnBanner.classList.remove('animate-shake-warn');
+        void warnBanner.offsetWidth;
+        warnBanner.classList.add('animate-shake-warn');
+        if (warnTag) warnTag.textContent = validation.tag || 'VALIDATION ERROR';
+        warnMsg.textContent = validation.message;
+        shakerState.isClamped = false;
+        btnClamp.disabled = true;
+        btnStart.disabled = true;
+      } else {
+        warnBanner.classList.add('hidden');
+        btnClamp.disabled = false;
+        btnStart.disabled = !shakerState.isClamped;
+      }
+
+      if (!stackedSieveIds.includes(inspectedSieveId) && stackedSieveIds.length > 0) {
+        inspectedSieveId = stackedSieveIds[0];
+      }
+
+      updateMachineControlsUI();
+      updateInspectSelector();
+      renderDataSheet();
+      updateAllGraphsAndCards();
+    }
+
+    function distributeMassAcrossCurrentStack(customMasses = null) {
+      if (customMasses) {
+        retainedMassMap = { ...customMasses };
+        return;
+      }
+
+      const model = SOIL_MODELS[currentPresetKey] || SOIL_MODELS['SW'];
+      const lossRatio = 0.003;
+      const effectiveTotal = initialDryMass * (1 - lossRatio);
+
+      const sortedSieves = [...stackedSieveIds]
+        .map(id => getSieveObj(id))
+        .filter(Boolean)
+        .sort((a, b) => b.opening - a.opening);
+
+      let prevPassing = 100.0;
+      const newMap = {};
+      let sumAssigned = 0;
+
+      sortedSieves.forEach((s, idx) => {
+        if (s.isPan || idx === sortedSieves.length - 1) {
+          const rem = Math.max(0, +(effectiveTotal - sumAssigned).toFixed(1));
+          newMap[s.id] = rem;
+          sumAssigned += rem;
+        } else {
+          const passPct = model.cdf(s.opening);
+          const fracRetained = Math.max(0, (prevPassing - passPct) / 100);
+          const mass = +(effectiveTotal * fracRetained).toFixed(1);
+          newMap[s.id] = mass;
+          sumAssigned += mass;
+          prevPassing = passPct;
+        }
+      });
+
+      retainedMassMap = newMap;
+    }
+
+    function setShakerView(mode) {
+      shakerState.viewMode = mode;
+      const btnExt = document.getElementById('btnViewExternal');
+      const btnCut = document.getElementById('btnViewCutaway');
+      if (mode === 'external') {
+        btnExt.className = 'px-2.5 py-1 rounded-md font-semibold bg-amber-500 text-slate-950 transition';
+        btnCut.className = 'px-2.5 py-1 rounded-md font-semibold text-slate-300 transition';
+      } else {
+        btnCut.className = 'px-2.5 py-1 rounded-md font-semibold bg-amber-500 text-slate-950 transition';
+        btnExt.className = 'px-2.5 py-1 rounded-md font-semibold text-slate-300 transition';
+      }
+    }
+
+    function updateAmplitude(val) {
+      shakerState.amplitude = parseInt(val) || 7;
+      document.getElementById('ampValLabel').textContent = `Lv.${shakerState.amplitude}`;
+    }
+
+    function toggleClampLock() {
+      const validation = validateSieveStack();
+      if (!validation.valid || shakerState.isRunning) return;
+      shakerState.isClamped = !shakerState.isClamped;
+      if (shakerState.isClamped && shakerState.progress >= 1.0) {
+        shakerState.progress = 0.0;
+        initShakerParticles();
+      }
+      updateMachineControlsUI();
+    }
+
+    function toggleShakerRun() {
+      if (shakerState.isRunning) {
+        stopShakerRun();
+      } else {
+        const validation = validateSieveStack();
+        if (!validation.valid || !shakerState.isClamped) return;
+        if (shakerState.progress >= 1.0) {
+          shakerState.progress = 0.0;
+          initShakerParticles();
+        }
+        shakerState.isRunning = true;
+        shakerState.timerSec = 10;
+        startShakerAudio();
+        updateMachineControlsUI();
+      }
+    }
+
+    function stopShakerRun() {
+      shakerState.isRunning = false;
+      shakerState.shakeOffsetX = 0;
+      shakerState.shakeOffsetY = 0;
+      stopShakerAudio();
+      updateMachineControlsUI();
+    }
+
+    function updateMachineControlsUI() {
+      const validation = validateSieveStack();
+      const btnClamp = document.getElementById('btnClampToggle');
+      const iconClamp = document.getElementById('iconClamp');
+      const txtClamp = document.getElementById('txtClamp');
+      const btnStart = document.getElementById('btnStartShake');
+      const iconShake = document.getElementById('iconShake');
+      const txtShake = document.getElementById('txtShake');
+      const badge = document.getElementById('shakerPhaseBadge');
+
+      if (!validation.valid) {
+        badge.className = 'px-2.5 py-1 rounded-md text-[11px] font-mono bg-rose-950 text-rose-300 border border-rose-500/50';
+        badge.textContent = 'สถานะ: ตรวจสอบข้อมูล/ตะแกรง';
+        btnClamp.disabled = true;
+        btnStart.disabled = true;
+        return;
+      }
+
+      btnClamp.disabled = shakerState.isRunning;
+
+      if (shakerState.isClamped) {
+        iconClamp.className = 'fa-solid fa-lock text-rose-900';
+        txtClamp.textContent = 'คลายล็อกแป้นบน';
+        btnStart.disabled = false;
+      } else {
+        iconClamp.className = 'fa-solid fa-lock-open';
+        txtClamp.textContent = '1. ล็อกแป้นฝาบน';
+        btnStart.disabled = true;
+      }
+
+      if (shakerState.isRunning) {
+        btnStart.className = 'px-2.5 py-2 rounded-xl bg-rose-500 text-white font-bold text-xs shadow flex flex-col items-center justify-center gap-0.5 transition';
+        iconShake.className = 'fa-solid fa-stop';
+        txtShake.textContent = 'หยุดเครื่องเขย่า';
+        badge.className = 'px-2.5 py-1 rounded-md text-[11px] font-mono bg-emerald-950 text-emerald-300 border border-emerald-500/50';
+        badge.textContent = `กำลังเขย่า... (${Math.round(shakerState.progress * 100)}%)`;
+      } else {
+        btnStart.className = 'px-2.5 py-2 rounded-xl bg-emerald-500 text-slate-950 font-bold text-xs shadow flex flex-col items-center justify-center gap-0.5 transition';
+        iconShake.className = 'fa-solid fa-play';
+        txtShake.textContent = '2. เปิดเครื่องเขย่า';
+        if (shakerState.progress >= 1.0) {
+          badge.className = 'px-2.5 py-1 rounded-md text-[11px] font-mono bg-blue-950 text-blue-300 border border-blue-500/50';
+          badge.textContent = 'เขย่าเสร็จสิ้น (คลิกดูดินแต่ละชั้นได้)';
+        } else if (shakerState.isClamped) {
+          badge.className = 'px-2.5 py-1 rounded-md text-[11px] font-mono bg-amber-950 text-amber-300 border border-amber-500/50';
+          badge.textContent = 'ล็อกฝาแล้ว (พร้อมเปิดเครื่อง)';
+        } else {
+          badge.className = 'px-2.5 py-1 rounded-md text-[11px] font-mono bg-slate-800 text-slate-300 border border-slate-700';
+          badge.textContent = 'ปลดล็อก (ปรับเปลี่ยนตะแกรงได้)';
+        }
+      }
+    }
+
+    function initShakerParticles() {
+      const particles = [];
+      const count = stackedSieveIds.length;
+      if (count === 0) {
+        shakerState.particles = [];
+        return;
+      }
+
+      stackedSieveIds.forEach((id, layerIdx) => {
+        const mass = retainedMassMap[id] || 0;
+        const numDots = Math.min(28, Math.max(0, Math.round(mass / 12)));
+        for (let i = 0; i < numDots; i++) {
+          particles.push({
+            targetLayer: layerIdx,
+            xNorm: (Math.random() * 0.84) - 0.42,
+            bouncePhase: Math.random() * Math.PI * 2,
+            size: Math.max(1.6, 4.2 - layerIdx * 0.3),
+            color: layerIdx <= 1 ? '#92400e' : (layerIdx <= 5 ? '#d97706' : '#fbbf24')
+          });
+        }
+      });
+      shakerState.particles = particles;
+    }
+
+    let lastFrameTime = 0;
+    function animateShakerCanvas(timestamp) {
+      if (!lastFrameTime) lastFrameTime = timestamp;
+      const dt = (timestamp - lastFrameTime) / 1000;
+      lastFrameTime = timestamp;
+
+      if (shakerState.isRunning) {
+        const ampScale = shakerState.amplitude / 7;
+        shakerState.shakeOffsetX = Math.sin(timestamp * 0.065) * 3.2 * ampScale;
+        shakerState.shakeOffsetY = Math.cos(timestamp * 0.09) * 2.2 * ampScale;
+        shakerState.progress = Math.min(1.0, shakerState.progress + dt * 0.14 * ampScale);
+
+        if (shakerState.progress >= 1.0) stopShakerRun();
+        else updateMachineControlsUI();
+      }
+
+      drawOctagonShakerScene(timestamp);
+      requestAnimationFrame(animateShakerCanvas);
+    }
+
+    function drawOctagonShakerScene(timestamp) {
+      const canvas = document.getElementById('shakerCanvas');
+      if (!canvas) return;
+      const dpr = window.devicePixelRatio || 1;
+      const rect = canvas.getBoundingClientRect();
+      if (canvas.width !== Math.round(rect.width * dpr) || canvas.height !== Math.round(rect.height * dpr)) {
+        canvas.width = Math.round(rect.width * dpr);
+        canvas.height = Math.round(rect.height * dpr);
+      }
+
+      const ctx = canvas.getContext('2d');
+      ctx.save();
+      ctx.scale(dpr, dpr);
+      const W = rect.width, H = rect.height;
+      ctx.clearRect(0, 0, W, H);
+
+      const cx = W / 2, baseTopY = H - 108, baseBotY = H - 16;
+
+      ctx.strokeStyle = '#cbd5e1'; ctx.lineWidth = 4;
+      ctx.beginPath(); ctx.roundRect(cx - 122, baseTopY + 42, 24, 34, 8); ctx.stroke();
+      ctx.beginPath(); ctx.roundRect(cx + 98, baseTopY + 42, 24, 34, 8); ctx.stroke();
+
+      ctx.fillStyle = '#0f172a';
+      ctx.fillRect(cx - 82, baseBotY - 2, 18, 7);
+      ctx.fillRect(cx + 64, baseBotY - 2, 18, 7);
+
+      const baseGrad = ctx.createLinearGradient(cx - 105, baseTopY, cx + 105, baseBotY);
+      baseGrad.addColorStop(0, '#f8fafc'); baseGrad.addColorStop(0.5, '#e2e8f0'); baseGrad.addColorStop(1, '#cbd5e1');
+
+      ctx.fillStyle = baseGrad; ctx.strokeStyle = '#64748b'; ctx.lineWidth = 1.5;
+      ctx.beginPath();
+      ctx.moveTo(cx - 88, baseTopY); ctx.lineTo(cx + 88, baseTopY);
+      ctx.quadraticCurveTo(cx + 108, baseTopY + 40, cx + 105, baseBotY - 8);
+      ctx.quadraticCurveTo(cx, baseBotY + 8, cx - 105, baseBotY - 8);
+      ctx.quadraticCurveTo(cx - 108, baseTopY + 40, cx - 88, baseTopY);
+      ctx.closePath(); ctx.fill(); ctx.stroke();
+
+      const panelW = 136, panelH = 54, panelX = cx - panelW / 2, panelY = baseTopY + 18;
+      ctx.fillStyle = '#64748b';
+      ctx.beginPath(); ctx.roundRect(panelX, panelY, panelW, panelH, 8); ctx.fill();
+      ctx.strokeStyle = '#334155'; ctx.lineWidth = 1; ctx.stroke();
+
+      ctx.fillStyle = shakerState.isRunning ? '#22c55e' : '#94a3b8';
+      ctx.beginPath(); ctx.arc(panelX + 26, panelY + 11, 3, 0, Math.PI * 2); ctx.fill();
+      ctx.fillStyle = shakerState.isClamped ? '#facc15' : '#475569';
+      ctx.beginPath(); ctx.arc(panelX + 95, panelY + 11, 3, 0, Math.PI * 2); ctx.fill();
+
+      ctx.fillStyle = '#064e3b'; ctx.fillRect(panelX + 52, panelY + 16, 32, 13);
+      ctx.fillStyle = '#4ade80'; ctx.font = 'bold 9px monospace'; ctx.textAlign = 'center';
+      const remSec = shakerState.isRunning ? Math.max(0, Math.ceil((1 - shakerState.progress) * 15)) : (shakerState.progress >= 1 ? 0 : 15);
+      ctx.fillText(`00:${remSec.toString().padStart(2, '0')}`, panelX + 68, panelY + 25);
+
+      ctx.fillStyle = '#0284c7';
+      ctx.beginPath(); ctx.ellipse(cx, panelY + 41, 20, 7, 0, 0, Math.PI * 2); ctx.fill();
+      ctx.fillStyle = '#ffffff'; ctx.font = 'bold 6px sans-serif'; ctx.fillText('SHAKER', cx, panelY + 43);
+
+      ctx.fillStyle = '#1e293b'; ctx.font = 'bold 8px sans-serif'; ctx.fillText('OCTAGON DIGITAL', cx, baseBotY - 6);
+
+      const rodOffset = 68, rodTopY = 22;
+      ctx.fillStyle = '#94a3b8';
+      ctx.fillRect(cx - rodOffset - 2.5, rodTopY, 5, baseTopY - rodTopY);
+      ctx.fillRect(cx + rodOffset - 2.5, rodTopY, 5, baseTopY - rodTopY);
+
+      const sx = shakerState.shakeOffsetX, sy = shakerState.shakeOffsetY;
+      const stackCount = stackedSieveIds.length, sieveW = 112, maxStackH = baseTopY - 58;
+      const layerH = stackCount > 0 ? Math.min(25, Math.max(17, Math.floor(maxStackH / stackCount))) : 22;
+
+      shakerState.sieveRects = [];
+
+      for (let i = 0; i < stackCount; i++) {
+        const idxFromTop = stackCount - 1 - i;
+        const sId = stackedSieveIds[idxFromTop];
+        const sObj = getSieveObj(sId);
+        const yBot = baseTopY - 4 - i * layerH + sy;
+        const yTop = yBot - layerH;
+        const xLeft = cx - sieveW / 2 + sx;
+
+        shakerState.sieveRects.push({ id: sId, x: xLeft, y: yTop, w: sieveW, h: layerH });
+        const isSelected = (sId === inspectedSieveId);
+
+        if (shakerState.viewMode === 'cutaway') {
+          ctx.fillStyle = '#1e293b'; ctx.fillRect(xLeft, yTop, sieveW, layerH);
+          ctx.fillStyle = '#eab308';
+          ctx.fillRect(xLeft, yTop, 5, layerH); ctx.fillRect(xLeft + sieveW - 5, yTop, 5, layerH);
+
+          ctx.strokeStyle = sObj.isPan ? '#94a3b8' : '#facc15';
+          ctx.lineWidth = sObj.isPan ? 2.5 : 1.5;
+          ctx.setLineDash(sObj.isPan ? [] : [3, 2]);
+          ctx.beginPath(); ctx.moveTo(xLeft + 5, yBot - 2); ctx.lineTo(xLeft + sieveW - 5, yBot - 2); ctx.stroke();
+          ctx.setLineDash([]);
+
+          ctx.fillStyle = isSelected ? '#38bdf8' : '#e2e8f0';
+          ctx.font = 'bold 8.5px monospace'; ctx.textAlign = 'right';
+          ctx.fillText(sObj.label, xLeft - 6, yTop + layerH / 2 + 3);
+        } else {
+          const brassGrad = ctx.createLinearGradient(xLeft, yTop, xLeft + sieveW, yTop);
+          brassGrad.addColorStop(0, '#a16207'); brassGrad.addColorStop(0.25, '#facc15');
+          brassGrad.addColorStop(0.5, '#fef08a'); brassGrad.addColorStop(0.75, '#ca8a04');
+          brassGrad.addColorStop(1, '#854d0e');
+
+          ctx.fillStyle = brassGrad; ctx.fillRect(xLeft, yTop, sieveW, layerH);
+          ctx.strokeStyle = isSelected ? '#38bdf8' : '#713f12';
+          ctx.lineWidth = isSelected ? 2 : 1; ctx.strokeRect(xLeft, yTop, sieveW, layerH);
+
+          const tagW = 46, tagH = Math.max(11, layerH - 6);
+          ctx.fillStyle = sObj.isPan ? '#334155' : '#15803d';
+          ctx.fillRect(cx - tagW / 2 + sx, yTop + (layerH - tagH) / 2, tagW, tagH);
+
+          ctx.fillStyle = '#ffffff'; ctx.font = 'bold 8.5px monospace'; ctx.textAlign = 'center';
+          ctx.fillText(sObj.label, cx + sx, yTop + layerH / 2 + 3);
+        }
+      }
+
+      if (shakerState.viewMode === 'cutaway' && stackCount > 0) {
+        shakerState.particles.forEach(p => {
+          const currentFloatLayer = p.targetLayer * shakerState.progress;
+          const clampedLayer = Math.min(stackCount - 1, currentFloatLayer);
+          const idxFromBottom = stackCount - 1 - clampedLayer;
+          const layerBottomY = baseTopY - 6 - idxFromBottom * layerH + sy;
+          const bounce = shakerState.isRunning
+            ? Math.abs(Math.sin(timestamp * 0.025 + p.bouncePhase)) * (layerH * 0.55) * (shakerState.amplitude / 10)
+            : 0;
+          const px = cx + p.xNorm * (sieveW - 16) + sx;
+          const py = layerBottomY - p.size - bounce;
+
+          ctx.fillStyle = p.color;
+          ctx.beginPath(); ctx.arc(px, py, p.size, 0, Math.PI * 2); ctx.fill();
+        });
+      }
+
+      const stackTopY = stackCount > 0 ? (baseTopY - 4 - stackCount * layerH + sy) : (baseTopY - 40);
+      const clampY = shakerState.isClamped ? stackTopY - 12 : 28;
+
+      ctx.fillStyle = '#94a3b8'; ctx.strokeStyle = '#334155'; ctx.lineWidth = 1.2;
+      ctx.beginPath(); ctx.roundRect(cx - 78, clampY, 156, 11, 4); ctx.fill(); ctx.stroke();
+
+      ctx.fillStyle = '#0f172a';
+      ctx.beginPath();
+      ctx.moveTo(cx - 76, clampY + 8); ctx.lineTo(cx - 84, clampY + 26);
+      ctx.lineTo(cx - 79, clampY + 27); ctx.lineTo(cx - 71, clampY + 10);
+      ctx.closePath(); ctx.fill();
+
+      ctx.beginPath();
+      ctx.moveTo(cx + 76, clampY + 8); ctx.lineTo(cx + 84, clampY + 26);
+      ctx.lineTo(cx + 79, clampY + 27); ctx.lineTo(cx + 71, clampY + 10);
+      ctx.closePath(); ctx.fill();
+
+      [-rodOffset, rodOffset].forEach(dx => {
+        ctx.fillStyle = '#1e293b'; ctx.strokeStyle = '#475569'; ctx.lineWidth = 1.2;
+        ctx.beginPath(); ctx.roundRect(cx + dx - 18, clampY - 13, 36, 7, 3); ctx.fill(); ctx.stroke();
+        ctx.fillRect(cx + dx - 6, clampY - 6, 12, 6);
+      });
+
+      ctx.restore();
+    }
+
+    document.getElementById('shakerCanvas').addEventListener('click', function(e) {
+      const rect = this.getBoundingClientRect();
+      const clickX = e.clientX - rect.left, clickY = e.clientY - rect.top;
+      for (const box of shakerState.sieveRects) {
+        if (clickX >= box.x && clickX <= box.x + box.w && clickY >= box.y && clickY <= box.y + box.h) {
+          if (!shakerState.isClamped && !shakerState.isRunning) toggleSieveInStack(box.id);
+          else selectInspectLayer(box.id);
+          break;
+        }
+      }
+    });
+
+    function updateInspectSelector() {
+      const sel = document.getElementById('selectInspectSieve');
+      if (stackedSieveIds.length === 0) {
+        sel.innerHTML = '<option value="">-- ไม่มีตะแกรง --</option>';
+        return;
+      }
+      sel.innerHTML = stackedSieveIds.map(id => {
+        const s = getSieveObj(id);
+        return `<option value="${id}" ${id === inspectedSieveId ? 'selected' : ''}>ชั้น ${s.label} (${s.isPan ? 'Pan ถาดรอง' : s.opening + ' mm'})</option>`;
+      }).join('');
+      selectInspectLayer(inspectedSieveId);
+    }
+
+    function selectInspectLayer(id) {
+      if (!id || !stackedSieveIds.includes(id)) return;
+      inspectedSieveId = id;
+      const s = getSieveObj(id);
+      const mass = retainedMassMap[id] || 0;
+      const pct = initialDryMass > 0 ? ((mass / initialDryMass) * 100).toFixed(1) : '0.0';
+
+      document.getElementById('inspectedSieveBadge').textContent = s.label;
+      document.getElementById('inspectedMassText').textContent = `${mass.toFixed(1)} g (${pct}%)`;
+      document.getElementById('inspectedOpeningText').textContent = s.isPan ? 'ทึบ (0.00 mm)' : `${s.opening} mm`;
+
+      const sel = document.getElementById('selectInspectSieve');
+      if (sel && sel.value !== id) sel.value = id;
+
+      drawMagnifiedMeshCanvas(s, mass);
+    }
+
+    function drawMagnifiedMeshCanvas(sieveObj, mass) {
+      const canvas = document.getElementById('inspectMeshCanvas');
+      if (!canvas) return;
+      const ctx = canvas.getContext('2d');
+      const W = canvas.width, H = canvas.height;
+      ctx.clearRect(0, 0, W, H);
+      ctx.fillStyle = sieveObj.isPan ? '#334155' : '#0f172a';
+      ctx.fillRect(0, 0, W, H);
+
+      if (!sieveObj.isPan) {
+        const spacing = Math.max(6, Math.min(26, Math.round(6 + Math.sqrt(sieveObj.opening) * 4.5)));
+        ctx.strokeStyle = '#ca8a04';
+        ctx.lineWidth = Math.max(1, spacing * 0.14);
+        for (let x = 0; x <= W; x += spacing) { ctx.beginPath(); ctx.moveTo(x, 0); ctx.lineTo(x, H); ctx.stroke(); }
+        for (let y = 0; y <= H; y += spacing) { ctx.beginPath(); ctx.moveTo(0, y); ctx.lineTo(W, y); ctx.stroke(); }
+      }
+
+      const grainCount = Math.min(180, Math.round(mass * 1.1));
+      const grainRadius = sieveObj.isPan ? 1.8 : Math.max(2.5, Math.min(11, 2.5 + Math.sqrt(sieveObj.opening) * 2.1));
+
+      let seed = sieveObj.id.split('').reduce((acc, c) => acc + c.charCodeAt(0), 17);
+      const rand = () => { seed = (seed * 9301 + 49297) % 233280; return seed / 233280; };
+
+      for (let i = 0; i < grainCount; i++) {
+        const angle = rand() * Math.PI * 2;
+        const rDist = Math.sqrt(rand()) * (W * 0.42);
+        const gx = W / 2 + Math.cos(angle) * rDist;
+        const gy = H / 2 + Math.sin(angle) * rDist;
+        const r = grainRadius * (0.75 + rand() * 0.5);
+
+        ctx.fillStyle = sieveObj.isPan ? '#cbd5e1' : (rand() > 0.4 ? '#b45309' : '#d97706');
+        ctx.strokeStyle = '#451a03'; ctx.lineWidth = 0.8;
+        ctx.beginPath(); ctx.arc(gx, gy, r, 0, Math.PI * 2); ctx.fill(); ctx.stroke();
+      }
+    }
+
+    function computeSieveResults() {
+      let cumRetainedMass = 0;
+      const rows = stackedSieveIds.map((id, index) => {
+        const s = getSieveObj(id);
+        const mass = Math.max(0, parseFloat(retainedMassMap[id]) || 0);
+        cumRetainedMass += mass;
+        const pctRetained = initialDryMass > 0 ? (mass / initialDryMass) * 100 : 0;
+        const cumPctRetained = initialDryMass > 0 ? (cumRetainedMass / initialDryMass) * 100 : 0;
+        const pctPassing = Math.max(0, 100 - cumPctRetained);
+        return {
+          order: index + 1,
+          id: s.id,
+          label: s.label,
+          opening: s.opening,
+          isPan: s.isPan,
+          mass,
+          pctRetained,
+          cumPctRetained,
+          pctPassing
+        };
+      });
+
+      const sumRetained = cumRetainedMass;
+      const massLossPct = initialDryMass > 0 ? ((initialDryMass - sumRetained) / initialDryMass) * 100 : 0;
+
+      const curvePts = rows
+        .filter(r => !r.isPan && r.opening > 0)
+        .sort((a, b) => b.opening - a.opening);
+
+      function interpolateDx(targetPass) {
+        if (curvePts.length === 0) return null;
+        const pts = [{ opening: curvePts[0].opening * 2, pctPassing: 100 }, ...curvePts];
+        for (let i = 0; i < pts.length - 1; i++) {
+          const p1 = pts[i], p2 = pts[i + 1];
+          if (p1.pctPassing >= targetPass && p2.pctPassing <= targetPass) {
+            if (Math.abs(p1.pctPassing - p2.pctPassing) < 0.001) return p2.opening;
+            const logD1 = Math.log10(p1.opening);
+            const logD2 = Math.log10(p2.opening);
+            const ratio = (targetPass - p1.pctPassing) / (p2.pctPassing - p1.pctPassing);
+            return Math.pow(10, logD1 + ratio * (logD2 - logD1));
+          }
+        }
+        return null;
+      }
+
+      const d10 = interpolateDx(10);
+      const d30 = interpolateDx(30);
+      const d60 = interpolateDx(60);
+
+      const cu = (d10 && d60 && d10 > 0) ? (d60 / d10) : null;
+      const cc = (d10 && d30 && d60 && d10 > 0 && d60 > 0) ? ((d30 * d30) / (d10 * d60)) : null;
+
+      const passNo4 = interpolateDxPercent(curvePts, 4.75);
+      const passNo200 = interpolateDxPercent(curvePts, 0.075);
+
+      const pctGravel = Math.max(0, Math.min(100, 100 - passNo4));
+      const pctFines = Math.max(0, Math.min(100, passNo200));
+      const pctSand = Math.max(0, 100 - pctGravel - pctFines);
+
+      let symbol = 'SW';
+      let descTH = 'Well-Graded Sand (ทรายคละขนาดดี)';
+      if (pctFines > 50) {
+        symbol = 'ML / CL';
+        descTH = 'Fine-Grained Soil (ดินเม็ดละเอียด > 50% ต้องทดสอบ Atterberg Limits)';
+      } else if (pctGravel > pctSand) {
+        if (pctFines > 12) {
+          symbol = 'GM / GC';
+          descTH = 'Silty or Clayey Gravel (กรวดปนตะกอนหรือดินเหนียว)';
+        } else if (cu !== null && cc !== null && cu >= 4 && cc >= 1 && cc <= 3) {
+          symbol = 'GW';
+          descTH = 'Well-Graded Gravel (กรวดคละขนาดดี)';
+        } else {
+          symbol = 'GP';
+          descTH = 'Poorly-Graded Gravel (กรวดคละขนาดไม่ดี)';
+        }
+      } else {
+        if (pctFines > 12) {
+          symbol = 'SM / SC';
+          descTH = 'Silty or Clayey Sand (ทรายปนตะกอนหรือดินเหนียว)';
+        } else if (cu !== null && cc !== null && cu >= 6 && cc >= 1 && cc <= 3) {
+          symbol = 'SW';
+          descTH = 'Well-Graded Sand (ทรายคละขนาดดี)';
+        } else {
+          symbol = 'SP';
+          descTH = 'Poorly-Graded Sand (ทรายคละขนาดไม่ดี)';
+        }
+      }
+
+      return {
+        rows, curvePts, sumRetained, massLossPct,
+        d10, d30, d60, cu, cc,
+        pctGravel, pctSand, pctFines,
+        symbol, descTH
+      };
+    }
+
+    function interpolateDxPercent(curvePts, targetD) {
+      if (curvePts.length === 0) return 0;
+      const exact = curvePts.find(p => Math.abs(p.opening - targetD) < 0.001);
+      if (exact) return exact.pctPassing;
+      if (targetD > curvePts[0].opening) return 100;
+      if (targetD < curvePts[curvePts.length - 1].opening) return curvePts[curvePts.length - 1].pctPassing;
+
+      for (let i = 0; i < curvePts.length - 1; i++) {
+        const p1 = curvePts[i], p2 = curvePts[i + 1];
+        if (p1.opening >= targetD && p2.opening <= targetD) {
+          const logD1 = Math.log10(p1.opening), logD2 = Math.log10(p2.opening);
+          const ratio = (Math.log10(targetD) - logD1) / (logD2 - logD1);
+          return p1.pctPassing + ratio * (p2.pctPassing - p1.pctPassing);
+        }
+      }
+      return 0;
+    }
+
+    function setAppMode(mode) {
+      appMode = mode;
+      const btnInst = document.getElementById('btnModeInstructor');
+      const btnStud = document.getElementById('btnModeStudent');
+      const pill = document.getElementById('modeStatusPill');
+      const studBtns = document.getElementById('studentActionButtons');
+      const feedbackBar = document.getElementById('studentFeedbackBar');
+
+      if (mode === 'instructor') {
+        btnInst.className = 'px-3 py-1.5 rounded-lg font-medium transition flex items-center gap-1.5 bg-blue-600 text-white shadow';
+        btnStud.className = 'px-3 py-1.5 rounded-lg font-medium transition flex items-center gap-1.5 text-slate-300';
+        pill.className = 'px-3 py-1 rounded-lg text-xs font-semibold bg-blue-500/20 text-blue-300 border border-blue-400/30';
+        pill.innerHTML = '<i class="fa-solid fa-bolt mr-1"></i> โหมดสาธิต: แก้ไขน้ำหนักดินค้าง (g) ในตารางเพื่อดูกราฟเปลี่ยนทันที';
+        studBtns.classList.add('hidden');
+        feedbackBar.classList.add('hidden');
+      } else {
+        btnStud.className = 'px-3 py-1.5 rounded-lg font-medium transition flex items-center gap-1.5 bg-emerald-600 text-white shadow';
+        btnInst.className = 'px-3 py-1.5 rounded-lg font-medium transition flex items-center gap-1.5 text-slate-300';
+        pill.className = 'px-3 py-1 rounded-lg text-xs font-semibold bg-emerald-500/20 text-emerald-300 border border-emerald-400/30';
+        pill.innerHTML = '<i class="fa-solid fa-pen-to-square mr-1"></i> โหมดฝึกหัดนักศึกษา: กรอกคำตอบในช่องสีเหลืองแล้วกดตรวจคำตอบ';
+        studBtns.classList.remove('hidden');
+        studBtns.classList.add('flex');
+        feedbackBar.classList.remove('hidden');
+        document.getElementById('studentScoreBadge').textContent = '';
+      }
+      renderDataSheet();
+    }
+
+    function clearStudentInputs() {
+      studentInputs = { rows: {}, summary: { d10: '', d30: '', d60: '', cu: '', cc: '' } };
+      const badge = document.getElementById('studentScoreBadge');
+      if (badge) badge.textContent = '';
+    }
+
+    function updateInitialMass(val) {
+      const m = parseFloat(val);
+      if (isNaN(m) || m <= 10) return;
+      initialDryMass = m;
+      distributeMassAcrossCurrentStack();
+      initShakerParticles();
+      selectInspectLayer(inspectedSieveId);
+      renderDataSheet();
+      updateAllGraphsAndCards();
+    }
+
+    function updateRowRetainedMass(sieveId, val) {
+      const m = parseFloat(val);
+      if (isNaN(m) || m < 0) return;
+      retainedMassMap[sieveId] = m;
+      initShakerParticles();
+      selectInspectLayer(inspectedSieveId);
+      renderDataSheet();
+      updateAllGraphsAndCards();
+    }
+
+    function renderDataSheet() {
+      const calc = computeSieveResults();
+      const tbody = document.getElementById('tbodySieveData');
+      const isInstructor = appMode === 'instructor';
+
+      document.getElementById('displaySumRetained').textContent = `${calc.sumRetained.toFixed(1)} g`;
+      const lossBadge = document.getElementById('massLossBadge');
+      const absLoss = Math.abs(calc.massLossPct);
+      if (calc.massLossPct < -0.1) {
+        lossBadge.className = 'px-2.5 py-1 rounded-lg bg-rose-100 text-rose-800 border border-rose-300 font-mono font-semibold';
+        lossBadge.textContent = `น้ำหนักรวมเกินค่าเริ่มต้น (${calc.massLossPct.toFixed(2)}%) — กรุณาตรวจค่า`;
+      } else if (absLoss <= 2.0) {
+        lossBadge.className = 'px-2.5 py-1 rounded-lg bg-emerald-100 text-emerald-800 border border-emerald-300 font-mono font-semibold';
+        lossBadge.textContent = `Mass Loss = ${calc.massLossPct.toFixed(2)}% ≤ 2.0% (ผ่านเกณฑ์ ASTM D6913)`;
+      } else {
+        lossBadge.className = 'px-2.5 py-1 rounded-lg bg-rose-100 text-rose-800 border border-rose-300 font-mono font-semibold';
+        lossBadge.textContent = `Mass Loss = ${calc.massLossPct.toFixed(2)}% > 2.0% (เกินเกณฑ์มาตรฐาน!)`;
+      }
+
+      tbody.innerHTML = calc.rows.map(r => {
+        if (!studentInputs.rows[r.id]) studentInputs.rows[r.id] = { pctRet: '', cumRet: '', pctPass: '' };
+        const stRow = studentInputs.rows[r.id];
+        return `
+          <tr class="${r.isPan ? 'bg-slate-100 font-bold' : ''}">
+            <td class="py-2 px-3 font-mono text-slate-500">${r.order}</td>
+            <td class="py-2 px-3 font-mono font-bold text-slate-800">${r.label}</td>
+            <td class="py-2 px-3 text-center font-mono text-slate-600">${r.isPan ? '—' : r.opening.toFixed(3).replace(/\.?0+$/, '')}</td>
+            <td class="py-1.5 px-3 text-center bg-blue-50/40">
+              ${isInstructor
+                ? `<input type="number" step="0.1" min="0" value="${r.mass.toFixed(1)}" onchange="updateRowRetainedMass('${r.id}', this.value)" class="input-cell w-24 text-center font-mono font-bold text-blue-800 bg-white border border-slate-300 rounded-lg py-1" />`
+                : `<span class="font-mono font-bold text-blue-800">${r.mass.toFixed(1)}</span>`}
+            </td>
+            <td class="py-1.5 px-3 text-center">
+              ${isInstructor
+                ? `<span class="font-mono text-slate-700">${r.pctRetained.toFixed(2)}%</span>`
+                : `<input id="stud-ret-${r.id}" type="number" step="0.1" placeholder="%?" value="${stRow.pctRet}" oninput="studentInputs.rows['${r.id}'].pctRet = this.value" class="input-cell w-20 text-center font-mono bg-amber-50 border border-amber-300 rounded-lg py-1" />`}
+            </td>
+            <td class="py-1.5 px-3 text-center">
+              ${isInstructor
+                ? `<span class="font-mono text-slate-700">${r.cumPctRetained.toFixed(2)}%</span>`
+                : `<input id="stud-cum-${r.id}" type="number" step="0.1" placeholder="%?" value="${stRow.cumRet}" oninput="studentInputs.rows['${r.id}'].cumRet = this.value" class="input-cell w-20 text-center font-mono bg-amber-50 border border-amber-300 rounded-lg py-1" />`}
+            </td>
+            <td class="py-1.5 px-3 text-center bg-emerald-50/40">
+              ${isInstructor
+                ? `<span class="font-mono font-bold text-emerald-700">${r.pctPassing.toFixed(2)}%</span>`
+                : `<input id="stud-pass-${r.id}" type="number" step="0.1" placeholder="%?" value="${stRow.pctPass}" oninput="studentInputs.rows['${r.id}'].pctPass = this.value" class="input-cell w-20 text-center font-mono font-bold bg-amber-50 border border-amber-400 rounded-lg py-1" />`}
+            </td>
+          </tr>
+        `;
+      }).join('');
+
+      const sumGrid = document.getElementById('summaryGradationGrid');
+      const d10Str = calc.d10 ? calc.d10.toFixed(3) : 'N/A';
+      const d30Str = calc.d30 ? calc.d30.toFixed(3) : 'N/A';
+      const d60Str = calc.d60 ? calc.d60.toFixed(3) : 'N/A';
+      const cuStr = calc.cu ? calc.cu.toFixed(2) : 'N/A';
+      const ccStr = calc.cc ? calc.cc.toFixed(2) : 'N/A';
+
+      if (isInstructor) {
+        sumGrid.innerHTML = `
+          <div class="bg-white p-2 rounded-lg border border-slate-200 text-center">
+            <span class="text-[10px] text-slate-500 block">D₁₀ (mm)</span>
+            <span class="font-mono font-bold text-sm text-rose-700">${d10Str}</span>
+          </div>
+          <div class="bg-white p-2 rounded-lg border border-slate-200 text-center">
+            <span class="text-[10px] text-slate-500 block">D₃₀ (mm)</span>
+            <span class="font-mono font-bold text-sm text-rose-700">${d30Str}</span>
+          </div>
+          <div class="bg-white p-2 rounded-lg border border-slate-200 text-center">
+            <span class="text-[10px] text-slate-500 block">D₆₀ (mm)</span>
+            <span class="font-mono font-bold text-sm text-rose-700">${d60Str}</span>
+          </div>
+          <div class="bg-white p-2 rounded-lg border border-slate-200 text-center">
+            <span class="text-[10px] text-slate-500 block">Cᵤ = D₆₀/D₁₀</span>
+            <span class="font-mono font-bold text-sm text-blue-700">${cuStr}</span>
+          </div>
+          <div class="bg-white p-2 rounded-lg border border-slate-200 text-center">
+            <span class="text-[10px] text-slate-500 block">C꜀</span>
+            <span class="font-mono font-bold text-sm text-emerald-700">${ccStr}</span>
+          </div>
+          <div class="bg-white p-2 rounded-lg border border-slate-200 text-center">
+            <span class="text-[10px] text-slate-500 block">% Gravel</span>
+            <span class="font-mono font-bold text-sm text-amber-800">${calc.pctGravel.toFixed(1)}%</span>
+          </div>
+          <div class="bg-white p-2 rounded-lg border border-slate-200 text-center">
+            <span class="text-[10px] text-slate-500 block">% Sand</span>
+            <span class="font-mono font-bold text-sm text-amber-600">${calc.pctSand.toFixed(1)}%</span>
+          </div>
+          <div class="bg-white p-2 rounded-lg border border-slate-200 text-center">
+            <span class="text-[10px] text-slate-500 block">% Fines</span>
+            <span class="font-mono font-bold text-sm text-slate-700">${calc.pctFines.toFixed(1)}%</span>
+          </div>
+        `;
+      } else {
+        sumGrid.innerHTML = `
+          <div class="bg-white p-2 rounded-lg border border-slate-200 text-center">
+            <label class="text-[10px] text-slate-600 font-bold block mb-1">D₁₀ (mm):</label>
+            <input id="stud-sum-d10" type="number" step="0.01" placeholder="?" value="${studentInputs.summary.d10}" oninput="studentInputs.summary.d10 = this.value" class="input-cell w-full text-center font-mono font-bold bg-amber-50 border border-amber-400 rounded py-1 text-xs" />
+          </div>
+          <div class="bg-white p-2 rounded-lg border border-slate-200 text-center">
+            <label class="text-[10px] text-slate-600 font-bold block mb-1">D₃₀ (mm):</label>
+            <input id="stud-sum-d30" type="number" step="0.01" placeholder="?" value="${studentInputs.summary.d30}" oninput="studentInputs.summary.d30 = this.value" class="input-cell w-full text-center font-mono font-bold bg-amber-50 border border-amber-400 rounded py-1 text-xs" />
+          </div>
+          <div class="bg-white p-2 rounded-lg border border-slate-200 text-center">
+            <label class="text-[10px] text-slate-600 font-bold block mb-1">D₆₀ (mm):</label>
+            <input id="stud-sum-d60" type="number" step="0.01" placeholder="?" value="${studentInputs.summary.d60}" oninput="studentInputs.summary.d60 = this.value" class="input-cell w-full text-center font-mono font-bold bg-amber-50 border border-amber-400 rounded py-1 text-xs" />
+          </div>
+          <div class="bg-white p-2 rounded-lg border border-slate-200 text-center">
+            <label class="text-[10px] text-slate-600 font-bold block mb-1">Cᵤ:</label>
+            <input id="stud-sum-cu" type="number" step="0.1" placeholder="?" value="${studentInputs.summary.cu}" oninput="studentInputs.summary.cu = this.value" class="input-cell w-full text-center font-mono font-bold bg-amber-50 border border-amber-400 rounded py-1 text-xs" />
+          </div>
+          <div class="bg-white p-2 rounded-lg border border-slate-200 text-center">
+            <label class="text-[10px] text-slate-600 font-bold block mb-1">C꜀:</label>
+            <input id="stud-sum-cc" type="number" step="0.05" placeholder="?" value="${studentInputs.summary.cc}" oninput="studentInputs.summary.cc = this.value" class="input-cell w-full text-center font-mono font-bold bg-amber-50 border border-amber-400 rounded py-1 text-xs" />
+          </div>
+          <div class="bg-white p-2 rounded-lg border border-slate-200 text-center">
+            <span class="text-[10px] text-slate-500 block">% Gravel</span>
+            <span class="font-mono font-bold text-sm text-amber-800">${calc.pctGravel.toFixed(1)}%</span>
+          </div>
+          <div class="bg-white p-2 rounded-lg border border-slate-200 text-center">
+            <span class="text-[10px] text-slate-500 block">% Sand</span>
+            <span class="font-mono font-bold text-sm text-amber-600">${calc.pctSand.toFixed(1)}%</span>
+          </div>
+          <div class="bg-white p-2 rounded-lg border border-slate-200 text-center">
+            <span class="text-[10px] text-slate-500 block">% Fines</span>
+            <span class="font-mono font-bold text-sm text-slate-700">${calc.pctFines.toFixed(1)}%</span>
+          </div>
+        `;
+      }
+    }
+
+    function checkStudentAnswers() {
+      const calc = computeSieveResults();
+      let correct = 0, total = calc.rows.length * 3;
+
+      const checkBox = (id, target, tol, widthCls = 'w-20') => {
+        const el = document.getElementById(id);
+        if (!el) return false;
+        const val = parseFloat(el.value);
+        const ok = !isNaN(val) && Math.abs(val - target) <= tol;
+        el.className = `input-cell ${widthCls} text-center font-mono font-bold rounded-lg py-1 ${
+          ok ? 'bg-emerald-100 border-2 border-emerald-500 text-emerald-900' : 'bg-rose-100 border-2 border-rose-500 text-rose-900'
+        }`;
+        return ok;
+      };
+
+      calc.rows.forEach(r => {
+        if (checkBox(`stud-ret-${r.id}`, r.pctRetained, 0.5)) correct++;
+        if (checkBox(`stud-cum-${r.id}`, r.cumPctRetained, 0.6)) correct++;
+        if (checkBox(`stud-pass-${r.id}`, r.pctPassing, 0.6)) correct++;
+      });
+
+      const sumItems = [
+        { id: 'stud-sum-d10', val: calc.d10, tol: calc.d10 ? Math.max(0.03, calc.d10 * 0.12) : 0.05 },
+        { id: 'stud-sum-d30', val: calc.d30, tol: calc.d30 ? Math.max(0.05, calc.d30 * 0.12) : 0.05 },
+        { id: 'stud-sum-d60', val: calc.d60, tol: calc.d60 ? Math.max(0.08, calc.d60 * 0.12) : 0.08 },
+        { id: 'stud-sum-cu', val: calc.cu, tol: calc.cu ? Math.max(0.4, calc.cu * 0.15) : 0.5 },
+        { id: 'stud-sum-cc', val: calc.cc, tol: 0.25 }
+      ];
+
+      sumItems.forEach(item => {
+        if (item.val !== null) {
+          total++;
+          if (checkBox(item.id, item.val, item.tol, 'w-full text-xs')) correct++;
+        }
+      });
+
+      const badge = document.getElementById('studentScoreBadge');
+      badge.innerHTML = `<span class="px-3 py-1 rounded-lg ${correct === total ? 'bg-emerald-600 text-white' : 'bg-amber-200 text-amber-950'}">คะแนนของคุณ: ${correct} / ${total} ช่อง</span>`;
+    }
+
+    function fillStudentSolutions() {
+      const calc = computeSieveResults();
+      calc.rows.forEach(r => {
+        studentInputs.rows[r.id] = {
+          pctRet: r.pctRetained.toFixed(2),
+          cumRet: r.cumPctRetained.toFixed(2),
+          pctPass: r.pctPassing.toFixed(2)
+        };
+      });
+      studentInputs.summary = {
+        d10: calc.d10 ? calc.d10.toFixed(3) : '',
+        d30: calc.d30 ? calc.d30.toFixed(3) : '',
+        d60: calc.d60 ? calc.d60.toFixed(3) : '',
+        cu: calc.cu ? calc.cu.toFixed(2) : '',
+        cc: calc.cc ? calc.cc.toFixed(2) : ''
+      };
+      renderDataSheet();
+      checkStudentAnswers();
+    }
+
+    function updateAllGraphsAndCards() {
+      const calc = computeSieveResults();
+
+      document.getElementById('uscsGradationBadge').textContent = calc.symbol;
+      document.getElementById('uscsGradationDesc').textContent = calc.descTH;
+      document.getElementById('quickCu').textContent = calc.cu ? calc.cu.toFixed(2) : 'N/A';
+      document.getElementById('quickCc').textContent = calc.cc ? calc.cc.toFixed(2) : 'N/A';
+      document.getElementById('quickGravel').textContent = `${calc.pctGravel.toFixed(1)}%`;
+      document.getElementById('quickSand').textContent = `${calc.pctSand.toFixed(1)}%`;
+
+      document.getElementById('barPctGravel').style.width = `${Math.max(4, calc.pctGravel)}%`;
+      document.getElementById('barPctGravel').textContent = calc.pctGravel >= 7 ? `${calc.pctGravel.toFixed(0)}%` : '';
+      document.getElementById('barPctSand').style.width = `${Math.max(4, calc.pctSand)}%`;
+      document.getElementById('barPctSand').textContent = calc.pctSand >= 7 ? `${calc.pctSand.toFixed(0)}%` : '';
+      document.getElementById('barPctFines').style.width = `${Math.max(4, calc.pctFines)}%`;
+      document.getElementById('barPctFines').textContent = calc.pctFines >= 7 ? `${calc.pctFines.toFixed(0)}%` : '';
+
+      document.getElementById('txtPctGravel').textContent = `${calc.pctGravel.toFixed(1)}%`;
+      document.getElementById('txtPctSand').textContent = `${calc.pctSand.toFixed(1)}%`;
+      document.getElementById('txtPctFines').textContent = `${calc.pctFines.toFixed(1)}%`;
+
+      const diagBox = document.getElementById('gradationDiagnosisBox');
+      const cuTxt = calc.cu ? calc.cu.toFixed(2) : 'N/A';
+      const ccTxt = calc.cc ? calc.cc.toFixed(2) : 'N/A';
+      diagBox.innerHTML = `ผลการประเมิน: ดินตัวอย่างนี้มีค่า <strong>C<sub>u</sub> = ${cuTxt}</strong> และ <strong>C<sub>c</sub> = ${ccTxt}</strong> จัดอยู่ในกลุ่ม <strong>${calc.descTH}</strong>`;
+
+      const d10Card = document.getElementById('cardEffectiveD10');
+      const hazenCard = document.getElementById('cardHazenK');
+      const hazenNote = document.getElementById('cardHazenNote');
+      if (calc.d10) {
+        d10Card.textContent = `${calc.d10.toFixed(3)} mm`;
+        const d10Cm = calc.d10 / 10; // convert mm to cm
+        const hazenK = 1.0 * d10Cm * d10Cm; // k ≈ C * (D10 in cm)^2 in cm/s
+        hazenCard.textContent = `Hazen k ≈ ${hazenK.toFixed(4)} cm/s`;
+        hazenNote.textContent = (calc.d10 >= 0.1 && calc.d10 <= 3.0)
+          ? 'ช่วง D₁₀ เหมาะสมสำหรับสูตรประมาณค่า Hazen (C = 1.0)'
+          : 'หมายเหตุ: สูตร Hazen ใช้ประมาณค่าในทรายสะอาดที่มี D₁₀ ≈ 0.1–3.0 mm';
+      } else {
+        d10Card.textContent = 'N/A';
+        hazenCard.textContent = 'Hazen k: N/A';
+        hazenNote.textContent = 'ไม่สามารถคำนวณ D₁₀ จากชุดข้อมูลปัจจุบันได้';
+      }
+
+      document.getElementById('curveSummaryBadge').textContent =
+        `D₁₀ = ${calc.d10 ? calc.d10.toFixed(2) : '-'} | D₃₀ = ${calc.d30 ? calc.d30.toFixed(2) : '-'} | D₆₀ = ${calc.d60 ? calc.d60.toFixed(2) : '-'} mm`;
+
+      drawGrainSizeCurveSVG(calc);
+    }
+
+    function drawGrainSizeCurveSVG(calc) {
+      const svg = document.getElementById('svgGrainCurve');
+      const W = 680, H = 390;
+      const padL = 58, padR = 26, padT = 32, padB = 48;
+      const plotW = W - padL - padR, plotH = H - padT - padB;
+
+      const maxLog = 2, minLog = -2;
+      const xToPx = (d) => {
+        const clamped = Math.max(0.01, Math.min(100, d));
+        const lg = Math.log10(clamped);
+        return padL + ((maxLog - lg) / (maxLog - minLog)) * plotW;
+      };
+      const yToPx = (pct) => {
+        const clamped = Math.max(0, Math.min(100, pct));
+        return padT + plotH - (clamped / 100) * plotH;
+      };
+
+      let html = '';
+      const x100 = xToPx(100), x475 = xToPx(4.75), x075 = xToPx(0.075), x001 = xToPx(0.01);
+
+      html += `
+        <rect x="${x100}" y="6" width="${x475 - x100}" height="20" fill="#fef3c7" stroke="#f59e0b" stroke-width="1" />
+        <text x="${(x100 + x475) / 2}" y="19" text-anchor="middle" fill="#92400e" font-size="10.5" font-weight="bold">GRAVEL (&gt;4.75 mm)</text>
+        <rect x="${x475}" y="6" width="${x075 - x475}" height="20" fill="#e0f2fe" stroke="#0284c7" stroke-width="1" />
+        <text x="${(x475 + x075) / 2}" y="19" text-anchor="middle" fill="#075985" font-size="10.5" font-weight="bold">SAND (4.75 – 0.075 mm)</text>
+        <rect x="${x075}" y="6" width="${x001 - x075}" height="20" fill="#f1f5f9" stroke="#64748b" stroke-width="1" />
+        <text x="${(x075 + x001) / 2}" y="19" text-anchor="middle" fill="#334155" font-size="10.5" font-weight="bold">FINES</text>
+      `;
+
+      html += `<rect x="${padL}" y="${padT}" width="${plotW}" height="${plotH}" fill="#ffffff" stroke="#cbd5e1" stroke-width="1.5" />`;
+
+      const decades = [100, 10, 1, 0.1, 0.01];
+      decades.forEach((dec, idx) => {
+        const x = xToPx(dec);
+        html += `<line x1="${x.toFixed(1)}" y1="${padT}" x2="${x.toFixed(1)}" y2="${padT + plotH}" stroke="#94a3b8" stroke-width="1.1" />`;
+        html += `<text x="${x.toFixed(1)}" y="${padT + plotH + 18}" text-anchor="middle" fill="#334155" font-size="11" font-family="monospace" font-weight="bold">${dec}</text>`;
+
+        if (idx < decades.length - 1) {
+          const nextDec = decades[idx + 1];
+          for (let mult = 9; mult >= 2; mult--) {
+            const subD = nextDec * mult;
+            const sx = xToPx(subD);
+            html += `<line x1="${sx.toFixed(1)}" y1="${padT}" x2="${sx.toFixed(1)}" y2="${padT + plotH}" stroke="#f1f5f9" stroke-width="0.9" />`;
+          }
+        }
+      });
+
+      html += `<line x1="${x475.toFixed(1)}" y1="${padT}" x2="${x475.toFixed(1)}" y2="${padT + plotH}" stroke="#d97706" stroke-width="1.4" stroke-dasharray="4 3" />`;
+      html += `<line x1="${x075.toFixed(1)}" y1="${padT}" x2="${x075.toFixed(1)}" y2="${padT + plotH}" stroke="#64748b" stroke-width="1.4" stroke-dasharray="4 3" />`;
+
+      for (let p = 0; p <= 100; p += 10) {
+        const y = yToPx(p);
+        html += `<line x1="${padL}" y1="${y.toFixed(1)}" x2="${padL + plotW}" y2="${y.toFixed(1)}" stroke="${p % 20 === 0 ? '#cbd5e1' : '#f1f5f9'}" stroke-width="1" />`;
+        html += `<text x="${padL - 8}" y="${(y + 4).toFixed(1)}" text-anchor="end" fill="#475569" font-size="11" font-family="monospace">${p}%</text>`;
+      }
+
+      if (calc.curvePts.length > 0) {
+        const polyPoints = calc.curvePts
+          .map(pt => `${xToPx(pt.opening).toFixed(1)},${yToPx(pt.pctPassing).toFixed(1)}`)
+          .join(' ');
+        html += `<polyline points="${polyPoints}" fill="none" stroke="#2563eb" stroke-width="3" stroke-linejoin="round" stroke-linecap="round" />`;
+
+        calc.curvePts.forEach(pt => {
+          const cx = xToPx(pt.opening), cy = yToPx(pt.pctPassing);
+          html += `<circle cx="${cx.toFixed(1)}" cy="${cy.toFixed(1)}" r="4.5" fill="#1d4ed8" stroke="#ffffff" stroke-width="1.8" />`;
+        });
+      }
+
+      const dMarkers = [
+        { label: 'D₆₀', pct: 60, val: calc.d60 },
+        { label: 'D₃₀', pct: 30, val: calc.d30 },
+        { label: 'D₁₀', pct: 10, val: calc.d10 }
+      ];
+
+      const boxW = 76, boxH = 17;
+      dMarkers.forEach(m => {
+        if (m.val && m.val >= 0.01 && m.val <= 100) {
+          const mx = xToPx(m.val), my = yToPx(m.pct);
+          let bx = mx + 6;
+          if (bx + boxW > padL + plotW - 4) bx = mx - boxW - 6;
+          bx = Math.max(padL + 4, Math.min(padL + plotW - boxW - 4, bx));
+
+          let by = my - 22;
+          if (by < padT + 4) by = my + 6;
+          by = Math.max(padT + 4, Math.min(padT + plotH - boxH - 4, by));
+
+          html += `
+            <line x1="${padL}" y1="${my.toFixed(1)}" x2="${mx.toFixed(1)}" y2="${my.toFixed(1)}" stroke="#e11d48" stroke-width="1.5" stroke-dasharray="4 3" />
+            <line x1="${mx.toFixed(1)}" y1="${my.toFixed(1)}" x2="${mx.toFixed(1)}" y2="${padT + plotH}" stroke="#e11d48" stroke-width="1.5" stroke-dasharray="4 3" />
+            <circle cx="${mx.toFixed(1)}" cy="${my.toFixed(1)}" r="5.5" fill="#e11d48" stroke="#ffffff" stroke-width="2" />
+            <rect x="${bx.toFixed(1)}" y="${by.toFixed(1)}" width="${boxW}" height="${boxH}" rx="4" fill="#fff1f2" stroke="#f43f5e" stroke-width="1" />
+            <text x="${(bx + boxW / 2).toFixed(1)}" y="${(by + 12).toFixed(1)}" text-anchor="middle" fill="#be123c" font-size="9.5" font-family="monospace" font-weight="bold">${m.label}=${m.val.toFixed(2)}</text>
+          `;
+        }
+      });
+
+      html += `<text x="${padL + plotW / 2}" y="${H - 8}" text-anchor="middle" fill="#1e293b" font-size="12" font-weight="bold">ขนาดเม็ดดิน Particle Diameter, D (mm) — Logarithmic Scale</text>`;
+      html += `<text x="16" y="${padT + plotH / 2}" text-anchor="middle" fill="#1e293b" font-size="12" font-weight="bold" transform="rotate(-90 16 ${padT + plotH / 2})">ร้อยละที่ผ่านตะแกรง (% Passing)</text>`;
+
+      svg.innerHTML = html;
+    }
+
+    function loadSoilPreset(key) {
+      currentPresetKey = key;
+      document.querySelectorAll('.preset-btn').forEach(btn => {
+        btn.className = 'preset-btn px-3 py-1 rounded-lg text-xs font-semibold border border-slate-200 text-slate-600 transition';
+      });
+      const activeBtn = document.getElementById(`preset-${key}`);
+      if (activeBtn) {
+        activeBtn.className = 'preset-btn px-3 py-1 rounded-lg text-xs font-semibold border transition bg-blue-50 border-blue-500 text-blue-700';
+      }
+
+      clearStudentInputs();
+      onStackChanged();
+    }
+
+    function randomizeSoilSample() {
+      const keys = ['SW', 'SP', 'GW', 'SM', 'GAP'];
+      currentPresetKey = keys[Math.floor(Math.random() * keys.length)];
+
+      document.querySelectorAll('.preset-btn').forEach(btn => {
+        btn.className = 'preset-btn px-3 py-1 rounded-lg text-xs font-semibold border border-slate-200 text-slate-600 transition';
+      });
+      const activeBtn = document.getElementById(`preset-${currentPresetKey}`);
+      if (activeBtn) {
+        activeBtn.className = 'preset-btn px-3 py-1 rounded-lg text-xs font-semibold border transition bg-blue-50 border-blue-500 text-blue-700';
+      }
+
+      distributeMassAcrossCurrentStack();
+      const targetSum = initialDryMass * (0.992 + Math.random() * 0.006);
+      const rawWeights = stackedSieveIds.map((id, idx) => {
+        if (idx === stackedSieveIds.length - 1) return Math.max(1, (retainedMassMap[id] || 5) * (0.9 + Math.random() * 0.2));
+        const base = retainedMassMap[id] || 0;
+        return Math.max(0, base * (0.90 + Math.random() * 0.20));
+      });
+      const rawTotal = rawWeights.reduce((a, b) => a + b, 0) || 1;
+      const randomized = {};
+      let assigned = 0;
+
+      stackedSieveIds.forEach((id, idx) => {
+        if (idx === stackedSieveIds.length - 1) {
+          randomized[id] = Math.max(0, +(targetSum - assigned).toFixed(1));
+        } else {
+          const m = +((rawWeights[idx] / rawTotal) * targetSum).toFixed(1);
+          randomized[id] = m;
+          assigned += m;
+        }
+      });
+
+      clearStudentInputs();
+      distributeMassAcrossCurrentStack(randomized);
+      initShakerParticles();
+      selectInspectLayer(inspectedSieveId);
+      renderDataSheet();
+      updateAllGraphsAndCards();
+    }
+
+    window.onload = function () {
+      renderSieveRack();
+      distributeMassAcrossCurrentStack();
+      initShakerParticles();
+      updateInspectSelector();
+      renderDataSheet();
+      updateAllGraphsAndCards();
+      requestAnimationFrame(animateShakerCanvas);
+    };
+  </script>
+</body>
+</html>
