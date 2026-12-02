@@ -10,7 +10,7 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+Thai:wght@400;500;600;700&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="assets/site.css?v=4" />
+  <link rel="stylesheet" href="assets/site.css?v=5" />
   <style>
     /* ---------- Course switcher (in navbar) ---------- */
     .course-tabs { display: flex; gap: .3rem; overflow-x: auto; scrollbar-width: none; }
@@ -126,7 +126,46 @@
     }
     .quiz-platform { display: inline-block; margin-top: .3rem; font-size: .72rem; font-weight: 600; padding: .1rem .5rem; border-radius: 5px; background: #F1F5F9; color: #475569; }
 
+    /* ---------- Combined quiz app (big card) ---------- */
+    .quiz-app {
+      position: relative; display: flex; align-items: center; gap: 1.4rem; text-decoration: none; overflow: hidden;
+      color: #fff; border-radius: 20px; padding: 1.6rem 1.75rem; margin-bottom: 1rem;
+      background:
+        radial-gradient(420px 220px at 100% 0%, rgba(255,255,255,.2), transparent 70%),
+        linear-gradient(120deg, #0369A1 0%, #0E7490 45%, #15803D 100%);
+      box-shadow: 0 10px 28px rgba(3, 105, 161, .25);
+      transition: transform .22s, box-shadow .22s;
+    }
+    .quiz-app:hover { transform: translateY(-3px); box-shadow: 0 16px 36px rgba(3, 105, 161, .32); }
+    .quiz-app::after {
+      content: ""; position: absolute; inset: 0; opacity: .1; pointer-events: none;
+      background-image: repeating-linear-gradient(168deg, #fff 0 1px, transparent 1px 24px);
+    }
+    .quiz-app > * { position: relative; z-index: 1; }
+    .quiz-app .big-ico {
+      width: 72px; height: 72px; border-radius: 18px; flex-shrink: 0; display: grid; place-items: center;
+      background: rgba(255,255,255,.16); border: 1.5px solid rgba(255,255,255,.35);
+    }
+    .quiz-app .steps { display: flex; flex-wrap: wrap; gap: .4rem; margin-bottom: .45rem; }
+    .quiz-app .step {
+      display: inline-flex; align-items: center; gap: .3rem; font-size: .75rem; font-weight: 700;
+      padding: .18rem .6rem; border-radius: 999px; background: rgba(255,255,255,.18); border: 1px solid rgba(255,255,255,.28);
+    }
+    .quiz-app .t { font-size: 1.3rem; font-weight: 700; line-height: 1.3; }
+    .quiz-app .h { font-size: .9rem; opacity: .92; margin-top: .25rem; max-width: 680px; }
+    .quiz-app .go {
+      margin-left: auto; flex-shrink: 0; display: inline-flex; align-items: center; gap: .45rem;
+      background: #fff; color: #0369A1; font-weight: 700; font-size: .95rem; padding: .7rem 1.2rem; border-radius: 12px;
+      box-shadow: 0 6px 16px rgba(0,0,0,.15); transition: transform .2s;
+    }
+    .quiz-app:hover .go { transform: translateX(3px); }
+    .quiz-app .note { display: block; margin-top: .55rem; font-size: .76rem; opacity: .8; }
+
     @media (max-width: 640px) {
+      .quiz-app { flex-direction: column; align-items: flex-start; padding: 1.3rem; gap: 1rem; }
+      .quiz-app .big-ico { width: 56px; height: 56px; }
+      .quiz-app .t { font-size: 1.12rem; }
+      .quiz-app .go { width: 100%; justify-content: center; margin-left: 0; }
       .quiz-card { flex-wrap: wrap; }
       .quiz-go { width: 100%; justify-content: center; margin-left: 0; }
       .course-hero-inner { padding: 1.1rem 1rem 1.75rem; }
@@ -156,6 +195,7 @@
     <!-- แบบทดสอบก่อน/หลังเรียน: แสดงเฉพาะเมื่อใส่ลิงก์ preTest / postTest ใน data.js -->
     <section class="quiz-section" id="quiz-section" hidden>
       <h2 class="group-heading">แบบทดสอบก่อนเรียนและหลังเรียน</h2>
+      <div id="quiz-app"></div>
       <div class="quiz-grid" id="quiz-grid"></div>
     </section>
 
@@ -190,7 +230,7 @@
 
   <script src="https://unpkg.com/lucide@1.86.0/dist/umd/lucide.min.js"></script>
   <script src="data.js"></script>
-  <script src="assets/site.js?v=4"></script>
+  <script src="assets/site.js?v=5"></script>
   <script>
     const params = new URLSearchParams(location.search);
     const course = COURSES_DATA.find(c => c.id === params.get("id")) || COURSES_DATA[0];
@@ -229,9 +269,28 @@
     // ---------- Pre/Post test (ซ่อนอัตโนมัติถ้าไม่มีลิงก์) ----------
     function renderQuizzes() {
       const quizzes = courseQuizzes(course);
+      const app = courseQuizApp(course);
       const section = document.getElementById("quiz-section");
-      section.hidden = quizzes.length === 0;
-      if (!quizzes.length) return;
+      section.hidden = quizzes.length === 0 && !app;
+
+      // การ์ดใหญ่: แอปเดียวที่มีทั้ง Pre-test และ Post-test
+      document.getElementById("quiz-app").innerHTML = app ? `
+        <a ${linkAttrs(app.url)} class="quiz-app rise">
+          <span class="big-ico">${icon("clipboard-list", 34)}</span>
+          <span>
+            <span class="steps">
+              <span class="step">${icon("clipboard-pen", 13)} 1. Pre-test ก่อนเรียน</span>
+              <span class="step">${icon("flask-conical", 13)} 2. ทำปฏิบัติการ</span>
+              <span class="step">${icon("clipboard-check", 13)} 3. Post-test หลังเรียน</span>
+            </span>
+            <span class="t">${esc(app.title)}</span><br>
+            <span class="h">${esc(app.hint)}</span>
+            <span class="note">${icon("external-link", 12)} เปิดในแท็บใหม่ • ${esc(quizPlatform(app.url))}</span>
+          </span>
+          <span class="go">เข้าทำแบบทดสอบ ${icon("arrow-right", 18)}</span>
+        </a>` : "";
+
+      if (section.hidden) return;
       document.getElementById("quiz-grid").innerHTML = quizzes.map((q, i) => `
         <a ${linkAttrs(q.url)} class="quiz-card ${q.key} rise" style="animation-delay:${i * 60}ms">
           <span class="quiz-ico">${icon(q.icon, 26)}</span>

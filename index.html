@@ -15,7 +15,7 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+Thai:wght@400;500;600;700&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="assets/site.css?v=4" />
+  <link rel="stylesheet" href="assets/site.css?v=5" />
   <style>
     /* ---------- Hero ---------- */
     .hero {
@@ -264,7 +264,7 @@
 
   <script src="https://unpkg.com/lucide@1.86.0/dist/umd/lucide.min.js"></script>
   <script src="data.js"></script>
-  <script src="assets/site.js?v=4"></script>
+  <script src="assets/site.js?v=5"></script>
   <script>
     const P = PROFILE_DATA;
 
@@ -341,7 +341,9 @@
         const items = MATERIALS_DATA.filter(m => m.courseId === course.id);
         const count = t => items.filter(m => m.type === t).length;
         const quizN = courseQuizzes(course).length;
+        const hasApp = !!courseQuizApp(course);
         const pills = [
+          [hasApp ? 1 : 0, "Pre/Post-test", "clipboard-list", true],
           [quizN, "แบบทดสอบ", "clipboard-check", true],
           [count("Virtual Lab"), "Virtual Labs", "flask-conical", true],
           [count("Tool"), "เครื่องมือคำนวณ", "calculator", true],

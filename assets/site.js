@@ -120,6 +120,17 @@ function courseQuizzes(course) {
   ].filter(q => isReady(q.url));
 }
 
+/** แอปแบบทดสอบรวม (Pre + Post ในแอปเดียว) — คืน null ถ้ายังไม่ใส่ลิงก์ */
+function courseQuizApp(course) {
+  const app = course.quizApp;
+  if (!app || !isReady(app.url)) return null;
+  return {
+    url: app.url,
+    title: app.title || "แบบทดสอบ Pre-test & Post-test",
+    hint: app.hint || "ทำแบบทดสอบก่อนและหลังปฏิบัติการ"
+  };
+}
+
 /** บอกชื่อแพลตฟอร์มจากลิงก์ (แสดงเป็นป้ายบนการ์ด) */
 function quizPlatform(url) {
   const u = String(url).toLowerCase();
