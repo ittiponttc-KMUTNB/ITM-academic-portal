@@ -94,11 +94,12 @@ const COURSES_DATA = [
 
 // ============================================================================
 // รายการสื่อการสอนแยกตามรายวิชา
-// ประเภทสื่อ (type) ที่รองรับ: "Virtual Lab" | "Lecture Notes" | "Video" | "Tool"
+// ประเภทสื่อ (type) ที่รองรับ: "Virtual Lab" | "Lecture Notes" | "Video" | "Tool" | "Padlet"
 // หลักการใส่ลิงก์ (url):
 //   - ไฟล์โปรแกรมจำลอง (.html): วางในโฟลเดอร์ labs/ บน GitHub แล้วใส่ "labs/ชื่อไฟล์.html"
 //   - ไฟล์เอกสาร (.pdf): วางใน Google Drive (เปิดแชร์สาธารณะ) แล้วใส่ลิงก์ Drive
 //   - แอป Google Apps Script: ใส่ลิงก์ Web App URL ที่ลงท้ายด้วย /exec
+//   - กระดาน Padlet: ใส่ลิงก์บอร์ด Padlet แล้วกำหนด type: "Padlet"
 // ============================================================================
 const MATERIALS_DATA = [
   // --- 1. Soil Mechanics ---
@@ -150,7 +151,7 @@ const MATERIALS_DATA = [
     title: "Sieve Analysis Test (การวิเคราะห์ขนาดเม็ดดิน)",
     description: "จำลองการร่อนตะแกรงวิเคราะห์ขนาดเม็ดดิน พล็อตกราฟ Grain Size Distribution แบบโต้ตอบ",
     tag: "HTML5 Simulation",
-    url: "labs/sieve_analysis.html" // เมื่ออัปโหลดไฟล์เข้า labs/ บน GitHub ให้เปลี่ยนเป็น "labs/ชื่อไฟล์.html"
+    url: "labs/sieve_analysis_virtual_lab.html"
   },
   {
     courseId: "soil-mechanics-lab",
@@ -160,7 +161,7 @@ const MATERIALS_DATA = [
     title: "Standard Proctor Compaction Test (การบดอัดดิน)",
     description: "การทดสอบหาความสัมพันธ์ระหว่างความชื้นและหน่วยน้ำหนักแห้งสูงสุด (OMC & MDD)",
     tag: "HTML5 Simulation",
-    url: "labs/compaction_test.html" // เมื่ออัปโหลดไฟล์เข้า labs/ บน GitHub ให้เปลี่ยนเป็น "labs/ชื่อไฟล์.html"
+    url: "labs/standard_proctor_compaction_test_astm_d698_virtual_lab.html"
   },
   {
     courseId: "soil-mechanics-lab",
@@ -170,7 +171,7 @@ const MATERIALS_DATA = [
     title: "Sand Cone Field Density Test (ความหนาแน่นในสนาม)",
     description: "จำลองการทดสอบหาความหนาแน่นของดินในสนามด้วยวิธีกรวยทราย",
     tag: "HTML5 Simulation",
-    url: "#" // เมื่ออัปโหลดไฟล์เข้า labs/ บน GitHub ให้เปลี่ยนเป็น "labs/ชื่อไฟล์.html"
+    url: "#"
   },
   {
     courseId: "soil-mechanics-lab",
@@ -213,25 +214,26 @@ const MATERIALS_DATA = [
     url: "#"
   },
   {
-  courseId: "foundation",
-  type: "Padlet",
-  labCode: "PADLET",
-  astmCode: "สื่อการสอน",
-  title: "คลังสื่อและกรณีศึกษาวิศวกรรมฐานราก (Foundation Engineering Media)",
-  description: "รวมสื่อประกอบการเรียนการสอน ภาพตัวอย่าง และแหล่งเรียนรู้เพิ่มเติมสำหรับรายวิชา Foundation Engineering",
-  tag: "Padlet • สื่อ",
-  url: "https://padlet.com/ittiponm/foundation-engineering-s7is1ovh6hgwtbrn"
-},
-{
-  courseId: "foundation",
-  type: "Padlet",
-  labCode: "PADLET",
-  astmCode: "Assignment รุ่น 69",
-  title: "กระดานส่งงานวิศวกรรมฐานราก (Assignment Foundation 69)",
-  description: "สำหรับส่งงาน มอบหมายงาน และติดตามความคืบหน้างานของนักศึกษาวิชา Foundation Engineering",
-  tag: "Padlet • Assignment",
-  url: "https://padlet.com/ittiponm/assignment-foundation-69-s0260a9iv4waqno1lr6e"
-}, 
+    courseId: "foundation",
+    type: "Padlet",
+    labCode: "PADLET",
+    astmCode: "สื่อการสอน",
+    title: "คลังสื่อและกรณีศึกษาวิศวกรรมฐานราก (Foundation Engineering Media)",
+    description: "รวมสื่อประกอบการเรียนการสอน ภาพตัวอย่าง และแหล่งเรียนรู้เพิ่มเติมสำหรับรายวิชา Foundation Engineering",
+    tag: "Padlet • สื่อ",
+    url: "https://padlet.com/ittiponm/foundation-engineering-s7is1ovh6hgwtbrn"
+  },
+  {
+    courseId: "foundation",
+    type: "Padlet",
+    labCode: "PADLET",
+    astmCode: "Assignment รุ่น 69",
+    title: "กระดานส่งงานวิศวกรรมฐานราก (Assignment Foundation 69)",
+    description: "สำหรับส่งงาน มอบหมายงาน และติดตามความคืบหน้างานของนักศึกษาวิชา Foundation Engineering",
+    tag: "Padlet • Assignment",
+    url: "https://padlet.com/ittiponm/assignment-foundation-69-s0260a9iv4waqno1lr6e"
+  },
+
   // --- 4. Pavement Design ---
   {
     courseId: "pavement-design",
