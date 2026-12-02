@@ -8,6 +8,7 @@ const PROFILE_DATA = {
   academicTitleEn: "Assoc. Prof. Dr. Ittipon Meepon",
   departmentTh: "ภาควิชาครุศาสตร์โยธา คณะครุศาสตร์อุตสาหกรรม",
   universityTh: "มหาวิทยาลัยเทคโนโลยีพระจอมเกล้าพระนครเหนือ (KMUTNB)",
+  affiliationShort: "ภาควิชาครุศาสตร์โยธา • คณะครุศาสตร์อุตสาหกรรม มจพ.", // ข้อความสั้นที่แสดงบนแบนเนอร์
   expertise: "Geotechnical Engineering • Pavement Design • Civil Engineering Materials • Educational Coding",
   bio: "ศูนย์รวมสื่อการสอน ห้องปฏิบัติการเสมือนจริง (Virtual Labs) เครื่องมือคำนวณทางวิศวกรรม และผลงานวิจัยด้านวิศวกรรมปฐพี วิศวกรรมทาง และวัสดุวิศวกรรม",
   profileImage: "images/profile.jpg", // นำรูปโปรไฟล์มาวางในโฟลเดอร์ images/ ชื่อ profile.jpg
@@ -20,6 +21,7 @@ const PROFILE_DATA = {
   links: [
     { label: "Google Scholar", url: "https://scholar.google.com/citations?user=CwRzmmUAAAAJ&hl=th", icon: "graduation-cap" },
     { label: "ResearchGate", url: "#", icon: "book-open" },
+    { label: "reg_kmutnb", url: "https://reg3.kmutnb.ac.th/registrar/home", icon: "school" },
     { label: "ติดต่อ / Email", url: "mailto:ittipon.m@fte.kmutnb.ac.th", icon: "mail" }
   ]
 };
@@ -95,6 +97,7 @@ const COURSES_DATA = [
 // ============================================================================
 // รายการสื่อการสอนแยกตามรายวิชา
 // ประเภทสื่อ (type) ที่รองรับ: "Virtual Lab" | "Lecture Notes" | "Video" | "Tool" | "Padlet"
+// image (ไม่บังคับ): ภาพตัวอย่างบนการ์ด เช่น "images/labs/ชื่อไฟล์.jpg" (แนะนำขนาด 800x500)
 // หลักการใส่ลิงก์ (url):
 //   - ไฟล์โปรแกรมจำลอง (.html): วางในโฟลเดอร์ labs/ บน GitHub แล้วใส่ "labs/ชื่อไฟล์.html"
 //   - ไฟล์เอกสาร (.pdf): วางใน Google Drive (เปิดแชร์สาธารณะ) แล้วใส่ลิงก์ Drive
@@ -141,7 +144,8 @@ const MATERIALS_DATA = [
     title: "Atterberg Limits Test (Liquid Limit & Plastic Limit)",
     description: "ห้องปฏิบัติการเสมือนจริงการหาค่า Liquid Limit (Casagrande Cup) และ Plastic Limit พร้อมกราฟ Flow Curve",
     tag: "HTML5 Simulation",
-    url: "labs/atterberg_limits_virtual_lab.html"
+    url: "labs/atterberg_limits_virtual_lab.html",
+    image: "images/labs/atterberg.jpg" // ภาพตัวอย่างบนการ์ด (ไม่ใส่ก็ได้)
   },
   {
     courseId: "soil-mechanics-lab",
@@ -151,7 +155,8 @@ const MATERIALS_DATA = [
     title: "Sieve Analysis Test (การวิเคราะห์ขนาดเม็ดดิน)",
     description: "จำลองการร่อนตะแกรงวิเคราะห์ขนาดเม็ดดิน พล็อตกราฟ Grain Size Distribution แบบโต้ตอบ",
     tag: "HTML5 Simulation",
-    url: "labs/sieve_analysis.html"
+    url: "labs/sieve_analysis.html",
+    image: "images/labs/sieve.jpg" // ภาพตัวอย่างบนการ์ด (ไม่ใส่ก็ได้)
   },
   {
     courseId: "soil-mechanics-lab",
@@ -161,7 +166,8 @@ const MATERIALS_DATA = [
     title: "Standard Proctor Compaction Test (การบดอัดดิน)",
     description: "การทดสอบหาความสัมพันธ์ระหว่างความชื้นและหน่วยน้ำหนักแห้งสูงสุด (OMC & MDD)",
     tag: "HTML5 Simulation",
-    url: "labs/compaction_test.html"
+    url: "labs/compaction_test.html",
+    image: "images/labs/compaction.jpg" // ภาพตัวอย่างบนการ์ด (ไม่ใส่ก็ได้)
   },
   {
     courseId: "soil-mechanics-lab",

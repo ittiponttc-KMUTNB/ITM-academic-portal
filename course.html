@@ -67,6 +67,13 @@
     .lab-card:hover { transform: translateY(-3px); box-shadow: var(--shadow-md); border-color: color-mix(in srgb, var(--course-color) 40%, var(--border)); }
     .lab-card.is-soon { opacity: .82; }
     .lab-card.is-soon:hover { transform: none; box-shadow: var(--shadow-sm); border-color: var(--border); }
+    .lab-card .shot {
+      display: block; margin: -1.35rem -1.35rem 1.1rem; aspect-ratio: 16 / 9; overflow: hidden;
+      border-bottom: 1px solid var(--border); background: var(--course-light);
+    }
+    .lab-card .shot img { width: 100%; height: 100%; object-fit: cover; object-position: top left; transition: transform .5s ease; }
+    .lab-card:hover .shot img { transform: scale(1.05); }
+    .lab-card { overflow: hidden; }
     .card-top { display: flex; justify-content: space-between; align-items: flex-start; gap: .6rem; margin-bottom: .7rem; }
     .badges { display: flex; flex-wrap: wrap; gap: .4rem; }
     .type-ico { width: 42px; height: 42px; border-radius: 12px; display: grid; place-items: center; flex-shrink: 0; background: var(--course-light); color: var(--course-color); }
@@ -265,6 +272,7 @@
         html += `<h2 class="group-heading">ห้องปฏิบัติการเสมือนจริงและเครื่องมือ</h2>
           <div class="grid">${interactive.map(m => `
             <article class="lab-card ${isReady(m.url) ? "" : "is-soon"}">
+              ${m.image ? `<a ${isReady(m.url) ? linkAttrs(m.url) : ""} class="shot" tabindex="-1" aria-hidden="true"><img src="${esc(m.image)}" alt="" loading="lazy" width="800" height="500" onerror="this.parentElement.remove()"></a>` : ""}
               <div class="card-top">${badges(m)}<span class="type-ico">${materialIcon(m, 20)}</span></div>
               <h3 class="lab-title">${esc(m.title)}</h3>
               <p class="lab-desc">${esc(m.description)}</p>

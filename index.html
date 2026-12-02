@@ -35,23 +35,34 @@
       padding: 3rem 1.5rem 2.5rem;
       display: grid; grid-template-columns: 1fr auto; gap: 2rem; align-items: center;
     }
-    .hero-profile { display: flex; gap: 1.6rem; align-items: center; }
+    .hero-profile { display: flex; gap: 2.25rem; align-items: center; }
+    .avatar-ring {             /* วงแหวนไล่สีส้ม-ทอง รอบรูปโปรไฟล์ */
+      position: relative; flex-shrink: 0; padding: 5px; border-radius: 50%;
+      background: conic-gradient(from 200deg, #FDBA74, #C2410C, #FACC15, #FDBA74);
+      box-shadow: 0 0 0 6px rgba(255,255,255,.08), 0 14px 36px rgba(0,0,0,.35), 0 0 48px rgba(251,146,60,.35);
+    }
     .avatar {
-      width: 132px; height: 132px; border-radius: 50%; flex-shrink: 0; overflow: hidden;
-      border: 4px solid rgba(255,255,255,.92); box-shadow: 0 10px 28px rgba(0,0,0,.28);
-      background: rgba(255,255,255,.15); display: grid; place-items: center;
+      width: 164px; height: 164px; border-radius: 50%; overflow: hidden;
+      border: 4px solid #14532D; background: #166534; display: grid; place-items: center;
     }
     .avatar img { width: 100%; height: 100%; object-fit: cover; object-position: top center; }
-    .hero h1 { font-size: clamp(1.5rem, 3.4vw, 2.15rem); line-height: 1.25; font-weight: 700; }
-    .hero .en-name { font-size: 1.05rem; color: #DCFCE7; font-weight: 500; }
-    .hero .dept { font-size: .93rem; color: #F0FDF4; opacity: .92; margin-top: .2rem; }
-    .chips { display: flex; flex-wrap: wrap; gap: .4rem; margin-top: .85rem; }
-    .chip {
-      font-size: .8rem; padding: .22rem .75rem; border-radius: 999px;
-      background: rgba(0,0,0,.22); color: #FEF3C7; border: 1px solid rgba(255,255,255,.12);
+    .hero-text { display: flex; flex-direction: column; gap: .2rem; }
+    .hero h1 { font-size: clamp(1.55rem, 3.4vw, 2.3rem); line-height: 1.2; font-weight: 700; letter-spacing: -.01em; }
+    .hero .en-name { font-size: 1.08rem; color: #BBF7D0; font-weight: 500; font-family: 'Inter', sans-serif; }
+    .hero .dept {
+      display: inline-flex; align-items: center; gap: .45rem; margin-top: .45rem;
+      font-size: .93rem; color: #F0FDF4; opacity: .95;
     }
-    .hero .bio { margin-top: 1rem; max-width: 720px; font-size: .95rem; color: #ECFDF5; opacity: .95; }
-    .hero-cta { display: flex; flex-wrap: wrap; gap: .6rem; margin-top: 1.2rem; }
+    .chips { display: flex; flex-wrap: wrap; gap: .45rem; margin-top: 1rem; }
+    .chip {
+      font-size: .8rem; padding: .25rem .8rem; border-radius: 999px;
+      background: rgba(255,255,255,.1); color: #FEF3C7; border: 1px solid rgba(253,230,138,.28);
+    }
+    .hero .bio {
+      margin-top: 1rem; max-width: 640px; font-size: .94rem; color: #DCFCE7; line-height: 1.75;
+      padding-left: .9rem; border-left: 3px solid rgba(251,146,60,.7);
+    }
+    .hero-cta { display: flex; flex-wrap: wrap; gap: .6rem; margin-top: 1.35rem; }
 
     .stats {
       position: relative; z-index: 1; max-width: var(--maxw); margin: 0 auto; padding: 0 1.5rem 2.5rem;
@@ -67,30 +78,66 @@
     .stat-label { font-size: .8rem; color: #D1FAE5; }
 
     /* ---------- Featured labs ---------- */
-    .labs-strip { display: grid; grid-template-columns: repeat(auto-fill, minmax(260px, 1fr)); gap: 1rem; }
+    .labs-strip { display: grid; grid-template-columns: repeat(auto-fill, minmax(300px, 1fr)); gap: 1.25rem; }
     .lab-tile {
-      display: flex; gap: .9rem; align-items: center; text-decoration: none;
-      background: var(--card); border: 1px solid var(--border); border-radius: 14px; padding: 1rem 1.1rem;
-      box-shadow: var(--shadow-sm); transition: transform .2s, box-shadow .2s, border-color .2s;
+      display: flex; flex-direction: column; text-decoration: none; overflow: hidden;
+      background: var(--card); border: 1px solid var(--border); border-radius: var(--radius);
+      box-shadow: var(--shadow-sm); transition: transform .25s, box-shadow .25s, border-color .25s;
     }
-    .lab-tile:hover { transform: translateY(-3px); box-shadow: var(--shadow-md); border-color: var(--course-color); }
-    .lab-tile .ico { width: 46px; height: 46px; border-radius: 12px; display: grid; place-items: center; background: var(--course-light); color: var(--course-color); }
-    .lab-tile .t { font-weight: 600; font-size: .95rem; line-height: 1.4; }
-    .lab-tile .s { font-size: .8rem; color: var(--muted); }
-    .lab-tile .go { margin-left: auto; color: var(--course-color); }
+    .lab-tile:hover { transform: translateY(-5px); box-shadow: var(--shadow-md); border-color: var(--course-color); }
+    .lab-shot {
+      position: relative; aspect-ratio: 16 / 9; overflow: hidden;
+      background: linear-gradient(135deg, var(--course-light), #fff);
+      display: grid; place-items: center; color: var(--course-color);
+    }
+    .lab-shot img { width: 100%; height: 100%; object-fit: cover; object-position: top left; transition: transform .5s ease; }
+    .lab-tile:hover .lab-shot img { transform: scale(1.06); }
+    .lab-shot::after {         /* เงาไล่ด้านล่างภาพ ให้ป้ายอ่านง่าย */
+      content: ""; position: absolute; inset: 0;
+      background: linear-gradient(to top, rgba(15,23,42,.55), transparent 55%);
+    }
+    .lab-shot .badge { position: absolute; left: .8rem; bottom: .7rem; z-index: 1; box-shadow: 0 2px 6px rgba(0,0,0,.2); }
+    .lab-shot .play {
+      position: absolute; z-index: 1; width: 54px; height: 54px; border-radius: 50%;
+      background: rgba(255,255,255,.95); color: var(--course-color); display: grid; place-items: center;
+      box-shadow: 0 8px 20px rgba(0,0,0,.25); opacity: 0; transform: scale(.85); transition: all .25s;
+    }
+    .lab-tile:hover .lab-shot .play { opacity: 1; transform: none; }
+    .lab-body { padding: 1rem 1.15rem 1.15rem; display: flex; gap: .75rem; align-items: center; }
+    .lab-body .t { font-weight: 700; font-size: 1rem; line-height: 1.4; }
+    .lab-body .s { font-size: .82rem; color: var(--muted); }
+    .lab-body .go { margin-left: auto; width: 34px; height: 34px; border-radius: 50%; display: grid; place-items: center; background: var(--course-light); color: var(--course-color); transition: all .2s; }
+    .lab-tile:hover .lab-body .go { background: var(--course-color); color: #fff; }
 
     /* ---------- Course cards ---------- */
     .courses-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(330px, 1fr)); gap: 1.4rem; }
     .course-card {
       position: relative; display: flex; flex-direction: column; text-decoration: none;
       background: var(--card); border-radius: var(--radius); border: 1px solid var(--border);
-      padding: 1.5rem; box-shadow: var(--shadow-sm); overflow: hidden;
-      transition: transform .22s ease, box-shadow .22s ease;
+      box-shadow: var(--shadow-sm); overflow: hidden;
+      transition: transform .22s ease, box-shadow .22s ease, border-color .22s;
     }
-    .course-card::before { content: ""; position: absolute; inset: 0 0 auto 0; height: 5px; background: var(--course-color); }
-    .course-card:hover { transform: translateY(-4px); box-shadow: var(--shadow-md); }
-    .course-top { display: flex; justify-content: space-between; align-items: flex-start; gap: 1rem; margin-bottom: .9rem; }
-    .course-icon { width: 52px; height: 52px; border-radius: 14px; background: var(--course-light); color: var(--course-color); display: grid; place-items: center; transition: transform .25s; }
+    .course-card:hover { transform: translateY(-4px); box-shadow: var(--shadow-md); border-color: color-mix(in srgb, var(--course-color) 45%, var(--border)); }
+    .course-head {             /* หัวการ์ดไล่สีประจำวิชา + ลายเส้นชั้นดินจาง ๆ */
+      position: relative; padding: 1.25rem 1.5rem 1.1rem; color: #fff; overflow: hidden;
+      background:
+        radial-gradient(260px 140px at 100% 0%, rgba(255,255,255,.22), transparent 70%),
+        linear-gradient(135deg, var(--course-color), color-mix(in srgb, var(--course-color) 62%, #000));
+    }
+    .course-head::after {
+      content: ""; position: absolute; inset: 0; opacity: .1; pointer-events: none;
+      background-image: repeating-linear-gradient(168deg, #fff 0 1px, transparent 1px 22px);
+    }
+    .course-head .num {
+      position: absolute; right: 1rem; bottom: -1.6rem; font: 800 6.5rem/1 'Inter', sans-serif;
+      color: rgba(255,255,255,.12); pointer-events: none;
+    }
+    .course-body { padding: 1.15rem 1.5rem 1.4rem; display: flex; flex-direction: column; flex: 1; }
+    .course-top { position: relative; z-index: 1; display: flex; justify-content: space-between; align-items: center; gap: 1rem; margin-bottom: .85rem; }
+    .course-top .badge { background: rgba(255,255,255,.2); color: #fff; border: 1px solid rgba(255,255,255,.3); }
+    .course-icon { width: 52px; height: 52px; border-radius: 14px; background: rgba(255,255,255,.18); border: 1px solid rgba(255,255,255,.35); color: #fff; display: grid; place-items: center; transition: transform .25s; }
+    .course-head .course-title-en { position: relative; z-index: 1; color: #fff; }
+    .course-head .course-title-th { position: relative; z-index: 1; color: rgba(255,255,255,.88); margin-bottom: 0; }
     .course-card:hover .course-icon { transform: rotate(-6deg) scale(1.06); }
     .course-title-en { font-size: 1.22rem; font-weight: 700; line-height: 1.3; }
     .course-title-th { font-size: .97rem; font-weight: 600; color: var(--course-color); margin-bottom: .6rem; }
@@ -128,7 +175,9 @@
       .hero-inner { padding: 2rem 1rem 1.75rem; }
       .hero-profile { flex-direction: column; text-align: center; }
       .chips, .hero-cta { justify-content: center; }
-      .avatar { width: 112px; height: 112px; }
+      .avatar { width: 128px; height: 128px; }
+      .hero-text { align-items: center; }
+      .hero .bio { border-left: none; padding-left: 0; }
       .logos-card { justify-self: center; }
       .stats { padding: 0 1rem 1.75rem; gap: .6rem; }
       .stat { padding: .75rem; gap: .6rem; }
@@ -227,14 +276,14 @@
 
       document.getElementById("hero-inner").innerHTML = `
         <div class="hero-profile rise">
-          <div class="avatar">
-            <img src="${esc(P.profileImage)}" alt="${esc(P.academicTitleTh)}" width="132" height="132"
+          <div class="avatar-ring"><div class="avatar">
+            <img src="${esc(P.profileImage)}" alt="${esc(P.academicTitleTh)}" width="164" height="164"
                  onerror="this.style.display='none'" />
-          </div>
-          <div>
+          </div></div>
+          <div class="hero-text">
             <h1>${esc(P.academicTitleTh)}</h1>
             <div class="en-name">${esc(P.academicTitleEn)}</div>
-            <div class="dept">${esc(P.departmentTh)} • ${esc(P.universityTh)}</div>
+            <div class="dept">${icon("building-2", 16)} ${esc(P.affiliationShort || `${P.departmentTh} • ${P.universityTh}`)}</div>
             <div class="chips">${chips}</div>
             ${P.bio ? `<p class="bio">${esc(P.bio)}</p>` : ""}
             <div class="hero-cta">
@@ -269,13 +318,19 @@
       document.getElementById("labs-strip").innerHTML = ready.map(m => {
         const c = COURSES_DATA.find(x => x.id === m.courseId) || {};
         return `
-          <a ${linkAttrs(m.url)} class="lab-tile" style="--course-color:${esc(c.color)};--course-light:${esc(c.lightBg)}">
-            <span class="ico">${materialIcon(m, 22)}</span>
-            <span>
-              <span class="t">${esc(m.title.split("(")[0].trim())}</span><br>
-              <span class="s">${esc([m.labCode, m.astmCode].filter(Boolean).join(" • "))}</span>
+          <a ${linkAttrs(m.url)} class="lab-tile rise" style="--course-color:${esc(c.color)};--course-light:${esc(c.lightBg)}">
+            <span class="lab-shot">
+              ${m.image ? `<img src="${esc(m.image)}" alt="ภาพตัวอย่าง ${esc(m.title)}" loading="lazy" width="800" height="500" onerror="this.remove()">` : materialIcon(m, 48)}
+              <span class="play">${icon("play", 22)}</span>
+              <span class="badge badge-course">${esc([m.labCode, m.astmCode].filter(Boolean).join(" • "))}</span>
             </span>
-            <span class="go">${icon("arrow-up-right", 18)}</span>
+            <span class="lab-body">
+              <span>
+                <span class="t">${esc(m.title.split("(")[0].trim())}</span><br>
+                <span class="s">${esc(c.titleEn || "")} • ${esc(m.tag || m.type)}</span>
+              </span>
+              <span class="go">${icon("arrow-right", 17)}</span>
+            </span>
           </a>`;
       }).join("");
     }
@@ -297,17 +352,22 @@
         return `
           <a href="course.html?id=${encodeURIComponent(course.id)}" class="course-card rise"
              style="--course-color:${esc(course.color)};--course-light:${esc(course.lightBg)};animation-delay:${i * 50}ms">
-            <div class="course-top">
-              <span class="badge badge-soft">รายวิชาที่ ${esc(course.number)}</span>
-              <span class="course-icon">${courseSvg(course.iconKey, 28)}</span>
+            <div class="course-head">
+              <span class="num" aria-hidden="true">${esc(course.number)}</span>
+              <div class="course-top">
+                <span class="badge">รายวิชาที่ ${esc(course.number)}</span>
+                <span class="course-icon">${courseSvg(course.iconKey, 28)}</span>
+              </div>
+              <div class="course-title-en">${esc(course.titleEn)}</div>
+              <div class="course-title-th">${esc(course.titleTh)}</div>
             </div>
-            <div class="course-title-en">${esc(course.titleEn)}</div>
-            <div class="course-title-th">${esc(course.titleTh)}</div>
-            <p class="course-desc">${esc(course.description)}</p>
-            ${pills ? `<div class="res-row">${pills}</div>` : ""}
-            <div class="course-foot">
-              <span class="n">สื่อทั้งหมด ${items.length} รายการ</span>
-              <span class="btn btn-primary btn-sm">เข้าสู่บทเรียน ${icon("arrow-right", 16)}</span>
+            <div class="course-body">
+              <p class="course-desc">${esc(course.description)}</p>
+              ${pills ? `<div class="res-row">${pills}</div>` : ""}
+              <div class="course-foot">
+                <span class="n">สื่อทั้งหมด ${items.length} รายการ</span>
+                <span class="btn btn-primary btn-sm">เข้าสู่บทเรียน ${icon("arrow-right", 16)}</span>
+              </div>
             </div>
           </a>`;
       }).join("");
