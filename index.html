@@ -169,6 +169,22 @@
     .research-actions { display: flex; gap: .5rem; flex-wrap: wrap; }
     .badge-cite { background: #EFF6FF; color: #1D4ED8; }
 
+    /* ปุ่มดูทั้งหมด / พับเก็บ */
+    .research-toggle-wrap { position: relative; margin-top: .25rem; }
+    .research-toggle-wrap.collapsed::before {   /* เงาจาง ๆ บอกว่ายังมีรายการต่อ */
+      content: ""; position: absolute; left: 0; right: 0; top: -70px; height: 70px; pointer-events: none;
+      background: linear-gradient(to bottom, rgba(255,255,255,0), #fff);
+    }
+    .research-toggle {
+      display: flex; align-items: center; justify-content: center; gap: .45rem; width: 100%;
+      margin-top: .85rem; padding: .75rem 1rem; border-radius: 12px; cursor: pointer;
+      background: #F8FAFC; border: 1.5px dashed #CBD5E1; color: var(--green-dark);
+      font: inherit; font-size: .92rem; font-weight: 600; transition: background-color .2s, border-color .2s;
+    }
+    .research-toggle:hover { background: #F0FDF4; border-color: var(--green); }
+    .research-toggle .lucide { transition: transform .25s; }
+    .research-toggle[aria-expanded="true"] .lucide { transform: rotate(180deg); }
+
     /* Scholar stats strip */
     .scholar-strip {
       display: flex; align-items: center; gap: 1rem; flex-wrap: wrap; margin-bottom: 1.25rem;
@@ -185,6 +201,7 @@
 
     @media (max-width: 900px) {
       .hero-inner { grid-template-columns: 1fr; }
+      .hero-inner .logos-card { justify-self: start; }   /* ไม่ยืดเต็มความกว้าง */
       .stats { grid-template-columns: repeat(2, 1fr); }
     }
     @media (max-width: 640px) {
@@ -267,6 +284,9 @@
           <span class="result-count" id="research-count" aria-live="polite"></span>
         </div>
         <div class="research-list" id="research-list"></div>
+        <div class="research-toggle-wrap" id="research-toggle-wrap" hidden>
+          <button type="button" class="research-toggle" id="research-toggle" aria-expanded="false" aria-controls="research-list"></button>
+        </div>
       </div>
     </section>
   </main>
@@ -441,6 +461,9 @@
       renderResearch();
     }
 
+    const RESEARCH_PREVIEW = 3;   // จำนวนเรื่องที่แสดงก่อนกด "ดูทั้งหมด"
+    let researchExpanded = false;
+
     function renderResearch() {
       const q = $q.value.trim().toLowerCase();
       $clear.classList.toggle("visible", q.length > 0);
@@ -452,14 +475,30 @@
 
       document.getElementById("research-count").textContent = `${list.length} จาก ${RESEARCH_DATA.length} รายการ`;
       const el = document.getElementById("research-list");
+      const $wrap = document.getElementById("research-toggle-wrap");
+      const $toggle = document.getElementById("research-toggle");
 
       if (list.length === 0) {
+        $wrap.hidden = true;
         el.innerHTML = `<div class="empty">ไม่พบผลงานวิจัยที่ตรงกับเงื่อนไขการค้นหา
           <div><button type="button" class="btn btn-outline btn-sm" onclick="resetResearch()">ล้างตัวกรองทั้งหมด</button></div></div>`;
         return;
       }
 
-      el.innerHTML = list.map(r => {
+      // ไม่ได้ค้นหา/กรอง → แสดงแค่ RESEARCH_PREVIEW เรื่องล่าสุด จนกว่าจะกด "ดูทั้งหมด"
+      const filtering = q || $year.value !== "ALL" || $cat.value !== "ALL";
+      const canCollapse = !filtering && list.length > RESEARCH_PREVIEW;
+      const shown = canCollapse && !researchExpanded ? list.slice(0, RESEARCH_PREVIEW) : list;
+      $wrap.hidden = !canCollapse;
+      $wrap.classList.toggle("collapsed", canCollapse && !researchExpanded);
+      if (canCollapse) {
+        $toggle.setAttribute("aria-expanded", String(researchExpanded));
+        $toggle.innerHTML = researchExpanded
+          ? `พับเก็บ แสดงเฉพาะ ${RESEARCH_PREVIEW} เรื่องล่าสุด ${icon("chevron-down", 18)}`
+          : `ดูผลงานทั้งหมด (${list.length} เรื่อง) ${icon("chevron-down", 18)}`;
+      }
+
+      el.innerHTML = shown.map(r => {
         const actions = [];
         if (isReady(r.doiUrl)) actions.push(`<a ${linkAttrs(r.doiUrl)} class="btn btn-outline btn-sm">${icon("external-link", 15)} DOI / วารสาร</a>`);
         if (isReady(r.pdfUrl)) actions.push(`<a ${linkAttrs(r.pdfUrl)} class="btn btn-primary btn-sm">${icon("file-text", 15)} เปิด PDF</a>`);
@@ -483,6 +522,13 @@
     }
 
     function resetResearch() { $q.value = ""; $year.value = "ALL"; $cat.value = "ALL"; renderResearch(); }
+
+    document.getElementById("research-toggle").addEventListener("click", () => {
+      researchExpanded = !researchExpanded;
+      renderResearch();
+      // พับเก็บแล้วเลื่อนกลับมาที่หัวข้อ ไม่ให้ผู้ใช้หลงอยู่ด้านล่าง
+      if (!researchExpanded) document.getElementById("research").scrollIntoView({ behavior: "smooth", block: "start" });
+    });
 
     // ---------- Footer ----------
     function renderFooter() {
