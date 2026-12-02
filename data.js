@@ -18,6 +18,8 @@ const PROFILE_DATA = {
     { name: "คณะครุศาสตร์อุตสาหกรรม", src: "images/logo-fte.png" },
     { name: "ภาควิชาครุศาสตร์โยธา", src: "images/logo-dept.png" }
   ],
+  // สถิติจาก Google Scholar (อัปเดตเองเมื่อมีการเปลี่ยนแปลง)
+  scholarStats: { citations: 54, hIndex: 5, i10Index: 3, updated: "2 ธ.ค. 2569" },
   links: [
     { label: "Google Scholar", url: "https://scholar.google.com/citations?user=CwRzmmUAAAAJ&hl=th", icon: "graduation-cap" },
     { label: "ResearchGate", url: "#", icon: "book-open" },
@@ -333,43 +335,169 @@ const MATERIALS_DATA = [
 
 // ============================================================================
 // รายการผลงานวิจัยและบทความวิชาการ (Research & Publications)
-// หมายเหตุ: สามารถใส่ทั้ง pdfUrl (ลิงก์ไฟล์ PDF จาก Google Drive) และ doiUrl (ลิงก์วารสาร/DOI)
+// อัปเดตจาก Google Scholar เมื่อ 2 ธ.ค. 2569 (12 เรื่อง)
+// pdfUrl = ไฟล์ PDF ที่เปิดอ่านได้ฟรี, doiUrl = หน้าบทความบนเว็บวารสาร, citations = จำนวนการอ้างอิง (Scholar)
 // ============================================================================
 const RESEARCH_DATA = [
   {
     year: "2026",
     category: "Civil Materials",
-    title: "Development of Formaldehyde-Free Particleboards from Macadamia Shells Bound with Sucrose, Citric Acid, and Natural Rubber Latex",
-    authors: "Ittipon Meepon, et al.",
-    venue: "Journal of Sustainable Construction Materials / Conference Proceedings",
-    pdfUrl: "#",
-    doiUrl: ""
+    title: "Evaluation of Particle Size and Urea-Formaldehyde Content in Sustainable Particleboard Produced from Mangosteen Peel Waste",
+    authors: "Kunyaphat Thanakunwutthirot, Ittipon Meepon, Siriphat Maneekeaw, Sirisak Kongsomsaksakul, Piyarat Paoleng",
+    venue: "Revue des Composites et des Matériaux Avancés 36(5), 967",
+    pdfUrl: "",
+    doiUrl: "https://search.proquest.com/openview/79f4c27d429ab936c260290bdd8f6c5c/1?pq-origsite=gscholar&cbl=2069445",
+    citations: 0
   },
   {
     year: "2026",
-    category: "Coastal & Materials",
-    title: "Characterization and Utilization of Calcined Cockle Shells (800–1,000 °C) Blended with Natural Shells for Coastal Wave-Protection Piles",
-    authors: "Ittipon Meepon, et al.",
-    venue: "Materials & Geotechnical Engineering Research",
-    pdfUrl: "#",
-    doiUrl: ""
+    category: "Geotechnical Engineering",
+    title: "Depth-Dependent Soil Stiffness Framework for Pipe Jacking in Soft Bangkok Clay",
+    authors: "Krairoj Mahannopkul, Panich Voottipruex, Piyarat Paoleng, Ittipon Meepon, Wilailak Sramoon, Siriphat Maneekeaw",
+    venue: "Transportation Infrastructure Geotechnology 13(6), 188",
+    pdfUrl: "",
+    doiUrl: "https://link.springer.com/article/10.1007/s40515-026-00958-9",
+    citations: 0
   },
   {
     year: "2026",
-    category: "Educational Technology",
-    title: "Interactive HTML5 & JavaScript Virtual Laboratories for Geotechnical Engineering Education (ASTM D4318, D698, D1556, and D6913)",
-    authors: "Ittipon Meepon",
-    venue: "Department of Civil Engineering Education, KMUTNB",
-    pdfUrl: "#",
-    doiUrl: ""
+    category: "Ground Improvement",
+    title: "Mechanical and Durability Performance of Cement Stabilized Lateritic Soil with Recycled Tire Steel Fibers",
+    authors: "Siriphat Maneekeaw, Panich Voottipruex, Ittipon Meepon, Piyarat Paoleng, Wilailak Sramoon, Krairoj Mahannopkul",
+    venue: "Geotechnical and Geological Engineering 44(5), 274",
+    pdfUrl: "",
+    doiUrl: "https://link.springer.com/article/10.1007/s10706-026-03801-7",
+    citations: 0
   },
   {
     year: "2025",
+    category: "Civil Materials",
+    title: "Application of Biochar as Partial Cement Replacement with Polypropylene Plastic Waste for Sustainable Concrete Paving Blocks",
+    authors: "Piyarat Paoleng, Sirisak Kongsomsaksakul, Ittipon Meepon, Siripat Maneekaew",
+    venue: "Cuestiones de Fisioterapia 54(5), 4978–4991",
+    pdfUrl: "https://cuestionesdefisioterapia.com/index.php/es/article/download/3839/2831",
+    doiUrl: "https://cuestionesdefisioterapia.com/index.php/es/article/view/3839",
+    citations: 1
+  },
+  {
+    year: "2025",
+    category: "Ground Improvement",
+    title: "Using Stone Dust as an Improvement Material for Cement Gravel Column",
+    authors: "Raksiri Sukkarak, Pornkasem Jongpradist, Panich Voottipruex, Pitthaya Jamsawang, Suraparb Keawsawasvong, Teerawut Pansuwannakun, Ittipon Meepon",
+    venue: "Case Studies in Construction Materials 22, e04300",
+    pdfUrl: "",
+    doiUrl: "https://www.sciencedirect.com/science/article/pii/S2214509525000993",
+    citations: 13
+  },
+  {
+    year: "2024",
+    category: "Ground Improvement",
+    title: "Evaluating the Efficiency of Dust Stone as an Improvement Material for Cement Gravel Column",
+    authors: "Teerawut Pansuwannakun, Raksiri Sukkarak, Panich Voottipruex, Siriphat Maneekaew, Ittipon Meepon",
+    venue: "Key Engineering Materials 1000, 49–57",
+    pdfUrl: "",
+    doiUrl: "https://www.scientific.net/KEM.1000.49",
+    citations: 1
+  },
+  {
+    year: "2024",
+    category: "Ground Improvement",
+    title: "Engineering Properties of Treated Clay by Kaolin–Rice Husk Ash Geopolymer Activated with Sodium Hydroxide Solution",
+    authors: "Chairat Teerawattanasuk, Panich Voottipruex, Siripat Maneekaew, Raksiri Sukkarak, Wilailak Sramoon, Ittipon Meepon",
+    venue: "Transportation Infrastructure Geotechnology 11(5), 3293–3313",
+    pdfUrl: "",
+    doiUrl: "https://link.springer.com/article/10.1007/s40515-024-00412-8",
+    citations: 5
+  },
+  {
+    year: "2023",
+    category: "Civil Materials",
+    title: "การพัฒนาแผ่นซีเมนต์บอร์ดผสมเส้นใยจากกล่องเครื่องดื่มและเถ้ากากส่าทดแทนซีเมนต์",
+    authors: "Piyarat Paoleng, Ittipon Meepon",
+    venue: "Engineering Journal of Research and Development (EIT) 34(2), 53–69",
+    pdfUrl: "https://ph02.tci-thaijo.org/index.php/eit-researchjournal/article/download/248945/169019",
+    doiUrl: "https://ph02.tci-thaijo.org/index.php/eit-researchjournal/article/view/248945",
+    citations: 0
+  },
+  {
+    year: "2022",
+    category: "Ground Improvement",
+    title: "Stabilization of Soft Clay Using Perlite Geopolymer Activated by Sodium Hydroxide",
+    authors: "Panich Voottipruex, Chairat Teerawattanasuk, Wilailak Sramoon, Ittipon Meepon",
+    venue: "International Journal of Geosynthetics and Ground Engineering 8(1), 5",
+    pdfUrl: "",
+    doiUrl: "https://link.springer.com/article/10.1007/s40891-022-00350-w",
+    citations: 11
+  },
+  {
+    year: "2020",
+    category: "Ground Improvement",
+    title: "Improvement of Soft Bangkok Clay Using Kaolin–Quick Lime Geopolymer",
+    authors: "Suman Manandhar, Panich Voottipruex, Siripat Maneekaew, Chairat Teerawattnasuk, Ittipon Meepon",
+    venue: "Lowland Technology International 22(3)",
+    pdfUrl: "https://cot.unhas.ac.id/journals/index.php/ialt_lti/article/download/734/716",
+    doiUrl: "https://cot.unhas.ac.id/journals/index.php/ialt_lti/article/view/734",
+    citations: 0
+  },
+  {
+    year: "2019",
     category: "Pavement Engineering",
-    title: "AASHTO 1993 Pavement Structural Design and Life-Cycle Cost Analysis (LCCA) Decision Support Tools",
-    authors: "Ittipon Meepon, et al.",
-    venue: "Civil & Highway Engineering Symposium",
-    pdfUrl: "#",
-    doiUrl: ""
+    title: "Marginal Lateritic Soil Treated Using Ceramic Waste for Rural Road Application",
+    authors: "Ittipon Meepon, Panich Voottipruex, Chairat Teerawattanasuk",
+    venue: "International Journal of GEOMATE 16(53), 70–77",
+    pdfUrl: "",
+    doiUrl: "https://geomatejournal.com/geomate/article/view/2204/2082",
+    citations: 15
+  },
+  {
+    year: "2016",
+    category: "Geotechnical Engineering",
+    title: "Behaviors of Soil Cement Columns and Stiffened Soil Cement Column Wall in Shallow Excavation",
+    authors: "Ittipon Meepon, Panich Voottipruex, Pitthaya Jamsawang",
+    venue: "Lowland Technology International (IALT)",
+    pdfUrl: "https://saga-u.repo.nii.ac.jp/record/22102/files/meepon_201612.pdf",
+    doiUrl: "",
+    citations: 8
   }
 ];
+
+// ----------------------------------------------------------------------------
+// รายการเดิมที่ยังไม่อยู่ใน Google Scholar (เก็บไว้ ไม่แสดงบนเว็บ)
+// ถ้าต้องการแสดง ให้ย้ายบล็อก { ... } ขึ้นไปไว้ใน RESEARCH_DATA ด้านบน
+// ----------------------------------------------------------------------------
+//   {
+//     year: "2026",
+//     category: "Civil Materials",
+//     title: "Development of Formaldehyde-Free Particleboards from Macadamia Shells Bound with Sucrose, Citric Acid, and Natural Rubber Latex",
+//     authors: "Ittipon Meepon, et al.",
+//     venue: "Journal of Sustainable Construction Materials / Conference Proceedings",
+//     pdfUrl: "#",
+//     doiUrl: ""
+//   },
+//   {
+//     year: "2026",
+//     category: "Coastal & Materials",
+//     title: "Characterization and Utilization of Calcined Cockle Shells (800–1,000 °C) Blended with Natural Shells for Coastal Wave-Protection Piles",
+//     authors: "Ittipon Meepon, et al.",
+//     venue: "Materials & Geotechnical Engineering Research",
+//     pdfUrl: "#",
+//     doiUrl: ""
+//   },
+//   {
+//     year: "2026",
+//     category: "Educational Technology",
+//     title: "Interactive HTML5 & JavaScript Virtual Laboratories for Geotechnical Engineering Education (ASTM D4318, D698, D1556, and D6913)",
+//     authors: "Ittipon Meepon",
+//     venue: "Department of Civil Engineering Education, KMUTNB",
+//     pdfUrl: "#",
+//     doiUrl: ""
+//   },
+//   {
+//     year: "2025",
+//     category: "Pavement Engineering",
+//     title: "AASHTO 1993 Pavement Structural Design and Life-Cycle Cost Analysis (LCCA) Decision Support Tools",
+//     authors: "Ittipon Meepon, et al.",
+//     venue: "Civil & Highway Engineering Symposium",
+//     pdfUrl: "#",
+//     doiUrl: ""
+//   }

@@ -15,7 +15,7 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+Thai:wght@400;500;600;700&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="assets/site.css?v=5" />
+  <link rel="stylesheet" href="assets/site.css?v=6" />
   <style>
     /* ---------- Hero ---------- */
     .hero {
@@ -164,7 +164,23 @@
     .research-meta { display: flex; gap: .45rem; flex-wrap: wrap; margin-bottom: .35rem; }
     .research-title { font-weight: 600; font-size: 1rem; line-height: 1.45; }
     .research-authors { font-size: .86rem; color: var(--muted); margin-top: .2rem; }
+    .research-authors strong { color: var(--green-dark); font-weight: 700; }
+    .research-venue { font-size: .84rem; color: #64748B; font-style: italic; margin-top: .1rem; }
     .research-actions { display: flex; gap: .5rem; flex-wrap: wrap; }
+    .badge-cite { background: #EFF6FF; color: #1D4ED8; }
+
+    /* Scholar stats strip */
+    .scholar-strip {
+      display: flex; align-items: center; gap: 1rem; flex-wrap: wrap; margin-bottom: 1.25rem;
+      padding: .9rem 1.1rem; border-radius: 12px; background: linear-gradient(135deg, #F0FDF4, #EFF6FF);
+      border: 1px solid #DCFCE7;
+    }
+    .scholar-strip .ss { display: flex; align-items: baseline; gap: .35rem; }
+    .scholar-strip .ss b { font: 700 1.35rem/1 'Inter', sans-serif; color: var(--green-dark); }
+    .scholar-strip .ss span { font-size: .82rem; color: var(--muted); }
+    .scholar-strip .sep { width: 1px; height: 26px; background: #CBD5E1; }
+    .scholar-strip .upd { font-size: .75rem; color: #94A3B8; }
+    .scholar-strip .btn { margin-left: auto; }
     mark { background: #FEF08A; color: inherit; border-radius: 3px; padding: 0 1px; }
 
     @media (max-width: 900px) {
@@ -238,6 +254,7 @@
       </div>
 
       <div class="panel">
+        <div class="scholar-strip" id="scholar-strip" hidden></div>
         <div class="filter-bar">
           <div class="search-box">
             <i data-lucide="search" class="search-icon"></i>
@@ -263,8 +280,8 @@
   </button>
 
   <script src="https://unpkg.com/lucide@1.86.0/dist/umd/lucide.min.js"></script>
-  <script src="data.js?v=5"></script>
-  <script src="assets/site.js?v=5"></script>
+  <script src="data.js?v=6"></script>
+  <script src="assets/site.js?v=6"></script>
   <script>
     const P = PROFILE_DATA;
 
@@ -390,7 +407,28 @@
       return safe.replace(re, m => `<mark>${m}</mark>`);
     }
 
+    // ทำตัวหนาชื่ออาจารย์ในรายชื่อผู้แต่ง
+    function authorsHtml(text, q) {
+      return highlight(text, q).replace(/(Ittipon Meepon|I\.? Meepon|อิทธิพล มีผล)/g, "<strong>$1</strong>");
+    }
+
+    function renderScholarStrip() {
+      const st = P.scholarStats;
+      const scholar = (P.links || []).find(l => /scholar/i.test(l.label) && isReady(l.url));
+      if (!st) return;
+      const el = document.getElementById("scholar-strip");
+      el.hidden = false;
+      el.innerHTML = `
+        <span class="ss"><b>${RESEARCH_DATA.length}</b><span>บทความ</span></span><span class="sep"></span>
+        <span class="ss"><b>${esc(st.citations)}</b><span>การอ้างอิง</span></span><span class="sep"></span>
+        <span class="ss"><b>${esc(st.hIndex)}</b><span>h-index</span></span><span class="sep"></span>
+        <span class="ss"><b>${esc(st.i10Index)}</b><span>i10-index</span></span>
+        ${st.updated ? `<span class="upd">ข้อมูล Google Scholar ณ ${esc(st.updated)}</span>` : ""}
+        ${scholar ? `<a ${linkAttrs(scholar.url)} class="btn btn-outline btn-sm">${icon("graduation-cap", 15)} ดูบน Google Scholar</a>` : ""}`;
+    }
+
     function initResearch() {
+      renderScholarStrip();
       [...new Set(RESEARCH_DATA.map(r => r.year))].sort((a, b) => b - a)
         .forEach(y => $year.add(new Option(`ปี ${y}`, y)));
       [...new Set(RESEARCH_DATA.map(r => r.category))].sort()
@@ -410,7 +448,7 @@
         ($year.value === "ALL" || String(r.year) === $year.value) &&
         ($cat.value === "ALL" || r.category === $cat.value) &&
         (!q || [r.title, r.authors, r.venue, r.category].join(" ").toLowerCase().includes(q))
-      ).sort((a, b) => b.year - a.year);
+      ).sort((a, b) => b.year - a.year || (b.citations || 0) - (a.citations || 0));
 
       document.getElementById("research-count").textContent = `${list.length} จาก ${RESEARCH_DATA.length} รายการ`;
       const el = document.getElementById("research-list");
@@ -432,9 +470,11 @@
               <div class="research-meta">
                 <span class="badge badge-green">${esc(r.year)}</span>
                 <span class="badge badge-amber">${esc(r.category)}</span>
+                ${r.citations > 0 ? `<span class="badge badge-cite">${icon("quote", 12)} อ้างอิง ${esc(r.citations)} ครั้ง</span>` : ""}
               </div>
               <h3 class="research-title">${highlight(r.title, q)}</h3>
-              <div class="research-authors">${highlight(r.authors, q)} • <em>${highlight(r.venue, q)}</em></div>
+              <div class="research-authors">${authorsHtml(r.authors, q)}</div>
+              ${r.venue ? `<div class="research-venue">${highlight(r.venue, q)}</div>` : ""}
             </div>
             <div class="research-actions">${actions.join("")}</div>
           </article>`;
