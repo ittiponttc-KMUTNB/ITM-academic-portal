@@ -233,16 +233,16 @@
             <div class="flex items-center gap-1.5 flex-wrap">
               <span class="text-xs font-semibold text-slate-600 mr-1">จำลองดินครั้งที่ (Select Trial):</span>
               <button onclick="selectSimTrial(0)" id="simTrialBtn0" class="px-2.5 py-1 rounded-lg text-xs font-semibold bg-blue-600 text-white shadow-sm transition">
-                ครั้งที่ 1 (~14-17 ครั้ง)
+                ครั้งที่ 1 (N = 15)
               </button>
               <button onclick="selectSimTrial(1)" id="simTrialBtn1" class="px-2.5 py-1 rounded-lg text-xs font-semibold bg-white border border-slate-300 text-slate-700 hover:bg-slate-100 transition">
-                ครั้งที่ 2 (~20-23 ครั้ง)
+                ครั้งที่ 2 (N = 21)
               </button>
               <button onclick="selectSimTrial(2)" id="simTrialBtn2" class="px-2.5 py-1 rounded-lg text-xs font-semibold bg-white border border-slate-300 text-slate-700 hover:bg-slate-100 transition">
-                ครั้งที่ 3 (~26-29 ครั้ง)
+                ครั้งที่ 3 (N = 28)
               </button>
               <button onclick="selectSimTrial(3)" id="simTrialBtn3" class="px-2.5 py-1 rounded-lg text-xs font-semibold bg-white border border-slate-300 text-slate-700 hover:bg-slate-100 transition">
-                ครั้งที่ 4 (~33-37 ครั้ง)
+                ครั้งที่ 4 (N = 36)
               </button>
             </div>
             <div class="flex items-center gap-3">
@@ -547,7 +547,7 @@
           <div class="bg-slate-50 p-3 rounded-xl border border-slate-200 space-y-2">
             <div class="flex justify-between items-center text-xs">
               <span class="font-bold text-slate-700">แผนภาพสถานะของดินตามปริมาณความชื้น (&omega;%)</span>
-              <span class="font-mono text-xs text-slate-500">0% &rarr; 100%</span>
+              <span id="scaleMaxLabel" class="font-mono text-xs text-slate-500">0% &rarr; 85%</span>
             </div>
 
             <!-- Visual State Bar -->
@@ -639,6 +639,12 @@
             </button>
           </div>
         </div>
+      </div>
+
+      <!-- Weight Sanity Warning Banner (Shown when W2 <= W3 or W3 <= W1) -->
+      <div id="weightValidationAlert" class="hidden bg-rose-50 border-b border-rose-300 px-4 py-2.5 text-xs text-rose-900 flex items-center gap-2">
+        <i class="fa-solid fa-triangle-exclamation text-rose-600 text-base"></i>
+        <span id="weightValidationMsg">ตรวจพบค่าน้ำหนักผิดปกติ: ต้องเป็น W₂ (กระป๋อง+ดินชื้น) &gt; W₃ (กระป๋อง+ดินแห้ง) &gt; W₁ (กระป๋องเปล่า)</span>
       </div>
 
       <!-- Student Score Feedback Banner -->
@@ -975,6 +981,8 @@
       currentBlows: 0,
       targetBlows: 15,
       autoCrankTimer: null,
+      dropTimer1: null,
+      dropTimer2: null,
       plMoistureMode: 'exact', // 'wet' | 'exact' | 'dry'
       plDiameter: 8.0
     };
@@ -1081,21 +1089,27 @@
       }
     }
 
+    function updateSimTrialButtons() {
+      for (let i = 0; i < 4; i++) {
+        const btn = document.getElementById(`simTrialBtn${i}`);
+        if (!btn) continue;
+        const nVal = parseInt(labData.llTrials[i].N) || 25;
+        btn.textContent = `ครั้งที่ ${i + 1} (N = ${nVal})`;
+        if (i === simState.activeTrialIdx) {
+          btn.className = 'px-2.5 py-1 rounded-lg text-xs font-semibold bg-blue-600 text-white shadow-sm transition';
+        } else {
+          btn.className = 'px-2.5 py-1 rounded-lg text-xs font-semibold bg-white border border-slate-300 text-slate-700 hover:bg-slate-100 transition';
+        }
+      }
+    }
+
     function selectSimTrial(idx) {
       stopAutoCrank();
       simState.activeTrialIdx = idx;
       simState.currentBlows = 0;
       simState.targetBlows = Math.max(5, parseInt(labData.llTrials[idx].N) || 25);
 
-      for (let i = 0; i < 4; i++) {
-        const btn = document.getElementById(`simTrialBtn${i}`);
-        if (!btn) continue;
-        if (i === idx) {
-          btn.className = 'px-2.5 py-1 rounded-lg text-xs font-semibold bg-blue-600 text-white shadow-sm transition';
-        } else {
-          btn.className = 'px-2.5 py-1 rounded-lg text-xs font-semibold bg-white border border-slate-300 text-slate-700 hover:bg-slate-100 transition';
-        }
-      }
+      updateSimTrialButtons();
       renderCasagrandeSVG(0);
     }
 
@@ -1152,6 +1166,16 @@
     }
 
     function renderCasagrandeSVG(blows, animateDrop = false) {
+      // Clear any pending drop animation timers to prevent jitter on rapid clicks
+      if (simState.dropTimer1) {
+        clearTimeout(simState.dropTimer1);
+        simState.dropTimer1 = null;
+      }
+      if (simState.dropTimer2) {
+        clearTimeout(simState.dropTimer2);
+        simState.dropTimer2 = null;
+      }
+
       const target = Math.max(1, simState.targetBlows);
       const progress = Math.min(1, blows / target);
 
@@ -1215,11 +1239,11 @@
         // Pivot tilted cup upward around hinge (204, 63) by +8 deg (lifts bottom 10 mm off base)
         cupGroup.setAttribute('transform', 'rotate(8 204 63)');
         impactWave.setAttribute('opacity', '0');
-        setTimeout(() => {
+        simState.dropTimer1 = setTimeout(() => {
           cupGroup.setAttribute('transform', 'rotate(0 204 63)');
           impactWave.setAttribute('opacity', '1');
         }, 120);
-        setTimeout(() => {
+        simState.dropTimer2 = setTimeout(() => {
           impactWave.setAttribute('opacity', '0');
         }, 320);
       } else {
@@ -1300,13 +1324,17 @@
      * 4. ENGINEERING CALCULATIONS (LL, PL, PI, If, It, USCS)
      *************************************************************************/
     function calculateSoilResults() {
+      const invalidCans = [];
+
       // 1. Compute LL Trials
       const llPoints = labData.llTrials.map(t => {
+        const isInvalid = (t.w2 <= t.w3) || (t.w3 <= t.w1);
+        if (isInvalid) invalidCans.push(t.canNo);
         const ww = Math.max(0.01, +(t.w2 - t.w3).toFixed(2));
         const ws = Math.max(0.01, +(t.w3 - t.w1).toFixed(2));
         const w = +((ww / ws) * 100).toFixed(2);
         const N = Math.max(1, parseFloat(t.N) || 25);
-        return { ...t, N, ww, ws, w, logN: Math.log10(N) };
+        return { ...t, N, ww, ws, w, logN: Math.log10(N), isInvalid };
       });
 
       // 2. Least-Squares Linear Regression on (log10(N), w)
@@ -1328,10 +1356,12 @@
 
       // 3. Compute PL Trials
       const plPoints = labData.plTrials.map(t => {
+        const isInvalid = (t.w2 <= t.w3) || (t.w3 <= t.w1);
+        if (isInvalid) invalidCans.push(t.canNo);
         const ww = Math.max(0.01, +(t.w2 - t.w3).toFixed(2));
         const ws = Math.max(0.01, +(t.w3 - t.w1).toFixed(2));
         const w = +((ww / ws) * 100).toFixed(2);
-        return { ...t, ww, ws, w };
+        return { ...t, ww, ws, w, isInvalid };
       });
 
       const PL = +((plPoints[0].w + plPoints[1].w) / 2).toFixed(1);
@@ -1372,6 +1402,7 @@
       return {
         llPoints,
         plPoints,
+        invalidCans,
         slope,
         intercept,
         LL,
@@ -1467,7 +1498,7 @@
           ${calc.llPoints.map((p, idx) => `
             <td class="py-1.5 px-2 text-center">
               ${isInstructor
-                ? `<input type="number" step="0.01" value="${p.w1.toFixed(2)}" onchange="updateRawData('ll', ${idx}, 'w1', this.value)" class="input-cell w-20 text-center font-mono bg-white border border-slate-300 rounded-lg py-1"/>`
+                ? `<input type="number" step="0.01" value="${p.w1.toFixed(2)}" onchange="updateRawData('ll', ${idx}, 'w1', this.value)" class="input-cell w-20 text-center font-mono bg-white border ${p.isInvalid ? 'border-rose-500 bg-rose-50' : 'border-slate-300'} rounded-lg py-1"/>`
                 : `<span class="font-mono">${p.w1.toFixed(2)}</span>`}
             </td>
           `).join('')}
@@ -1477,7 +1508,7 @@
           ${calc.llPoints.map((p, idx) => `
             <td class="py-1.5 px-2 text-center">
               ${isInstructor
-                ? `<input type="number" step="0.01" value="${p.w2.toFixed(2)}" onchange="updateRawData('ll', ${idx}, 'w2', this.value)" class="input-cell w-20 text-center font-mono bg-white border border-slate-300 rounded-lg py-1"/>`
+                ? `<input type="number" step="0.01" value="${p.w2.toFixed(2)}" onchange="updateRawData('ll', ${idx}, 'w2', this.value)" class="input-cell w-20 text-center font-mono bg-white border ${p.isInvalid ? 'border-rose-500 bg-rose-50' : 'border-slate-300'} rounded-lg py-1"/>`
                 : `<span class="font-mono">${p.w2.toFixed(2)}</span>`}
             </td>
           `).join('')}
@@ -1487,7 +1518,7 @@
           ${calc.llPoints.map((p, idx) => `
             <td class="py-1.5 px-2 text-center">
               ${isInstructor
-                ? `<input type="number" step="0.01" value="${p.w3.toFixed(2)}" onchange="updateRawData('ll', ${idx}, 'w3', this.value)" class="input-cell w-20 text-center font-mono bg-white border border-slate-300 rounded-lg py-1"/>`
+                ? `<input type="number" step="0.01" value="${p.w3.toFixed(2)}" onchange="updateRawData('ll', ${idx}, 'w3', this.value)" class="input-cell w-20 text-center font-mono bg-white border ${p.isInvalid ? 'border-rose-500 bg-rose-50' : 'border-slate-300'} rounded-lg py-1"/>`
                 : `<span class="font-mono">${p.w3.toFixed(2)}</span>`}
             </td>
           `).join('')}
@@ -1535,7 +1566,7 @@
           ${calc.plPoints.map((p, idx) => `
             <td class="py-1.5 px-2 text-center">
               ${isInstructor
-                ? `<input type="number" step="0.01" value="${p.w1.toFixed(2)}" onchange="updateRawData('pl', ${idx}, 'w1', this.value)" class="input-cell w-20 text-center font-mono bg-white border border-slate-300 rounded-lg py-1"/>`
+                ? `<input type="number" step="0.01" value="${p.w1.toFixed(2)}" onchange="updateRawData('pl', ${idx}, 'w1', this.value)" class="input-cell w-20 text-center font-mono bg-white border ${p.isInvalid ? 'border-rose-500 bg-rose-50' : 'border-slate-300'} rounded-lg py-1"/>`
                 : `<span class="font-mono">${p.w1.toFixed(2)}</span>`}
             </td>
           `).join('')}
@@ -1545,7 +1576,7 @@
           ${calc.plPoints.map((p, idx) => `
             <td class="py-1.5 px-2 text-center">
               ${isInstructor
-                ? `<input type="number" step="0.01" value="${p.w2.toFixed(2)}" onchange="updateRawData('pl', ${idx}, 'w2', this.value)" class="input-cell w-20 text-center font-mono bg-white border border-slate-300 rounded-lg py-1"/>`
+                ? `<input type="number" step="0.01" value="${p.w2.toFixed(2)}" onchange="updateRawData('pl', ${idx}, 'w2', this.value)" class="input-cell w-20 text-center font-mono bg-white border ${p.isInvalid ? 'border-rose-500 bg-rose-50' : 'border-slate-300'} rounded-lg py-1"/>`
                 : `<span class="font-mono">${p.w2.toFixed(2)}</span>`}
             </td>
           `).join('')}
@@ -1555,7 +1586,7 @@
           ${calc.plPoints.map((p, idx) => `
             <td class="py-1.5 px-2 text-center">
               ${isInstructor
-                ? `<input type="number" step="0.01" value="${p.w3.toFixed(2)}" onchange="updateRawData('pl', ${idx}, 'w3', this.value)" class="input-cell w-20 text-center font-mono bg-white border border-slate-300 rounded-lg py-1"/>`
+                ? `<input type="number" step="0.01" value="${p.w3.toFixed(2)}" onchange="updateRawData('pl', ${idx}, 'w3', this.value)" class="input-cell w-20 text-center font-mono bg-white border ${p.isInvalid ? 'border-rose-500 bg-rose-50' : 'border-slate-300'} rounded-lg py-1"/>`
                 : `<span class="font-mono">${p.w3.toFixed(2)}</span>`}
             </td>
           `).join('')}
@@ -1635,6 +1666,7 @@
               <option value="ML" ${studentInputs.summary.USCS === 'ML' ? 'selected' : ''}>ML</option>
               <option value="MH" ${studentInputs.summary.USCS === 'MH' ? 'selected' : ''}>MH</option>
               <option value="CL-ML" ${studentInputs.summary.USCS === 'CL-ML' ? 'selected' : ''}>CL-ML</option>
+              <option value="NP" ${studentInputs.summary.USCS === 'NP' ? 'selected' : ''}>NP</option>
             </select>
           </div>
         `;
@@ -1646,9 +1678,12 @@
       if (isNaN(val)) return;
       if (type === 'll') {
         labData.llTrials[index][field] = val;
-        if (field === 'N' && index === simState.activeTrialIdx) {
-          simState.targetBlows = Math.max(5, parseInt(val) || 25);
-          renderCasagrandeSVG(simState.currentBlows);
+        if (field === 'N') {
+          updateSimTrialButtons();
+          if (index === simState.activeTrialIdx) {
+            simState.targetBlows = Math.max(5, parseInt(val) || 25);
+            renderCasagrandeSVG(simState.currentBlows);
+          }
         }
       } else {
         labData.plTrials[index][field] = val;
@@ -1756,6 +1791,18 @@
     function updateAllVisuals() {
       const calc = calculateSoilResults();
 
+      // Toggle Weight Validation Alert
+      const alertBox = document.getElementById('weightValidationAlert');
+      const alertMsg = document.getElementById('weightValidationMsg');
+      if (alertBox && alertMsg) {
+        if (calc.invalidCans.length > 0) {
+          alertBox.classList.remove('hidden');
+          alertMsg.innerHTML = `<strong>ตรวจพบค่าน้ำหนักผิดปกติในกระป๋อง ${calc.invalidCans.join(', ')}:</strong> ต้องเป็น W<sub>2</sub> (กระป๋อง+ดินชื้น) &gt; W<sub>3</sub> (กระป๋อง+ดินแห้ง) &gt; W<sub>1</sub> (กระป๋องเปล่า)`;
+        } else {
+          alertBox.classList.add('hidden');
+        }
+      }
+
       // Update Top Right Summary Cards
       document.getElementById('uscsBadgeHeader').textContent = `USCS: ${calc.uscsSymbol}`;
       document.getElementById('cardLLValue').textContent = `${calc.LL.toFixed(1)}%`;
@@ -1765,8 +1812,20 @@
       document.getElementById('summaryIf').textContent = calc.If.toFixed(1);
       document.getElementById('summaryIt').textContent = calc.It.toFixed(2);
 
-      // Update Consistency Barcode Proportions
-      const maxScale = Math.max(85, calc.LL + 25);
+      // Update Consistency Barcode Proportions & Dynamic Slider Max
+      const maxScale = Math.max(85, Math.ceil((calc.LL + 25) / 5) * 5);
+      const scaleMaxLabel = document.getElementById('scaleMaxLabel');
+      if (scaleMaxLabel) {
+        scaleMaxLabel.innerHTML = `0% &rarr; ${maxScale}%`;
+      }
+      const sliderWn = document.getElementById('sliderWn');
+      if (sliderWn) {
+        sliderWn.max = maxScale;
+        if (parseFloat(sliderWn.value) > maxScale) {
+          sliderWn.value = maxScale;
+        }
+      }
+
       const slApprox = Math.max(6, +(calc.PL * 0.65).toFixed(1));
       const wSolid = Math.max(8, (slApprox / maxScale) * 100);
       const wSemi = Math.max(8, ((calc.PL - slApprox) / maxScale) * 100);
@@ -1795,12 +1854,7 @@
       document.getElementById('valLIDisplay').textContent = LI.toFixed(2);
 
       // Position Pin along Consistency Bar
-      const maxScale = Math.max(85, calc.LL + 25);
-      const slApprox = Math.max(6, +(calc.PL * 0.65).toFixed(1));
-      const wSolid = Math.max(8, (slApprox / maxScale) * 100);
-      const wSemi = Math.max(8, ((calc.PL - slApprox) / maxScale) * 100);
-      const wPlastic = Math.max(8, (calc.PI / maxScale) * 100);
-
+      const maxScale = Math.max(85, Math.ceil((calc.LL + 25) / 5) * 5);
       let pctLeft = (wn / maxScale) * 100;
       pctLeft = Math.max(3, Math.min(96, pctLeft));
       document.getElementById('pinWn').style.left = `${pctLeft}%`;
@@ -1841,7 +1895,14 @@
         return padT + plotH - ((w - yMin) / (yMax - yMin)) * plotH;
       };
 
-      let html = '';
+      let html = `
+        <defs>
+          <clipPath id="flowCurveClip">
+            <rect x="${padL}" y="${padT}" width="${plotW}" height="${plotH}"/>
+          </clipPath>
+        </defs>
+      `;
+
       // Background Plot Area
       html += `<rect x="${padL}" y="${padT}" width="${plotW}" height="${plotH}" fill="#ffffff" stroke="#cbd5e1" stroke-width="1.5"/>`;
 
@@ -1868,8 +1929,11 @@
         html += `<text x="${x.toFixed(1)}" y="${padT + plotH + 18}" text-anchor="middle" fill="${is25 ? '#e11d48' : '#475569'}" font-size="${is25 ? '12' : '11'}" font-weight="${is25 ? 'bold' : 'normal'}" font-family="monospace">${n}</text>`;
       });
 
-      // Regression Flow Line from N=12 to N=50
-      const nStart = 12, nEnd = 50;
+      // Clipped Data Elements (Regression Flow Line, N=25 Readout, Trial Points)
+      html += `<g clip-path="url(#flowCurveClip)">`;
+
+      // Regression Flow Line spanning N=10 to N=80
+      const nStart = 10, nEnd = 80;
       const wStart = calc.slope * Math.log10(nStart) + calc.intercept;
       const wEnd = calc.slope * Math.log10(nEnd) + calc.intercept;
       html += `<line x1="${xToPx(nStart).toFixed(1)}" y1="${yToPx(wStart).toFixed(1)}" x2="${xToPx(nEnd).toFixed(1)}" y2="${yToPx(wEnd).toFixed(1)}" stroke="#2563eb" stroke-width="2.5"/>`;
@@ -1881,19 +1945,24 @@
         html += `<line x1="${x25.toFixed(1)}" y1="${padT + plotH}" x2="${x25.toFixed(1)}" y2="${yLL.toFixed(1)}" stroke="#e11d48" stroke-width="2" stroke-dasharray="5 4"/>`;
         html += `<line x1="${padL}" y1="${yLL.toFixed(1)}" x2="${x25.toFixed(1)}" y2="${yLL.toFixed(1)}" stroke="#e11d48" stroke-width="2" stroke-dasharray="5 4"/>`;
         html += `<circle cx="${x25.toFixed(1)}" cy="${yLL.toFixed(1)}" r="6" fill="#e11d48" stroke="#ffffff" stroke-width="2"/>`;
+        const boxY = yLL < padT + 30 ? yLL + 8 : yLL - 26;
         html += `
-          <rect x="${(x25 + 8).toFixed(1)}" y="${(yLL - 24).toFixed(1)}" width="115" height="22" rx="5" fill="#fff1f2" stroke="#f43f5e" stroke-width="1.2"/>
-          <text x="${(x25 + 65).toFixed(1)}" y="${(yLL - 9).toFixed(1)}" text-anchor="middle" fill="#be123c" font-size="11" font-family="monospace" font-weight="bold">LL = ${calc.LL.toFixed(1)}%</text>
+          <rect x="${(x25 + 8).toFixed(1)}" y="${boxY.toFixed(1)}" width="115" height="22" rx="5" fill="#fff1f2" stroke="#f43f5e" stroke-width="1.2"/>
+          <text x="${(x25 + 65).toFixed(1)}" y="${(boxY + 15).toFixed(1)}" text-anchor="middle" fill="#be123c" font-size="11" font-family="monospace" font-weight="bold">LL = ${calc.LL.toFixed(1)}%</text>
         `;
       }
 
-      // Plot Trial Points (Trial 1, 2, 3)
+      // Plot Trial Points (Trial 1..4)
       calc.llPoints.forEach((p, idx) => {
         const px = xToPx(p.N);
         const py = yToPx(p.w);
+        const labelX = p.N > 55 ? px - 92 : px + 8;
+        const labelY = py < padT + 18 ? py + 14 : py - 7;
         html += `<circle cx="${px.toFixed(1)}" cy="${py.toFixed(1)}" r="5.5" fill="#1d4ed8" stroke="#ffffff" stroke-width="2"/>`;
-        html += `<text x="${(px + 8).toFixed(1)}" y="${(py - 7).toFixed(1)}" fill="#1e3a8a" font-size="10.5" font-family="monospace" font-weight="bold">T${idx + 1}(${p.N}, ${p.w.toFixed(1)}%)</text>`;
+        html += `<text x="${labelX.toFixed(1)}" y="${labelY.toFixed(1)}" fill="#1e3a8a" font-size="10.5" font-family="monospace" font-weight="bold">T${idx + 1}(${p.N}, ${p.w.toFixed(1)}%)</text>`;
       });
+
+      html += `</g>`;
 
       // Axis Titles
       html += `<text x="${padL + plotW / 2}" y="${H - 8}" text-anchor="middle" fill="#1e293b" font-size="12" font-weight="bold">จำนวนครั้งที่เคาะ N (Number of Blows - Log Scale)</text>`;
@@ -1948,7 +2017,7 @@
 
       html += `<g clip-path="url(#plasticityClip)">`;
 
-      // CL-ML Hatched Zone (PI from 4 to 7, between LL=12.44 and A-line LL=29.59)
+      // CL-ML Hatched Zone (PI from 4 to 7, between U-line and A-line)
       const p1x = xToPx(12.44), p1y = yToPx(4);
       const p2x = xToPx(15.78), p2y = yToPx(7);
       const p3x = xToPx(29.59), p3y = yToPx(7);
@@ -1959,11 +2028,11 @@
       const x50 = xToPx(50);
       html += `<line x1="${x50.toFixed(1)}" y1="${padT}" x2="${x50.toFixed(1)}" y2="${padT + plotH}" stroke="#0f172a" stroke-width="2" stroke-dasharray="6 4"/>`;
 
-      // A-Line: PI = 0.73(LL - 20) from LL=25.48 (PI=4) to LL=100 (PI=58.4)
-      html += `<line x1="${xToPx(20).toFixed(1)}" y1="${yToPx(0).toFixed(1)}" x2="${xToPx(100).toFixed(1)}" y2="${yToPx(58.4).toFixed(1)}" stroke="#1d4ed8" stroke-width="2.5"/>`;
+      // A-Line: starts at right boundary of CL-ML zone LL=25.48 (PI=4) to LL=100 (PI=58.4)
+      html += `<line x1="${xToPx(25.48).toFixed(1)}" y1="${yToPx(4).toFixed(1)}" x2="${xToPx(100).toFixed(1)}" y2="${yToPx(58.4).toFixed(1)}" stroke="#1d4ed8" stroke-width="2.5"/>`;
 
-      // U-Line: PI = 0.9(LL - 8) from LL=16.89 (PI=8) to LL=85.78 (PI=70)
-      html += `<line x1="${xToPx(8).toFixed(1)}" y1="${yToPx(0).toFixed(1)}" x2="${xToPx(85.78).toFixed(1)}" y2="${yToPx(70).toFixed(1)}" stroke="#64748b" stroke-width="1.8" stroke-dasharray="4 4"/>`;
+      // U-Line: starts above CL-ML zone at LL=16.89 (PI=8) to LL=85.78 (PI=70)
+      html += `<line x1="${xToPx(16.89).toFixed(1)}" y1="${yToPx(8).toFixed(1)}" x2="${xToPx(85.78).toFixed(1)}" y2="${yToPx(70).toFixed(1)}" stroke="#64748b" stroke-width="1.8" stroke-dasharray="4 4"/>`;
 
       // Zone Labels
       html += `
@@ -2017,13 +2086,7 @@
     /*************************************************************************
      * 8. PRESET LOADING & RANDOM DATASET GENERATOR
      *************************************************************************/
-    function loadSoilPreset(key) {
-      const preset = SOIL_PRESETS[key];
-      if (!preset) return;
-      labData = JSON.parse(JSON.stringify(preset));
-      labData.presetKey = key;
-
-      // Highlight active preset button
+    function highlightPresetButton(key) {
       document.querySelectorAll('.preset-btn').forEach(btn => {
         btn.className = 'preset-btn px-3 py-1 rounded-lg text-xs font-semibold border border-slate-200 text-slate-600 hover:bg-slate-50 transition';
       });
@@ -2031,7 +2094,15 @@
       if (activeBtn) {
         activeBtn.className = 'preset-btn px-3 py-1 rounded-lg text-xs font-semibold border transition bg-blue-50 border-blue-500 text-blue-700';
       }
+    }
 
+    function loadSoilPreset(key) {
+      const preset = SOIL_PRESETS[key];
+      if (!preset) return;
+      labData = JSON.parse(JSON.stringify(preset));
+      labData.presetKey = key;
+
+      highlightPresetButton(key);
       clearStudentInputs();
       selectSimTrial(0);
       renderDataTables();
@@ -2069,6 +2140,7 @@
       labData = base;
       labData.presetKey = chosenKey;
 
+      highlightPresetButton(chosenKey);
       clearStudentInputs();
       selectSimTrial(0);
       renderDataTables();
