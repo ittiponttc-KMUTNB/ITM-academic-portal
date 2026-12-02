@@ -31,7 +31,6 @@
       line-height: 1.6;
     }
 
-    /* Dynamic Course Banner */
     .course-hero {
       background-color: var(--course-color);
       color: #FFFFFF;
@@ -65,7 +64,6 @@
     }
     .back-link:hover { background-color: rgba(0,0,0,0.35); }
 
-    /* Smart Institutional Logos Card */
     .logos-card {
       display: none;
       background-color: rgba(255, 255, 255, 0.96);
@@ -129,7 +127,6 @@
       padding: 2rem 1.5rem 4rem;
     }
 
-    /* Search & Filter Controls Bar */
     .controls-box {
       background-color: #FFFFFF;
       border: 1px solid var(--border-soft);
@@ -206,7 +203,6 @@
       white-space: nowrap;
     }
 
-    /* Filter Pills */
     .filter-pills {
       display: flex;
       gap: 0.6rem;
@@ -251,7 +247,6 @@
       display: inline-block;
     }
 
-    /* Lab & Standard Badges (e.g. LAB 01 • ASTM D4318) */
     .badge-row {
       display: flex;
       align-items: center;
@@ -292,7 +287,6 @@
       border-radius: 6px;
     }
 
-    /* Interactive Cards (Virtual Labs & Tools) */
     .interactive-grid {
       display: grid;
       grid-template-columns: repeat(auto-fill, minmax(320px, 1fr));
@@ -342,7 +336,6 @@
     }
     .launch-btn:hover { opacity: 0.9; }
 
-    /* Document & Video List */
     .doc-list {
       display: flex;
       flex-direction: column;
@@ -441,7 +434,6 @@
       background-color: #FFFFFF;
     }
 
-    /* Floating Back-to-Top Button */
     .back-to-top {
       position: fixed;
       bottom: 1.5rem;
@@ -568,18 +560,34 @@
         </svg>`
     };
 
+    const PADLET_CRANE_SVG = `
+      <svg width="22" height="22" viewBox="0 0 100 100" xmlns="http://www.w3.org/2000/svg" aria-label="Padlet">
+        <path d="M50 10 L34 46 L50 54 Z" fill="#4ADE80" stroke="#0F172A" stroke-width="4" stroke-linejoin="round"/>
+        <path d="M50 10 L66 46 L50 54 Z" fill="#FACC15" stroke="#0F172A" stroke-width="4" stroke-linejoin="round"/>
+        <path d="M34 46 L10 30 L24 58 L50 54 Z" fill="#38BDF8" stroke="#0F172A" stroke-width="4" stroke-linejoin="round"/>
+        <path d="M66 46 L90 42 L84 52 L92 56 L76 62 L50 54 Z" fill="#FB7185" stroke="#0F172A" stroke-width="4" stroke-linejoin="round"/>
+        <path d="M32 56 L50 54 L50 86 L28 74 Z" fill="#A855F7" stroke="#0F172A" stroke-width="4" stroke-linejoin="round"/>
+        <path d="M68 56 L50 54 L50 86 L72 74 Z" fill="#FB923C" stroke="#0F172A" stroke-width="4" stroke-linejoin="round"/>
+      </svg>`;
+
+    function getMaterialIcon(item, sizePx = 20) {
+      if (item.type === "Padlet") {
+        return PADLET_CRANE_SVG;
+      }
+      const iconName = item.type === "Video" ? "video" : "file-text";
+      return `<i data-lucide="${iconName}" style="width:${sizePx}px;height:${sizePx}px;"></i>`;
+    }
+
     const params = new URLSearchParams(window.location.search);
     const courseId = params.get("id") || COURSES_DATA[0].id;
     const course = COURSES_DATA.find(c => c.id === courseId) || COURSES_DATA[0];
 
-    // Apply Dynamic Course Color Theme
     document.documentElement.style.setProperty("--course-color", course.color);
     document.documentElement.style.setProperty("--course-light", course.lightBg);
     document.title = `${course.number}. ${course.titleEn} | รศ. ดร. อิทธิพล มีผล`;
 
     const svgIcon = COURSE_SVGS[course.iconKey] || COURSE_SVGS["soil-strata"];
 
-    // Render Course Banner
     document.getElementById("course-hero").innerHTML = `
       <div class="course-hero-inner">
         <div class="top-bar-row">
@@ -600,7 +608,6 @@
       </div>
     `;
 
-    // Smart Auto-Detect Logos on subpage
     const logoList = PROFILE_DATA.logos || [];
     if (logoList.length > 0) {
       Promise.all(
@@ -649,6 +656,7 @@
     const filterOptions = [
       { key: "ALL", label: "ทั้งหมด (All)", icon: "layout-grid" },
       { key: "Virtual Lab", label: "Virtual Lab", icon: "flask-conical" },
+      { key: "Padlet", label: "Padlet", icon: "layout-grid" },
       { key: "Tool", label: "เครื่องมือคำนวณ (Tools)", icon: "calculator" },
       { key: "Lecture Notes", label: "เอกสารประกอบการสอน (PDF)", icon: "file-text" },
       { key: "Video", label: "วิดีโอการสอน (Videos)", icon: "play-circle" }
@@ -698,24 +706,7 @@
       badges.push(`<span class="tag-badge">${item.type}${item.tag ? ` • ${item.tag}` : ""}</span>`);
       return `<div class="badge-row">${badges.join("")}</div>`;
     }
-const PADLET_CRANE_SVG = `
-  <svg width="26" height="26" viewBox="0 0 100 100" xmlns="http://www.w3.org/2000/svg" aria-label="Padlet">
-    <path d="M50 10 L34 46 L50 54 Z" fill="#4ADE80" stroke="#0F172A" stroke-width="4" stroke-linejoin="round"/>
-    <path d="M50 10 L66 46 L50 54 Z" fill="#FACC15" stroke="#0F172A" stroke-width="4" stroke-linejoin="round"/>
-    <path d="M34 46 L10 30 L24 58 L50 54 Z" fill="#38BDF8" stroke="#0F172A" stroke-width="4" stroke-linejoin="round"/>
-    <path d="M66 46 L90 42 L84 52 L92 56 L76 62 L50 54 Z" fill="#FB7185" stroke="#0F172A" stroke-width="4" stroke-linejoin="round"/>
-    <path d="M32 56 L50 54 L50 86 L28 74 Z" fill="#A855F7" stroke="#0F172A" stroke-width="4" stroke-linejoin="round"/>
-    <path d="M68 56 L50 54 L50 86 L72 74 Z" fill="#FB923C" stroke="#0F172A" stroke-width="4" stroke-linejoin="round"/>
-  </svg>
-`;
 
-function getMaterialIcon(item, sizePx = 20) {
-  if (item.type === "Padlet") {
-    return PADLET_CRANE_SVG;
-  }
-  const iconName = item.type === "Video" ? "video" : "file-text";
-  return `<i data-lucide="${iconName}" style="width:${sizePx}px;height:${sizePx}px;"></i>`;
-}
     function renderMaterials() {
       const container = document.getElementById("materials-container");
       const items = courseMaterials.filter(m => {
@@ -742,8 +733,8 @@ function getMaterialIcon(item, sizePx = 20) {
         return;
       }
 
-      const interactiveItems = items.filter(m => m.type === "Virtual Lab" || m.type === "Tool");
-      const docItems = items.filter(m => m.type !== "Virtual Lab" && m.type !== "Tool");
+      const interactiveItems = items.filter(m => m.type === "Virtual Lab" || m.type === "Tool" || m.type === "Padlet");
+      const docItems = items.filter(m => m.type !== "Virtual Lab" && m.type !== "Tool" && m.type !== "Padlet");
 
       let html = "";
 
@@ -754,12 +745,12 @@ function getMaterialIcon(item, sizePx = 20) {
             ${interactiveItems.map(item => `
               <div class="lab-card">
                 <div>
-<div style="display:flex; justify-content:space-between; align-items:flex-start; gap:0.5rem; margin-bottom:0.55rem;">
-              ${renderBadges(item)}
-              <div style="width:38px;height:38px;border-radius:10px;background:#FFF7ED;border:1px solid #FED7AA;display:flex;align-items:center;justify-content:center;flex-shrink:0;">
-                ${getMaterialIcon(item, 20)}
-              </div>
-            </div>
+                  <div style="display:flex; justify-content:space-between; align-items:flex-start; gap:0.5rem; margin-bottom:0.55rem;">
+                    ${renderBadges(item)}
+                    <div style="width:38px;height:38px;border-radius:10px;background:#FFF7ED;border:1px solid #FED7AA;display:flex;align-items:center;justify-content:center;flex-shrink:0;">
+                      ${getMaterialIcon(item, 20)}
+                    </div>
+                  </div>
                   <div class="lab-title">${item.title}</div>
                   <p class="lab-desc">${item.description}</p>
                 </div>
