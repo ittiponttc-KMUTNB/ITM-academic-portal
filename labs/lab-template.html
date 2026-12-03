@@ -1,0 +1,163 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <!-- แม่แบบ (template) — ไม่ต้องให้ search engine เก็บ ลบบรรทัดนี้ออกเมื่อคัดลอกไปทำ lab จริง -->
+  <meta name="robots" content="noindex" />
+  <!-- ✏️ แก้ชื่อ lab -->
+  <title>LAB XX: ชื่อการทดลอง (ASTM DXXXX) - Virtual Lab | KMUTNB</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+Thai:wght@400;500;600;700&family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;600&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="shared/lab-shell.css?v=1" />
+  <style>
+    /* ✏️ สีประจำรายวิชา (ตรงกับ color / lightBg ใน data.js) */
+    .lab-page { --lab-color: #C2410C; --lab-light: #FFF3ED; }
+
+    /* สไตล์เฉพาะของ lab นี้ใส่ต่อจากตรงนี้ */
+    .sim-area { min-height: 260px; display: grid; place-items: center; border: 2px dashed var(--border); border-radius: 12px; color: var(--muted); text-align: center; padding: 1rem; }
+  </style>
+</head>
+<!--
+  ============================================================================
+  แม่แบบ Virtual Lab (KMUTNB Academic Portal)
+  วิธีใช้:
+    1) คัดลอกไฟล์นี้เป็น labs/ชื่อ_lab.html แล้วแก้จุดที่มี ✏️
+    2) เปลี่ยน data-course ใน <script> ท้ายไฟล์ให้ตรงกับ id รายวิชา
+    3) เพิ่มรายการใน MATERIALS_DATA (data.js) ใส่ url: "labs/ชื่อ_lab.html"
+  โครงหน้า: หัวเรื่อง → วัตถุประสงค์ → 1 อุปกรณ์จำลอง → 2 ตารางบันทึกผล (โหมดฝึกหัด) → 3 กราฟ → 4 สรุปผล
+  ตัวอย่างในไฟล์นี้: การหาปริมาณความชื้น (Water Content) ใช้งานได้จริง ลบ/แทนที่ได้เลย
+  ============================================================================
+-->
+<body class="lab-page">
+  <header class="lab-head">
+    <div class="lab-wrap">
+      <span class="lab-code">LAB XX • ASTM DXXXX</span> <!-- ✏️ -->
+      <h1>ชื่อการทดลอง (English Test Name)</h1>  <!-- ✏️ -->
+      <p>คำอธิบายสั้น ๆ ว่าการทดลองนี้หาค่าอะไร และนำไปใช้ทำอะไร</p>  <!-- ✏️ -->
+    </div>
+  </header>
+
+  <main class="lab-wrap">
+    <section class="lab-card">
+      <h2>วัตถุประสงค์การเรียนรู้</h2>
+      <!-- ✏️ ควรตรงกับ objectives ใน data.js -->
+      <ol>
+        <li>คำนวณปริมาณความชื้นของตัวอย่างดินจากน้ำหนักที่ชั่งได้</li>
+        <li>อธิบายความหมายของน้ำหนักดินเปียก ดินแห้ง และน้ำในดิน</li>
+      </ol>
+    </section>
+
+    <section class="lab-card">
+      <h2>1. อุปกรณ์และการทดลองจำลอง</h2>
+      <!-- ✏️ ใส่ canvas / SVG / ภาพเคลื่อนไหวของอุปกรณ์ที่นี่ (ถ้าต้องการวาง 2 คอลัมน์ ใช้ <div class="lab-grid">) -->
+      <div class="sim-area">พื้นที่จำลองอุปกรณ์<br><small>(canvas หรือ SVG)</small></div>
+      <div class="lab-actions">
+        <button type="button" class="lab-btn" id="btn-new">สุ่มตัวอย่างใหม่</button>
+      </div>
+    </section>
+
+    <section class="lab-card" id="record">
+      <h2>2. ตารางบันทึกผลและการคำนวณ</h2>
+      <div class="lab-actions" style="margin-top:0;margin-bottom:.8rem">
+        <div class="lab-mode" role="group" aria-label="เลือกโหมด">
+          <button type="button" data-mode="practice" aria-pressed="true">โหมดฝึกหัด (กรอกคำตอบเอง)</button>
+          <button type="button" data-mode="solution" aria-pressed="false">แสดงเฉลย</button>
+        </div>
+      </div>
+      <div class="lab-table-wrap">
+        <table class="lab-table">
+          <thead>
+            <tr><th>รายการ</th><th>ตัวอย่างที่ 1</th><th>ตัวอย่างที่ 2</th><th>ตัวอย่างที่ 3</th></tr>
+          </thead>
+          <tbody id="record-body"></tbody>
+        </table>
+      </div>
+      <p class="lab-note">ช่องสีเหลืองคือช่องที่ต้องคำนวณเอง ยอมให้คลาดเคลื่อนได้ ±1% • คะแนนนี้ใช้ฝึกเท่านั้น ไม่มีการบันทึก</p>
+      <div class="lab-actions">
+        <button type="button" class="lab-btn" id="btn-check">ตรวจคำตอบ</button>
+        <button type="button" class="lab-btn outline" id="btn-clear">ล้างคำตอบ</button>
+      </div>
+      <span class="lab-score" id="score" hidden></span>
+    </section>
+
+    <section class="lab-card">
+      <h2>3. กราฟผลการทดลอง</h2>
+      <!-- ✏️ ใส่กราฟที่นี่ (canvas) -->
+      <div class="sim-area">พื้นที่กราฟ</div>
+    </section>
+
+    <section class="lab-card">
+      <h2>4. สรุปผลและอภิปราย</h2>
+      <!-- ✏️ สรุปค่าที่ได้ เทียบเกณฑ์มาตรฐาน และคำถามชวนคิด -->
+      <p class="lab-note">ค่าเฉลี่ยปริมาณความชื้น: <strong id="avg-w">–</strong> %</p>
+      <p>คำถามชวนคิด: ถ้าอบดินไม่แห้งสนิท ค่าปริมาณความชื้นที่คำนวณได้จะมากขึ้นหรือน้อยลง เพราะอะไร</p>
+    </section>
+  </main>
+
+  <script src="shared/lab-shell.js?v=1" data-course="soil-mechanics-lab"></script> <!-- ✏️ data-course -->
+  <script>
+    // ========================= ตัวอย่าง: Water Content =========================
+    // ✏️ แทนที่ส่วนนี้ด้วยการคำนวณของ lab จริง
+    const N = 3;
+    let samples = [];
+    let mode = "practice";
+
+    function newSamples() {
+      samples = Array.from({ length: N }, () => {
+        const can = LabShell.rand(15, 25, 2);      // น้ำหนักกระป๋อง (g)
+        const dry = LabShell.rand(40, 80, 2);      // น้ำหนักดินแห้ง (g)
+        const w = LabShell.rand(12, 35, 1);        // ความชื้นจริงที่สุ่ม (%)
+        const wet = LabShell.round(dry * (1 + w / 100), 2);
+        const m1 = LabShell.round(can + wet, 2);   // กระป๋อง + ดินเปียก
+        const m2 = LabShell.round(can + dry, 2);   // กระป๋อง + ดินแห้ง
+        // คำตอบคำนวณจากค่าที่แสดง (ไม่ใช่ค่าที่สุ่ม) เพื่อให้นักศึกษาคำนวณได้ตรง
+        const Mw = LabShell.round(m1 - m2, 2);
+        const Ms = LabShell.round(m2 - can, 2);
+        return { can, m1, m2, Mw, Ms, w: LabShell.round(Mw / Ms * 100, 2) };
+      });
+      render();
+    }
+
+    function cell(value, dp) {
+      return mode === "solution"
+        ? `<td class="num">${value.toFixed(dp)}</td>`
+        : `<td><input class="lab-answer" inputmode="decimal" data-answer="${value}" aria-label="คำตอบ"></td>`;
+    }
+
+    function render() {
+      const rows = [
+        ["น้ำหนักกระป๋อง (g)", s => `<td class="num">${s.can.toFixed(2)}</td>`],
+        ["กระป๋อง + ดินเปียก (g)", s => `<td class="num">${s.m1.toFixed(2)}</td>`],
+        ["กระป๋อง + ดินแห้ง (g)", s => `<td class="num">${s.m2.toFixed(2)}</td>`],
+        ["น้ำหนักน้ำ M<sub>w</sub> (g)", s => cell(s.Mw, 2)],
+        ["น้ำหนักดินแห้ง M<sub>s</sub> (g)", s => cell(s.Ms, 2)],
+        ["ปริมาณความชื้น w (%)", s => cell(s.w, 2)]
+      ];
+      document.getElementById("record-body").innerHTML = rows
+        .map(([label, f]) => `<tr><th scope="row">${label}</th>${samples.map(f).join("")}</tr>`).join("");
+      const avg = samples.reduce((a, s) => a + s.w, 0) / samples.length;
+      document.getElementById("avg-w").textContent = mode === "solution" ? avg.toFixed(2) : "(คำนวณเอง)";
+      document.getElementById("score").hidden = true;
+      document.getElementById("btn-check").hidden = mode === "solution";
+      document.getElementById("btn-clear").hidden = mode === "solution";
+    }
+
+    document.querySelectorAll(".lab-mode button").forEach(btn => btn.addEventListener("click", () => {
+      mode = btn.dataset.mode;
+      document.querySelectorAll(".lab-mode button").forEach(b => b.setAttribute("aria-pressed", String(b === btn)));
+      render();
+    }));
+    document.getElementById("btn-new").addEventListener("click", newSamples);
+    document.getElementById("btn-check").addEventListener("click", () =>
+      LabShell.checkAll(document.getElementById("record"), document.getElementById("score")));
+    document.getElementById("btn-clear").addEventListener("click", () => {
+      LabShell.clearAnswers(document.getElementById("record"));
+      document.getElementById("score").hidden = true;
+    });
+
+    newSamples();
+  </script>
+</body>
+</html>

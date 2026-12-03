@@ -1,0 +1,86 @@
+/* ==========================================================================
+   Lab Shell — สไตล์กลางของ Virtual Lab ทุกตัว (KMUTNB Academic Portal)
+   1) แถบนำทางกลับหน้ารายวิชา (.ls-bar) — ใช้ได้กับ lab เดิมทุกตัว ไม่ชนกับสไตล์ภายใน
+   2) ชุดสไตล์สำหรับ lab ใหม่ (.lab-*) — ใช้คู่กับ labs/lab-template.html
+   สีและฟอนต์ตรงกับหน้าหลัก (assets/site.css)
+   ========================================================================== */
+
+/* ---------- 1) แถบนำทาง ---------- */
+.ls-bar {
+  --ls-green: #14532D;
+  flex-shrink: 0;
+  display: flex; align-items: center; justify-content: space-between; gap: .75rem; flex-wrap: wrap;
+  padding: .45rem 1rem;
+  background: var(--ls-green); color: #fff;
+  font-family: 'IBM Plex Sans Thai', 'Sarabun', system-ui, sans-serif;
+  font-size: 14px; line-height: 1.4;
+  border-bottom: 3px solid #C2410C;
+}
+.ls-bar a {
+  display: inline-flex; align-items: center; gap: .35rem;
+  color: #fff; text-decoration: none; font-weight: 600;
+  padding: .3rem .7rem; border-radius: 8px; background: rgba(255,255,255,.12);
+  transition: background-color .15s;
+}
+.ls-bar a:hover { background: rgba(255,255,255,.24); }
+.ls-bar a:focus-visible { outline: 3px solid #F59E0B; outline-offset: 2px; }
+.ls-bar .ls-links { display: flex; gap: .4rem; flex-wrap: wrap; }
+.ls-bar .ls-label { font-size: 12.5px; opacity: .85; }
+.ls-bar svg { width: 16px; height: 16px; flex-shrink: 0; }
+@media (max-width: 480px) { .ls-bar .ls-label { display: none; } }
+@media print { .ls-bar { display: none !important; } }
+
+/* ---------- 2) สไตล์สำหรับ lab ใหม่ ---------- */
+.lab-page {
+  --lab-color: #C2410C;
+  --lab-light: #FFF3ED;
+  --bg: #F7F6F2; --card: #fff; --text: #1E293B; --muted: #526071; --border: #E5E7EB;
+  --ok: #15803D; --ok-bg: #DCFCE7; --bad: #B91C1C; --bad-bg: #FEE2E2; --ask: #FEF3C7;
+  margin: 0; background: var(--bg); color: var(--text);
+  font-family: 'IBM Plex Sans Thai', 'Inter', system-ui, sans-serif; line-height: 1.6;
+}
+.lab-page *, .lab-page *::before, .lab-page *::after { box-sizing: border-box; }
+.lab-wrap { max-width: 1180px; margin: 0 auto; padding: 1.25rem 1rem 3rem; }
+
+.lab-head { background: #fff; border-bottom: 1px solid var(--border); }
+.lab-head .lab-wrap { padding-top: 1rem; padding-bottom: 1rem; }
+.lab-code { display: inline-block; font-size: .78rem; font-weight: 700; color: var(--lab-color); background: var(--lab-light); padding: .15rem .6rem; border-radius: 6px; }
+.lab-head h1 { font-size: clamp(1.25rem, 3vw, 1.7rem); line-height: 1.3; margin: .35rem 0 .2rem; }
+.lab-head p { margin: 0; color: var(--muted); font-size: .92rem; }
+
+.lab-card { background: var(--card); border: 1px solid var(--border); border-radius: 16px; padding: 1.1rem 1.25rem; margin-top: 1.1rem; box-shadow: 0 1px 2px rgba(15,23,42,.04), 0 2px 8px rgba(15,23,42,.04); }
+.lab-card h2 { display: flex; align-items: center; gap: .5rem; font-size: 1.08rem; margin: 0 0 .8rem; }
+.lab-card h2::before { content: ""; width: 5px; height: 20px; border-radius: 3px; background: var(--lab-color); }
+.lab-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 1.1rem; }
+.lab-note { font-size: .85rem; color: var(--muted); }
+
+.lab-btn {
+  display: inline-flex; align-items: center; gap: .4rem; cursor: pointer; font: inherit; font-weight: 600; font-size: .9rem;
+  border: 1px solid transparent; border-radius: 10px; padding: .5rem 1rem; background: var(--lab-color); color: #fff;
+}
+.lab-btn:hover { filter: brightness(.92); }
+.lab-btn.outline { background: #fff; color: var(--lab-color); border-color: var(--lab-color); }
+.lab-btn:focus-visible { outline: 3px solid #F59E0B; outline-offset: 2px; }
+.lab-actions { display: flex; gap: .5rem; flex-wrap: wrap; margin-top: .9rem; }
+
+.lab-table-wrap { overflow-x: auto; }
+.lab-table { width: 100%; border-collapse: collapse; font-size: .88rem; }
+.lab-table th, .lab-table td { border: 1px solid var(--border); padding: .45rem .6rem; text-align: center; }
+.lab-table th { background: #F1F5F9; font-weight: 600; }
+.lab-table td.num { font-family: 'JetBrains Mono', ui-monospace, monospace; }
+
+/* ช่องกรอกคำตอบในโหมดฝึกหัด */
+.lab-answer { width: 7.5rem; max-width: 100%; font: inherit; text-align: center; padding: .3rem .4rem; border: 1.5px solid #F59E0B; border-radius: 8px; background: var(--ask); }
+.lab-answer.is-correct { border-color: var(--ok); background: var(--ok-bg); }
+.lab-answer.is-wrong { border-color: var(--bad); background: var(--bad-bg); }
+.lab-score { display: inline-block; margin-top: .8rem; font-weight: 700; padding: .3rem .8rem; border-radius: 8px; background: #F1F5F9; }
+.lab-score.all-ok { background: var(--ok-bg); color: var(--ok); }
+
+.lab-mode { display: inline-flex; border: 1px solid var(--border); border-radius: 10px; overflow: hidden; }
+.lab-mode button { font: inherit; font-size: .85rem; border: 0; padding: .4rem .85rem; background: #fff; cursor: pointer; }
+.lab-mode button[aria-pressed="true"] { background: var(--lab-color); color: #fff; font-weight: 600; }
+
+@media print {
+  .lab-actions, .lab-mode { display: none !important; }
+  .lab-card { box-shadow: none; break-inside: avoid; }
+}

@@ -13,11 +13,18 @@
 - `course.html?id=<courseId>` — หน้ารายวิชา (แบบทดสอบ, สื่อการสอน, รายวิชาอื่น)
 - `assets/site.css`, `assets/site.js` — สไตล์และฟังก์ชันที่ใช้ร่วมกัน (`esc`, `isReady`, `linkAttrs`, `courseSvg`, `courseQuizApp` ฯลฯ)
 - `labs/*.html` — Virtual Lab แบบไฟล์เดียว (ใหญ่ ~120–155 KB) ไม่แก้ถ้าไม่ได้ขอ
+  (lab เดิมแทรกเพียง 2 บรรทัดสำหรับ Lab Shell: `<link>` ก่อน `</head>` และ `<script>` ก่อน `</body>`)
+- `labs/shared/lab-shell.css|js` — ส่วนกลางของ lab: แถบ "กลับหน้ารายวิชา / หน้าหลัก" (ใส่อัตโนมัติ) +
+  ฟังก์ชันโหมดฝึกหัด `LabShell.rand/round/checkAnswer/checkAll/clearAnswers` ; ตั้ง `data-course` เป็น id รายวิชา
+  (ห้ามเปลี่ยนชื่อโฟลเดอร์ให้ขึ้นต้นด้วย `_` เพราะ GitHub Pages จะไม่เผยแพร่)
+- `labs/lab-template.html` — แม่แบบ lab ใหม่ (คัดลอกแล้วแก้จุด ✏️) โครง: วัตถุประสงค์ → อุปกรณ์จำลอง → ตารางบันทึก (โหมดฝึกหัด/เฉลย) → กราฟ → สรุป
+- คะแนนใน Virtual Lab ใช้ฝึกเท่านั้น **ไม่บันทึก/ไม่ส่งออก** (วัดผลจริงด้วย Pre/Post-test) — อาจารย์ตัดสินใจแล้ว
 - `images/labs/*.jpg` — ภาพตัวอย่างการ์ด Virtual Lab (800×500) อ้างด้วยฟิลด์ `image`
 
 ## กฎสำคัญ (ห้ามลืม)
 1. **Cache busting:** แก้ `data.js`, `assets/site.js` หรือ `assets/site.css` แล้วต้องเพิ่มเลข `?v=N` ทุกจุดใน
    `index.html` และ `course.html` (มี 3 จุดต่อไฟล์) — ไม่งั้นเบราว์เซอร์ใช้ไฟล์เก่า และอาจทำให้หน้าพังเมื่อฟังก์ชันใหม่ยังไม่โหลด
+   แก้ `labs/shared/*` แล้วต้องเพิ่ม `?v=N` ในไฟล์ lab ทุกตัวที่ใช้ (รวม `lab-template.html`)
 2. **ห้ามใส่ความลับในเว็บ:** repo เป็นสาธารณะ ห้ามใส่ Lab PIN, รหัสผู้สอน, API key ใน `data.js` หรือไฟล์ใด ๆ
 3. **ลิงก์ที่ยังไม่พร้อมใช้ `url: "#"`** → ระบบแสดงป้าย "เร็ว ๆ นี้" อัตโนมัติ (ไม่ต้องลบรายการ)
 4. **แสดงข้อมูลผ่าน `esc()` เสมอ** เวลาเพิ่ม template ใหม่
@@ -28,6 +35,13 @@
   01 Soil Investigation, 02 Water Content & Atterberg, 03 Specific Gravity, 04 Sieve, 05 Hydrometer,
   06 Compaction, 07 CBR, 08 Sand Cone, 09 Permeability, 10 UC, 11 Direct Shear, 12 Triaxial, 13 Consolidation
 - เว็บมีแล้ว: LAB 02 / 04 / 06 (พร้อมใช้), LAB 01 / 08 (รอเนื้อหา `url: "#"`)
+- Pavement Design: TOOL 01–05 ลิงก์ไป GitHub Pages ของ repo แยก (ESALs-Pave.HTML, Flexible_pavement.html,
+  Rigid-pavement-HTML, K-optimum-rigid-pave, Asphalt-Mix-design)
+
+## ฟิลด์ด้านการสอนใน data.js (ไม่บังคับ — ไม่ใส่ = ไม่แสดง)
+- รายวิชา: `objectives` (CLO, แสดงใต้คำอธิบาย), `learningPath: [{title, detail}]` (แถบขั้นตอน; เมื่อมีจะซ่อนป้าย 3 ขั้นในการ์ดแบบทดสอบ)
+- สื่อ: `objectives` (พับเก็บได้บนการ์ด, ค้นหาได้), `order` (เรียงหลัง "พร้อมใช้ก่อน")
+- ข้อความ objectives/learningPath ที่ใส่ไว้ตอนนี้เป็น **ร่าง** รออาจารย์ตรวจ
 
 ## แบบทดสอบ (Google Apps Script)
 - แอป Pre/Post-test 13 LAB ผูกกับ Google Sheet ของอาจารย์ ใส่ใน `COURSES_DATA[soil-mechanics-lab].quizApp.url`
