@@ -68,6 +68,7 @@
       border-radius: 4px;
     }
   </style>
+  <link rel="stylesheet" href="shared/lab-shell.css?v=1" /> <!-- แถบกลับหน้ารายวิชา (Lab Shell) -->
 </head>
 <body class="min-h-screen flex flex-col selection:bg-orange-200 selection:text-slate-900">
 
@@ -331,15 +332,15 @@
               <div class="bg-white p-3.5 rounded-xl border border-slate-200 space-y-2 text-xs">
                 <div class="font-bold text-slate-800 border-b border-slate-100 pb-1">ผลการอ่านค่า Swell Dial Gauge (Mold ปัจจุบัน):</div>
                 <div class="flex justify-between">
-                  <span class="text-slate-600">ค่าอ่านเริ่มต้น (Initial Reading, t = 0 hr):</span>
+                  <span class="text-slate-600">ค่าอ่านเริ่มต้น D<sub>i</sub> (t = 0 hr):</span>
                   <span class="font-mono font-bold text-slate-900" id="swellInitDisplay">0.00 mm</span>
                 </div>
                 <div class="flex justify-between">
-                  <span class="text-slate-600">ค่าอ่านปัจจุบัน (Current Reading):</span>
+                  <span class="text-slate-600">ค่าอ่านปัจจุบัน (ครบ 96 ชม. = D<sub>f</sub>):</span>
                   <span class="font-mono font-bold text-sky-700" id="swellCurrDisplay">0.42 mm</span>
                 </div>
                 <div class="flex justify-between">
-                  <span class="text-slate-600">ความสูงดินสุทธิเริ่มต้น (H₀):</span>
+                  <span class="text-slate-600">ความสูงตัวอย่างก่อนบวม (h<sub>i</sub>):</span>
                   <span class="font-mono font-bold text-slate-900">116.43 mm</span>
                 </div>
                 <div class="pt-1.5 border-t border-slate-200 flex justify-between items-center text-sm">
@@ -484,7 +485,7 @@
         <!-- Student Practice Banner -->
         <div id="studentBanner" class="hidden p-3.5 rounded-xl bg-amber-50 border border-amber-300 text-amber-950 text-xs sm:text-sm flex flex-col sm:flex-row sm:items-center sm:justify-between gap-2">
           <div>
-            <strong>โหมดฝึกหัดนักศึกษา:</strong> คำนวณค่าความเค้น <span class="font-mono font-bold">Stress (kPa, psi)</span> ในตาราง 2ข และค่า <span class="font-mono font-bold">CBR (%)</span> ในตาราง 2ก (เกณฑ์ความคลาดเคลื่อน <span class="font-mono font-bold">±2.0%</span>)
+            <strong>โหมดฝึกหัดนักศึกษา:</strong> คำนวณ <span class="font-mono font-bold">ρd, γd, % Swell, w ชั้นบน</span> ในตาราง 2ค → <span class="font-mono font-bold">Stress (kPa, psi)</span> ในตาราง 2ข → <span class="font-mono font-bold">CBR (%)</span> ในตาราง 2ก (เกณฑ์ตรวจ: Stress ±2%, CBR ±3% หรือ ±0.3, ρd ±0.003, γd ±0.03, Swell ±0.05, w ±0.2)
           </div>
           <div id="studentScoreBadge" class="shrink-0 px-3 py-1 rounded-lg bg-white border border-amber-300 font-bold text-slate-800">
             คะแนน: รอตรวจคำตอบ
@@ -544,6 +545,46 @@
                 </tr>
               </thead>
               <tbody id="penTableBody" class="divide-y divide-slate-200 bg-white">
+                <!-- Populated dynamically -->
+              </tbody>
+            </table>
+          </div>
+        </div>
+
+        <!-- TABLE 2C: RAW DATA — DRY DENSITY (§10.3), SWELL (§10.4), WATER CONTENT AFTER SOAKING (§9.4) -->
+        <div class="space-y-2">
+          <div class="flex flex-wrap items-center justify-between gap-2">
+            <h3 class="font-bold text-sm sm:text-base text-slate-900">ตารางที่ 2ค: ข้อมูลดิบ — ความหนาแน่นแห้ง, การบวมตัว และความชื้นชั้นบน 25 mm หลังแช่น้ำ</h3>
+            <span class="text-xs font-mono text-slate-600">
+              ρd = [(M<sub>m+ws</sub> − M<sub>m</sub>)/(1 + w/100)] / V<sub>m</sub> &nbsp;|&nbsp; γd = 9.8066·ρd &nbsp;|&nbsp; S = (D<sub>f</sub> − D<sub>i</sub>)/h<sub>i</sub> × 100
+            </span>
+          </div>
+          <div class="table-scroll overflow-x-auto rounded-xl border border-slate-300">
+            <table class="w-full text-xs sm:text-sm text-left border-collapse min-w-[1180px]">
+              <thead>
+                <tr class="bg-slate-800 text-white text-center">
+                  <th class="p-2 border border-slate-700" rowspan="2">Mold</th>
+                  <th class="p-2 border border-slate-700" colspan="6">ก่อนแช่น้ำ (ASTM D1883 §10.3)</th>
+                  <th class="p-2 border border-slate-700" colspan="3">การบวมตัว (§10.4, h<sub>i</sub> = 116.43 mm)</th>
+                  <th class="p-2 border border-slate-700" colspan="4">ความชื้นชั้นบน 25 mm หลังแช่ (§9.4)</th>
+                </tr>
+                <tr class="bg-slate-800 text-white text-center">
+                  <th class="p-2 border border-slate-700">M<sub>m</sub> (g)</th>
+                  <th class="p-2 border border-slate-700">M<sub>m+ws</sub> (g)</th>
+                  <th class="p-2 border border-slate-700">w (%)</th>
+                  <th class="p-2 border border-slate-700">V<sub>m</sub> (cm³)</th>
+                  <th class="p-2 border border-slate-700 bg-slate-700"><span class="text-emerald-300">ρd (g/cm³)</span></th>
+                  <th class="p-2 border border-slate-700 bg-slate-700"><span class="text-emerald-300">γd (kN/m³)</span></th>
+                  <th class="p-2 border border-slate-700">D<sub>i</sub> (mm)</th>
+                  <th class="p-2 border border-slate-700">D<sub>f</sub> (mm)</th>
+                  <th class="p-2 border border-slate-700 bg-slate-700"><span class="text-sky-300">S (%)</span></th>
+                  <th class="p-2 border border-slate-700">กระป๋อง (g)</th>
+                  <th class="p-2 border border-slate-700">กระป๋อง+ดินเปียก (g)</th>
+                  <th class="p-2 border border-slate-700">กระป๋อง+ดินแห้ง (g)</th>
+                  <th class="p-2 border border-slate-700 bg-slate-700"><span class="text-amber-300">w<sub>top</sub> (%)</span></th>
+                </tr>
+              </thead>
+              <tbody id="rawTableBody" class="divide-y divide-slate-200 bg-white">
                 <!-- Populated dynamically -->
               </tbody>
             </table>
@@ -653,7 +694,7 @@
           <div class="lg:col-span-8 space-y-2.5">
             <div class="flex flex-wrap items-center justify-between gap-2">
               <h3 class="font-bold text-sm sm:text-base text-slate-900">
-                กราฟที่ 2: ความสัมพันธ์ระหว่าง Governing CBR (%) กับหน่วยน้ำหนักแห้ง γd (3-Mold Design CBR Method)
+                กราฟที่ 2: ความสัมพันธ์ระหว่าง Corrected CBR (%) กับหน่วยน้ำหนักแห้ง γd (ASTM D1883 Fig. 6 / Note 10)
               </h3>
               <button type="button" id="exportDesignChartBtn" class="px-2.5 py-1 rounded-lg bg-slate-100 hover:bg-slate-200 text-slate-700 text-xs font-semibold border border-slate-300 transition">
                 💾 บันทึกภาพกราฟที่ 2 (.PNG)
@@ -722,7 +763,8 @@
                 ค่า Design CBR อยู่ในช่วง 20% – 50% สามารถใช้เป็นวัสดุชั้นรองพื้นทาง (Subbase) หรือดินถมคันทางคุณภาพสูงได้
               </p>
               <div class="pt-1 text-[11px] font-mono text-slate-400 border-t border-slate-700">
-                เกณฑ์อ้างอิงทั่วไป: Subgrade (3–15%) | Subbase (20–50%) | Base (≥ 80%)
+                เกณฑ์ CBR กรมทางหลวง: วัสดุคัดเลือก ก ทล.-ม.208 (≥ 10%) | รองพื้นทาง ทล.-ม.205 (≥ 25%) | พื้นทางหินคลุก ทล.-ม.201 (≥ 80%)<br/>
+                <span class="text-slate-500">ตรวจเฉพาะเกณฑ์ CBR — สเปคจริงกำหนดขนาดคละ, LL, PI ฯลฯ ด้วย และทดสอบที่ 95% ของ Modified Proctor แช่น้ำ 4 วัน</span>
               </div>
             </div>
           </div>
@@ -767,15 +809,32 @@
           </p>
         </div>
         <div class="p-3 rounded-xl bg-slate-50 border border-slate-200 space-y-1.5">
-          <div class="font-bold text-slate-900">3. ร้อยละการบวมตัวจากการแช่น้ำ 96 ชั่วโมง (% Swell)</div>
+          <div class="font-bold text-slate-900">3. ความหนาแน่นแห้งก่อนแช่ (§10.3) และร้อยละการบวมตัว (§10.4)</div>
           <p class="font-mono bg-white p-2 rounded border border-slate-200">
-            % Swell = (ΔH / H₀) × 100 &nbsp;&nbsp;(โดยความสูงตัวอย่างดินสุทธิ H₀ = 116.43 mm)
+            M<sub>sac</sub> = (M<sub>m+ws</sub> − M<sub>m</sub>) / (1 + w/100) &nbsp;|&nbsp; ρd = M<sub>sac</sub> / V<sub>m</sub> (4 ตำแหน่งนัยสำคัญ) &nbsp;|&nbsp; γd = 9.8066 × ρd (kN/m³)<br/>
+            S (%) = (D<sub>f</sub> − D<sub>i</sub>) / h<sub>i</sub> × 100 &nbsp;&nbsp;(h<sub>i</sub> = 116.43 mm, รายงานละเอียด 0.1%)<br/>
+            w<sub>top</sub> = ความชื้นชั้นบน 25 mm หลังแช่น้ำ (§9.4, ASTM D2216)
           </p>
         </div>
         <div class="p-3 rounded-xl bg-orange-50 border border-orange-200 space-y-1">
           <div class="font-bold text-orange-900">4. เกณฑ์การเลือกค่า CBR ตามมาตรฐาน ASTM D1883</div>
           <p class="text-xs text-slate-800 leading-relaxed">
-            โดยปกติใช้ค่า <strong>CBR ที่ระยะจม 2.54 mm (0.10 in.)</strong> หากค่า CBR ที่ 5.08 mm (0.20 in.) มากกว่า ให้ทำการทดสอบซ้ำบนตัวอย่างใหม่ และหากผลทดสอบซ้ำยังให้ค่าที่ 5.08 mm มากกว่า ให้รายงานค่า CBR ที่ <strong>5.08 mm</strong> เป็นค่าประจำตัวอย่าง
+            (§10.2) โดยปกติใช้ค่า <strong>CBR ที่ระยะจม 2.54 mm (0.10 in.)</strong> หากค่า CBR ที่ 5.08 mm (0.20 in.) มากกว่าอย่างมีนัยสำคัญ ให้รายงานทั้งสองค่าหรือ<strong>ทดสอบซ้ำ</strong>บนตัวอย่างใหม่ ถ้าผลทดสอบซ้ำยังเหมือนเดิมจึงใช้ค่าที่ <strong>5.08 mm</strong> — ในแล็บจำลองนี้ถือว่าผลทดสอบซ้ำยืนยันแล้ว รายงานค่า CBR ละเอียด 1%
+          </p>
+        </div>
+        <div class="p-3 rounded-xl bg-slate-50 border border-slate-200 space-y-1.5">
+          <div class="font-bold text-slate-900">5. Design CBR ที่ % Compaction เป้าหมาย (Note 10, Fig. 6)</div>
+          <p class="text-xs text-slate-800 leading-relaxed">
+            บดอัด 3 ตัวอย่างที่ความชื้นเดียวกันด้วย 10/25/56 ครั้งต่อชั้น ให้ได้ γd ต่ำกว่าและสูงกว่าค่าเป้าหมาย แล้วพล็อต Corrected CBR กับ γd ค่า CBR ทุกจุดต้องมาจาก<strong>ฐานเดียวกัน</strong> (แช่น้ำ/ไม่แช่ และที่ 2.54 mm หรือ 5.08 mm เหมือนกันทั้งหมด) อ่านค่าที่ γd,target = (%RC/100) × γd,max ด้วยการเทียบบัญญัติไตรยางศ์ระหว่างสองจุดที่ครอบค่าเป้าหมาย
+          </p>
+          <p class="font-mono bg-white p-2 rounded border border-slate-200">
+            CBR<sub>design</sub> = CBR₁ + (γd,target − γd₁) × (CBR₂ − CBR₁) / (γd₂ − γd₁)
+          </p>
+        </div>
+        <div class="p-3 rounded-xl bg-emerald-50 border border-emerald-200 space-y-1">
+          <div class="font-bold text-emerald-900">6. เกณฑ์ CBR ตามมาตรฐานกรมทางหลวง (ตรวจเฉพาะค่า CBR)</div>
+          <p class="text-xs text-slate-800 leading-relaxed">
+            วัสดุคัดเลือก ก (ทล.-ม. 208) CBR ≥ 10% &nbsp;|&nbsp; วัสดุรองพื้นทาง (ทล.-ม. 205) CBR ≥ 25% &nbsp;|&nbsp; วัสดุพื้นทางหินคลุก (ทล.-ม. 201) CBR ≥ 80% — ทดสอบที่ 95% ของความแน่นแห้งสูงสุดแบบสูงกว่ามาตรฐาน (Modified Proctor) แช่น้ำ 4 วัน; สเปคจริงยังกำหนดขนาดคละ, LL, PI, ค่าสึกหรอ ฯลฯ
           </p>
         </div>
       </div>
@@ -788,7 +847,8 @@
       // =========================================================================
       // 1. CONSTANTS & ASTM D1883 SPECIFICATIONS
       // =========================================================================
-      const G_CONV = 9.81;             // 1 g/cm³ = 9.81 kN/m³
+      const G_CONV = 9.8066;           // ASTM D1883 §10.3: γd (kN/m³) = 9.8066 × ρd (g/cm³)
+      const MOLD_VOL_CM3 = 2124;       // V = π/4 × 15.24² × 11.643 cm (mold 177.8 − spacer 61.37 mm), within 2,100 ± 25 cm³
       const KN_TO_LBF = 224.80894;     // 1 kN = 224.80894 lbf
       const PSI_TO_KPA = 6.894757;     // 1 psi = 6.894757 kPa
       const PISTON_AREA_MM2 = 1935;    // 49.63 mm diameter -> 1,935 mm² (3.00 in.²)
@@ -1045,35 +1105,32 @@
       }
 
       function computeDesignCbr(analyses) {
+        // ASTM D1883 Note 10: all CBR values on the curve must be of identical origin
+        // (all at 2.5 mm or all at 5.1 mm). Use 5.1 mm only when it governs for every mold.
+        const use508 = analyses.every((an) => an.governedBy508);
+        const basisLabel = use508 ? '5.08 mm' : '2.54 mm';
+
         const pts = state.molds.map((m, idx) => ({
+          idx,
+          blows: m.blows,
           x: m.gammadKn,
-          y: analyses[idx].governingCbr
+          y: use508 ? analyses[idx].cbr508 : analyses[idx].cbr254
         })).sort((a, b) => a.x - b.x);
 
         const targetGamma = state.designSpec.labGammadMaxKn * (state.designSpec.targetRc / 100);
 
-        // Quadratic fit through the 3 points (x0,y0), (x1,y1), (x2,y2)
-        const [p0, p1, p2] = pts;
-        const denom = (p0.x - p1.x) * (p0.x - p2.x) * (p1.x - p2.x);
-        let coeffs = null;
-        let designCbr = 0;
+        // Linear interpolation between the two molds that bracket γd,target
+        let seg = 0;
+        while (seg < pts.length - 2 && targetGamma > pts[seg + 1].x) seg++;
+        const pa = pts[seg];
+        const pb = pts[seg + 1];
+        const outOfRange = targetGamma < pts[0].x || targetGamma > pts[pts.length - 1].x;
+        let designCbr = pb.x - pa.x > 1e-9
+          ? pa.y + (targetGamma - pa.x) * (pb.y - pa.y) / (pb.x - pa.x)
+          : (pa.y + pb.y) / 2;
+        designCbr = Math.max(0, designCbr);
 
-        if (Math.abs(denom) > 1e-6) {
-          const a = (p2.x * (p1.y - p0.y) + p1.x * (p0.y - p2.y) + p0.x * (p2.y - p1.y)) / denom;
-          const b = (p2.x * p2.x * (p0.y - p1.y) + p1.x * p1.x * (p2.y - p0.y) + p0.x * p0.x * (p1.y - p2.y)) / denom;
-          const c = (p1.x * p2.x * (p1.x - p2.x) * p0.y + p2.x * p0.x * (p2.x - p0.x) * p1.y + p0.x * p1.x * (p0.x - p1.x) * p2.y) / denom;
-          coeffs = { a, b, c };
-          designCbr = a * targetGamma * targetGamma + b * targetGamma + c;
-        } else {
-          designCbr = p1.y;
-        }
-
-        // Clamp within reasonable bounds around data range
-        const minCbr = Math.min(...pts.map((p) => p.y)) * 0.65;
-        const maxCbr = Math.max(...pts.map((p) => p.y)) * 1.25;
-        designCbr = Math.max(1.0, Math.min(maxCbr, Math.max(minCbr, designCbr)));
-
-        return { pts, coeffs, targetGamma, designCbr };
+        return { pts, seg, targetGamma, designCbr, outOfRange, use508, basisLabel };
       }
 
       // =========================================================================
@@ -1090,15 +1147,48 @@
         document.getElementById('labGammadMaxInput').value = state.designSpec.labGammadMaxKn.toFixed(2);
         document.getElementById('labGammadGcmSpan').textContent = `(${(state.designSpec.labGammadMaxKn / G_CONV).toFixed(3)} g/cm³)`;
 
-        state.molds = preset.molds.map((m) => {
-          const gammadKn = Math.round((m.gammadKn + gShift) * 100) / 100;
+        const DEF_MOLD_MASS = [6985, 7120, 7044];
+        const DEF_DI = [1.25, 0.80, 1.52];
+        const DEF_CAN = [31.42, 29.87, 30.65];
+        state.molds = preset.molds.map((m, i) => {
+          const gammadTarget = m.gammadKn + gShift;
           const cbrT = m.cbrTarget * cbrMult;
           const swellMm = Math.round(m.swellMm * (randomize ? (0.85 + Math.random() * 0.3) : 1.0) * 100) / 100;
+          const water = Math.round((m.water + (randomize ? (Math.random() - 0.5) * 0.4 : 0)) * 10) / 10;
+
+          // --- Raw compaction data (§10.3): masses rounded to 1 g, γd recomputed from the rounded data ---
+          const massMold = randomize ? Math.round(6600 + Math.random() * 900) : DEF_MOLD_MASS[i];
+          const msacTarget = (gammadTarget / G_CONV) * MOLD_VOL_CM3;
+          const massMoldWet = Math.round(massMold + msacTarget * (1 + water / 100));
+          const rhoD = ((massMoldWet - massMold) / (1 + water / 100)) / MOLD_VOL_CM3;
+          const gammadKn = rhoD * G_CONV;
+
+          // --- Swell dial readings (§10.4) ---
+          const dialInit = randomize ? Math.round((0.5 + Math.random() * 2.0) * 100) / 100 : DEF_DI[i];
+          const dialFinal = Math.round((dialInit + swellMm) * 100) / 100;
+
+          // --- Water content of top 25 mm after soaking (§9.4), from moisture-can masses ---
+          const wTopTarget = water + 0.8 + swellMm * 1.6 + (randomize ? Math.random() * 0.6 : 0.3);
+          const canMass = randomize ? Math.round((28 + Math.random() * 6) * 100) / 100 : DEF_CAN[i];
+          const wetSoil = randomize ? 65 + Math.random() * 25 : 78.4;
+          const canWet = Math.round((canMass + wetSoil) * 100) / 100;
+          const canDry = Math.round((canMass + wetSoil / (1 + wTopTarget / 100)) * 100) / 100;
+          const wTop = ((canWet - canDry) / (canDry - canMass)) * 100;
+
           return {
             blows: m.blows,
-            water: Math.round((m.water + (randomize ? (Math.random() - 0.5) * 0.4 : 0)) * 10) / 10,
+            water,
+            massMold,
+            massMoldWet,
+            rhoD,
             gammadKn,
-            swellMm,
+            dialInit,
+            dialFinal,
+            swellMm: dialFinal - dialInit,
+            canMass,
+            canWet,
+            canDry,
+            wTop,
             loadsKn: buildMoldLoadSeries(cbrT, m.concaveShift, randomize ? 0.04 : 0)
           };
         });
@@ -1116,8 +1206,9 @@
 
         // Update Top 3 Mold Cards in Part 1
         state.molds.forEach((m, idx) => {
-          document.getElementById(`cardMold${idx}Gammad`).textContent = `${m.gammadKn.toFixed(2)} kN/m³`;
-          document.getElementById(`cardMold${idx}Cbr`).textContent = `${analyses[idx].governingCbr.toFixed(1)}%`;
+          const hideAns = state.mode === 'student';
+          document.getElementById(`cardMold${idx}Gammad`).textContent = hideAns ? '? kN/m³' : `${m.gammadKn.toFixed(2)} kN/m³`;
+          document.getElementById(`cardMold${idx}Cbr`).textContent = hideAns ? '?' : `${analyses[idx].governingCbr.toFixed(1)}%`;
         });
 
         // Update Part 3 Selected Mold Breakdown Card
@@ -1141,8 +1232,8 @@
 
         document.getElementById('detailGovCbr').textContent = `${selAn.governingCbr.toFixed(1)} %`;
         document.getElementById('detailGovRule').textContent = selAn.governedBy508
-          ? 'CBR @ 5.08 mm > 2.54 mm → ใช้ค่าที่ 5.08 mm ตาม ASTM D1883'
-          : 'เลือกใช้ค่า CBR ที่ระยะจม 2.54 mm (0.10 in.) ตามมาตรฐาน';
+          ? '⚠ CBR @ 5.08 mm > 2.54 mm → §10.2 ต้องทดสอบซ้ำ (ถือว่าผลซ้ำยืนยัน) จึงใช้ค่าที่ 5.08 mm — รายงาน ' + Math.round(selAn.governingCbr) + '%'
+          : 'ใช้ค่า CBR ที่ระยะจม 2.54 mm (0.10 in.) ตาม §10.2 — รายงาน ' + Math.round(selAn.governingCbr) + '%';
 
         // Update Part 3 Design CBR & Pavement Suitability
         document.getElementById('targetRcLabel').textContent = `${state.designSpec.targetRc}% of γd,max`;
@@ -1153,18 +1244,20 @@
         const dCbr = designResult.designCbr;
         const rateTitle = document.getElementById('pavementRatingTitle');
         const rateDesc = document.getElementById('pavementRatingDesc');
+        const basisNote = ` (อ่านจาก CBR ที่ ${designResult.basisLabel} ของทุก Mold ตาม Note 10${designResult.outOfRange ? ' — ⚠ γd เป้าหมายอยู่นอกช่วงของ 3 Mold ค่าที่ได้เป็นการต่อเส้นออกไป ควรบดอัดตัวอย่างเพิ่ม' : ''})`;
+        // เกณฑ์ CBR ตามมาตรฐานกรมทางหลวง (ทล.-ม. 201 / 205 / 208) — ตรวจเฉพาะค่า CBR
         if (dCbr >= 80) {
-          rateTitle.textContent = 'เหมาะสมสำหรับชั้นพื้นทาง (Base Course)';
-          rateDesc.textContent = `ค่า Design CBR = ${dCbr.toFixed(1)}% (≥ 80%) มีกำลังรับแรงแบกทานสูง เหมาะสำหรับใช้เป็นวัสดุหินคลุก/ลูกรังชั้นพื้นทาง (Base)`;
-        } else if (dCbr >= 20) {
-          rateTitle.textContent = 'เหมาะสมสำหรับชั้นรองพื้นทาง (Subbase Course)';
-          rateDesc.textContent = `ค่า Design CBR = ${dCbr.toFixed(1)}% (อยู่ในช่วง 20% – 79%) เหมาะสำหรับใช้เป็นวัสดุชั้นรองพื้นทาง (Subbase) หรือวัสดุคัดเลือก ก`;
-        } else if (dCbr >= 8) {
-          rateTitle.textContent = 'เหมาะสมสำหรับชั้นดินถมคันทาง / วัสดุคัดเลือก (Subgrade / Selected Material)';
-          rateDesc.textContent = `ค่า Design CBR = ${dCbr.toFixed(1)}% (อยู่ในช่วง 8% – 19%) เหมาะสำหรับชั้นดินถมคันทางคุณภาพดีหรือวัสดุคัดเลือก`;
+          rateTitle.textContent = 'ผ่านเกณฑ์ CBR วัสดุพื้นทางหินคลุก (ทล.-ม. 201: CBR ≥ 80%)';
+          rateDesc.textContent = `Design CBR = ${dCbr.toFixed(1)}% ผ่านเกณฑ์ CBR ของวัสดุพื้นทาง (Base) และชั้นที่ต่ำกว่าทั้งหมด${basisNote}`;
+        } else if (dCbr >= 25) {
+          rateTitle.textContent = 'ผ่านเกณฑ์ CBR วัสดุรองพื้นทาง (ทล.-ม. 205: CBR ≥ 25%)';
+          rateDesc.textContent = `Design CBR = ${dCbr.toFixed(1)}% ใช้เป็นวัสดุรองพื้นทาง (Subbase) ได้ แต่ยังต่ำกว่าเกณฑ์พื้นทางหินคลุก (≥ 80%)${basisNote}`;
+        } else if (dCbr >= 10) {
+          rateTitle.textContent = 'ผ่านเกณฑ์ CBR วัสดุคัดเลือก ก (ทล.-ม. 208: CBR ≥ 10%)';
+          rateDesc.textContent = `Design CBR = ${dCbr.toFixed(1)}% ใช้เป็นวัสดุคัดเลือก ก ได้ แต่ยังต่ำกว่าเกณฑ์รองพื้นทาง (≥ 25%)${basisNote}`;
         } else {
-          rateTitle.textContent = 'ดินเดิมฐานรากกำลังต่ำ (Weak Subgrade — ควรปรับปรุงคุณภาพดิน)';
-          rateDesc.textContent = `ค่า Design CBR = ${dCbr.toFixed(1)}% (< 8%) มีกำลังแบกทานต่ำ ควรเพิ่มความหนาโครงสร้างชั้นทางหรือปรับปรุงคุณภาพดินก่อนก่อสร้าง`;
+          rateTitle.textContent = 'ต่ำกว่าเกณฑ์ CBR วัสดุคัดเลือก ก (< 10%)';
+          rateDesc.textContent = `Design CBR = ${dCbr.toFixed(1)}% ใช้เป็นดินคันทาง/ดินเดิมตามข้อกำหนดของโครงการ หรือต้องปรับปรุงคุณภาพ/เพิ่มความหนาโครงสร้างชั้นทาง${basisNote}`;
         }
 
         renderTables(analyses);
@@ -1196,7 +1289,7 @@
             const saved = state.studentInputs[k] ?? '';
             return `
               <td class="p-1.5 border border-slate-200 bg-amber-50/60">
-                <input type="number" step="0.1" data-stu-key="${k}" data-target-val="${targetVal.toFixed(decimals)}" value="${saved}" placeholder="?" class="stu-input w-20 text-right font-mono text-xs font-bold rounded border border-amber-300 bg-white px-1.5 py-1 focus:border-orange-500 focus:outline-none" />
+                <input type="number" step="0.1" data-stu-key="${k}" data-target-val="${targetVal.toFixed(decimals)}" data-tol-abs="0.3" data-tol-rel="0.03" value="${saved}" placeholder="?" class="stu-input w-20 text-right font-mono text-xs font-bold rounded border border-amber-300 bg-white px-1.5 py-1 focus:border-orange-500 focus:outline-none" />
               </td>
             `;
           };
@@ -1207,9 +1300,9 @@
             </td>
             <td class="p-2 border border-slate-200 text-center font-mono font-bold text-orange-700">${m.blows}</td>
             <td class="p-2 border border-slate-200 text-right font-mono">${m.water.toFixed(1)}</td>
-            <td class="p-2 border border-slate-200 text-right font-mono font-bold text-slate-800">${m.gammadKn.toFixed(2)}</td>
-            <td class="p-2 border border-slate-200 text-right font-mono text-slate-600">${(m.gammadKn / G_CONV).toFixed(3)}</td>
-            <td class="p-2 border border-slate-200 text-right font-mono text-sky-700">${an.swellPercent.toFixed(2)}%</td>
+            <td class="p-2 border border-slate-200 text-right font-mono font-bold text-slate-800">${isStu ? '— (2ค)' : m.gammadKn.toFixed(2)}</td>
+            <td class="p-2 border border-slate-200 text-right font-mono text-slate-600">${isStu ? '— (2ค)' : m.rhoD.toFixed(3)}</td>
+            <td class="p-2 border border-slate-200 text-right font-mono text-sky-700">${isStu ? '— (2ค)' : an.swellPercent.toFixed(2) + '%'}</td>
             <td class="p-2 border border-slate-200 text-right font-mono text-rose-700">${an.x0.toFixed(2)}</td>
             ${renderStuSummaryCell('cbr254', an.cbr254, 1)}
             ${renderStuSummaryCell('cbr508', an.cbr508, 1)}
@@ -1253,7 +1346,7 @@
             const saved = state.studentInputs[k] ?? '';
             return `
               <td class="p-1.5 border border-slate-200 bg-amber-50/60">
-                <input type="number" step="1" data-stu-key="${k}" data-target-val="${val.toFixed(decimals)}" value="${saved}" placeholder="?" class="stu-input w-24 text-right font-mono text-xs font-bold rounded border border-amber-300 bg-white px-1.5 py-1 focus:border-orange-500 focus:outline-none" />
+                <input type="number" step="1" data-stu-key="${k}" data-target-val="${val.toFixed(decimals)}" data-tol-abs="2" data-tol-rel="0.02" value="${saved}" placeholder="?" class="stu-input w-24 text-right font-mono text-xs font-bold rounded border border-amber-300 bg-white px-1.5 py-1 focus:border-orange-500 focus:outline-none" />
               </td>
             `;
           };
@@ -1272,6 +1365,42 @@
             ${renderStressCell('psi', pt.stressPsi, 0)}
           `;
           penBody.appendChild(tr);
+        });
+
+        // --- Table 2C: Raw data (ρd, γd §10.3 | Swell §10.4 | w top 25 mm §9.4) ---
+        const rawBody = document.getElementById('rawTableBody');
+        rawBody.innerHTML = '';
+        const td = (v, cls = 'text-slate-800') => `<td class="p-2 border border-slate-200 text-right font-mono ${cls}">${v}</td>`;
+        const ansCell = (k, val, dec, tolAbs, cls) => {
+          if (!isStu) return td(val.toFixed(dec), `font-bold ${cls}`);
+          const saved = state.studentInputs[k] ?? '';
+          const step = Math.pow(10, -dec);
+          return `
+            <td class="p-1.5 border border-slate-200 bg-amber-50/60">
+              <input type="number" step="${step}" data-stu-key="${k}" data-target-val="${val.toFixed(dec)}" data-tol-abs="${tolAbs}" data-tol-rel="0" value="${saved}" placeholder="?" class="stu-input w-20 text-right font-mono text-xs font-bold rounded border border-amber-300 bg-white px-1.5 py-1 focus:border-orange-500 focus:outline-none" />
+            </td>`;
+        };
+        state.molds.forEach((m, idx) => {
+          const an = analyses[idx];
+          const tr = document.createElement('tr');
+          tr.className = idx === state.selectedMoldIdx ? 'bg-orange-50/70' : 'hover:bg-slate-50';
+          tr.innerHTML = `
+            <td class="p-2 border border-slate-200 text-center font-bold text-slate-900">#${idx + 1} <span class="font-mono text-orange-700">(${m.blows})</span></td>
+            ${td(m.massMold.toLocaleString())}
+            ${td(m.massMoldWet.toLocaleString())}
+            ${td(m.water.toFixed(1))}
+            ${td(MOLD_VOL_CM3.toLocaleString(), 'text-slate-500')}
+            ${ansCell(`raw_${idx}_rho`, m.rhoD, 3, 0.003, 'text-emerald-800')}
+            ${ansCell(`raw_${idx}_gam`, m.gammadKn, 2, 0.03, 'text-emerald-800')}
+            ${td(m.dialInit.toFixed(2))}
+            ${td(m.dialFinal.toFixed(2))}
+            ${ansCell(`raw_${idx}_swell`, an.swellPercent, 2, 0.05, 'text-sky-700')}
+            ${td(m.canMass.toFixed(2))}
+            ${td(m.canWet.toFixed(2))}
+            ${td(m.canDry.toFixed(2))}
+            ${ansCell(`raw_${idx}_wtop`, m.wTop, 1, 0.2, 'text-amber-800')}
+          `;
+          rawBody.appendChild(tr);
         });
 
         // Raw Load Input Listeners
@@ -1304,7 +1433,10 @@
           total += 1;
           const userVal = parseFloat(inp.value);
           const targetVal = parseFloat(inp.dataset.targetVal);
-          const tol = Math.max(1.5, Math.abs(targetVal) * 0.02); // ±2% tolerance
+          // Per-field tolerance: max(absolute, relative × |target|) — avoids the old ±1.5 floor that was too loose at low CBR
+          const tolAbs = parseFloat(inp.dataset.tolAbs ?? '0.3');
+          const tolRel = parseFloat(inp.dataset.tolRel ?? '0.03');
+          const tol = Math.max(tolAbs, Math.abs(targetVal) * tolRel) + 1e-9;
 
           if (!Number.isNaN(userVal) && Math.abs(userVal - targetVal) <= tol) {
             correct += 1;
@@ -1374,14 +1506,16 @@
           const currSwellPct = (currSwellMm / SPECIMEN_HEIGHT_MM) * 100;
 
           document.getElementById('soakTimeLabel').textContent = `${state.soakHours} ชั่วโมง (${(state.soakHours / 24).toFixed(0)} วัน)`;
-          document.getElementById('swellCurrDisplay').textContent = `${currSwellMm.toFixed(2)} mm`;
-          document.getElementById('swellPercentDisplay').textContent = `${currSwellPct.toFixed(2)} %`;
+          document.getElementById('swellInitDisplay').textContent = `${mold.dialInit.toFixed(2)} mm`;
+          document.getElementById('swellCurrDisplay').textContent = `${(mold.dialInit + currSwellMm).toFixed(2)} mm`;
+          const stuHide = state.mode === 'student';
+          document.getElementById('swellPercentDisplay').textContent = stuHide ? '? % (คำนวณในตาราง 2ค)' : `${currSwellPct.toFixed(2)} %`;
 
           document.getElementById('hudTopTitle').textContent = 'Swell Dial Gauge (0.01 mm/div)';
           document.getElementById('hudRow1Label').textContent = 'เวลาแช่น้ำ:';
           document.getElementById('hudRow1Val').textContent = `${state.soakHours} / 96 hr`;
           document.getElementById('hudRow2Label').textContent = 'การบวมตัว:';
-          document.getElementById('hudRow2Val').textContent = `+${currSwellMm.toFixed(2)} mm (${currSwellPct.toFixed(2)}%)`;
+          document.getElementById('hudRow2Val').textContent = stuHide ? `+${currSwellMm.toFixed(2)} mm` : `+${currSwellMm.toFixed(2)} mm (${currSwellPct.toFixed(2)}%)`;
         } else {
           const stepIdx = state.sim.penStepIdx;
           const pt = an.points[stepIdx];
@@ -1411,6 +1545,7 @@
           document.getElementById('hudRow2Label').textContent = 'ระยะจม (Pen.):';
           document.getElementById('hudRow2Val').textContent = `${pt.pen.toFixed(2)} mm (${(pt.pen / 25.4).toFixed(3)}")`;
         }
+        requestApparatusRender();
       }
 
       function advancePenetrationStep() {
@@ -1722,7 +1857,17 @@
         }
 
         ctx.restore();
-        requestAnimationFrame(renderCbrApparatusCanvas);
+      }
+
+      // On-demand rendering: draw only when something changed (was a continuous 60 fps loop)
+      let apparatusRenderPending = false;
+      function requestApparatusRender() {
+        if (apparatusRenderPending) return;
+        apparatusRenderPending = true;
+        requestAnimationFrame(() => {
+          apparatusRenderPending = false;
+          renderCbrApparatusCanvas();
+        });
       }
 
       // =========================================================================
@@ -1985,7 +2130,7 @@
         const plotW = W - pad.left - pad.right;
         const plotH = H - pad.top - pad.bottom;
 
-        const { pts, coeffs, targetGamma, designCbr } = designResult;
+        const { pts, targetGamma, designCbr } = designResult;
         const xVals = [...pts.map((p) => p.x), targetGamma];
         const xMin = Math.floor((Math.min(...xVals) - 0.6) * 2) / 2;
         const xMax = Math.ceil((Math.max(...xVals) + 0.6) * 2) / 2;
@@ -2036,24 +2181,25 @@
         ctx.rect(pad.left, pad.top, plotW, plotH);
         ctx.clip();
 
-        // Fitted 3-Mold Curve
-        if (coeffs) {
-          ctx.strokeStyle = '#2563eb';
-          ctx.lineWidth = 3;
+        // Corrected CBR vs γd: straight segments between molds (Fig. 6), dashed where extrapolated
+        ctx.strokeStyle = '#2563eb';
+        ctx.lineWidth = 3;
+        ctx.beginPath();
+        pts.forEach((p, i) => {
+          if (i === 0) ctx.moveTo(toX(p.x), toY(p.y));
+          else ctx.lineTo(toX(p.x), toY(p.y));
+        });
+        ctx.stroke();
+        if (designResult.outOfRange) {
+          const edge = targetGamma < pts[0].x ? pts[0] : pts[pts.length - 1];
+          ctx.save();
+          ctx.setLineDash([6, 5]);
+          ctx.lineWidth = 2;
           ctx.beginPath();
-          let started = false;
-          for (let g = xMin; g <= xMax; g += 0.05) {
-            const cbr = coeffs.a * g * g + coeffs.b * g + coeffs.c;
-            const px = toX(g);
-            const py = toY(cbr);
-            if (!started) {
-              ctx.moveTo(px, py);
-              started = true;
-            } else {
-              ctx.lineTo(px, py);
-            }
-          }
+          ctx.moveTo(toX(edge.x), toY(edge.y));
+          ctx.lineTo(toX(targetGamma), toY(designCbr));
           ctx.stroke();
+          ctx.restore();
         }
 
         // Target Compaction Vertical & Horizontal Crosshairs
@@ -2082,7 +2228,7 @@
         ctx.fill();
 
         // Callout Label for Design CBR
-        const callout = `Design CBR = ${designCbr.toFixed(1)}% @ ${targetGamma.toFixed(2)} kN/m³`;
+        const callout = `Design CBR = ${designCbr.toFixed(1)}% @ ${targetGamma.toFixed(2)} kN/m³ (CBR @ ${designResult.basisLabel})`;
         ctx.font = 'bold 11px JetBrains Mono, monospace';
         const cw = ctx.measureText(callout).width + 12;
         const cxBox = Math.min(pad.left + plotW - cw - 6, Math.max(pad.left + 6, tx - cw / 2));
@@ -2097,10 +2243,11 @@
         ctx.fillText(callout, cxBox + cw / 2, cyBox + 14);
 
         // Plot the 3 Mold Points
-        state.molds.forEach((m, idx) => {
-          const an = analyzeMold(m);
-          const px = toX(m.gammadKn);
-          const py = toY(an.governingCbr);
+        pts.forEach((p) => {
+          const idx = p.idx;
+          const m = state.molds[idx];
+          const px = toX(p.x);
+          const py = toY(p.y);
 
           ctx.fillStyle = '#F37021';
           ctx.strokeStyle = '#ffffff';
@@ -2127,7 +2274,7 @@
         ctx.save();
         ctx.translate(18, pad.top + plotH / 2);
         ctx.rotate(-Math.PI / 2);
-        ctx.fillText('อัตราส่วนการแบกทาน, Governing CBR (%)', 0, 0);
+        ctx.fillText(`Corrected CBR @ ${designResult.basisLabel} (%)`, 0, 0);
         ctx.restore();
 
         ctx.restore();
@@ -2223,7 +2370,9 @@
         const x = e.clientX - rect.left;
         const y = e.clientY - rect.top;
         const hb = state.sim.wheelHitBox;
+        const wasHovered = state.sim.wheelHovered;
         state.sim.wheelHovered = x >= hb.x && x <= hb.x + hb.w && y >= hb.y && y <= hb.y + hb.h;
+        if (wasHovered !== state.sim.wheelHovered) requestApparatusRender();
         cbrCanvas.style.cursor = state.sim.wheelHovered ? 'pointer' : 'default';
       });
 
@@ -2269,6 +2418,7 @@
         document.getElementById('studentBanner').classList.toggle('hidden', !isStu);
 
         recalculateAll();
+        updateSimUI();
       }
 
       modeInstBtn.addEventListener('click', () => setAppMode('instructor'));
@@ -2357,6 +2507,7 @@
 
       // Window Resize Handler
       window.addEventListener('resize', () => {
+        requestApparatusRender();
         recalculateAll();
       });
 
@@ -2364,8 +2515,12 @@
       // 10. INITIALIZE VIRTUAL LAB
       // =========================================================================
       loadPresetDataset('SUBBASE', false);
-      requestAnimationFrame(renderCbrApparatusCanvas);
+      requestApparatusRender();
+      if (document.fonts && document.fonts.ready) {
+        document.fonts.ready.then(() => { requestApparatusRender(); recalculateAll(); });
+      }
     });
   </script>
+  <script src="shared/lab-shell.js?v=1" data-course="soil-mechanics-lab"></script> <!-- แถบกลับหน้ารายวิชา (Lab Shell) -->
 </body>
 </html>
