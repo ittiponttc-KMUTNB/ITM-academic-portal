@@ -1,0 +1,1629 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Soil Mechanics Virtual Lab: Hydrometer Analysis Test (ASTM D7928)</title>
+  <!-- Tailwind CSS -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <!-- Google Fonts: Sarabun, Inter, JetBrains Mono -->
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;600;700&family=Sarabun:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+  <!-- Font Awesome Icons -->
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css" />
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          fontFamily: {
+            sans: ['Sarabun', 'Inter', 'sans-serif'],
+            mono: ['JetBrains Mono', 'monospace'],
+          }
+        }
+      }
+    }
+  </script>
+  <style>
+    body {
+      font-family: 'Sarabun', 'Inter', sans-serif;
+      background-color: #f1f5f9;
+      color: #0f172a;
+    }
+    .math-var {
+      font-family: 'Times New Roman', Times, serif;
+      font-style: italic;
+      font-weight: 600;
+    }
+    ::-webkit-scrollbar {
+      width: 7px;
+      height: 7px;
+    }
+    ::-webkit-scrollbar-track {
+      background: #e2e8f0;
+    }
+    ::-webkit-scrollbar-thumb {
+      background: #94a3b8;
+      border-radius: 4px;
+    }
+    ::-webkit-scrollbar-thumb:hover {
+      background: #64748b;
+    }
+    .input-cell {
+      transition: all 0.15s ease-in-out;
+    }
+    .input-cell:focus {
+      outline: none;
+      box-shadow: 0 0 0 2px #3b82f6;
+      background-color: #eff6ff;
+    }
+  </style>
+</head>
+<body class="min-h-screen flex flex-col">
+
+  <!-- TOP HEADER & DEPARTMENT BRANDING -->
+  <header class="bg-slate-900 text-white shadow-lg sticky top-0 z-30 border-b border-slate-700">
+    <div class="max-w-7xl mx-auto px-4 py-3 flex flex-col lg:flex-row lg:items-center lg:justify-between gap-3">
+      <!-- Left: TTC KMUTNB Logo & Title -->
+      <div class="flex items-center gap-3.5">
+        <label for="logoUploadInput" class="cursor-pointer group relative bg-white rounded-xl p-1.5 shadow-md border-2 border-orange-500/80 hover:border-orange-400 transition shrink-0 flex items-center justify-center w-16 h-20" title="โลโก้ภาควิชาครุศาสตร์โยธา มจพ. (คลิกเพื่อเปลี่ยนไฟล์รูปภาพได้)">
+          <input id="logoUploadInput" type="file" accept="image/*" class="hidden" onchange="handleCustomLogoUpload(event)" />
+          <img id="customLogoImg" class="hidden w-full h-full object-contain" alt="TTC KMUTNB Logo" />
+          <svg id="defaultLogoSvg" viewBox="0 0 120 145" class="w-full h-full select-none">
+            <g stroke="#ff5500" stroke-width="3.2" stroke-linecap="round">
+              <line x1="60" y1="8" x2="10" y2="42" />
+              <line x1="60" y1="8" x2="8" y2="62" />
+              <line x1="60" y1="8" x2="14" y2="80" />
+              <line x1="60" y1="8" x2="24" y2="94" />
+              <line x1="60" y1="8" x2="110" y2="42" />
+              <line x1="60" y1="8" x2="112" y2="62" />
+              <line x1="60" y1="8" x2="106" y2="80" />
+              <line x1="60" y1="8" x2="96" y2="94" />
+            </g>
+            <polygon points="60,6 54,54 66,54" fill="#ff5500" />
+            <polygon points="43,64 49,53 71,53 77,64 85,60 79,88 70,88 73,68 47,68 50,88 41,88 35,60" fill="#ff5500" />
+            <path d="M 38,89 L 51,89 L 47,82 L 42,86 Z" fill="#ff5500" />
+            <path d="M 82,89 L 69,89 L 73,82 L 78,86 Z" fill="#ff5500" />
+            <path d="M 55,84 C 51,84 50,78 55,76 C 60,74 65,78 63,83 C 61,86 54,86 53,81 C 52,75 61,72 60,69 C 59,66 55,68 56,71" fill="none" stroke="#ff5500" stroke-width="2.8" stroke-linecap="round" />
+            <text x="60" y="121" text-anchor="middle" fill="#18181b" font-family="Inter, Arial, sans-serif" font-weight="900" font-size="34" letter-spacing="1">TTC</text>
+            <text x="60" y="139" text-anchor="middle" fill="#18181b" font-family="Inter, Arial, sans-serif" font-weight="800" font-size="16" letter-spacing="0.8">KMUTNB</text>
+          </svg>
+        </label>
+
+        <div>
+          <div class="flex items-center gap-2 flex-wrap">
+            <span class="text-xs font-mono uppercase tracking-wider px-2.5 py-0.5 rounded-md bg-amber-500/20 text-amber-300 border border-amber-500/30 font-semibold">ASTM D7928</span>
+            <h1 class="text-lg md:text-xl font-bold tracking-tight text-white">ปฏิบัติการปฐพีกลศาสตร์: การวิเคราะห์ขนาดเม็ดดินละเอียดด้วยไฮโดรมิเตอร์ (Hydrometer Analysis)</h1>
+          </div>
+          <p class="text-xs text-slate-300 mt-0.5">การหาขนาดอนุภาคดินเม็ดละเอียด (&lt; 0.075 mm) ตามกฎของสโตกส์ (Stokes' Law) ด้วยไฮโดรมิเตอร์ 152H และการอ่านสเกล Meniscus</p>
+          <div class="mt-1.5 inline-flex items-center gap-1.5 px-2.5 py-0.5 rounded-md bg-orange-500/20 border border-orange-400/40 text-orange-200 text-xs font-medium">
+            <i class="fa-solid fa-award text-orange-400"></i>
+            <span>พัฒนาสื่อการสอนโดย <strong class="text-white">รศ.ดร.อิทธิพล มีผล</strong> ภาควิชาครุศาสตร์โยธา มจพ.</span>
+          </div>
+        </div>
+      </div>
+
+      <!-- Right: Mode Switcher & Theory Guide -->
+      <div class="flex flex-wrap items-center gap-2 sm:gap-3">
+        <div class="bg-slate-800 p-1 rounded-xl border border-slate-700 flex items-center text-xs sm:text-sm">
+          <button id="btnModeInstructor" onclick="setAppMode('instructor')" class="px-3 py-1.5 rounded-lg font-medium transition flex items-center gap-1.5 bg-blue-600 text-white shadow">
+            <i class="fa-solid fa-chalkboard-user"></i>
+            <span>โหมดสอนหน้าชั้น (คำนวณอัตโนมัติ)</span>
+          </button>
+          <button id="btnModeStudent" onclick="setAppMode('student')" class="px-3 py-1.5 rounded-lg font-medium transition flex items-center gap-1.5 text-slate-300 hover:text-white">
+            <i class="fa-solid fa-user-graduate"></i>
+            <span>โหมดฝึกหัดนักศึกษา (ตรวจคำตอบ)</span>
+          </button>
+        </div>
+
+        <button onclick="toggleFormulaModal()" class="px-3 py-2 rounded-xl bg-amber-500/20 hover:bg-amber-500/30 border border-amber-500/40 text-amber-300 text-xs font-medium flex items-center gap-1.5 transition">
+          <i class="fa-solid fa-square-root-variable"></i>
+          <span>สูตรคำนวณ & ทฤษฎี</span>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <!-- SOIL SAMPLE PRESET & TEST CONSTANTS BAR -->
+  <section class="bg-white border-b border-slate-200 shadow-sm">
+    <div class="max-w-7xl mx-auto px-4 py-2.5 flex flex-col xl:flex-row xl:items-center xl:justify-between gap-2.5">
+      <!-- Presets -->
+      <div class="flex items-center gap-2 flex-wrap">
+        <span class="text-xs font-semibold uppercase tracking-wider text-slate-500 flex items-center gap-1">
+          <i class="fa-solid fa-flask-vial text-amber-600"></i> ตัวอย่างดินทดสอบ:
+        </span>
+        <button onclick="loadSoilPreset('ML')" id="preset-ML" class="preset-btn px-3 py-1 rounded-lg text-xs font-semibold border transition bg-blue-50 border-blue-500 text-blue-700">
+          ดินทรายแป้ง (Silt - ML)
+        </button>
+        <button onclick="loadSoilPreset('CL')" id="preset-CL" class="preset-btn px-3 py-1 rounded-lg text-xs font-semibold border border-slate-200 text-slate-600 hover:bg-slate-50 transition">
+          ดินเหนียวปนทรายแป้ง (Silty Clay - CL)
+        </button>
+        <button onclick="loadSoilPreset('CH')" id="preset-CH" class="preset-btn px-3 py-1 rounded-lg text-xs font-semibold border border-slate-200 text-slate-600 hover:bg-slate-50 transition">
+          ดินเหนียวจัด (Heavy Clay - CH)
+        </button>
+        <button onclick="randomizeSoilSample()" class="px-3 py-1 rounded-lg text-xs font-semibold bg-emerald-600 hover:bg-emerald-700 text-white shadow-sm flex items-center gap-1.5 transition">
+          <i class="fa-solid fa-dice"></i>
+          <span>สุ่มโจทย์ใหม่ (Randomize)</span>
+        </button>
+      </div>
+
+      <!-- Editable Test Parameters (Ms, Gs, Temp, %Passing No.200) -->
+      <div class="flex flex-wrap items-center gap-3 bg-slate-50 px-3 py-1.5 rounded-xl border border-slate-200 text-xs">
+        <div class="flex items-center gap-1">
+          <label class="font-semibold text-slate-600" title="น้ำหนักดินแห้งที่ใช้ทำ Hydrometer"><span class="math-var">M<sub>s</sub></span> (g):</label>
+          <input id="inputMs" type="number" step="0.5" min="20" max="100" value="50.0" onchange="updateTestParam('Ms', this.value)" class="input-cell w-16 text-center font-mono font-bold bg-white border border-slate-300 rounded py-0.5"/>
+        </div>
+        <div class="flex items-center gap-1">
+          <label class="font-semibold text-slate-600" title="ความถ่วงจำเพาะของเม็ดดิน"><span class="math-var">G<sub>s</sub></span>:</label>
+          <input id="inputGs" type="number" step="0.01" min="2.40" max="2.95" value="2.68" onchange="updateTestParam('Gs', this.value)" class="input-cell w-16 text-center font-mono font-bold bg-white border border-slate-300 rounded py-0.5"/>
+        </div>
+        <div class="flex items-center gap-1">
+          <label class="font-semibold text-slate-600" title="อุณหภูมิน้ำในกระบอกตวง"><span class="math-var">T</span> (&deg;C):</label>
+          <input id="inputTemp" type="number" step="0.5" min="15" max="35" value="25.0" onchange="updateTestParam('Temp', this.value)" class="input-cell w-16 text-center font-mono font-bold bg-white border border-slate-300 rounded py-0.5"/>
+        </div>
+        <div class="flex items-center gap-1">
+          <label class="font-semibold text-slate-600" title="ร้อยละที่ผ่านตะแกรง No. 200 (0.075 mm)">ผ่าน No.200 (%):</label>
+          <input id="inputP200" type="number" step="0.5" min="10" max="100" value="85.0" onchange="updateTestParam('P200', this.value)" class="input-cell w-16 text-center font-mono font-bold text-blue-700 bg-white border border-slate-300 rounded py-0.5"/>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- MAIN WORKSPACE -->
+  <main class="max-w-7xl mx-auto w-full px-4 py-5 space-y-6 flex-1">
+
+    <!-- MODULE 1: VIRTUAL SEDIMENTATION & 152H HYDROMETER SIMULATOR -->
+    <section class="bg-white rounded-2xl shadow-sm border border-slate-200 overflow-hidden">
+      <div class="bg-slate-800 text-white px-4 py-3 flex flex-wrap items-center justify-between gap-2">
+        <div class="flex items-center gap-2">
+          <span class="w-6 h-6 rounded-full bg-amber-500 text-slate-950 font-bold text-xs flex items-center justify-center">1</span>
+          <h2 class="font-bold text-sm md:text-base">จำลองการตกตะกอนและอ่านค่าไฮโดรมิเตอร์ 152H (Virtual Sedimentation &amp; Meniscus Reader)</h2>
+        </div>
+        <div class="flex items-center gap-2 text-xs">
+          <span class="px-2.5 py-1 rounded bg-slate-900 border border-slate-700 font-mono text-amber-300">
+            ค่าแก้รวม C<sub>c</sub> = <strong id="badgeCompositeCc">+2.2</strong> g/L
+          </span>
+          <span class="px-2.5 py-1 rounded bg-slate-900 border border-slate-700 font-mono text-sky-300">
+            ค่าคงที่ K = <strong id="badgeStokesK">0.01286</strong>
+          </span>
+        </div>
+      </div>
+
+      <!-- Time-Lapse Control Strip -->
+      <div class="bg-slate-50 border-b border-slate-200 px-4 py-3 flex flex-wrap items-center justify-between gap-3">
+        <!-- Mix / Play Buttons -->
+        <div class="flex flex-wrap items-center gap-2">
+          <button onclick="mixSuspensionCylinder()" id="btnMixCylinder" class="px-3.5 py-2 rounded-xl bg-amber-500 hover:bg-amber-600 text-slate-950 font-bold text-xs shadow flex items-center gap-1.5 transition active:scale-95">
+            <i class="fa-solid fa-arrows-rotate"></i>
+            <span>เขย่าผสมตะกอน (Mix / t = 0)</span>
+          </button>
+          <button onclick="toggleTimeLapsePlay()" id="btnPlayTimelapse" class="px-3.5 py-2 rounded-xl bg-blue-600 hover:bg-blue-700 text-white font-semibold text-xs shadow flex items-center gap-1.5 transition">
+            <i id="iconPlayTimelapse" class="fa-solid fa-play"></i>
+            <span id="txtPlayTimelapse">เล่นต่อเนื่อง (Time-Lapse)</span>
+          </button>
+        </div>
+
+        <!-- Standard ASTM Reading Time Buttons -->
+        <div class="flex flex-wrap items-center gap-1.5">
+          <span class="text-xs font-semibold text-slate-600 mr-1">เลือกเวลาอ่านค่า (<span class="math-var">t</span>):</span>
+          <div id="timeStepButtonsContainer" class="flex flex-wrap gap-1">
+            <!-- Populated dynamically -->
+          </div>
+        </div>
+      </div>
+
+      <!-- Dual Visual Panel: Left = 1,000 mL Cylinders Canvas | Right = Magnified 152H Meniscus Reader -->
+      <div class="p-4 grid grid-cols-1 lg:grid-cols-12 gap-5 items-stretch">
+
+        <!-- Left (7 Cols): Control Cylinder vs Test Suspension Cylinder -->
+        <div class="lg:col-span-7 bg-slate-900 rounded-xl border border-slate-700 p-3 text-white flex flex-col justify-between">
+          <div class="flex flex-wrap justify-between items-center text-xs text-slate-300 mb-2 px-1 gap-2">
+            <span><i class="fa-solid fa-flask mr-1 text-sky-400"></i>ชุดกระบอกตวง 1,000 mL (Control vs. Test Cylinder)</span>
+            <span id="simTimeHeaderBadge" class="px-2.5 py-0.5 rounded bg-amber-500/20 text-amber-300 border border-amber-500/40 font-mono font-bold">
+              เวลา t = 1 นาที (Ra = 42.0)
+            </span>
+          </div>
+
+          <div class="w-full bg-gradient-to-b from-slate-800 to-slate-950 rounded-lg border border-slate-700/80 overflow-hidden">
+            <canvas id="cylinderCanvas" class="w-full h-[360px] block"></canvas>
+          </div>
+
+          <div class="mt-2 flex flex-wrap justify-between items-center text-[11px] text-slate-400 px-1 gap-1">
+            <span>* กระบอกซ้าย: น้ำกลั่น + สารกระจายตัว (Sodium Hexametaphosphate 125 mL of 40 g/L)</span>
+            <span>* กระบอกขวา: เม็ดดินใหญ่ตกตะกอนก่อนตามกฎของสโตกส์</span>
+          </div>
+        </div>
+
+        <!-- Right (5 Cols): Magnified Meniscus Scale Reader & Physics Readout -->
+        <div class="lg:col-span-5 bg-slate-50 rounded-xl border border-slate-200 p-3.5 flex flex-col justify-between space-y-3">
+          <div class="space-y-2">
+            <div class="flex items-center justify-between border-b border-slate-200 pb-2">
+              <h3 class="text-xs font-bold uppercase tracking-wider text-slate-700 flex items-center gap-1.5">
+                <i class="fa-solid fa-magnifying-glass-plus text-rose-600"></i> แว่นขยายฝึกอ่านสเกล 152H (Meniscus Reader)
+              </h3>
+              <span class="px-2 py-0.5 rounded bg-rose-100 text-rose-800 font-mono text-[11px] font-bold">ASTM D7928</span>
+            </div>
+
+            <!-- Zoomed Meniscus Canvas -->
+            <div class="bg-slate-900 rounded-xl p-2.5 border border-slate-700 flex flex-col items-center">
+              <canvas id="meniscusCanvas" width="340" height="215" class="w-full max-w-[340px] h-auto rounded-lg bg-slate-950 border border-slate-700"></canvas>
+            </div>
+          </div>
+
+          <!-- ASTM Meniscus Reading Rule & Live Readout Box -->
+          <div class="bg-white p-3 rounded-xl border border-slate-200 space-y-2 text-xs">
+            <div class="flex items-start gap-2 text-amber-900 bg-amber-50 p-2 rounded-lg border border-amber-200">
+              <i class="fa-solid fa-eye text-amber-600 mt-0.5"></i>
+              <div>
+                <strong>หลักการอ่านค่า ASTM D7928:</strong> เนื่องจากน้ำดินแขวนลอยมีสีขุ่นทึบแสง ให้บันทึกค่า <span class="math-var">R<sub>a</sub></span> จาก <strong>ขอบบนสุดของส่วนโค้งน้ำ (Top of Meniscus)</strong> แล้วจึงนำไปหักค่าแก้รวม <span class="math-var">C<sub>c</sub></span> ในตาราง
+              </div>
+            </div>
+
+            <div class="grid grid-cols-3 gap-2 pt-1 font-mono text-center">
+              <div class="bg-slate-100 p-2 rounded-lg border border-slate-200">
+                <span class="text-[10px] text-slate-500 block font-sans">ค่าอ่านขอบบน (<span class="math-var">R<sub>a</sub></span>)</span>
+                <strong id="readoutRa" class="text-sm text-rose-600">42.0</strong>
+              </div>
+              <div class="bg-slate-100 p-2 rounded-lg border border-slate-200">
+                <span class="text-[10px] text-slate-500 block font-sans">ความลึก (<span class="math-var">L</span>, cm)</span>
+                <strong id="readoutL" class="text-sm text-blue-700">9.41</strong>
+              </div>
+              <div class="bg-slate-100 p-2 rounded-lg border border-slate-200">
+                <span class="text-[10px] text-slate-500 block font-sans">ขนาดเม็ดดิน (<span class="math-var">D</span>)</span>
+                <strong id="readoutD" class="text-sm text-emerald-700">0.039 mm</strong>
+              </div>
+            </div>
+          </div>
+        </div>
+
+      </div>
+    </section>
+
+    <!-- MODULE 2: INTERACTIVE HYDROMETER DATA SHEET (2 MODES) -->
+    <section class="bg-white rounded-2xl shadow-sm border border-slate-200 overflow-hidden">
+      <div class="bg-slate-800 text-white px-4 py-3 flex flex-wrap items-center justify-between gap-3">
+        <div class="flex items-center gap-2">
+          <span class="w-6 h-6 rounded-full bg-blue-500 text-white font-bold text-xs flex items-center justify-center">2</span>
+          <div>
+            <h2 class="font-bold text-sm md:text-base">ตารางบันทึกผลการทดลองและคำนวณไฮโดรมิเตอร์ (Hydrometer Data Sheet)</h2>
+          </div>
+        </div>
+
+        <div class="flex flex-wrap items-center gap-2">
+          <span id="modeStatusPill" class="px-3 py-1 rounded-lg text-xs font-semibold bg-blue-500/20 text-blue-300 border border-blue-400/30">
+            <i class="fa-solid fa-bolt mr-1"></i> โหมดสาธิต: คลิกแถวเวลาเพื่อดูหลอดไฮโดรมิเตอร์ หรือแก้ค่า Rₐ เพื่อดูกราฟเปลี่ยนทันที
+          </span>
+
+          <!-- Student Practice Buttons -->
+          <div id="studentActionButtons" class="hidden items-center gap-2">
+            <button onclick="checkStudentAnswers()" class="px-3.5 py-1.5 rounded-lg bg-emerald-500 hover:bg-emerald-600 text-slate-950 font-bold text-xs shadow transition flex items-center gap-1.5">
+              <i class="fa-solid fa-circle-check"></i>
+              <span>ตรวจคำตอบ (Check Answers)</span>
+            </button>
+            <button onclick="fillStudentSolutions()" class="px-3 py-1.5 rounded-lg bg-amber-500/20 hover:bg-amber-500/30 text-amber-300 border border-amber-400/40 font-semibold text-xs transition flex items-center gap-1">
+              <i class="fa-solid fa-key"></i>
+              <span>ดูเฉลยละเอียด</span>
+            </button>
+          </div>
+        </div>
+      </div>
+
+      <!-- Student Mode Feedback Banner -->
+      <div id="studentFeedbackBar" class="hidden bg-amber-50 border-b border-amber-200 px-4 py-2.5 text-xs text-amber-900 flex flex-wrap items-center justify-between gap-2">
+        <div class="flex items-center gap-2">
+          <i class="fa-solid fa-calculator text-amber-600 text-base"></i>
+          <span><strong>คำแนะนำโหมดฝึกหัด:</strong> คำนวณค่าอ่านแก้แล้ว (<span class="math-var">R<sub>c</sub> = R<sub>a</sub> &minus; C<sub>c</sub></span>), ขนาดเม็ดดิน (<span class="math-var">D = K&radic;(L/t)</span>) และ <strong>% Finer</strong> ลงในช่องสีเหลือง (ตัวคูณ <span class="math-var">a</span> = <strong id="studentHintFactorA">0.99</strong>)</span>
+        </div>
+        <div id="studentScoreBadge" class="font-mono font-bold text-sm text-slate-800"></div>
+      </div>
+
+      <!-- Data Table -->
+      <div class="p-4">
+        <div class="overflow-x-auto border border-slate-200 rounded-xl">
+          <table class="w-full text-xs text-left">
+            <thead class="bg-slate-100 text-slate-700 border-b border-slate-200">
+              <tr>
+                <th class="py-2.5 px-2.5 font-bold text-center">เวลา <span class="math-var">t</span> (นาที)</th>
+                <th class="py-2.5 px-2 text-center font-bold">อุณหภูมิ (&deg;C)</th>
+                <th class="py-2.5 px-2.5 text-center font-bold bg-rose-50/70">ค่าอ่านได้ <span class="math-var">R<sub>a</sub></span></th>
+                <th class="py-2.5 px-2 text-center font-bold">ค่าแก้รวม <span class="math-var">C<sub>c</sub></span></th>
+                <th class="py-2.5 px-2.5 text-center font-bold bg-blue-50/60">ค่าแก้แล้ว <span class="math-var">R<sub>c</sub></span></th>
+                <th class="py-2.5 px-2 text-center font-bold">ความลึก <span class="math-var">L</span> (cm)</th>
+                <th class="py-2.5 px-2 text-center font-bold">ค่าคงที่ <span class="math-var">K</span></th>
+                <th class="py-2.5 px-2.5 text-center font-bold bg-amber-50/70">ขนาดเม็ดดิน <span class="math-var">D</span> (mm)</th>
+                <th class="py-2.5 px-2.5 text-center font-bold bg-emerald-50/70">% Finer (รวม)</th>
+              </tr>
+            </thead>
+            <tbody id="tbodyHydrometer" class="divide-y divide-slate-200">
+              <!-- Populated dynamically via JS -->
+            </tbody>
+          </table>
+        </div>
+      </div>
+    </section>
+
+    <!-- MODULE 3: SEMI-LOG GRAIN SIZE DISTRIBUTION CURVE & SOIL TEXTURE BREAKDOWN -->
+    <section class="grid grid-cols-1 lg:grid-cols-12 gap-6">
+
+      <!-- SEMI-LOG GRAPH (8 COLS) -->
+      <div class="lg:col-span-8 bg-white rounded-2xl shadow-sm border border-slate-200 overflow-hidden flex flex-col">
+        <div class="bg-slate-800 text-white px-4 py-3 flex flex-wrap items-center justify-between gap-2">
+          <div class="flex items-center gap-2">
+            <span class="w-6 h-6 rounded-full bg-amber-500 text-slate-950 font-bold text-xs flex items-center justify-center">3A</span>
+            <h2 class="font-bold text-sm md:text-base">กราฟการกระจายขนาดเม็ดดิน (Grain Size Distribution Curve)</h2>
+          </div>
+
+          <!-- Toggle Switch to Combine with Sieve Analysis -->
+          <label class="inline-flex items-center gap-2 cursor-pointer bg-slate-900 px-3 py-1.5 rounded-xl border border-slate-700 hover:border-amber-500/60 transition">
+            <input id="toggleCombineSieve" type="checkbox" checked onchange="toggleSieveIntegration(this.checked)" class="w-4 h-4 accent-amber-500 rounded cursor-pointer"/>
+            <span class="text-xs font-semibold text-amber-300">เชื่อมต่อผลจาก Sieve Analysis (3/4" – No. 200)</span>
+          </label>
+        </div>
+
+        <div class="p-4 flex-1 flex flex-col justify-between space-y-3">
+          <p class="text-xs text-slate-600">
+            แสดงเส้นโค้งการกระจายขนาดเม็ดดินช่วงละเอียดจากการทดสอบไฮโดรมิเตอร์ (จุดสีแดง) และสามารถเปิด/ปิดการเชื่อมต่อกับช่วงเม็ดหยาบจากตะแกรงร่อน (จุดสีน้ำเงิน) เพื่อให้เห็นเส้นโค้งต่อเนื่องทั้งช่วง
+          </p>
+
+          <div class="w-full bg-slate-50 rounded-xl border border-slate-200 p-2 flex items-center justify-center">
+            <svg id="svgGrainCurve" viewBox="0 0 680 390" class="w-full h-auto select-none"></svg>
+          </div>
+
+          <div class="flex flex-wrap items-center justify-between text-xs text-slate-600 bg-slate-50 px-3 py-2 rounded-lg border border-slate-200 gap-2">
+            <div class="flex flex-wrap items-center gap-4">
+              <span class="flex items-center gap-1.5"><span class="w-3 h-3 rounded-full bg-blue-600 inline-block"></span> ช่วงตะแกรง (Sieve Analysis)</span>
+              <span class="flex items-center gap-1.5"><span class="w-3 h-3 rounded-full bg-rose-600 inline-block"></span> ช่วงไฮโดรมิเตอร์ (Hydrometer 152H)</span>
+            </div>
+            <span class="font-mono text-slate-500">Silt: 0.075 – 0.002 mm | Clay: &lt; 0.002 mm</span>
+          </div>
+        </div>
+      </div>
+
+      <!-- SOIL TEXTURE FRACTION & CLASSIFICATION SUMMARY (4 COLS) -->
+      <div class="lg:col-span-4 bg-white rounded-2xl shadow-sm border border-slate-200 overflow-hidden flex flex-col justify-between">
+        <div class="bg-slate-800 text-white px-4 py-3 flex items-center gap-2">
+          <span class="w-6 h-6 rounded-full bg-emerald-400 text-slate-950 font-bold text-xs flex items-center justify-center">3B</span>
+          <h2 class="font-bold text-sm md:text-base">สัดส่วนองค์ประกอบและการแปลผล</h2>
+        </div>
+
+        <div class="p-4 space-y-4 flex-1 flex flex-col justify-between">
+          <!-- Stacked 4-Fraction Soil Bar (Gravel | Sand | Silt | Clay) -->
+          <div class="bg-slate-50 p-3.5 rounded-xl border border-slate-200 space-y-2.5">
+            <div class="flex justify-between items-center text-xs font-bold text-slate-700">
+              <span>สัดส่วนขนาดเม็ดดินครบทั้ง 4 กลุ่ม</span>
+              <span class="font-mono text-slate-500">100%</span>
+            </div>
+
+            <div class="h-8 w-full rounded-lg overflow-hidden flex text-[10px] font-bold text-white shadow-inner">
+              <div id="barGravel" style="width: 3%;" class="bg-amber-800 flex items-center justify-center border-r border-white/30 truncate px-0.5"></div>
+              <div id="barSand" style="width: 12%;" class="bg-amber-500 text-slate-950 flex items-center justify-center border-r border-white/30 truncate px-0.5">12%</div>
+              <div id="barSilt" style="width: 55%;" class="bg-sky-600 flex items-center justify-center border-r border-white/30 truncate px-0.5">55%</div>
+              <div id="barClay" style="width: 30%;" class="bg-rose-600 flex items-center justify-center truncate px-0.5">30%</div>
+            </div>
+
+            <div class="space-y-1.5 text-xs pt-1">
+              <div class="flex justify-between items-center">
+                <span class="flex items-center gap-1.5 text-slate-700"><span class="w-3 h-3 rounded bg-amber-800 inline-block"></span> กรวด (Gravel, &gt; 4.75 mm)</span>
+                <span id="txtPctGravel" class="font-mono font-bold text-slate-900">3.0%</span>
+              </div>
+              <div class="flex justify-between items-center">
+                <span class="flex items-center gap-1.5 text-slate-700"><span class="w-3 h-3 rounded bg-amber-500 inline-block"></span> ทราย (Sand, 4.75 – 0.075 mm)</span>
+                <span id="txtPctSand" class="font-mono font-bold text-slate-900">12.0%</span>
+              </div>
+              <div class="flex justify-between items-center">
+                <span class="flex items-center gap-1.5 text-slate-700"><span class="w-3 h-3 rounded bg-sky-600 inline-block"></span> ดินทรายแป้ง (Silt, 0.075 – 0.002 mm)</span>
+                <span id="txtPctSilt" class="font-mono font-bold text-sky-800">55.0%</span>
+              </div>
+              <div class="flex justify-between items-center">
+                <span class="flex items-center gap-1.5 text-slate-700"><span class="w-3 h-3 rounded bg-rose-600 inline-block"></span> ดินเหนียว (Clay, &lt; 0.002 mm)</span>
+                <span id="txtPctClay" class="font-mono font-bold text-rose-700">30.0%</span>
+              </div>
+            </div>
+          </div>
+
+          <!-- Median Particle Size (D50) & Soil Texture Description -->
+          <div class="bg-slate-50 p-3.5 rounded-xl border border-slate-200 space-y-2 text-xs">
+            <div class="flex justify-between items-center bg-white p-2.5 rounded-lg border border-slate-200">
+              <span class="font-semibold text-slate-600">ขนาดเม็ดดินมัธยฐาน (<span class="math-var">D<sub>50</sub></span>):</span>
+              <span id="cardD50Value" class="font-mono font-bold text-sm text-blue-700">0.014 mm</span>
+            </div>
+
+            <div id="soilTextureDiagnosisBox" class="p-3 rounded-lg bg-sky-50 border border-sky-300 text-sky-950 leading-relaxed">
+              <strong>การแปลผลเนื้อดิน:</strong> ตัวอย่างดินนี้มีสัดส่วน <strong>Silt 55.0%</strong> และ <strong>Clay 30.0%</strong> จัดเป็นกลุ่มดินเม็ดละเอียดประเภท <strong>ดินทรายแป้งปนดินเหนียว (Clayey Silt / Silty Soil)</strong> ควรนำไปทดสอบ Atterberg Limits เพื่อจำแนกกลุ่ม USCS (ML หรือ CL) ต่อไป
+            </div>
+          </div>
+
+          <!-- Factor 'a' Specific Gravity Note -->
+          <div class="bg-slate-900 text-white p-3 rounded-xl text-xs flex items-center justify-between">
+            <div>
+              <span class="text-slate-400 block text-[11px]">ตัวคูณปรับแก้ความถ่วงจำเพาะ (<span class="math-var">a</span>):</span>
+              <span class="text-[11px] text-slate-300">อ้างอิง <span class="math-var">G<sub>s</sub></span> = <span id="footerGsText">2.68</span> (มาตรฐาน G<sub>s</sub>=2.65 &rarr; a=1.00)</span>
+            </div>
+            <span id="cardFactorA" class="font-mono text-lg font-bold text-amber-300">0.99</span>
+          </div>
+        </div>
+      </div>
+
+    </section>
+
+  </main>
+
+  <!-- FORMULA & THEORY MODAL -->
+  <div id="formulaModal" class="fixed inset-0 bg-slate-950/60 backdrop-blur-xs z-50 hidden items-center justify-center p-4">
+    <div class="bg-white rounded-2xl max-w-2xl w-full max-h-[85vh] overflow-y-auto shadow-2xl border border-slate-200">
+      <div class="bg-slate-900 text-white px-5 py-3.5 flex items-center justify-between sticky top-0">
+        <h3 class="font-bold text-base flex items-center gap-2">
+          <i class="fa-solid fa-book-open text-amber-400"></i>
+          สรุปสูตรคำนวณการวิเคราะห์ด้วยไฮโดรมิเตอร์ 152H (ASTM D7928)
+        </h3>
+        <button onclick="toggleFormulaModal()" class="text-slate-400 hover:text-white text-lg">
+          <i class="fa-solid fa-xmark"></i>
+        </button>
+      </div>
+      <div class="p-5 space-y-4 text-xs sm:text-sm text-slate-700 leading-relaxed">
+        <div class="bg-slate-50 p-3.5 rounded-xl border border-slate-200 space-y-1.5">
+          <h4 class="font-bold text-slate-900">1. การปรับแก้ค่าที่อ่านได้จากไฮโดรมิเตอร์ 152H (<span class="math-var">R<sub>c</sub></span>)</h4>
+          <p class="font-mono bg-white p-2 rounded border border-slate-200 text-slate-800 text-xs">
+            R<sub>c</sub> = R<sub>a</sub> &minus; C<sub>c</sub>
+          </p>
+          <p class="text-xs text-slate-600">โดยที่ <span class="math-var">R<sub>a</sub></span> = ค่าที่อ่านได้จากขอบบนของ Meniscus และ <span class="math-var">C<sub>c</sub></span> = ค่าแก้รวม (Composite Correction) ซึ่งรวมผลของสารกระจายตัว อุณหภูมิ และส่วนโค้ง Meniscus จากกระบอกควบคุม (Control Cylinder)</p>
+        </div>
+
+        <div class="bg-slate-50 p-3.5 rounded-xl border border-slate-200 space-y-1.5">
+          <h4 class="font-bold text-slate-900">2. ขนาดเส้นผ่านศูนย์กลางอนุภาคตามกฎของสโตกส์ (Stokes' Law)</h4>
+          <p class="font-mono bg-white p-2 rounded border border-slate-200 text-slate-800 text-xs">
+            D (mm) = K &times; &radic;(L / t)<br/>
+            L (cm) = 16.294964 &minus; 0.164 &times; R<sub>a</sub> &nbsp;&nbsp;(ความลึกประสิทธิผลสำหรับ 152H)
+          </p>
+          <p class="text-xs text-slate-600">ค่าคงที่ <span class="math-var">K</span> ขึ้นอยู่กับความหนืดของน้ำที่อุณหภูมิ <span class="math-var">T</span> และความถ่วงจำเพาะของเม็ดดิน <span class="math-var">G<sub>s</sub></span> ส่วน <span class="math-var">t</span> คือเวลาตกตะกอน (นาที)</p>
+        </div>
+
+        <div class="bg-slate-50 p-3.5 rounded-xl border border-slate-200 space-y-1.5">
+          <h4 class="font-bold text-slate-900">3. ร้อยละของเม็ดดินที่เล็กกว่าขนาด <span class="math-var">D</span> (% Finer)</h4>
+          <p class="font-mono bg-white p-2 rounded border border-slate-200 text-slate-800 text-xs">
+            a = [ G<sub>s</sub> &times; 1.65 ] / [ (G<sub>s</sub> &minus; 1) &times; 2.65 ]<br/>
+            % Finer (ในช่วงไฮโดรมิเตอร์) = (R<sub>c</sub> &times; a / M<sub>s</sub>) &times; 100<br/>
+            % Finer (เทียบกับน้ำหนักดินทั้งหมด) = % Finer<sub>hydro</sub> &times; (% ผ่านตะแกรง No. 200 / 100)
+          </p>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- FOOTER -->
+  <footer class="bg-slate-900 text-slate-300 border-t border-slate-800 py-4 px-4">
+    <div class="max-w-7xl mx-auto flex flex-col sm:flex-row items-center justify-between gap-2 text-xs">
+      <div class="flex items-center gap-2">
+        <span class="px-2 py-0.5 rounded bg-orange-500 text-white font-bold font-mono">TTC KMUTNB</span>
+        <span>สื่อการสอนปฏิบัติการปฐพีกลศาสตร์แบบอินเทอร์แอคทีฟ (Interactive Soil Mechanics Laboratory) &bull; มาตรฐาน ASTM D7928</span>
+      </div>
+      <div class="font-semibold text-amber-300 flex items-center gap-1.5">
+        <i class="fa-solid fa-user-tie text-orange-400"></i>
+        <span>พัฒนาสื่อการสอนโดย รศ.ดร.อิทธิพล มีผล ภาควิชาครุศาสตร์โยธา มจพ.</span>
+      </div>
+    </div>
+  </footer>
+
+  <!-- JAVASCRIPT APPLICATION ENGINE -->
+  <script>
+    // Optional Custom Logo Upload
+    function handleCustomLogoUpload(event) {
+      const file = event.target.files && event.target.files[0];
+      if (!file) return;
+      const reader = new FileReader();
+      reader.onload = function(e) {
+        const img = document.getElementById('customLogoImg');
+        const svg = document.getElementById('defaultLogoSvg');
+        img.src = e.target.result;
+        img.classList.remove('hidden');
+        svg.classList.add('hidden');
+      };
+      reader.readAsDataURL(file);
+    }
+
+    /*************************************************************************
+     * 1. ASTM STANDARD TIMES & PRESET SOIL MODELS
+     *************************************************************************/
+    const READING_TIMES = [1, 2, 4, 15, 30, 60, 240, 1440];
+
+    const SOIL_PRESETS = {
+      'ML': {
+        name: 'ดินทรายแป้ง (Silt - ML)',
+        Ms: 50.0,
+        Gs: 2.67,
+        Temp: 25.0,
+        P200: 85.0,
+        // Actual Hydrometer 152H Readings Ra at [1, 2, 4, 15, 30, 60, 240, 1440] min
+        readingsRa: [43.5, 38.0, 31.5, 22.0, 16.5, 12.5, 8.0, 5.5],
+        // Companion Sieve Analysis points (opening in mm, % passing)
+        sieveCurve: [
+          { opening: 9.5, pctPassing: 100.0 },
+          { opening: 4.75, pctPassing: 97.5 },
+          { opening: 2.00, pctPassing: 94.0 },
+          { opening: 0.85, pctPassing: 91.5 },
+          { opening: 0.425, pctPassing: 89.0 },
+          { opening: 0.15, pctPassing: 86.5 },
+          { opening: 0.075, pctPassing: 85.0 }
+        ]
+      },
+      'CL': {
+        name: 'ดินเหนียวปนทรายแป้ง (Silty Clay - CL)',
+        Ms: 50.0,
+        Gs: 2.70,
+        Temp: 25.0,
+        P200: 92.0,
+        readingsRa: [46.0, 42.5, 38.5, 32.0, 27.5, 23.5, 18.0, 13.5],
+        sieveCurve: [
+          { opening: 9.5, pctPassing: 100.0 },
+          { opening: 4.75, pctPassing: 99.0 },
+          { opening: 2.00, pctPassing: 97.5 },
+          { opening: 0.85, pctPassing: 96.0 },
+          { opening: 0.425, pctPassing: 94.5 },
+          { opening: 0.15, pctPassing: 93.0 },
+          { opening: 0.075, pctPassing: 92.0 }
+        ]
+      },
+      'CH': {
+        name: 'ดินเหนียวจัด (Heavy Clay - CH)',
+        Ms: 50.0,
+        Gs: 2.74,
+        Temp: 26.0,
+        P200: 98.0,
+        readingsRa: [48.5, 46.5, 44.0, 40.5, 37.5, 34.5, 29.5, 24.5],
+        sieveCurve: [
+          { opening: 4.75, pctPassing: 100.0 },
+          { opening: 2.00, pctPassing: 99.5 },
+          { opening: 0.425, pctPassing: 99.0 },
+          { opening: 0.15, pctPassing: 98.5 },
+          { opening: 0.075, pctPassing: 98.0 }
+        ]
+      }
+    };
+
+    /*************************************************************************
+     * 2. APPLICATION STATE
+     *************************************************************************/
+    let appMode = 'instructor'; // 'instructor' | 'student'
+    let currentPresetKey = 'ML';
+    let combineWithSieve = true;
+
+    let labParams = {
+      Ms: 50.0,
+      Gs: 2.67,
+      Temp: 25.0,
+      P200: 85.0,
+      readingsRa: [...SOIL_PRESETS['ML'].readingsRa],
+      sieveCurve: JSON.parse(JSON.stringify(SOIL_PRESETS['ML'].sieveCurve))
+    };
+
+    // Simulator Animation State
+    let simState = {
+      selectedStepIdx: 0, // 0..7 corresponding to READING_TIMES
+      isPlaying: false,
+      playTimer: null,
+      isMixing: false,
+      mixTimer: null,
+      mixAngle: 0,
+      currentRaDisplay: 43.5,
+      targetRaDisplay: 43.5,
+      settleFraction: 0.15,
+      targetSettleFraction: 0.15,
+      suspendedDots: []
+    };
+
+    // Student Practice Mode Storage
+    let studentInputs = {
+      rows: READING_TIMES.map(() => ({ rc: '', d: '', finer: '' }))
+    };
+
+    /*************************************************************************
+     * 3. ASTM D7928 PHYSICS & STOKES' LAW CALCULATIONS
+     *************************************************************************/
+    // Dynamic viscosity of water in Poise (g / cm*s) as a function of Temp (°C)
+    function getWaterViscosityPoise(tempC) {
+      // Accurate empirical formula for water viscosity (Pa*s * 10 = Poise)
+      const paSec = 0.0002414 * Math.pow(10, 247.8 / (tempC + 133.15));
+      return paSec * 10;
+    }
+
+    // Water density in g/cm^3 as a function of Temp (°C)
+    function getWaterDensity(tempC) {
+      return 1.000 - Math.pow(tempC - 4, 2) * 0.0000048;
+    }
+
+    // Stokes' Constant K (so D_mm = K * sqrt(L_cm / t_min))
+    function computeStokesK(Gs, tempC) {
+      const eta = getWaterViscosityPoise(tempC); // Poise
+      const rhoW = getWaterDensity(tempC); // g/cm^3
+      const g = 980.665; // cm/s^2
+      // D (cm) = sqrt( (18 * eta * L) / ((Gs - rhoW) * g * t * 60) )
+      // D (mm) = 10 * D (cm) = sqrt( (30 * eta) / ((Gs - rhoW) * g) ) * sqrt(L / t)
+      const K = Math.sqrt((30 * eta) / ((Gs - rhoW) * g));
+      return K;
+    }
+
+    // Composite Correction Cc for 152H Hydrometer (Dispersing agent + Temp correction from 20°C)
+    function computeCompositeCorrection(tempC) {
+      // At 20°C with 125 mL of 40g/L Na-hexametaphosphate, Cc ≈ +4.0 g/L; decreases ~0.36 g/L per +1°C
+      return +(4.0 - 0.36 * (tempC - 20.0)).toFixed(1);
+    }
+
+    // Specific Gravity Correction Factor 'a' for 152H Hydrometer (calibrated at Gs = 2.65)
+    function computeFactorA(Gs) {
+      return (Gs * 1.65) / ((Gs - 1.0) * 2.65);
+    }
+
+    function calculateHydrometerData() {
+      const { Ms, Gs, Temp, P200, readingsRa } = labParams;
+      const Cc = computeCompositeCorrection(Temp);
+      const K = computeStokesK(Gs, Temp);
+      const factorA = computeFactorA(Gs);
+
+      const rows = READING_TIMES.map((t, idx) => {
+        const Ra = parseFloat(readingsRa[idx]) || 0;
+        const Rc = +(Ra - Cc).toFixed(1);
+        // ASTM D7928 effective depth L (cm) for 152H hydrometer
+        const L = Math.max(1.0, +(16.294964 - 0.164 * Ra).toFixed(2));
+        const D = +(K * Math.sqrt(L / t)).toFixed(4);
+        const finerHydroOnly = Ms > 0 ? Math.max(0, (Rc * factorA / Ms) * 100) : 0;
+        const finerTotal = +(finerHydroOnly * (P200 / 100)).toFixed(1);
+
+        return {
+          idx,
+          t,
+          Temp,
+          Ra,
+          Cc,
+          Rc,
+          L,
+          K,
+          D,
+          finerHydroOnly,
+          finerTotal
+        };
+      });
+
+      // Compute Soil Fractions: Gravel (>4.75), Sand (4.75-0.075), Silt (0.075-0.002), Clay (<0.002)
+      const sievePts = labParams.sieveCurve;
+      const passNo4 = sievePts.find(p => Math.abs(p.opening - 4.75) < 0.01)?.pctPassing ?? 100;
+      const pctGravel = Math.max(0, 100 - passNo4);
+      const pctSand = Math.max(0, passNo4 - P200);
+
+      // Interpolate % finer at D = 0.002 mm (2 microns = Clay boundary)
+      const pctClay = interpolateFinerAtD(rows, 0.002, P200);
+      const pctSilt = Math.max(0, P200 - pctClay);
+
+      // Interpolate D50 (median grain diameter at 50% passing)
+      const d50 = interpolateDAtFiner(rows, sievePts, 50);
+
+      return {
+        Cc,
+        K,
+        factorA,
+        rows,
+        pctGravel,
+        pctSand,
+        pctSilt,
+        pctClay,
+        d50
+      };
+    }
+
+    function interpolateFinerAtD(hydroRows, targetD, P200) {
+      // Combine top boundary (0.075 mm, P200) with hydrometer rows sorted descending by D
+      const pts = [{ D: 0.075, finerTotal: P200 }, ...hydroRows].sort((a, b) => b.D - a.D);
+      if (targetD >= pts[0].D) return pts[0].finerTotal;
+      if (targetD <= pts[pts.length - 1].D) {
+        // Extrapolate slightly if smallest D is just above 0.002 mm
+        const last = pts[pts.length - 1];
+        const prev = pts[pts.length - 2];
+        if (prev && prev.D > last.D) {
+          const ratio = (Math.log10(targetD) - Math.log10(prev.D)) / (Math.log10(last.D) - Math.log10(prev.D));
+          return Math.max(0, Math.min(P200, prev.finerTotal + ratio * (last.finerTotal - prev.finerTotal)));
+        }
+        return last.finerTotal;
+      }
+
+      for (let i = 0; i < pts.length - 1; i++) {
+        const p1 = pts[i];
+        const p2 = pts[i + 1];
+        if (p1.D >= targetD && p2.D <= targetD) {
+          if (Math.abs(p1.D - p2.D) < 1e-7) return p2.finerTotal;
+          const ratio = (Math.log10(targetD) - Math.log10(p1.D)) / (Math.log10(p2.D) - Math.log10(p1.D));
+          return p1.finerTotal + ratio * (p2.finerTotal - p1.finerTotal);
+        }
+      }
+      return 0;
+    }
+
+    function interpolateDAtFiner(hydroRows, sievePts, targetPct) {
+      const combined = [
+        ...sievePts.map(s => ({ D: s.opening, finer: s.pctPassing })),
+        ...hydroRows.map(h => ({ D: h.D, finer: h.finerTotal }))
+      ].sort((a, b) => b.D - a.D);
+
+      for (let i = 0; i < combined.length - 1; i++) {
+        const p1 = combined[i];
+        const p2 = combined[i + 1];
+        if (p1.finer >= targetPct && p2.finer <= targetPct) {
+          if (Math.abs(p1.finer - p2.finer) < 0.01) return p2.D;
+          const ratio = (targetPct - p1.finer) / (p2.finer - p1.finer);
+          const logD = Math.log10(p1.D) + ratio * (Math.log10(p2.D) - Math.log10(p1.D));
+          return Math.pow(10, logD);
+        }
+      }
+      return null;
+    }
+
+    /*************************************************************************
+     * 4. VIRTUAL SEDIMENTATION & MENISCUS CANVAS ANIMATION
+     *************************************************************************/
+    function initSuspendedParticles() {
+      const dots = [];
+      for (let i = 0; i < 110; i++) {
+        dots.push({
+          xNorm: 0.1 + Math.random() * 0.8,
+          yBase: Math.random(), // 0 = top of water, 1 = bottom
+          size: 1.0 + Math.random() * 2.2,
+          fallSpeed: 0.3 + Math.random() * 1.4
+        });
+      }
+      simState.suspendedDots = dots;
+    }
+
+    function renderTimeStepButtons() {
+      const container = document.getElementById('timeStepButtonsContainer');
+      container.innerHTML = READING_TIMES.map((t, idx) => {
+        const active = idx === simState.selectedStepIdx;
+        return `
+          <button onclick="selectReadingStep(${idx})"
+            class="px-2.5 py-1 rounded-lg text-xs font-mono font-bold border transition ${
+              active
+                ? 'bg-blue-600 text-white border-blue-600 shadow-xs'
+                : 'bg-white text-slate-700 border-slate-300 hover:bg-slate-100'
+            }">
+            ${t} น.
+          </button>
+        `;
+      }).join('');
+    }
+
+    function selectReadingStep(idx) {
+      simState.selectedStepIdx = idx;
+      const calc = calculateHydrometerData();
+      const row = calc.rows[idx];
+
+      simState.targetRaDisplay = row.Ra;
+      simState.targetSettleFraction = (idx + 1) / READING_TIMES.length;
+
+      document.getElementById('simTimeHeaderBadge').textContent = `เวลา t = ${row.t} นาที (Ra = ${row.Ra.toFixed(1)})`;
+      document.getElementById('readoutRa').textContent = row.Ra.toFixed(1);
+      document.getElementById('readoutL').textContent = row.L.toFixed(2);
+      document.getElementById('readoutD').textContent = `${row.D.toFixed(4)} mm`;
+
+      renderTimeStepButtons();
+      renderDataSheet();
+      drawMeniscusLens(row.Ra);
+    }
+
+    function mixSuspensionCylinder() {
+      stopTimeLapsePlay();
+      if (simState.mixTimer) clearInterval(simState.mixTimer);
+
+      simState.isMixing = true;
+      simState.mixAngle = 0;
+      let step = 0;
+      simState.mixTimer = setInterval(() => {
+        step++;
+        simState.mixAngle = Math.sin(step * 0.5) * 0.32;
+        if (step >= 18) {
+          clearInterval(simState.mixTimer);
+          simState.isMixing = false;
+          simState.mixAngle = 0;
+          simState.settleFraction = 0.04;
+          selectReadingStep(0);
+        }
+      }, 45);
+    }
+
+    function toggleTimeLapsePlay() {
+      if (simState.isPlaying) {
+        stopTimeLapsePlay();
+      } else {
+        simState.isPlaying = true;
+        document.getElementById('iconPlayTimelapse').className = 'fa-solid fa-pause';
+        document.getElementById('txtPlayTimelapse').textContent = 'หยุดเล่น (Pause)';
+
+        if (simState.selectedStepIdx >= READING_TIMES.length - 1) {
+          selectReadingStep(0);
+        }
+
+        simState.playTimer = setInterval(() => {
+          if (simState.selectedStepIdx < READING_TIMES.length - 1) {
+            selectReadingStep(simState.selectedStepIdx + 1);
+          } else {
+            stopTimeLapsePlay();
+          }
+        }, 1200);
+      }
+    }
+
+    function stopTimeLapsePlay() {
+      simState.isPlaying = false;
+      if (simState.playTimer) {
+        clearInterval(simState.playTimer);
+        simState.playTimer = null;
+      }
+      const icon = document.getElementById('iconPlayTimelapse');
+      const txt = document.getElementById('txtPlayTimelapse');
+      if (icon && txt) {
+        icon.className = 'fa-solid fa-play';
+        txt.textContent = 'เล่นต่อเนื่อง (Time-Lapse)';
+      }
+    }
+
+    // Continuous Animation Loop for the two 1,000 mL Cylinders
+    function animateCylindersLoop(timestamp) {
+      // Smoothly interpolate hydrometer depth and settlement
+      simState.currentRaDisplay += (simState.targetRaDisplay - simState.currentRaDisplay) * 0.14;
+      simState.settleFraction += (simState.targetSettleFraction - simState.settleFraction) * 0.12;
+
+      drawCylindersScene(timestamp);
+      requestAnimationFrame(animateCylindersLoop);
+    }
+
+    function drawCylindersScene(timestamp) {
+      const canvas = document.getElementById('cylinderCanvas');
+      if (!canvas) return;
+      const dpr = window.devicePixelRatio || 1;
+      const rect = canvas.getBoundingClientRect();
+      if (canvas.width !== Math.round(rect.width * dpr) || canvas.height !== Math.round(rect.height * dpr)) {
+        canvas.width = Math.round(rect.width * dpr);
+        canvas.height = Math.round(rect.height * dpr);
+      }
+
+      const ctx = canvas.getContext('2d');
+      ctx.save();
+      ctx.scale(dpr, dpr);
+      const W = rect.width;
+      const H = rect.height;
+      ctx.clearRect(0, 0, W, H);
+
+      const benchY = H - 24;
+      // Lab Table Surface
+      ctx.fillStyle = '#334155';
+      ctx.fillRect(16, benchY, W - 32, 10);
+
+      const cylW = Math.min(92, W * 0.22);
+      const cylH = H - 85;
+      const cylTopY = benchY - cylH;
+      const waterTopY = cylTopY + 34;
+      const waterH = cylH - 42;
+
+      const leftCx = W * 0.30;
+      const rightCx = W * 0.70;
+
+      // -----------------------------------------------------------
+      // 1. LEFT CYLINDER: CONTROL CYLINDER (Clear Solution + Thermometer)
+      // -----------------------------------------------------------
+      drawGraduatedCylinderShell(ctx, leftCx, cylTopY, cylW, cylH, 'Control Cylinder', 'กระบอกควบคุม (Cc)');
+
+      // Clear water + dispersing agent tint
+      const ctrlGrad = ctx.createLinearGradient(0, waterTopY, 0, waterTopY + waterH);
+      ctrlGrad.addColorStop(0, 'rgba(56, 189, 248, 0.25)');
+      ctrlGrad.addColorStop(1, 'rgba(14, 165, 233, 0.38)');
+      ctx.fillStyle = ctrlGrad;
+      ctx.fillRect(leftCx - cylW / 2 + 3, waterTopY, cylW - 6, waterH);
+
+      // Immersed Glass Thermometer in Control Cylinder
+      const thermX = leftCx - 12;
+      ctx.fillStyle = '#f8fafc';
+      ctx.strokeStyle = '#94a3b8';
+      ctx.lineWidth = 1;
+      ctx.beginPath();
+      ctx.roundRect(thermX - 3, cylTopY - 12, 6, cylH - 25, 3);
+      ctx.fill();
+      ctx.stroke();
+
+      // Red alcohol/mercury column proportional to Temp
+      const tempRatio = Math.max(0.2, Math.min(0.9, (labParams.Temp - 10) / 30));
+      const mercH = (cylH - 50) * tempRatio;
+      ctx.fillStyle = '#ef4444';
+      ctx.fillRect(thermX - 1.2, (cylTopY + cylH - 42) - mercH, 2.4, mercH);
+      ctx.beginPath();
+      ctx.arc(thermX, cylTopY + cylH - 40, 4.5, 0, Math.PI * 2);
+      ctx.fill();
+
+      // Temp readout tag
+      ctx.fillStyle = '#0f172a';
+      ctx.strokeStyle = '#38bdf8';
+      ctx.lineWidth = 1;
+      ctx.beginPath();
+      ctx.roundRect(leftCx + 4, waterTopY + 34, 48, 20, 4);
+      ctx.fill();
+      ctx.stroke();
+      ctx.fillStyle = '#7dd3fc';
+      ctx.font = 'bold 10px monospace';
+      ctx.textAlign = 'center';
+      ctx.fillText(`${labParams.Temp.toFixed(1)}°C`, leftCx + 28, waterTopY + 47);
+
+      // -----------------------------------------------------------
+      // 2. RIGHT CYLINDER: SOIL SUSPENSION + 152H HYDROMETER
+      // -----------------------------------------------------------
+      ctx.save();
+      if (simState.isMixing) {
+        ctx.translate(rightCx, cylTopY + cylH / 2);
+        ctx.rotate(simState.mixAngle);
+        ctx.translate(-rightCx, -(cylTopY + cylH / 2));
+      }
+
+      drawGraduatedCylinderShell(ctx, rightCx, cylTopY, cylW, cylH, 'Test Suspension', 'กระบอกทดสอบดิน');
+
+      // Suspension Gradient: Top clears up as settleFraction increases!
+      const settle = simState.isMixing ? 0.02 : simState.settleFraction;
+      const topAlpha = Math.max(0.22, 0.88 - settle * 0.65);
+      const midAlpha = Math.max(0.45, 0.94 - settle * 0.35);
+
+      const suspGrad = ctx.createLinearGradient(0, waterTopY, 0, waterTopY + waterH);
+      suspGrad.addColorStop(0, `rgba(180, 120, 65, ${topAlpha.toFixed(2)})`);
+      suspGrad.addColorStop(0.45, `rgba(146, 92, 46, ${midAlpha.toFixed(2)})`);
+      suspGrad.addColorStop(1, 'rgba(110, 65, 28, 0.96)');
+      ctx.fillStyle = suspGrad;
+      ctx.fillRect(rightCx - cylW / 2 + 3, waterTopY, cylW - 6, waterH);
+
+      // Settled Soil Sediment Layer accumulating at the bottom
+      const sedimentH = Math.max(3, settle * 34);
+      ctx.fillStyle = '#583101';
+      ctx.fillRect(rightCx - cylW / 2 + 3, waterTopY + waterH - sedimentH, cylW - 6, sedimentH);
+
+      // Suspended Silt/Clay Particles settling downward
+      simState.suspendedDots.forEach(dot => {
+        let effectiveY = dot.yBase + settle * dot.fallSpeed * 0.85;
+        if (simState.isMixing) {
+          effectiveY = (dot.yBase + timestamp * 0.002 * dot.fallSpeed) % 1;
+        }
+        if (effectiveY < 0.96) {
+          const px = rightCx - cylW / 2 + 6 + dot.xNorm * (cylW - 12);
+          const py = waterTopY + 6 + effectiveY * (waterH - sedimentH - 8);
+          ctx.fillStyle = 'rgba(254, 243, 199, 0.35)';
+          ctx.beginPath();
+          ctx.arc(px, py, dot.size, 0, Math.PI * 2);
+          ctx.fill();
+        }
+      });
+
+      // Immersed 152H Bouyoucos Hydrometer
+      // Ra = 60 (high density -> floats higher), Ra = 0 (low density -> sinks deeper)
+      const raNorm = Math.max(0, Math.min(60, simState.currentRaDisplay)) / 60; // 1 = top, 0 = deep
+      const bobOffset = Math.sin(timestamp * 0.004) * 1.2;
+      // Waterline intersects stem at y = waterTopY.
+      // When Ra = 50, stem sticks out high; when Ra = 5, stem sinks deep so water surface is near top of stem!
+      const stemTopY = waterTopY - (14 + raNorm * 38) + bobOffset;
+      const stemH = 74;
+      const bulbTopY = stemTopY + stemH;
+      const bulbH = 76;
+
+      // Glass Stem
+      ctx.fillStyle = 'rgba(248, 250, 252, 0.92)';
+      ctx.strokeStyle = '#cbd5e1';
+      ctx.lineWidth = 1;
+      ctx.beginPath();
+      ctx.roundRect(rightCx - 3.5, stemTopY, 7, stemH, 3);
+      ctx.fill();
+      ctx.stroke();
+
+      // Tiny graduation marks on stem
+      ctx.strokeStyle = '#334155';
+      ctx.lineWidth = 0.8;
+      for (let g = 6; g < stemH - 4; g += 6) {
+        ctx.beginPath();
+        ctx.moveTo(rightCx - 2.5, stemTopY + g);
+        ctx.lineTo(rightCx + 2.5, stemTopY + g);
+        ctx.stroke();
+      }
+
+      // Streamlined Glass Bulb
+      const bulbGrad = ctx.createLinearGradient(rightCx - 13, bulbTopY, rightCx + 13, bulbTopY);
+      bulbGrad.addColorStop(0, 'rgba(203, 213, 225, 0.85)');
+      bulbGrad.addColorStop(0.4, 'rgba(255, 255, 255, 0.95)');
+      bulbGrad.addColorStop(1, 'rgba(148, 163, 184, 0.85)');
+
+      ctx.fillStyle = bulbGrad;
+      ctx.strokeStyle = '#94a3b8';
+      ctx.lineWidth = 1.2;
+      ctx.beginPath();
+      ctx.ellipse(rightCx, bulbTopY + bulbH * 0.45, 13, bulbH * 0.48, 0, 0, Math.PI * 2);
+      ctx.fill();
+      ctx.stroke();
+
+      // Lead Shot Ballast at bottom tip of Hydrometer
+      ctx.fillStyle = '#1e293b';
+      ctx.beginPath();
+      ctx.arc(rightCx, bulbTopY + bulbH * 0.86, 6.5, 0, Math.PI * 2);
+      ctx.fill();
+
+      // Waterline Meniscus Indicator Line
+      ctx.strokeStyle = '#f43f5e';
+      ctx.lineWidth = 1.5;
+      ctx.setLineDash([3, 2]);
+      ctx.beginPath();
+      ctx.moveTo(rightCx - cylW / 2 - 6, waterTopY);
+      ctx.lineTo(rightCx + cylW / 2 + 6, waterTopY);
+      ctx.stroke();
+      ctx.setLineDash([]);
+
+      ctx.restore();
+      ctx.restore();
+    }
+
+    function drawGraduatedCylinderShell(ctx, cx, topY, w, h, titleEN, titleTH) {
+      // Foot base of cylinder
+      ctx.fillStyle = '#94a3b8';
+      ctx.beginPath();
+      ctx.roundRect(cx - w * 0.68, topY + h - 8, w * 1.36, 8, 3);
+      ctx.fill();
+
+      // Glass tube walls
+      ctx.strokeStyle = 'rgba(226, 232, 240, 0.75)';
+      ctx.lineWidth = 2;
+      ctx.strokeRect(cx - w / 2, topY, w, h - 8);
+
+      // Top flared pouring lip
+      ctx.beginPath();
+      ctx.moveTo(cx - w / 2 - 4, topY);
+      ctx.lineTo(cx + w / 2 + 4, topY);
+      ctx.stroke();
+
+      // 100 mL to 1000 mL tick marks
+      ctx.strokeStyle = 'rgba(226, 232, 240, 0.45)';
+      ctx.lineWidth = 1;
+      for (let i = 1; i <= 10; i++) {
+        const ty = topY + h - 10 - i * ((h - 46) / 10);
+        const tickLen = i % 5 === 0 ? 14 : 7;
+        ctx.beginPath();
+        ctx.moveTo(cx + w / 2 - tickLen, ty);
+        ctx.lineTo(cx + w / 2, ty);
+        ctx.stroke();
+      }
+
+      // Top Titles
+      ctx.fillStyle = '#f8fafc';
+      ctx.font = 'bold 11px sans-serif';
+      ctx.textAlign = 'center';
+      ctx.fillText(titleTH, cx, topY - 18);
+      ctx.fillStyle = '#94a3b8';
+      ctx.font = '9.5px monospace';
+      ctx.fillText(titleEN, cx, topY - 6);
+    }
+
+    // Magnified Meniscus Scale Lens Canvas (Zooms into 152H stem at water surface)
+    function drawMeniscusLens(Ra) {
+      const canvas = document.getElementById('meniscusCanvas');
+      if (!canvas) return;
+      const ctx = canvas.getContext('2d');
+      const W = canvas.width;
+      const H = canvas.height;
+      ctx.clearRect(0, 0, W, H);
+
+      // Background dark lab backdrop
+      ctx.fillStyle = '#0f172a';
+      ctx.fillRect(0, 0, W, H);
+
+      const centerX = W * 0.42;
+      const stemW = 46;
+      const waterSurfaceY = H * 0.56; // Flat water level away from stem
+      const meniscusRisePx = 14;       // Capillary rise along glass stem!
+      const topOfMeniscusY = waterSurfaceY - meniscusRisePx;
+
+      // Pixels per 1.0 g/L unit on zoomed stem
+      const pxPerUnit = 11.5;
+
+      // 1. Draw Turbid Suspension Water below Meniscus Curve
+      ctx.fillStyle = 'rgba(161, 98, 43, 0.72)';
+      ctx.beginPath();
+      ctx.moveTo(0, waterSurfaceY);
+      ctx.lineTo(centerX - stemW / 2 - 26, waterSurfaceY);
+      ctx.quadraticCurveTo(centerX - stemW / 2 - 4, waterSurfaceY, centerX - stemW / 2, topOfMeniscusY);
+      ctx.lineTo(centerX + stemW / 2, topOfMeniscusY);
+      ctx.quadraticCurveTo(centerX + stemW / 2 + 4, waterSurfaceY, centerX + stemW / 2 + 26, waterSurfaceY);
+      ctx.lineTo(W, waterSurfaceY);
+      ctx.lineTo(W, H);
+      ctx.lineTo(0, H);
+      ctx.closePath();
+      ctx.fill();
+
+      // 2. Draw Glass Hydrometer Stem (0 at top -> 60 at bottom)
+      const stemGrad = ctx.createLinearGradient(centerX - stemW / 2, 0, centerX + stemW / 2, 0);
+      stemGrad.addColorStop(0, '#cbd5e1');
+      stemGrad.addColorStop(0.3, '#ffffff');
+      stemGrad.addColorStop(0.7, '#f8fafc');
+      stemGrad.addColorStop(1, '#94a3b8');
+
+      ctx.fillStyle = stemGrad;
+      ctx.strokeStyle = '#64748b';
+      ctx.lineWidth = 2;
+      ctx.fillRect(centerX - stemW / 2, 8, stemW, H - 16);
+      ctx.strokeRect(centerX - stemW / 2, 8, stemW, H - 16);
+
+      // 3. Draw 152H Scale Graduations (Value = Ra at topOfMeniscusY; smaller values above, larger below)
+      const minTick = Math.max(-5, Math.floor(Ra - 9));
+      const maxTick = Math.min(65, Math.ceil(Ra + 8));
+
+      for (let val = minTick; val <= maxTick; val++) {
+        const y = topOfMeniscusY + (val - Ra) * pxPerUnit;
+        if (y < 14 || y > H - 14) continue;
+
+        const isMajor = (val % 5 === 0);
+        const tickLen = isMajor ? 16 : 9;
+
+        ctx.strokeStyle = isMajor ? '#0f172a' : '#475569';
+        ctx.lineWidth = isMajor ? 1.8 : 1.1;
+        ctx.beginPath();
+        ctx.moveTo(centerX - stemW / 2, y);
+        ctx.lineTo(centerX - stemW / 2 + tickLen, y);
+        ctx.stroke();
+
+        if (isMajor && val >= 0 && val <= 60) {
+          ctx.fillStyle = '#0f172a';
+          ctx.font = 'bold 12px monospace';
+          ctx.textAlign = 'left';
+          ctx.fillText(val.toString(), centerX - stemW / 2 + 20, y + 4);
+        }
+      }
+
+      // 4. Translucent Water Overlay in front of submerged stem
+      ctx.fillStyle = 'rgba(120, 72, 30, 0.45)';
+      ctx.fillRect(centerX - stemW / 2, topOfMeniscusY, stemW, H - topOfMeniscusY - 8);
+
+      // 5. Highlight Concave Meniscus Rim Curve
+      ctx.strokeStyle = '#fde047';
+      ctx.lineWidth = 2.2;
+      ctx.beginPath();
+      ctx.moveTo(10, waterSurfaceY);
+      ctx.lineTo(centerX - stemW / 2 - 26, waterSurfaceY);
+      ctx.quadraticCurveTo(centerX - stemW / 2 - 4, waterSurfaceY, centerX - stemW / 2, topOfMeniscusY);
+      ctx.lineTo(centerX + stemW / 2, topOfMeniscusY);
+      ctx.quadraticCurveTo(centerX + stemW / 2 + 4, waterSurfaceY, centerX + stemW / 2 + 26, waterSurfaceY);
+      ctx.lineTo(W - 10, waterSurfaceY);
+      ctx.stroke();
+
+      // 6. Annotation Pointer at TOP OF MENISCUS (ASTM Reading Point)
+      ctx.strokeStyle = '#f43f5e';
+      ctx.lineWidth = 2;
+      ctx.setLineDash([4, 3]);
+      ctx.beginPath();
+      ctx.moveTo(centerX + stemW / 2, topOfMeniscusY);
+      ctx.lineTo(W - 8, topOfMeniscusY);
+      ctx.stroke();
+      ctx.setLineDash([]);
+
+      // Callout Badge for Top of Meniscus
+      ctx.fillStyle = '#e11d48';
+      ctx.beginPath();
+      ctx.roundRect(centerX + stemW / 2 + 12, topOfMeniscusY - 24, 134, 21, 5);
+      ctx.fill();
+      ctx.fillStyle = '#ffffff';
+      ctx.font = 'bold 10.5px sans-serif';
+      ctx.textAlign = 'center';
+      ctx.fillText(`ขอบบน Meniscus: Ra = ${Ra.toFixed(1)}`, centerX + stemW / 2 + 79, topOfMeniscusY - 10);
+
+      // Bottom of Meniscus Reference Note
+      ctx.fillStyle = '#cbd5e1';
+      ctx.font = '10px sans-serif';
+      ctx.textAlign = 'left';
+      ctx.fillText('ระดับผิวน้ำปกติ (Bottom)', 12, waterSurfaceY + 14);
+    }
+
+    /*************************************************************************
+     * 5. DATA TABLE RENDERING & STUDENT PRACTICE VALIDATION
+     *************************************************************************/
+    function setAppMode(mode) {
+      appMode = mode;
+      const btnInst = document.getElementById('btnModeInstructor');
+      const btnStud = document.getElementById('btnModeStudent');
+      const pill = document.getElementById('modeStatusPill');
+      const studBtns = document.getElementById('studentActionButtons');
+      const feedbackBar = document.getElementById('studentFeedbackBar');
+
+      if (mode === 'instructor') {
+        btnInst.className = 'px-3 py-1.5 rounded-lg font-medium transition flex items-center gap-1.5 bg-blue-600 text-white shadow';
+        btnStud.className = 'px-3 py-1.5 rounded-lg font-medium transition flex items-center gap-1.5 text-slate-300 hover:text-white';
+        pill.className = 'px-3 py-1 rounded-lg text-xs font-semibold bg-blue-500/20 text-blue-300 border border-blue-400/30';
+        pill.innerHTML = '<i class="fa-solid fa-bolt mr-1"></i> โหมดสาธิต: คลิกแถวเวลาเพื่อดูหลอดไฮโดรมิเตอร์ หรือแก้ค่า Rₐ เพื่อดูกราฟเปลี่ยนทันที';
+        studBtns.classList.add('hidden');
+        studBtns.classList.remove('flex');
+        feedbackBar.classList.add('hidden');
+      } else {
+        btnStud.className = 'px-3 py-1.5 rounded-lg font-medium transition flex items-center gap-1.5 bg-emerald-600 text-white shadow';
+        btnInst.className = 'px-3 py-1.5 rounded-lg font-medium transition flex items-center gap-1.5 text-slate-300 hover:text-white';
+        pill.className = 'px-3 py-1 rounded-lg text-xs font-semibold bg-emerald-500/20 text-emerald-300 border border-emerald-400/30';
+        pill.innerHTML = '<i class="fa-solid fa-pen-to-square mr-1"></i> โหมดฝึกหัดนักศึกษา: คำนวณ Rc, D (mm) และ % Finer ลงในช่องสีเหลือง';
+        studBtns.classList.remove('hidden');
+        studBtns.classList.add('flex');
+        feedbackBar.classList.remove('hidden');
+        document.getElementById('studentScoreBadge').textContent = '';
+      }
+
+      renderDataSheet();
+    }
+
+    function clearStudentInputs() {
+      studentInputs.rows = READING_TIMES.map(() => ({ rc: '', d: '', finer: '' }));
+      const badge = document.getElementById('studentScoreBadge');
+      if (badge) badge.textContent = '';
+    }
+
+    function updateTestParam(key, rawVal) {
+      const val = parseFloat(rawVal);
+      if (isNaN(val)) return;
+      labParams[key] = val;
+      refreshAll();
+    }
+
+    function updateRowRa(idx, rawVal) {
+      const val = parseFloat(rawVal);
+      if (isNaN(val)) return;
+      labParams.readingsRa[idx] = val;
+      if (idx === simState.selectedStepIdx) {
+        selectReadingStep(idx);
+      }
+      refreshAll();
+    }
+
+    function renderDataSheet() {
+      const calc = calculateHydrometerData();
+      const tbody = document.getElementById('tbodyHydrometer');
+      const isInstructor = appMode === 'instructor';
+
+      document.getElementById('badgeCompositeCc').textContent = (calc.Cc >= 0 ? '+' : '') + calc.Cc.toFixed(1);
+      document.getElementById('badgeStokesK').textContent = calc.K.toFixed(5);
+      document.getElementById('studentHintFactorA').textContent = calc.factorA.toFixed(2);
+
+      tbody.innerHTML = calc.rows.map(r => {
+        const isSelected = r.idx === simState.selectedStepIdx;
+        const st = studentInputs.rows[r.idx];
+        return `
+          <tr onclick="selectReadingStep(${r.idx})" class="cursor-pointer transition ${isSelected ? 'bg-blue-50/90 ring-1 ring-inset ring-blue-400' : 'hover:bg-slate-50'}">
+            <td class="py-2 px-2.5 text-center font-mono font-bold ${isSelected ? 'text-blue-700' : 'text-slate-800'}">
+              ${r.t} นาที
+            </td>
+            <td class="py-2 px-2 text-center font-mono text-slate-600">${r.Temp.toFixed(1)}</td>
+            <td class="py-1.5 px-2.5 text-center bg-rose-50/40" onclick="event.stopPropagation()">
+              ${isInstructor
+                ? `<input type="number" step="0.5" min="0" max="60" value="${r.Ra.toFixed(1)}" onchange="updateRowRa(${r.idx}, this.value)" class="input-cell w-16 text-center font-mono font-bold text-rose-700 bg-white border border-slate-300 rounded-lg py-1"/>`
+                : `<span class="font-mono font-bold text-rose-700">${r.Ra.toFixed(1)}</span>`}
+            </td>
+            <td class="py-2 px-2 text-center font-mono text-slate-600">${(r.Cc >= 0 ? '+' : '') + r.Cc.toFixed(1)}</td>
+            <td class="py-1.5 px-2.5 text-center bg-blue-50/30" onclick="event.stopPropagation()">
+              ${isInstructor
+                ? `<span class="font-mono font-bold text-blue-800">${r.Rc.toFixed(1)}</span>`
+                : `<input id="stud-rc-${r.idx}" type="number" step="0.1" placeholder="Rc?" value="${st.rc}" oninput="studentInputs.rows[${r.idx}].rc = this.value" class="input-cell w-16 text-center font-mono bg-amber-50 border border-amber-300 rounded-lg py-1"/>`}
+            </td>
+            <td class="py-2 px-2 text-center font-mono text-slate-700">${r.L.toFixed(2)}</td>
+            <td class="py-2 px-2 text-center font-mono text-slate-600">${r.K.toFixed(5)}</td>
+            <td class="py-1.5 px-2.5 text-center bg-amber-50/40" onclick="event.stopPropagation()">
+              ${isInstructor
+                ? `<span class="font-mono font-bold text-amber-800">${r.D.toFixed(4)}</span>`
+                : `<input id="stud-d-${r.idx}" type="number" step="0.0005" placeholder="mm?" value="${st.d}" oninput="studentInputs.rows[${r.idx}].d = this.value" class="input-cell w-20 text-center font-mono bg-amber-50 border border-amber-300 rounded-lg py-1"/>`}
+            </td>
+            <td class="py-1.5 px-2.5 text-center bg-emerald-50/40" onclick="event.stopPropagation()">
+              ${isInstructor
+                ? `<span class="font-mono font-bold text-emerald-700">${r.finerTotal.toFixed(1)}%</span>`
+                : `<input id="stud-finer-${r.idx}" type="number" step="0.5" placeholder="%?" value="${st.finer}" oninput="studentInputs.rows[${r.idx}].finer = this.value" class="input-cell w-16 text-center font-mono font-bold bg-amber-50 border border-amber-400 rounded-lg py-1"/>`}
+            </td>
+          </tr>
+        `;
+      }).join('');
+    }
+
+    function checkStudentAnswers() {
+      const calc = calculateHydrometerData();
+      let correct = 0;
+      const total = calc.rows.length * 3;
+
+      const checkInput = (id, target, tol, widthCls = 'w-16') => {
+        const el = document.getElementById(id);
+        if (!el) return false;
+        const val = parseFloat(el.value);
+        const ok = !isNaN(val) && Math.abs(val - target) <= tol;
+        el.className = `input-cell ${widthCls} text-center font-mono font-bold rounded-lg py-1 ${
+          ok
+            ? 'bg-emerald-100 border-2 border-emerald-500 text-emerald-900'
+            : 'bg-rose-100 border-2 border-rose-500 text-rose-900'
+        }`;
+        return ok;
+      };
+
+      calc.rows.forEach(r => {
+        if (checkInput(`stud-rc-${r.idx}`, r.Rc, 0.3, 'w-16')) correct++;
+        if (checkInput(`stud-d-${r.idx}`, r.D, Math.max(0.0008, r.D * 0.08), 'w-20')) correct++;
+        if (checkInput(`stud-finer-${r.idx}`, r.finerTotal, 1.0, 'w-16')) correct++;
+      });
+
+      const badge = document.getElementById('studentScoreBadge');
+      badge.innerHTML = `<span class="px-3 py-1 rounded-lg ${correct === total ? 'bg-emerald-600 text-white' : 'bg-amber-200 text-amber-950'}">คะแนนของคุณ: ${correct} / ${total} ช่อง</span>`;
+    }
+
+    function fillStudentSolutions() {
+      const calc = calculateHydrometerData();
+      calc.rows.forEach(r => {
+        studentInputs.rows[r.idx] = {
+          rc: r.Rc.toFixed(1),
+          d: r.D.toFixed(4),
+          finer: r.finerTotal.toFixed(1)
+        };
+      });
+      renderDataSheet();
+      checkStudentAnswers();
+    }
+
+    /*************************************************************************
+     * 6. SEMI-LOG COMBINED GRAIN SIZE CURVE & SUMMARY CARDS
+     *************************************************************************/
+    function toggleSieveIntegration(checked) {
+      combineWithSieve = checked;
+      updateSummaryAndGraph();
+    }
+
+    function updateSummaryAndGraph() {
+      const calc = calculateHydrometerData();
+
+      // Update 4-Fraction Bar & Text
+      document.getElementById('barGravel').style.width = `${Math.max(2, calc.pctGravel)}%`;
+      document.getElementById('barGravel').textContent = calc.pctGravel >= 7 ? `${calc.pctGravel.toFixed(0)}%` : '';
+      document.getElementById('barSand').style.width = `${Math.max(2, calc.pctSand)}%`;
+      document.getElementById('barSand').textContent = calc.pctSand >= 7 ? `${calc.pctSand.toFixed(0)}%` : '';
+      document.getElementById('barSilt').style.width = `${Math.max(4, calc.pctSilt)}%`;
+      document.getElementById('barSilt').textContent = calc.pctSilt >= 7 ? `${calc.pctSilt.toFixed(0)}%` : '';
+      document.getElementById('barClay').style.width = `${Math.max(4, calc.pctClay)}%`;
+      document.getElementById('barClay').textContent = calc.pctClay >= 7 ? `${calc.pctClay.toFixed(0)}%` : '';
+
+      document.getElementById('txtPctGravel').textContent = `${calc.pctGravel.toFixed(1)}%`;
+      document.getElementById('txtPctSand').textContent = `${calc.pctSand.toFixed(1)}%`;
+      document.getElementById('txtPctSilt').textContent = `${calc.pctSilt.toFixed(1)}%`;
+      document.getElementById('txtPctClay').textContent = `${calc.pctClay.toFixed(1)}%`;
+
+      document.getElementById('cardD50Value').textContent = calc.d50 ? `${calc.d50.toFixed(4)} mm` : 'N/A';
+      document.getElementById('footerGsText').textContent = labParams.Gs.toFixed(2);
+      document.getElementById('cardFactorA').textContent = calc.factorA.toFixed(2);
+
+      // Soil Texture Diagnosis
+      const diagBox = document.getElementById('soilTextureDiagnosisBox');
+      let textureLabel = 'ดินทรายแป้ง (Silty Soil)';
+      if (calc.pctClay >= 45) {
+        textureLabel = 'ดินเหนียวจัด (Heavy Clay)';
+      } else if (calc.pctClay >= 25 && calc.pctSilt >= 25) {
+        textureLabel = 'ดินเหนียวปนทรายแป้ง (Silty Clay / Clayey Silt)';
+      }
+      diagBox.innerHTML = `<strong>การแปลผลเนื้อดิน:</strong> ตัวอย่างดินมีสัดส่วน <strong>Silt ${calc.pctSilt.toFixed(1)}%</strong> และ <strong>Clay ${calc.pctClay.toFixed(1)}%</strong> จัดเป็นกลุ่มดินเม็ดละเอียดประเภท <strong>${textureLabel}</strong> ควรใช้ผลร่วมกับ Atterberg Limits เพื่อระบุกลุ่ม USCS (ML, CL หรือ CH)`;
+
+      drawCombinedGrainCurveSVG(calc);
+    }
+
+    function drawCombinedGrainCurveSVG(calc) {
+      const svg = document.getElementById('svgGrainCurve');
+      const W = 680, H = 390;
+      const padL = 56, padR = 24, padT = 34, padB = 48;
+      const plotW = W - padL - padR;
+      const plotH = H - padT - padB;
+
+      // X-axis Range: If combineWithSieve is ON -> 100 mm down to 0.0005 mm (log10: 2 to -3.301)
+      // If OFF -> zoom into 0.1 mm down to 0.0005 mm (log10: -1 to -3.301)
+      const maxD = combineWithSieve ? 100 : 0.1;
+      const minD = 0.0005;
+      const maxLog = Math.log10(maxD);
+      const minLog = Math.log10(minD);
+
+      const xToPx = (d) => {
+        const clamped = Math.max(minD, Math.min(maxD, d));
+        const lg = Math.log10(clamped);
+        return padL + ((maxLog - lg) / (maxLog - minLog)) * plotW;
+      };
+      const yToPx = (pct) => {
+        const clamped = Math.max(0, Math.min(100, pct));
+        return padT + plotH - (clamped / 100) * plotH;
+      };
+
+      let html = '';
+      html += `
+        <defs>
+          <clipPath id="hydroPlotClip">
+            <rect x="${padL}" y="${padT}" width="${plotW}" height="${plotH}"/>
+          </clipPath>
+        </defs>
+      `;
+
+      // Top Texture Classification Banner (Gravel | Sand | Silt | Clay)
+      const xGravelL = xToPx(100);
+      const x475 = xToPx(4.75);
+      const x075 = xToPx(0.075);
+      const x002 = xToPx(0.002);
+      const xMinR = xToPx(minD);
+
+      if (combineWithSieve) {
+        html += `
+          <rect x="${xGravelL}" y="6" width="${Math.max(0, x475 - xGravelL)}" height="20" fill="#fef3c7" stroke="#f59e0b" stroke-width="1"/>
+          <text x="${(xGravelL + x475) / 2}" y="19" text-anchor="middle" fill="#92400e" font-size="9.5" font-weight="bold">GRAVEL</text>
+
+          <rect x="${x475}" y="6" width="${Math.max(0, x075 - x475)}" height="20" fill="#e0f2fe" stroke="#0284c7" stroke-width="1"/>
+          <text x="${(x475 + x075) / 2}" y="19" text-anchor="middle" fill="#075985" font-size="9.5" font-weight="bold">SAND</text>
+        `;
+      }
+
+      const siltLeft = combineWithSieve ? x075 : padL;
+      html += `
+        <rect x="${siltLeft}" y="6" width="${Math.max(0, x002 - siltLeft)}" height="20" fill="#f0f9ff" stroke="#38bdf8" stroke-width="1"/>
+        <text x="${(siltLeft + x002) / 2}" y="19" text-anchor="middle" fill="#0369a1" font-size="10" font-weight="bold">SILT (0.075 – 0.002 mm)</text>
+
+        <rect x="${x002}" y="6" width="${Math.max(0, xMinR - x002)}" height="20" fill="#ffe4e6" stroke="#f43f5e" stroke-width="1"/>
+        <text x="${(x002 + xMinR) / 2}" y="19" text-anchor="middle" fill="#be123c" font-size="10" font-weight="bold">CLAY (&lt;0.002)</text>
+      `;
+
+      // Main Plot Box
+      html += `<rect x="${padL}" y="${padT}" width="${plotW}" height="${plotH}" fill="#ffffff" stroke="#cbd5e1" stroke-width="1.5"/>`;
+
+      // Logarithmic Vertical Gridlines
+      const decades = combineWithSieve ? [100, 10, 1, 0.1, 0.01, 0.001] : [0.1, 0.01, 0.001];
+      decades.forEach(dec => {
+        const x = xToPx(dec);
+        html += `<line x1="${x.toFixed(1)}" y1="${padT}" x2="${x.toFixed(1)}" y2="${padT + plotH}" stroke="#94a3b8" stroke-width="1.1"/>`;
+        html += `<text x="${x.toFixed(1)}" y="${padT + plotH + 18}" text-anchor="middle" fill="#334155" font-size="10.5" font-family="monospace" font-weight="bold">${dec}</text>`;
+
+        for (let mult = 9; mult >= 2; mult--) {
+          const subD = (dec / 10) * mult;
+          if (subD >= minD && subD <= maxD) {
+            const sx = xToPx(subD);
+            html += `<line x1="${sx.toFixed(1)}" y1="${padT}" x2="${sx.toFixed(1)}" y2="${padT + plotH}" stroke="#f1f5f9" stroke-width="0.9"/>`;
+          }
+        }
+      });
+
+      // Vertical Boundary Dashed Lines (0.075 mm No.200 and 0.002 mm Clay)
+      if (combineWithSieve) {
+        html += `<line x1="${x475.toFixed(1)}" y1="${padT}" x2="${x475.toFixed(1)}" y2="${padT + plotH}" stroke="#d97706" stroke-width="1.3" stroke-dasharray="4 3"/>`;
+        html += `<line x1="${x075.toFixed(1)}" y1="${padT}" x2="${x075.toFixed(1)}" y2="${padT + plotH}" stroke="#0284c7" stroke-width="1.5" stroke-dasharray="4 3"/>`;
+      }
+      html += `<line x1="${x002.toFixed(1)}" y1="${padT}" x2="${x002.toFixed(1)}" y2="${padT + plotH}" stroke="#e11d48" stroke-width="1.5" stroke-dasharray="5 3"/>`;
+
+      // Horizontal % Passing Gridlines
+      for (let p = 0; p <= 100; p += 10) {
+        const y = yToPx(p);
+        html += `<line x1="${padL}" y1="${y.toFixed(1)}" x2="${padL + plotW}" y2="${y.toFixed(1)}" stroke="${p % 20 === 0 ? '#cbd5e1' : '#f1f5f9'}" stroke-width="1"/>`;
+        html += `<text x="${padL - 8}" y="${(y + 4).toFixed(1)}" text-anchor="end" fill="#475569" font-size="10.5" font-family="monospace">${p}%</text>`;
+      }
+
+      html += `<g clip-path="url(#hydroPlotClip)">`;
+
+      // 1. Coarse Sieve Curve Segment (if combined)
+      if (combineWithSieve) {
+        const sievePts = labParams.sieveCurve.map(s => ({
+          D: s.opening,
+          finer: s.opening === 0.075 ? labParams.P200 : Math.max(labParams.P200, s.pctPassing)
+        }));
+        const sievePoly = sievePts.map(pt => `${xToPx(pt.D).toFixed(1)},${yToPx(pt.finer).toFixed(1)}`).join(' ');
+        html += `<polyline points="${sievePoly}" fill="none" stroke="#2563eb" stroke-width="2.8" stroke-linejoin="round"/>`;
+
+        // Dashed bridge from No.200 (0.075 mm) to first Hydrometer point (t = 1 min)
+        if (calc.rows.length > 0) {
+          const firstHydro = calc.rows[0];
+          html += `<line x1="${xToPx(0.075).toFixed(1)}" y1="${yToPx(labParams.P200).toFixed(1)}" x2="${xToPx(firstHydro.D).toFixed(1)}" y2="${yToPx(firstHydro.finerTotal).toFixed(1)}" stroke="#64748b" stroke-width="2" stroke-dasharray="4 3"/>`;
+        }
+
+        sievePts.forEach(pt => {
+          html += `<circle cx="${xToPx(pt.D).toFixed(1)}" cy="${yToPx(pt.finer).toFixed(1)}" r="4" fill="#1d4ed8" stroke="#ffffff" stroke-width="1.5"/>`;
+        });
+      }
+
+      // 2. Fine Hydrometer Curve Segment
+      if (calc.rows.length > 0) {
+        const hydroPoly = calc.rows.map(r => `${xToPx(r.D).toFixed(1)},${yToPx(r.finerTotal).toFixed(1)}`).join(' ');
+        html += `<polyline points="${hydroPoly}" fill="none" stroke="#e11d48" stroke-width="3" stroke-linejoin="round"/>`;
+
+        calc.rows.forEach(r => {
+          const cx = xToPx(r.D);
+          const cy = yToPx(r.finerTotal);
+          const isSel = r.idx === simState.selectedStepIdx;
+          html += `<circle cx="${cx.toFixed(1)}" cy="${cy.toFixed(1)}" r="${isSel ? '6.5' : '4.5'}" fill="${isSel ? '#f59e0b' : '#e11d48'}" stroke="#ffffff" stroke-width="1.8"/>`;
+          if (isSel) {
+            html += `
+              <rect x="${(cx + 7).toFixed(1)}" y="${(cy - 20).toFixed(1)}" width="94" height="18" rx="4" fill="#0f172a" stroke="#f59e0b" stroke-width="1"/>
+              <text x="${(cx + 54).toFixed(1)}" y="${(cy - 8).toFixed(1)}" text-anchor="middle" fill="#fde047" font-size="9.5" font-family="monospace" font-weight="bold">t=${r.t}m (${r.finerTotal.toFixed(1)}%)</text>
+            `;
+          }
+        });
+      }
+
+      html += `</g>`;
+
+      // Axis Labels
+      html += `<text x="${padL + plotW / 2}" y="${H - 8}" text-anchor="middle" fill="#1e293b" font-size="12" font-weight="bold">ขนาดเส้นผ่านศูนย์กลางอนุภาค Particle Diameter, D (mm) — Logarithmic Scale</text>`;
+      html += `<text x="16" y="${padT + plotH / 2}" text-anchor="middle" fill="#1e293b" font-size="12" font-weight="bold" transform="rotate(-90 16 ${padT + plotH / 2})">ร้อยละเม็ดดินที่เล็กกว่า (% Finer)</text>`;
+
+      svg.innerHTML = html;
+    }
+
+    /*************************************************************************
+     * 7. PRESET LOADING, RANDOMIZER & INITIALIZATION
+     *************************************************************************/
+    function loadSoilPreset(key) {
+      const preset = SOIL_PRESETS[key];
+      if (!preset) return;
+      currentPresetKey = key;
+
+      labParams = {
+        Ms: preset.Ms,
+        Gs: preset.Gs,
+        Temp: preset.Temp,
+        P200: preset.P200,
+        readingsRa: [...preset.readingsRa],
+        sieveCurve: JSON.parse(JSON.stringify(preset.sieveCurve))
+      };
+
+      document.getElementById('inputMs').value = labParams.Ms.toFixed(1);
+      document.getElementById('inputGs').value = labParams.Gs.toFixed(2);
+      document.getElementById('inputTemp').value = labParams.Temp.toFixed(1);
+      document.getElementById('inputP200').value = labParams.P200.toFixed(1);
+
+      document.querySelectorAll('.preset-btn').forEach(btn => {
+        btn.className = 'preset-btn px-3 py-1 rounded-lg text-xs font-semibold border border-slate-200 text-slate-600 hover:bg-slate-50 transition';
+      });
+      const activeBtn = document.getElementById(`preset-${key}`);
+      if (activeBtn) {
+        activeBtn.className = 'preset-btn px-3 py-1 rounded-lg text-xs font-semibold border transition bg-blue-50 border-blue-500 text-blue-700';
+      }
+
+      clearStudentInputs();
+      selectReadingStep(0);
+      refreshAll();
+    }
+
+    function randomizeSoilSample() {
+      const keys = ['ML', 'CL', 'CH'];
+      const chosen = keys[Math.floor(Math.random() * keys.length)];
+      const base = JSON.parse(JSON.stringify(SOIL_PRESETS[chosen]));
+
+      labParams.Gs = +(2.64 + Math.random() * 0.12).toFixed(2);
+      labParams.Temp = +(23.0 + Math.floor(Math.random() * 9) * 0.5).toFixed(1);
+      labParams.P200 = +(80.0 + Math.floor(Math.random() * 19)).toFixed(1);
+      labParams.Ms = 50.0;
+
+      // Generate strictly non-increasing Ra readings with slight random shift
+      let prevRa = base.readingsRa[0] + (Math.random() * 4 - 2);
+      labParams.readingsRa = base.readingsRa.map((r, idx) => {
+        if (idx === 0) return +Math.min(52, Math.max(36, prevRa)).toFixed(1);
+        const drop = (base.readingsRa[idx - 1] - r) * (0.85 + Math.random() * 0.3);
+        prevRa = Math.max(3.0, prevRa - drop);
+        return +prevRa.toFixed(1);
+      });
+
+      labParams.sieveCurve = base.sieveCurve;
+
+      document.getElementById('inputMs').value = labParams.Ms.toFixed(1);
+      document.getElementById('inputGs').value = labParams.Gs.toFixed(2);
+      document.getElementById('inputTemp').value = labParams.Temp.toFixed(1);
+      document.getElementById('inputP200').value = labParams.P200.toFixed(1);
+
+      clearStudentInputs();
+      selectReadingStep(0);
+      refreshAll();
+    }
+
+    function refreshAll() {
+      const calc = calculateHydrometerData();
+      const row = calc.rows[simState.selectedStepIdx];
+      simState.targetRaDisplay = row.Ra;
+      document.getElementById('readoutRa').textContent = row.Ra.toFixed(1);
+      document.getElementById('readoutL').textContent = row.L.toFixed(2);
+      document.getElementById('readoutD').textContent = `${row.D.toFixed(4)} mm`;
+
+      drawMeniscusLens(row.Ra);
+      renderDataSheet();
+      updateSummaryAndGraph();
+    }
+
+    window.onload = function () {
+      initSuspendedParticles();
+      loadSoilPreset('ML');
+      requestAnimationFrame(animateCylindersLoop);
+    };
+  </script>
+</body>
+</html>
