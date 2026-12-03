@@ -386,8 +386,8 @@ const MATERIALS_DATA = [
     courseId: "foundation",
     type: "Padlet",
     role: "assignment",
-    badge: "รุ่น 69",        // ป้ายเล็กมุมการ์ด (ไม่ใส่ก็ได้)
-    title: "กระดานส่งงานวิศวกรรมฐานราก (Assignment Foundation 69)",
+    badge: "",              // ป้ายเล็กมุมการ์ด (ว่าง = ไม่แสดง)
+    title: "กระดานส่งงานวิศวกรรมฐานราก (Foundation Engineering Assignment)",
     description: "สำหรับส่งงาน มอบหมายงาน และติดตามความคืบหน้างานของนักศึกษาวิชา Foundation Engineering",
     note: "",               // คำแนะนำการส่งงาน เช่น "ตั้งชื่อโพสต์: รหัส_ชื่อ_งานที่" (ว่าง = ไม่แสดง)
     url: "https://padlet.com/ittiponm/assignment-foundation-69-s0260a9iv4waqno1lr6e"
@@ -500,7 +500,7 @@ const MATERIALS_DATA = [
   // --- ห้องเรียนออนไลน์ (Padlet) ของวิชาอื่น ๆ ---
   // ใส่ลิงก์ Padlet แทน "#" แล้วการ์ด/ปุ่มจะขึ้นเองทั้งหน้าแรกและหน้ารายวิชา
   // (Padlet ที่ยังเป็น "#" จะถูกซ่อน ไม่ขึ้นป้าย "เร็ว ๆ นี้")
-  // role: "media" = คลังสื่อ | "assignment" = กระดานส่งงาน ; badge: เช่น "รุ่น 69" ; note: คำแนะนำการส่งงาน
+  // role: "media" = คลังสื่อ | "assignment" = กระดานส่งงาน ; badge: ป้ายเล็ก (ไม่ใส่เลขรุ่น) ; note: คำแนะนำการส่งงาน
   {
     courseId: "soil-mechanics",
     type: "Padlet",
