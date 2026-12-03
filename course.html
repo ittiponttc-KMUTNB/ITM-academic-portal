@@ -10,7 +10,7 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+Thai:wght@400;500;600;700&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="assets/site.css?v=14" />
+  <link rel="stylesheet" href="assets/site.css?v=15" />
   <style>
     /* ---------- Course switcher (in navbar) ---------- */
     .course-tabs { display: flex; gap: .3rem; overflow-x: auto; scrollbar-width: none; }
@@ -80,6 +80,38 @@
     .lab-title { font-size: 1.05rem; font-weight: 700; line-height: 1.4; margin-bottom: .35rem; }
     .lab-desc { font-size: .87rem; color: var(--muted); margin-bottom: 1.15rem; flex: 1; }
     .lab-card .btn, .lab-card .soon { align-self: flex-start; }
+
+    /* ---------- ห้องเรียนออนไลน์ (Padlet) ---------- */
+    .pad-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(290px, 1fr)); gap: 1.2rem; }
+    .pad-card {
+      --pc: var(--course-color); --pl: var(--course-light);
+      display: flex; flex-direction: column; background: #fff; border: 1px solid var(--border);
+      border-radius: var(--radius); overflow: hidden; box-shadow: var(--shadow-sm);
+      transition: transform .2s, box-shadow .2s, border-color .2s;
+    }
+    .pad-card.assignment { --pc: var(--orange); --pl: #FFF3EC; }
+    .pad-card:hover { transform: translateY(-3px); box-shadow: var(--shadow-md); border-color: color-mix(in srgb, var(--pc) 40%, var(--border)); }
+    .pad-card.is-soon { opacity: .82; }
+    .pad-band { display: flex; align-items: center; gap: .9rem; padding: 1.1rem 1.3rem; background: var(--pl); color: var(--pc); }
+    .pad-band .big { width: 52px; height: 52px; border-radius: 14px; display: grid; place-items: center; background: #fff; flex-shrink: 0;
+      box-shadow: 0 1px 3px rgba(15,23,42,.08); }
+    .pad-kind { font-size: 1.05rem; font-weight: 800; line-height: 1.3; }
+    .pad-verbs { font-size: .8rem; font-weight: 600; opacity: .85; }
+    .pad-badge { margin-left: auto; align-self: flex-start; font-size: .74rem; font-weight: 700; padding: .2rem .6rem; border-radius: 999px;
+      background: #fff; color: var(--pc); border: 1px solid color-mix(in srgb, var(--pc) 30%, transparent); white-space: nowrap; }
+    .pad-body { display: flex; flex-direction: column; flex: 1; padding: 1.1rem 1.3rem 1.3rem; }
+    .pad-title { font-size: 1rem; font-weight: 700; line-height: 1.45; margin-bottom: .3rem; }
+    .pad-desc { font-size: .87rem; color: var(--muted); flex: 1; margin-bottom: .9rem; }
+    .pad-note { display: flex; gap: .45rem; align-items: flex-start; font-size: .84rem; background: var(--pl); color: var(--text);
+      border-left: 3px solid var(--pc); padding: .55rem .75rem; margin-bottom: 1rem; }
+    .pad-foot { display: flex; align-items: center; justify-content: space-between; gap: .75rem; flex-wrap: wrap; }
+    .pad-foot .via { display: inline-flex; align-items: center; gap: .35rem; font-size: .78rem; color: var(--muted); }
+    .pad-btn { display: inline-flex; align-items: center; gap: .45rem; font-weight: 700; font-size: .92rem; text-decoration: none;
+      padding: .6rem 1.05rem; border-radius: 12px; transition: background-color .15s, color .15s; }
+    .pad-card.media .pad-btn { color: var(--pc); border: 1.5px solid var(--pc); background: #fff; }
+    .pad-card.media .pad-btn:hover { background: var(--pc); color: #fff; }
+    .pad-card.assignment .pad-btn { background: var(--orange); color: #fff; border: 1.5px solid var(--orange); }
+    .pad-card.assignment .pad-btn:hover { background: var(--orange-hover); border-color: var(--orange-hover); }
 
     /* ---------- Document rows ---------- */
     .doc-list { display: flex; flex-direction: column; gap: .75rem; }
@@ -268,13 +300,18 @@
   </button>
 
   <script src="https://unpkg.com/lucide@1.86.0/dist/umd/lucide.min.js"></script>
-  <script src="data.js?v=14"></script>
-  <script src="assets/site.js?v=14"></script>
+  <script src="data.js?v=15"></script>
+  <script src="assets/site.js?v=15"></script>
   <script>
     const params = new URLSearchParams(location.search);
     const course = COURSES_DATA.find(c => c.id === params.get("id")) || COURSES_DATA[0];
     const materials = MATERIALS_DATA.filter(m => m.courseId === course.id);
-    const INTERACTIVE = ["Virtual Lab", "Tool", "Padlet"];
+    const INTERACTIVE = ["Virtual Lab", "Tool"];
+    const PADLET_ROLES = {
+      media: { kind: "คลังสื่อและกรณีศึกษา", verbs: "อ่าน • ดู • ค้นคว้า", icon: "book-open", btn: "เข้าดูคลังสื่อ" },
+      assignment: { kind: "กระดานส่งงาน", verbs: "โพสต์งาน • แนบไฟล์ • ติดตามผล", icon: "upload", btn: "ไปส่งงาน" }
+    };
+    const padletRole = m => (m.role === "assignment" ? "assignment" : "media");
 
     document.documentElement.style.setProperty("--course-color", course.color);
     document.documentElement.style.setProperty("--course-light", course.lightBg);
@@ -419,7 +456,7 @@
 
       const items = materials.filter(m =>
         (filter === "ALL" || m.type === filter) &&
-        (!q || [m.title, m.description, m.labCode, m.astmCode, m.tag, m.type, ...listOf(m.objectives)].join(" ").toLowerCase().includes(q))
+        (!q || [m.title, m.description, m.labCode, m.astmCode, m.tag, m.type, m.badge, m.note, ...listOf(m.objectives)].join(" ").toLowerCase().includes(q))
       );
       document.getElementById("result-count").textContent = `แสดง ${items.length} จาก ${materials.length} รายการ`;
       const box = document.getElementById("materials");
@@ -437,8 +474,38 @@
       const orderOf = m => (Number.isFinite(m.order) ? m.order : Infinity);
       const byReady = (a, b) => (isReady(b.url) - isReady(a.url)) || (orderOf(a) - orderOf(b)) || 0;
       const interactive = items.filter(m => INTERACTIVE.includes(m.type)).sort(byReady);
-      const docs = items.filter(m => !INTERACTIVE.includes(m.type)).sort(byReady);
+      const padlets = items.filter(m => m.type === "Padlet").sort(byReady);
+      const docs = items.filter(m => !INTERACTIVE.includes(m.type) && m.type !== "Padlet").sort(byReady);
       let html = "";
+
+      // ห้องเรียนออนไลน์: คลังสื่อก่อน แล้วตามด้วยกระดานส่งงาน
+      if (padlets.length) {
+        padlets.sort((a, b) => (padletRole(a) === "assignment") - (padletRole(b) === "assignment"));
+        html += `<h2 class="group-heading">ห้องเรียนออนไลน์ (Padlet)</h2>
+          <div class="pad-grid">${padlets.map(m => {
+            const role = padletRole(m), r = PADLET_ROLES[role];
+            return `
+            <article class="pad-card ${role} ${isReady(m.url) ? "" : "is-soon"}">
+              <div class="pad-band">
+                <span class="big">${icon(r.icon, 26)}</span>
+                <span><span class="pad-kind">${r.kind}</span><br><span class="pad-verbs">${r.verbs}</span></span>
+                ${m.badge ? `<span class="pad-badge">${esc(m.badge)}</span>` : ""}
+              </div>
+              <div class="pad-body">
+                <h3 class="pad-title">${esc(m.title)}</h3>
+                <p class="pad-desc">${esc(m.description)}</p>
+                ${m.note ? `<div class="pad-note">${icon("info", 15)} <span>${esc(m.note)}</span></div>` : ""}
+                <div class="pad-foot">
+                  ${isReady(m.url)
+                    ? `<a ${linkAttrs(m.url)} class="pad-btn">${icon(role === "assignment" ? "send" : "arrow-up-right", 16)} ${r.btn}</a>`
+                    : `<span class="soon">${icon("clock", 14)} เร็ว ๆ นี้</span>`}
+                  <span class="via">${PADLET_SVG.replace(/width="22" height="22"/, 'width="16" height="16"')} เปิดใน Padlet (แท็บใหม่)</span>
+                </div>
+              </div>
+            </article>`;
+          }).join("")}
+          </div>`;
+      }
 
       if (interactive.length) {
         html += `<h2 class="group-heading">ห้องปฏิบัติการเสมือนจริงและเครื่องมือ</h2>
@@ -449,7 +516,7 @@
               <h3 class="lab-title">${esc(m.title)}</h3>
               <p class="lab-desc">${esc(m.description)}</p>
               ${objectives(m)}
-              ${action(m, m.type === "Padlet" ? "เปิดกระดาน Padlet" : "เริ่มใช้งาน", m.type === "Padlet" ? "external-link" : "play", "btn-course")}
+              ${action(m, "เริ่มใช้งาน", "play", "btn-course")}
             </article>`).join("")}
           </div>`;
       }

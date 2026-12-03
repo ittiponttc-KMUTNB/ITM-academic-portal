@@ -143,7 +143,8 @@ const COURSES_DATA = [
 //   - ไฟล์โปรแกรมจำลอง (.html): วางในโฟลเดอร์ labs/ บน GitHub แล้วใส่ "labs/ชื่อไฟล์.html"
 //   - ไฟล์เอกสาร (.pdf): วางใน Google Drive (เปิดแชร์สาธารณะ) แล้วใส่ลิงก์ Drive
 //   - แอป Google Apps Script: ใส่ลิงก์ Web App URL ที่ลงท้ายด้วย /exec
-//   - กระดาน Padlet: ใส่ลิงก์บอร์ด Padlet แล้วกำหนด type: "Padlet"
+//   - กระดาน Padlet: ใส่ลิงก์บอร์ด Padlet แล้วกำหนด type: "Padlet" → แสดงในหัวข้อ "ห้องเรียนออนไลน์"
+//       role: "media" (คลังสื่อ) หรือ "assignment" (ส่งงาน) ; badge: ป้ายเล็ก ; note: คำแนะนำการส่งงาน
 //
 // ข้อมูลด้านการสอน (ไม่บังคับ — ไม่ใส่ = แสดงเหมือนเดิม):
 //   objectives: ["...", "..."]  วัตถุประสงค์การเรียนรู้ แสดงเป็นหัวข้อพับเก็บได้บนการ์ด
@@ -376,21 +377,19 @@ const MATERIALS_DATA = [
   {
     courseId: "foundation",
     type: "Padlet",
-    labCode: "PADLET",
-    astmCode: "สื่อการสอน",
+    role: "media",          // "media" = คลังสื่อ (สีประจำวิชา) | "assignment" = ส่งงาน (สีส้ม)
     title: "คลังสื่อและกรณีศึกษาวิศวกรรมฐานราก (Foundation Engineering Media)",
     description: "รวมสื่อประกอบการเรียนการสอน ภาพตัวอย่าง และแหล่งเรียนรู้เพิ่มเติมสำหรับรายวิชา Foundation Engineering",
-    tag: "Padlet • สื่อ",
     url: "https://padlet.com/ittiponm/foundation-engineering-s7is1ovh6hgwtbrn"
   },
   {
     courseId: "foundation",
     type: "Padlet",
-    labCode: "PADLET",
-    astmCode: "Assignment รุ่น 69",
+    role: "assignment",
+    badge: "รุ่น 69",        // ป้ายเล็กมุมการ์ด (ไม่ใส่ก็ได้)
     title: "กระดานส่งงานวิศวกรรมฐานราก (Assignment Foundation 69)",
     description: "สำหรับส่งงาน มอบหมายงาน และติดตามความคืบหน้างานของนักศึกษาวิชา Foundation Engineering",
-    tag: "Padlet • Assignment",
+    note: "",               // คำแนะนำการส่งงาน เช่น "ตั้งชื่อโพสต์: รหัส_ชื่อ_งานที่" (ว่าง = ไม่แสดง)
     url: "https://padlet.com/ittiponm/assignment-foundation-69-s0260a9iv4waqno1lr6e"
   },
 
