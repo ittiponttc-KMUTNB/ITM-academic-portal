@@ -280,15 +280,56 @@ const MATERIALS_DATA = [
   },
 
   // --- 4. Pavement Design ---
+  // เครื่องมือคำนวณ: แต่ละตัวอยู่ใน repo แยกของอาจารย์ (เปิดผ่าน GitHub Pages)
   {
     courseId: "pavement-design",
     type: "Tool",
-    labCode: "ITM-Pave",
+    labCode: "TOOL 01",
     astmCode: "AASHTO 1993",
     title: "ESAL & Truck Factor Calculator (คำนวณปริมาณจราจร)",
     description: "เครื่องมือคำนวณปริมาณเพลาเดี่ยวมาตรฐานเทียบเท่า (ESAL) สำหรับผิวทางยืดหยุ่นและผิวทางแข็งเกร็ง",
     tag: "Web Calculator",
-    url: "#"
+    url: "https://ittiponttc-kmutnb.github.io/ESALs-Pave.HTML/"
+  },
+  {
+    courseId: "pavement-design",
+    type: "Tool",
+    labCode: "TOOL 02",
+    astmCode: "AASHTO 1993",
+    title: "Flexible Pavement Design (ออกแบบผิวทางลาดยาง)",
+    description: "ออกแบบโครงสร้างชั้นทางลาดยางตามวิธี AASHTO 1993 หาค่า Structural Number (SN) และความหนาแต่ละชั้น",
+    tag: "Web Calculator",
+    url: "https://ittiponttc-kmutnb.github.io/Flexible_pavement.html/"
+  },
+  {
+    courseId: "pavement-design",
+    type: "Tool",
+    labCode: "TOOL 03",
+    astmCode: "AASHTO 1993",
+    title: "Rigid Pavement Design (ออกแบบผิวทางคอนกรีต)",
+    description: "ออกแบบความหนาแผ่นคอนกรีตของผิวทางแข็งเกร็งตามวิธี AASHTO 1993",
+    tag: "Web Calculator",
+    url: "https://ittiponttc-kmutnb.github.io/Rigid-pavement-HTML/"
+  },
+  {
+    courseId: "pavement-design",
+    type: "Tool",
+    labCode: "TOOL 04",
+    astmCode: "AASHTO 1993",
+    title: "Rigid Pavement k Optimum (ค่า k ที่เหมาะสม)",
+    description: "วิเคราะห์ค่า k ของชั้นรองรับที่เหมาะสมกับความหนาแผ่นคอนกรีตแต่ละค่า สำหรับผิวทาง JPCP และ CRCP",
+    tag: "Web Calculator",
+    url: "https://ittiponttc-kmutnb.github.io/K-optimum-rigid-pave/"
+  },
+  {
+    courseId: "pavement-design",
+    type: "Tool",
+    labCode: "TOOL 05",
+    astmCode: "ทล.-ม. 408/2532",
+    title: "Asphalt Mix Design (Marshall Method)",
+    description: "วิเคราะห์ขนาดคละมวลรวม ผสม Cold Bin และหาปริมาณยางที่เหมาะสม (OAC) จากผลทดสอบ Marshall",
+    tag: "Web Calculator",
+    url: "https://ittiponttc-kmutnb.github.io/Asphalt-Mix-design/"
   },
   {
     courseId: "pavement-design",
