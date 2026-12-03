@@ -10,6 +10,7 @@
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;600;700&family=Sarabun:wght@300;400;500;600;700&display=swap" rel="stylesheet">
   <!-- Font Awesome Icons -->
   <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css" />
+  <link rel="stylesheet" href="shared/lab-shell.css?v=1" /> <!-- แถบกลับหน้ารายวิชา (Lab Shell) -->
   <script>
     tailwind.config = {
       theme: {
@@ -148,20 +149,24 @@
       <!-- Editable Test Parameters (Ms, Gs, Temp, %Passing No.200) -->
       <div class="flex flex-wrap items-center gap-3 bg-slate-50 px-3 py-1.5 rounded-xl border border-slate-200 text-xs">
         <div class="flex items-center gap-1">
-          <label class="font-semibold text-slate-600" title="น้ำหนักดินแห้งที่ใช้ทำ Hydrometer"><span class="math-var">M<sub>s</sub></span> (g):</label>
-          <input id="inputMs" type="number" step="0.5" min="20" max="100" value="50.0" onchange="updateTestParam('Ms', this.value)" class="input-cell w-16 text-center font-mono font-bold bg-white border border-slate-300 rounded py-0.5"/>
+          <label class="font-semibold text-slate-600" title="มวลดินแห้งของตัวอย่างตกตะกอน (ส่วนผ่าน No.10) ไม่รวมสารกระจายตัว — D7928 Eq.4/5"><span class="math-var">M<sub>d</sub></span> (g):</label>
+          <input id="inputMs" type="number" step="0.01" min="15" max="100" value="50.00" onchange="updateTestParam('Ms', this.value)" class="input-cell w-20 text-center font-mono font-bold bg-white border border-slate-300 rounded py-0.5"/>
         </div>
         <div class="flex items-center gap-1">
           <label class="font-semibold text-slate-600" title="ความถ่วงจำเพาะของเม็ดดิน"><span class="math-var">G<sub>s</sub></span>:</label>
           <input id="inputGs" type="number" step="0.01" min="2.40" max="2.95" value="2.68" onchange="updateTestParam('Gs', this.value)" class="input-cell w-16 text-center font-mono font-bold bg-white border border-slate-300 rounded py-0.5"/>
         </div>
         <div class="flex items-center gap-1">
-          <label class="font-semibold text-slate-600" title="อุณหภูมิน้ำในกระบอกตวง"><span class="math-var">T</span> (&deg;C):</label>
+          <label class="font-semibold text-slate-600" title="อุณหภูมิเริ่มต้นของน้ำดินแขวนลอย (ตั้งค่าให้ทุกแถว แก้รายแถวได้ในตาราง โหมดสอน)"><span class="math-var">T</span> (&deg;C):</label>
           <input id="inputTemp" type="number" step="0.5" min="15" max="35" value="25.0" onchange="updateTestParam('Temp', this.value)" class="input-cell w-16 text-center font-mono font-bold bg-white border border-slate-300 rounded py-0.5"/>
         </div>
         <div class="flex items-center gap-1">
           <label class="font-semibold text-slate-600" title="ร้อยละที่ผ่านตะแกรง No. 200 (0.075 mm)">ผ่าน No.200 (%):</label>
           <input id="inputP200" type="number" step="0.5" min="10" max="100" value="85.0" onchange="updateTestParam('P200', this.value)" class="input-cell w-16 text-center font-mono font-bold text-blue-700 bg-white border border-slate-300 rounded py-0.5"/>
+        </div>
+        <div class="flex items-center gap-1" title="ร้อยละผ่านตะแกรงแยก No.10 (2.0 mm) ของดินทั้งหมด จาก Sieve Analysis — ใช้แปลง Nm เป็น % ของดินทั้งหมด">
+          <span class="font-semibold text-slate-600">ผ่าน No.10 (%):</span>
+          <strong id="txtP10" class="font-mono text-slate-800">94.0</strong>
         </div>
       </div>
     </div>
@@ -179,9 +184,9 @@
         </div>
         <div class="flex items-center gap-2 text-xs">
           <span class="px-2.5 py-1 rounded bg-slate-900 border border-slate-700 font-mono text-amber-300">
-            ค่าแก้รวม C<sub>c</sub> = <strong id="badgeCompositeCc">+2.2</strong> g/L
+            ค่าคงที่ B = <strong id="badgeConstB">8.43</strong> g/L
           </span>
-          <span class="px-2.5 py-1 rounded bg-slate-900 border border-slate-700 font-mono text-sky-300">
+          <span class="px-2.5 py-1 rounded bg-slate-900 border border-slate-700 font-mono text-sky-300" title="K = 10·√(18μ / (ρw·g·(Gs−1)·60)) ที่ μ=0.0100, ρw=1.00, g=980.7 (D7928 Eq.11) ใช้กับ t เป็นนาที">
             ค่าคงที่ K = <strong id="badgeStokesK">0.01286</strong>
           </span>
         </div>
@@ -227,7 +232,7 @@
           </div>
 
           <div class="mt-2 flex flex-wrap justify-between items-center text-[11px] text-slate-400 px-1 gap-1">
-            <span>* กระบอกซ้าย: น้ำกลั่น + สารกระจายตัว (Sodium Hexametaphosphate 125 mL of 40 g/L)</span>
+            <span>* กระบอกซ้าย: สารละลายอ้างอิง = น้ำกลั่น + Sodium Hexametaphosphate 5.0 g ปริมาณเท่ากับกระบอกทดสอบ (D7928 §11.1, §11.4)</span>
             <span>* กระบอกขวา: เม็ดดินใหญ่ตกตะกอนก่อนตามกฎของสโตกส์</span>
           </div>
         </div>
@@ -253,17 +258,17 @@
             <div class="flex items-start gap-2 text-amber-900 bg-amber-50 p-2 rounded-lg border border-amber-200">
               <i class="fa-solid fa-eye text-amber-600 mt-0.5"></i>
               <div>
-                <strong>หลักการอ่านค่า ASTM D7928:</strong> เนื่องจากน้ำดินแขวนลอยมีสีขุ่นทึบแสง ให้บันทึกค่า <span class="math-var">R<sub>a</sub></span> จาก <strong>ขอบบนสุดของส่วนโค้งน้ำ (Top of Meniscus)</strong> แล้วจึงนำไปหักค่าแก้รวม <span class="math-var">C<sub>c</sub></span> ในตาราง
+                <strong>หลักการอ่านค่า ASTM D7928 (§10.3, §11.8.1):</strong> น้ำดินแขวนลอยขุ่นทึบแสง ให้บันทึกค่า <span class="math-var">r<sub>m</sub></span> ที่ <strong>ขอบบนสุดของส่วนโค้งน้ำ (Top of Meniscus)</strong> ละเอียด ¼ ช่อง (ช่วง 5–8 นาทีแรกอ่าน ½ ช่องได้) แล้วหักค่าออฟเซ็ต <span class="math-var">r<sub>d,m</sub></span> ของสารละลายอ้างอิง ซึ่งอ่านที่ขอบบนเช่นกัน จึงรวมผล meniscus ไว้แล้ว
               </div>
             </div>
 
             <div class="grid grid-cols-3 gap-2 pt-1 font-mono text-center">
               <div class="bg-slate-100 p-2 rounded-lg border border-slate-200">
-                <span class="text-[10px] text-slate-500 block font-sans">ค่าอ่านขอบบน (<span class="math-var">R<sub>a</sub></span>)</span>
+                <span class="text-[10px] text-slate-500 block font-sans">ค่าอ่านขอบบน (<span class="math-var">r<sub>m</sub></span>, g/L)</span>
                 <strong id="readoutRa" class="text-sm text-rose-600">42.0</strong>
               </div>
               <div class="bg-slate-100 p-2 rounded-lg border border-slate-200">
-                <span class="text-[10px] text-slate-500 block font-sans">ความลึก (<span class="math-var">L</span>, cm)</span>
+                <span class="text-[10px] text-slate-500 block font-sans">ระยะตก (<span class="math-var">H<sub>m</sub></span>, cm)</span>
                 <strong id="readoutL" class="text-sm text-blue-700">9.41</strong>
               </div>
               <div class="bg-slate-100 p-2 rounded-lg border border-slate-200">
@@ -289,7 +294,7 @@
 
         <div class="flex flex-wrap items-center gap-2">
           <span id="modeStatusPill" class="px-3 py-1 rounded-lg text-xs font-semibold bg-blue-500/20 text-blue-300 border border-blue-400/30">
-            <i class="fa-solid fa-bolt mr-1"></i> โหมดสาธิต: คลิกแถวเวลาเพื่อดูหลอดไฮโดรมิเตอร์ หรือแก้ค่า Rₐ เพื่อดูกราฟเปลี่ยนทันที
+            <i class="fa-solid fa-bolt mr-1"></i> โหมดสาธิต: คลิกแถวเวลาเพื่อดูหลอดไฮโดรมิเตอร์ หรือแก้ค่า rm และอุณหภูมิเพื่อดูกราฟเปลี่ยนทันที
           </span>
 
           <!-- Student Practice Buttons -->
@@ -310,7 +315,7 @@
       <div id="studentFeedbackBar" class="hidden bg-amber-50 border-b border-amber-200 px-4 py-2.5 text-xs text-amber-900 flex flex-wrap items-center justify-between gap-2">
         <div class="flex items-center gap-2">
           <i class="fa-solid fa-calculator text-amber-600 text-base"></i>
-          <span><strong>คำแนะนำโหมดฝึกหัด:</strong> คำนวณค่าอ่านแก้แล้ว (<span class="math-var">R<sub>c</sub> = R<sub>a</sub> &minus; C<sub>c</sub></span>), ขนาดเม็ดดิน (<span class="math-var">D = K&radic;(L/t)</span>) และ <strong>% Finer</strong> ลงในช่องสีเหลือง (ตัวคูณ <span class="math-var">a</span> = <strong id="studentHintFactorA">0.99</strong>)</span>
+          <span><strong>คำแนะนำโหมดฝึกหัด:</strong> คำนวณค่าออฟเซ็ต <span class="math-var">r<sub>d,m</sub></span> (Eq.7), ขนาดเม็ดดิน <span class="math-var">D<sub>m</sub></span> (Eq.11 = <span class="math-var">K&radic;(H<sub>m</sub>/t)</span>, 2 เลขนัยสำคัญ) และ <span class="math-var">N<sub>m</sub></span> (Eq.9, ละเอียด 0.1%) ลงในช่องสีเหลือง (ตัวคูณ 0.6226·G<sub>s</sub>/(G<sub>s</sub>&minus;1) = <strong id="studentHintFactorA">0.99</strong>)</span>
         </div>
         <div id="studentScoreBadge" class="font-mono font-bold text-sm text-slate-800"></div>
       </div>
@@ -323,13 +328,13 @@
               <tr>
                 <th class="py-2.5 px-2.5 font-bold text-center">เวลา <span class="math-var">t</span> (นาที)</th>
                 <th class="py-2.5 px-2 text-center font-bold">อุณหภูมิ (&deg;C)</th>
-                <th class="py-2.5 px-2.5 text-center font-bold bg-rose-50/70">ค่าอ่านได้ <span class="math-var">R<sub>a</sub></span></th>
-                <th class="py-2.5 px-2 text-center font-bold">ค่าแก้รวม <span class="math-var">C<sub>c</sub></span></th>
-                <th class="py-2.5 px-2.5 text-center font-bold bg-blue-50/60">ค่าแก้แล้ว <span class="math-var">R<sub>c</sub></span></th>
-                <th class="py-2.5 px-2 text-center font-bold">ความลึก <span class="math-var">L</span> (cm)</th>
-                <th class="py-2.5 px-2 text-center font-bold">ค่าคงที่ <span class="math-var">K</span></th>
-                <th class="py-2.5 px-2.5 text-center font-bold bg-amber-50/70">ขนาดเม็ดดิน <span class="math-var">D</span> (mm)</th>
-                <th class="py-2.5 px-2.5 text-center font-bold bg-emerald-50/70">% Finer (รวม)</th>
+                <th class="py-2.5 px-2.5 text-center font-bold bg-rose-50/70">ค่าอ่าน <span class="math-var">r<sub>m</sub></span> (g/L)</th>
+                <th class="py-2.5 px-2.5 text-center font-bold bg-blue-50/60">ออฟเซ็ต <span class="math-var">r<sub>d,m</sub></span> (g/L)</th>
+                <th class="py-2.5 px-2 text-center font-bold"><span class="math-var">r<sub>m</sub> &minus; r<sub>d,m</sub></span></th>
+                <th class="py-2.5 px-2 text-center font-bold">ระยะตก <span class="math-var">H<sub>m</sub></span> (cm)</th>
+                <th class="py-2.5 px-2.5 text-center font-bold bg-amber-50/70">ขนาดเม็ดดิน <span class="math-var">D<sub>m</sub></span> (mm)</th>
+                <th class="py-2.5 px-2.5 text-center font-bold bg-emerald-50/70"><span class="math-var">N<sub>m</sub></span> (% ของ <span class="math-var">M<sub>d</sub></span>)</th>
+                <th class="py-2.5 px-2.5 text-center font-bold">% Finer (ดินทั้งหมด)</th>
               </tr>
             </thead>
             <tbody id="tbodyHydrometer" class="divide-y divide-slate-200">
@@ -337,6 +342,8 @@
             </tbody>
           </table>
         </div>
+        <div id="tempWarn" class="hidden mt-2 text-xs px-3 py-2 rounded-lg bg-rose-50 border border-rose-200 text-rose-800"></div>
+        <p id="hydConstNote" class="mt-2 text-[11px] text-slate-500 leading-relaxed"></p>
       </div>
     </section>
 
@@ -434,8 +441,8 @@
           <!-- Factor 'a' Specific Gravity Note -->
           <div class="bg-slate-900 text-white p-3 rounded-xl text-xs flex items-center justify-between">
             <div>
-              <span class="text-slate-400 block text-[11px]">ตัวคูณปรับแก้ความถ่วงจำเพาะ (<span class="math-var">a</span>):</span>
-              <span class="text-[11px] text-slate-300">อ้างอิง <span class="math-var">G<sub>s</sub></span> = <span id="footerGsText">2.68</span> (มาตรฐาน G<sub>s</sub>=2.65 &rarr; a=1.00)</span>
+              <span class="text-slate-400 block text-[11px]">ตัวคูณความถ่วงจำเพาะใน Eq.9 (0.6226·G<sub>s</sub>/(G<sub>s</sub>&minus;1)):</span>
+              <span class="text-[11px] text-slate-300">อ้างอิง <span class="math-var">G<sub>s</sub></span> = <span id="footerGsText">2.68</span> (152H สอบเทียบที่ G<sub>s</sub>=2.65 &rarr; 1.00)</span>
             </div>
             <span id="cardFactorA" class="font-mono text-lg font-bold text-amber-300">0.99</span>
           </div>
@@ -460,29 +467,39 @@
       </div>
       <div class="p-5 space-y-4 text-xs sm:text-sm text-slate-700 leading-relaxed">
         <div class="bg-slate-50 p-3.5 rounded-xl border border-slate-200 space-y-1.5">
-          <h4 class="font-bold text-slate-900">1. การปรับแก้ค่าที่อ่านได้จากไฮโดรมิเตอร์ 152H (<span class="math-var">R<sub>c</sub></span>)</h4>
+          <h4 class="font-bold text-slate-900">1. ค่าออฟเซ็ตจากความสัมพันธ์สอบเทียบ (Temperature-Density Correction) — D7928 §10.2.2.2, §12.2.2</h4>
           <p class="font-mono bg-white p-2 rounded border border-slate-200 text-slate-800 text-xs">
-            R<sub>c</sub> = R<sub>a</sub> &minus; C<sub>c</sub>
+            Eq.3 (สอบเทียบ ≥ 5 จุด): B<sub>n</sub> = R<sub>152,n</sub> + 1.248&times;10<sup>&minus;2</sup>&middot;T<sub>n</sub> + 7.950&times;10<sup>&minus;3</sup>&middot;T<sub>n</sub><sup>2</sup> &nbsp;(SD ของ B &lt; 0.5 g/L)<br/>
+            Eq.7: r<sub>d,m</sub> = B &minus; 1.248&times;10<sup>&minus;2</sup>&middot;T<sub>m</sub> &minus; 7.950&times;10<sup>&minus;3</sup>&middot;T<sub>m</sub><sup>2</sup>
           </p>
-          <p class="text-xs text-slate-600">โดยที่ <span class="math-var">R<sub>a</sub></span> = ค่าที่อ่านได้จากขอบบนของ Meniscus และ <span class="math-var">C<sub>c</sub></span> = ค่าแก้รวม (Composite Correction) ซึ่งรวมผลของสารกระจายตัว อุณหภูมิ และส่วนโค้ง Meniscus จากกระบอกควบคุม (Control Cylinder)</p>
+          <p class="text-xs text-slate-600"><span class="math-var">r<sub>m</sub></span> และค่าอ่านในสารละลายอ้างอิงอ่านที่ขอบบนของ Meniscus ทั้งคู่ ผล meniscus จึงหักล้างกันใน <span class="math-var">r<sub>m</sub> &minus; r<sub>d,m</sub></span> ส่วน <span class="math-var">T<sub>m</sub></span> คืออุณหภูมิที่วัดตอนอ่านแต่ละครั้ง (§11.9)</p>
         </div>
 
         <div class="bg-slate-50 p-3.5 rounded-xl border border-slate-200 space-y-1.5">
-          <h4 class="font-bold text-slate-900">2. ขนาดเส้นผ่านศูนย์กลางอนุภาคตามกฎของสโตกส์ (Stokes' Law)</h4>
+          <h4 class="font-bold text-slate-900">2. ระยะตก (Effective Depth) — D7928 §12.5 Eq.10</h4>
           <p class="font-mono bg-white p-2 rounded border border-slate-200 text-slate-800 text-xs">
-            D (mm) = K &times; &radic;(L / t)<br/>
-            L (cm) = 16.294964 &minus; 0.164 &times; R<sub>a</sub> &nbsp;&nbsp;(ความลึกประสิทธิผลสำหรับ 152H)
+            H<sub>m</sub> = H<sub>r2</sub> + [(H<sub>r1</sub> &minus; H<sub>r2</sub>) / (r<sub>2</sub> &minus; r<sub>1</sub>)] &times; (r<sub>2</sub> &minus; r<sub>m</sub> + C<sub>m</sub>) &minus; V<sub>hb</sub> / (2A<sub>c</sub>)
           </p>
-          <p class="text-xs text-slate-600">ค่าคงที่ <span class="math-var">K</span> ขึ้นอยู่กับความหนืดของน้ำที่อุณหภูมิ <span class="math-var">T</span> และความถ่วงจำเพาะของเม็ดดิน <span class="math-var">G<sub>s</sub></span> ส่วน <span class="math-var">t</span> คือเวลาตกตะกอน (นาที)</p>
+          <p class="text-xs text-slate-600">ใช้ขนาดจริงของ hydrometer และกระบอก (§10.4, Annex A1): <span class="math-var">H<sub>r1</sub>, H<sub>r2</sub></span> = ระยะจากจุดศูนย์กลางแรงลอยตัวถึงขีด <span class="math-var">r<sub>1</sub></span>=0 และ <span class="math-var">r<sub>2</sub></span>=60 g/L, <span class="math-var">C<sub>m</sub></span> = ค่าแก้ meniscus (ติดลบ), <span class="math-var">V<sub>hb</sub></span> = ปริมาตรกระเปาะ, <span class="math-var">A<sub>c</sub></span> = พื้นที่หน้าตัดกระบอก</p>
         </div>
 
         <div class="bg-slate-50 p-3.5 rounded-xl border border-slate-200 space-y-1.5">
-          <h4 class="font-bold text-slate-900">3. ร้อยละของเม็ดดินที่เล็กกว่าขนาด <span class="math-var">D</span> (% Finer)</h4>
+          <h4 class="font-bold text-slate-900">3. ขนาดอนุภาคตามกฎของสโตกส์ — D7928 §12.6 Eq.11</h4>
           <p class="font-mono bg-white p-2 rounded border border-slate-200 text-slate-800 text-xs">
-            a = [ G<sub>s</sub> &times; 1.65 ] / [ (G<sub>s</sub> &minus; 1) &times; 2.65 ]<br/>
-            % Finer (ในช่วงไฮโดรมิเตอร์) = (R<sub>c</sub> &times; a / M<sub>s</sub>) &times; 100<br/>
-            % Finer (เทียบกับน้ำหนักดินทั้งหมด) = % Finer<sub>hydro</sub> &times; (% ผ่านตะแกรง No. 200 / 100)
+            D<sub>m</sub> (mm) = &radic;[ 18&mu; / (&rho;<sub>w</sub>&middot;g&middot;(G<sub>s</sub> &minus; 1)) &times; H<sub>m</sub> / t<sub>m</sub> ] &times; 10 &nbsp;&nbsp;(t<sub>m</sub> เป็นวินาที)<br/>
+            &mu; = 0.0100 g/cm&middot;s, &rho;<sub>w</sub> = 1.00 g/cm<sup>3</sup>, g = 980.7 cm/s<sup>2</sup> (ค่าที่ 20&deg;C, Note 25)<br/>
+            เขียนแบบย่อ: D<sub>m</sub> = K &times; &radic;(H<sub>m</sub> / t) &nbsp;เมื่อ t เป็นนาที และ K = 10&middot;&radic;[18&mu; / (&rho;<sub>w</sub>g(G<sub>s</sub>&minus;1)&middot;60)]
           </p>
+          <p class="text-xs text-slate-600">รายงาน <span class="math-var">D<sub>m</sub></span> 2 เลขนัยสำคัญ D7928 กำหนดให้ใช้ความหนืดและความหนาแน่นน้ำคงที่ตลอดการทดสอบ (ไม่ปรับตามอุณหภูมิ)</p>
+        </div>
+
+        <div class="bg-slate-50 p-3.5 rounded-xl border border-slate-200 space-y-1.5">
+          <h4 class="font-bold text-slate-900">4. ร้อยละมวลที่ละเอียดกว่า (Mass Percent Finer) — D7928 §12.4.2 Eq.9</h4>
+          <p class="font-mono bg-white p-2 rounded border border-slate-200 text-slate-800 text-xs">
+            N<sub>m</sub> = 0.6226 &times; [G<sub>s</sub> / (G<sub>s</sub> &minus; 1)] &times; (V<sub>sp</sub> / M<sub>d</sub>) &times; (r<sub>m</sub> &minus; r<sub>d,m</sub>) &times; (100 / 1000)<br/>
+            % Finer (ดินทั้งหมด) = N<sub>m</sub> &times; (% ผ่านตะแกรงแยก No.10 / 100)
+          </p>
+          <p class="text-xs text-slate-600"><span class="math-var">N<sub>m</sub></span> เป็นร้อยละของมวลตัวอย่างตกตะกอน <span class="math-var">M<sub>d</sub></span> ซึ่งคือส่วนผ่านตะแกรง No.10 (§3.2.3–3.2.4) ไม่ใช่ส่วนผ่าน No.200 การรวมกับ Sieve Analysis จึงคูณด้วย % ผ่าน No.10 (§1.3, D6913) ส่วน 0.6226 = 1.65/2.65 คือตัวปรับ G<sub>s</sub> เพราะ 152H สอบเทียบที่ G<sub>s</sub> = 2.65 ค่า N<sub>m</sub> เกิน 100% ได้จากผลของน้ำที่ยึดผิวดินเหนียว (§5.9) ไม่ต้องตัดทิ้ง</p>
         </div>
       </div>
     </div>
@@ -519,10 +536,36 @@
       reader.readAsDataURL(file);
     }
 
+    // เปิด/ปิดหน้าต่างสูตรคำนวณ & ทฤษฎี (คลิกพื้นหลังหรือกด Esc เพื่อปิด)
+    function toggleFormulaModal(force) {
+      const m = document.getElementById('formulaModal');
+      if (!m) return;
+      const show = typeof force === 'boolean' ? force : m.classList.contains('hidden');
+      m.classList.toggle('hidden', !show);
+      m.classList.toggle('flex', show);
+    }
+    document.addEventListener('click', e => { if (e.target && e.target.id === 'formulaModal') toggleFormulaModal(false); });
+    document.addEventListener('keydown', e => { if (e.key === 'Escape') toggleFormulaModal(false); });
+
     /*************************************************************************
      * 1. ASTM STANDARD TIMES & PRESET SOIL MODELS
      *************************************************************************/
-    const READING_TIMES = [1, 2, 4, 15, 30, 60, 240, 1440];
+    const READING_TIMES = [1, 2, 4, 8, 15, 30, 60, 240, 1440]; // ASTM D7928 §11.8 (min)
+
+    // ค่าคงที่ไฮโดรมิเตอร์ 152H และกระบอกตกตะกอน (D7928 §10.2.2.2, §10.3, §10.4, Annex A1)
+    // ค่าเริ่มต้นนำมาจากตัวอย่างใน ASTM D7928 Fig. X1.2 — เปลี่ยนเป็นค่าที่สอบเทียบจากอุปกรณ์จริงของห้องปฏิบัติการได้ที่นี่
+    const HYD = {
+      B: 8.43,     // ค่าคงที่สอบเทียบ (average mass reading shift), g/L — Eq.3
+      Cm: -0.5,    // ค่าแก้ Meniscus, g/L (ติดลบ) — §10.3
+      Hr1: 17.5,   // ระยะจากจุดศูนย์กลางแรงลอยตัวถึงขีดต่ำสุด r1, cm
+      Hr2: 8.3,    // ระยะจากจุดศูนย์กลางแรงลอยตัวถึงขีดสูงสุด r2, cm
+      r1: 0,       // ขีดต่ำสุดของสเกล 152H, g/L
+      r2: 60,      // ขีดสูงสุดของสเกล 152H, g/L
+      Vhb: 58,     // ปริมาตรกระเปาะไฮโดรมิเตอร์, cm^3
+      Ac: 28.6,    // พื้นที่หน้าตัดภายในกระบอก, cm^2
+      Vsp: 1000    // ปริมาตรน้ำดินแขวนลอย, cm^3
+    };
+    const STOKES = { mu: 0.0100, rhoW: 1.00, g: 980.7 }; // D7928 Eq.11 (ค่าคงที่ที่ 20°C, Note 25)
 
     const SOIL_PRESETS = {
       'ML': {
@@ -531,8 +574,8 @@
         Gs: 2.67,
         Temp: 25.0,
         P200: 85.0,
-        // Actual Hydrometer 152H Readings Ra at [1, 2, 4, 15, 30, 60, 240, 1440] min
-        readingsRa: [43.5, 38.0, 31.5, 22.0, 16.5, 12.5, 8.0, 5.5],
+        // ค่าอ่านไฮโดรมิเตอร์ 152H (ขอบบน meniscus, g/L) ที่เวลา [1, 2, 4, 8, 15, 30, 60, 240, 1440] นาที
+        readingsRa: [43.5, 38.0, 31.5, 26.5, 22.0, 16.5, 12.5, 8.0, 5.5],
         // Companion Sieve Analysis points (opening in mm, % passing)
         sieveCurve: [
           { opening: 9.5, pctPassing: 100.0 },
@@ -550,7 +593,7 @@
         Gs: 2.70,
         Temp: 25.0,
         P200: 92.0,
-        readingsRa: [46.0, 42.5, 38.5, 32.0, 27.5, 23.5, 18.0, 13.5],
+        readingsRa: [46.0, 42.5, 38.5, 35.0, 32.0, 27.5, 23.5, 18.0, 13.5],
         sieveCurve: [
           { opening: 9.5, pctPassing: 100.0 },
           { opening: 4.75, pctPassing: 99.0 },
@@ -567,7 +610,7 @@
         Gs: 2.74,
         Temp: 26.0,
         P200: 98.0,
-        readingsRa: [48.5, 46.5, 44.0, 40.5, 37.5, 34.5, 29.5, 24.5],
+        readingsRa: [48.5, 46.5, 44.0, 42.25, 40.5, 37.5, 34.5, 29.5, 24.5],
         sieveCurve: [
           { opening: 4.75, pctPassing: 100.0 },
           { opening: 2.00, pctPassing: 99.5 },
@@ -591,12 +634,13 @@
       Temp: 25.0,
       P200: 85.0,
       readingsRa: [...SOIL_PRESETS['ML'].readingsRa],
+      temps: READING_TIMES.map(() => 25.0), // อุณหภูมิ ณ เวลาอ่านแต่ละครั้ง (D7928 §11.9)
       sieveCurve: JSON.parse(JSON.stringify(SOIL_PRESETS['ML'].sieveCurve))
     };
 
     // Simulator Animation State
     let simState = {
-      selectedStepIdx: 0, // 0..7 corresponding to READING_TIMES
+      selectedStepIdx: 0, // 0..8 corresponding to READING_TIMES
       isPlaying: false,
       playTimer: null,
       isMixing: false,
@@ -611,74 +655,62 @@
 
     // Student Practice Mode Storage
     let studentInputs = {
-      rows: READING_TIMES.map(() => ({ rc: '', d: '', finer: '' }))
+      rows: READING_TIMES.map(() => ({ rd: '', d: '', nm: '' }))
     };
 
     /*************************************************************************
-     * 3. ASTM D7928 PHYSICS & STOKES' LAW CALCULATIONS
+     * 3. ASTM D7928 CALCULATIONS (Eq.7, Eq.9, Eq.10, Eq.11)
      *************************************************************************/
-    // Dynamic viscosity of water in Poise (g / cm*s) as a function of Temp (°C)
-    function getWaterViscosityPoise(tempC) {
-      // Accurate empirical formula for water viscosity (Pa*s * 10 = Poise)
-      const paSec = 0.0002414 * Math.pow(10, 247.8 / (tempC + 133.15));
-      return paSec * 10;
+    const round = (x, dp) => +(+x).toFixed(dp);
+    const sig2 = x => (x > 0 ? +x.toPrecision(2) : 0);        // 2 เลขนัยสำคัญ (D7928 §12.6)
+    const fmtD = x => (x > 0 ? x.toPrecision(2) : '—');
+
+    // % ผ่านตะแกรงแยก No.10 (2.00 mm) ของดินทั้งหมด จาก Sieve Analysis
+    function getPassNo10() {
+      const pt = labParams.sieveCurve.find(p => Math.abs(p.opening - 2.00) < 0.01);
+      return pt ? pt.pctPassing : 100;
     }
 
-    // Water density in g/cm^3 as a function of Temp (°C)
-    function getWaterDensity(tempC) {
-      return 1.000 - Math.pow(tempC - 4, 2) * 0.0000048;
+    // Eq.7: ค่าออฟเซ็ตของ 152H จากความสัมพันธ์สอบเทียบ (g/L)
+    function computeOffsetRd(tempC) {
+      return HYD.B - 1.248e-2 * tempC - 7.950e-3 * tempC * tempC;
     }
 
-    // Stokes' Constant K (so D_mm = K * sqrt(L_cm / t_min))
-    function computeStokesK(Gs, tempC) {
-      const eta = getWaterViscosityPoise(tempC); // Poise
-      const rhoW = getWaterDensity(tempC); // g/cm^3
-      const g = 980.665; // cm/s^2
-      // D (cm) = sqrt( (18 * eta * L) / ((Gs - rhoW) * g * t * 60) )
-      // D (mm) = 10 * D (cm) = sqrt( (30 * eta) / ((Gs - rhoW) * g) ) * sqrt(L / t)
-      const K = Math.sqrt((30 * eta) / ((Gs - rhoW) * g));
-      return K;
+    // Eq.10: ระยะตกของอนุภาค (cm) — ใส่และยกไฮโดรมิเตอร์ออกทุกครั้งที่อ่าน
+    function computeEffectiveDepth(rm) {
+      return HYD.Hr2 + ((HYD.Hr1 - HYD.Hr2) / (HYD.r2 - HYD.r1)) * (HYD.r2 - rm + HYD.Cm) - HYD.Vhb / (2 * HYD.Ac);
     }
 
-    // Composite Correction Cc for 152H Hydrometer (Dispersing agent + Temp correction from 20°C)
-    function computeCompositeCorrection(tempC) {
-      // At 20°C with 125 mL of 40g/L Na-hexametaphosphate, Cc ≈ +4.0 g/L; decreases ~0.36 g/L per +1°C
-      return +(4.0 - 0.36 * (tempC - 20.0)).toFixed(1);
+    // ค่าคงที่ K สำหรับ D(mm) = K·√(Hm[cm] / t[min]) จาก Eq.11
+    function computeStokesK(Gs) {
+      return 10 * Math.sqrt((18 * STOKES.mu) / (STOKES.rhoW * STOKES.g * (Gs - 1) * 60));
     }
 
-    // Specific Gravity Correction Factor 'a' for 152H Hydrometer (calibrated at Gs = 2.65)
+    // ตัวคูณความถ่วงจำเพาะใน Eq.9 (152H สอบเทียบที่ Gs = 2.65)
     function computeFactorA(Gs) {
-      return (Gs * 1.65) / ((Gs - 1.0) * 2.65);
+      return 0.6226 * Gs / (Gs - 1.0);
     }
 
     function calculateHydrometerData() {
-      const { Ms, Gs, Temp, P200, readingsRa } = labParams;
-      const Cc = computeCompositeCorrection(Temp);
-      const K = computeStokesK(Gs, Temp);
+      const { Ms, Gs, P200, readingsRa, temps } = labParams;
+      const Md = Ms;
+      const K = computeStokesK(Gs);
       const factorA = computeFactorA(Gs);
+      const P10 = getPassNo10();
 
       const rows = READING_TIMES.map((t, idx) => {
-        const Ra = parseFloat(readingsRa[idx]) || 0;
-        const Rc = +(Ra - Cc).toFixed(1);
-        // ASTM D7928 effective depth L (cm) for 152H hydrometer
-        const L = Math.max(1.0, +(16.294964 - 0.164 * Ra).toFixed(2));
-        const D = +(K * Math.sqrt(L / t)).toFixed(4);
-        const finerHydroOnly = Ms > 0 ? Math.max(0, (Rc * factorA / Ms) * 100) : 0;
-        const finerTotal = +(finerHydroOnly * (P200 / 100)).toFixed(1);
+        const Ra = parseFloat(readingsRa[idx]) || 0;                 // rm (g/L)
+        const T = parseFloat(temps[idx]);
+        const Temp = isNaN(T) ? labParams.Temp : T;
+        const rd = round(computeOffsetRd(Temp), 2);                    // r_d,m (g/L)
+        const net = round(Ra - rd, 2);
+        const L = round(computeEffectiveDepth(Ra), 1);                 // Hm (cm)
+        const tSec = t * 60;
+        const D = L > 0 ? sig2(Math.sqrt((18 * STOKES.mu) / (STOKES.rhoW * STOKES.g * (Gs - 1)) * L / tSec) * 10) : 0;
+        const Nm = Md > 0 ? round(factorA * (HYD.Vsp / Md) * net * (100 / 1000), 1) : 0;
+        const finerTotal = round(Nm * (P10 / 100), 1);
 
-        return {
-          idx,
-          t,
-          Temp,
-          Ra,
-          Cc,
-          Rc,
-          L,
-          K,
-          D,
-          finerHydroOnly,
-          finerTotal
-        };
+        return { idx, t, Temp, Ra, rd, net, Rc: net, L, K, D, Nm, finerHydroOnly: Nm, finerTotal };
       });
 
       // Compute Soil Fractions: Gravel (>4.75), Sand (4.75-0.075), Silt (0.075-0.002), Clay (<0.002)
@@ -694,16 +726,23 @@
       // Interpolate D50 (median grain diameter at 50% passing)
       const d50 = interpolateDAtFiner(rows, sievePts, 50);
 
+      const tList = rows.map(r => r.Temp);
+      const tSpread = Math.max(...tList) - Math.min(...tList);
+
       return {
-        Cc,
         K,
         factorA,
+        P10,
+        Pp: P10 > 0 ? (P200 / P10) * 100 : 0,
         rows,
         pctGravel,
         pctSand,
         pctSilt,
         pctClay,
-        d50
+        d50,
+        tSpread,
+        tMin: Math.min(...tList),
+        tMax: Math.max(...tList)
       };
     }
 
@@ -794,14 +833,15 @@
       simState.targetRaDisplay = row.Ra;
       simState.targetSettleFraction = (idx + 1) / READING_TIMES.length;
 
-      document.getElementById('simTimeHeaderBadge').textContent = `เวลา t = ${row.t} นาที (Ra = ${row.Ra.toFixed(1)})`;
-      document.getElementById('readoutRa').textContent = row.Ra.toFixed(1);
-      document.getElementById('readoutL').textContent = row.L.toFixed(2);
-      document.getElementById('readoutD').textContent = `${row.D.toFixed(4)} mm`;
+      document.getElementById('simTimeHeaderBadge').textContent = `เวลา t = ${row.t} นาที (rm = ${row.Ra.toFixed(2)})`;
+      document.getElementById('readoutRa').textContent = row.Ra.toFixed(2);
+      document.getElementById('readoutL').textContent = row.L.toFixed(1);
+      document.getElementById('readoutD').textContent = `${fmtD(row.D)} mm`;
 
       renderTimeStepButtons();
       renderDataSheet();
       drawMeniscusLens(row.Ra);
+      requestCylRender(400);
     }
 
     function mixSuspensionCylinder() {
@@ -810,6 +850,7 @@
 
       simState.isMixing = true;
       simState.mixAngle = 0;
+      requestCylRender();
       let step = 0;
       simState.mixTimer = setInterval(() => {
         step++;
@@ -860,14 +901,28 @@
       }
     }
 
-    // Continuous Animation Loop for the two 1,000 mL Cylinders
+    // On-demand Animation Loop for the two 1,000 mL Cylinders
+    // วาดเฉพาะเมื่อมีการเคลื่อนไหว (ผสม, ไฮโดรมิเตอร์เลื่อน, ตะกอนตก) หรือหลังผู้ใช้โต้ตอบ — หยุดเองเมื่อนิ่ง เพื่อประหยัดแบตเตอรี่บนมือถือ
+    let cylRafPending = false;
+    let cylWakeUntil = 0;
+    function requestCylRender(wakeMs) {
+      if (wakeMs) cylWakeUntil = Math.max(cylWakeUntil, performance.now() + wakeMs);
+      if (cylRafPending || document.hidden) return;
+      cylRafPending = true;
+      requestAnimationFrame(animateCylindersLoop);
+    }
+
     function animateCylindersLoop(timestamp) {
+      cylRafPending = false;
       // Smoothly interpolate hydrometer depth and settlement
       simState.currentRaDisplay += (simState.targetRaDisplay - simState.currentRaDisplay) * 0.14;
       simState.settleFraction += (simState.targetSettleFraction - simState.settleFraction) * 0.12;
 
       drawCylindersScene(timestamp);
-      requestAnimationFrame(animateCylindersLoop);
+
+      const moving = Math.abs(simState.targetRaDisplay - simState.currentRaDisplay) > 0.02 ||
+        Math.abs(simState.targetSettleFraction - simState.settleFraction) > 0.001;
+      if (simState.isMixing || moving || performance.now() < cylWakeUntil) requestCylRender();
     }
 
     function drawCylindersScene(timestamp) {
@@ -904,7 +959,7 @@
       // -----------------------------------------------------------
       // 1. LEFT CYLINDER: CONTROL CYLINDER (Clear Solution + Thermometer)
       // -----------------------------------------------------------
-      drawGraduatedCylinderShell(ctx, leftCx, cylTopY, cylW, cylH, 'Control Cylinder', 'กระบอกควบคุม (Cc)');
+      drawGraduatedCylinderShell(ctx, leftCx, cylTopY, cylW, cylH, 'Control Cylinder', 'สารละลายอ้างอิง');
 
       // Clear water + dispersing agent tint
       const ctrlGrad = ctx.createLinearGradient(0, waterTopY, 0, waterTopY + waterH);
@@ -1203,7 +1258,7 @@
       ctx.fillStyle = '#ffffff';
       ctx.font = 'bold 10.5px sans-serif';
       ctx.textAlign = 'center';
-      ctx.fillText(`ขอบบน Meniscus: Ra = ${Ra.toFixed(1)}`, centerX + stemW / 2 + 79, topOfMeniscusY - 10);
+      ctx.fillText(`ขอบบน Meniscus: rm = ${Ra.toFixed(2)}`, centerX + stemW / 2 + 79, topOfMeniscusY - 10);
 
       // Bottom of Meniscus Reference Note
       ctx.fillStyle = '#cbd5e1';
@@ -1227,7 +1282,7 @@
         btnInst.className = 'px-3 py-1.5 rounded-lg font-medium transition flex items-center gap-1.5 bg-blue-600 text-white shadow';
         btnStud.className = 'px-3 py-1.5 rounded-lg font-medium transition flex items-center gap-1.5 text-slate-300 hover:text-white';
         pill.className = 'px-3 py-1 rounded-lg text-xs font-semibold bg-blue-500/20 text-blue-300 border border-blue-400/30';
-        pill.innerHTML = '<i class="fa-solid fa-bolt mr-1"></i> โหมดสาธิต: คลิกแถวเวลาเพื่อดูหลอดไฮโดรมิเตอร์ หรือแก้ค่า Rₐ เพื่อดูกราฟเปลี่ยนทันที';
+        pill.innerHTML = '<i class="fa-solid fa-bolt mr-1"></i> โหมดสาธิต: คลิกแถวเวลาเพื่อดูหลอดไฮโดรมิเตอร์ หรือแก้ค่า rm และอุณหภูมิเพื่อดูกราฟเปลี่ยนทันที';
         studBtns.classList.add('hidden');
         studBtns.classList.remove('flex');
         feedbackBar.classList.add('hidden');
@@ -1235,7 +1290,7 @@
         btnStud.className = 'px-3 py-1.5 rounded-lg font-medium transition flex items-center gap-1.5 bg-emerald-600 text-white shadow';
         btnInst.className = 'px-3 py-1.5 rounded-lg font-medium transition flex items-center gap-1.5 text-slate-300 hover:text-white';
         pill.className = 'px-3 py-1 rounded-lg text-xs font-semibold bg-emerald-500/20 text-emerald-300 border border-emerald-400/30';
-        pill.innerHTML = '<i class="fa-solid fa-pen-to-square mr-1"></i> โหมดฝึกหัดนักศึกษา: คำนวณ Rc, D (mm) และ % Finer ลงในช่องสีเหลือง';
+        pill.innerHTML = '<i class="fa-solid fa-pen-to-square mr-1"></i> โหมดฝึกหัดนักศึกษา: คำนวณ r<sub>d,m</sub>, D<sub>m</sub> (mm) และ N<sub>m</sub> (%) ลงในช่องสีเหลือง';
         studBtns.classList.remove('hidden');
         studBtns.classList.add('flex');
         feedbackBar.classList.remove('hidden');
@@ -1246,7 +1301,7 @@
     }
 
     function clearStudentInputs() {
-      studentInputs.rows = READING_TIMES.map(() => ({ rc: '', d: '', finer: '' }));
+      studentInputs.rows = READING_TIMES.map(() => ({ rd: '', d: '', nm: '' }));
       const badge = document.getElementById('studentScoreBadge');
       if (badge) badge.textContent = '';
     }
@@ -1255,6 +1310,7 @@
       const val = parseFloat(rawVal);
       if (isNaN(val)) return;
       labParams[key] = val;
+      if (key === 'Temp') labParams.temps = READING_TIMES.map(() => val); // ตั้งอุณหภูมิทุกแถว
       refreshAll();
     }
 
@@ -1268,14 +1324,21 @@
       refreshAll();
     }
 
+    function updateRowTemp(idx, rawVal) {
+      const val = parseFloat(rawVal);
+      if (isNaN(val)) return;
+      labParams.temps[idx] = val;
+      refreshAll();
+    }
+
     function renderDataSheet() {
       const calc = calculateHydrometerData();
       const tbody = document.getElementById('tbodyHydrometer');
       const isInstructor = appMode === 'instructor';
 
-      document.getElementById('badgeCompositeCc').textContent = (calc.Cc >= 0 ? '+' : '') + calc.Cc.toFixed(1);
+      document.getElementById('badgeConstB').textContent = HYD.B.toFixed(2);
       document.getElementById('badgeStokesK').textContent = calc.K.toFixed(5);
-      document.getElementById('studentHintFactorA').textContent = calc.factorA.toFixed(2);
+      document.getElementById('studentHintFactorA').textContent = calc.factorA.toFixed(4);
 
       tbody.innerHTML = calc.rows.map(r => {
         const isSelected = r.idx === simState.selectedStepIdx;
@@ -1285,33 +1348,53 @@
             <td class="py-2 px-2.5 text-center font-mono font-bold ${isSelected ? 'text-blue-700' : 'text-slate-800'}">
               ${r.t} นาที
             </td>
-            <td class="py-2 px-2 text-center font-mono text-slate-600">${r.Temp.toFixed(1)}</td>
+            <td class="py-1.5 px-2 text-center font-mono text-slate-600" onclick="event.stopPropagation()">
+              ${isInstructor
+                ? `<input type="number" step="0.5" min="15" max="35" value="${r.Temp.toFixed(1)}" onchange="updateRowTemp(${r.idx}, this.value)" class="input-cell w-14 text-center font-mono text-slate-700 bg-white border border-slate-300 rounded-lg py-1"/>`
+                : r.Temp.toFixed(1)}
+            </td>
             <td class="py-1.5 px-2.5 text-center bg-rose-50/40" onclick="event.stopPropagation()">
               ${isInstructor
-                ? `<input type="number" step="0.5" min="0" max="60" value="${r.Ra.toFixed(1)}" onchange="updateRowRa(${r.idx}, this.value)" class="input-cell w-16 text-center font-mono font-bold text-rose-700 bg-white border border-slate-300 rounded-lg py-1"/>`
-                : `<span class="font-mono font-bold text-rose-700">${r.Ra.toFixed(1)}</span>`}
+                ? `<input type="number" step="0.25" min="-5" max="60" value="${r.Ra.toFixed(2)}" onchange="updateRowRa(${r.idx}, this.value)" class="input-cell w-16 text-center font-mono font-bold text-rose-700 bg-white border border-slate-300 rounded-lg py-1"/>`
+                : `<span class="font-mono font-bold text-rose-700">${r.Ra.toFixed(2)}</span>`}
             </td>
-            <td class="py-2 px-2 text-center font-mono text-slate-600">${(r.Cc >= 0 ? '+' : '') + r.Cc.toFixed(1)}</td>
             <td class="py-1.5 px-2.5 text-center bg-blue-50/30" onclick="event.stopPropagation()">
               ${isInstructor
-                ? `<span class="font-mono font-bold text-blue-800">${r.Rc.toFixed(1)}</span>`
-                : `<input id="stud-rc-${r.idx}" type="number" step="0.1" placeholder="Rc?" value="${st.rc}" oninput="studentInputs.rows[${r.idx}].rc = this.value" class="input-cell w-16 text-center font-mono bg-amber-50 border border-amber-300 rounded-lg py-1"/>`}
+                ? `<span class="font-mono font-bold text-blue-800">${r.rd.toFixed(2)}</span>`
+                : `<input id="stud-rd-${r.idx}" type="number" step="0.01" placeholder="rd?" value="${st.rd}" oninput="studentInputs.rows[${r.idx}].rd = this.value" class="input-cell w-16 text-center font-mono bg-amber-50 border border-amber-300 rounded-lg py-1"/>`}
             </td>
-            <td class="py-2 px-2 text-center font-mono text-slate-700">${r.L.toFixed(2)}</td>
-            <td class="py-2 px-2 text-center font-mono text-slate-600">${r.K.toFixed(5)}</td>
+            <td class="py-2 px-2 text-center font-mono text-slate-600">${isInstructor ? r.net.toFixed(2) : '—'}</td>
+            <td class="py-2 px-2 text-center font-mono text-slate-700">${r.L.toFixed(1)}</td>
             <td class="py-1.5 px-2.5 text-center bg-amber-50/40" onclick="event.stopPropagation()">
               ${isInstructor
-                ? `<span class="font-mono font-bold text-amber-800">${r.D.toFixed(4)}</span>`
-                : `<input id="stud-d-${r.idx}" type="number" step="0.0005" placeholder="mm?" value="${st.d}" oninput="studentInputs.rows[${r.idx}].d = this.value" class="input-cell w-20 text-center font-mono bg-amber-50 border border-amber-300 rounded-lg py-1"/>`}
+                ? `<span class="font-mono font-bold text-amber-800">${fmtD(r.D)}</span>`
+                : `<input id="stud-d-${r.idx}" type="number" step="0.0001" placeholder="mm?" value="${st.d}" oninput="studentInputs.rows[${r.idx}].d = this.value" class="input-cell w-20 text-center font-mono bg-amber-50 border border-amber-300 rounded-lg py-1"/>`}
             </td>
             <td class="py-1.5 px-2.5 text-center bg-emerald-50/40" onclick="event.stopPropagation()">
               ${isInstructor
-                ? `<span class="font-mono font-bold text-emerald-700">${r.finerTotal.toFixed(1)}%</span>`
-                : `<input id="stud-finer-${r.idx}" type="number" step="0.5" placeholder="%?" value="${st.finer}" oninput="studentInputs.rows[${r.idx}].finer = this.value" class="input-cell w-16 text-center font-mono font-bold bg-amber-50 border border-amber-400 rounded-lg py-1"/>`}
+                ? `<span class="font-mono font-bold text-emerald-700">${r.Nm.toFixed(1)}%</span>`
+                : `<input id="stud-nm-${r.idx}" type="number" step="0.1" placeholder="%?" value="${st.nm}" oninput="studentInputs.rows[${r.idx}].nm = this.value" class="input-cell w-16 text-center font-mono font-bold bg-amber-50 border border-amber-400 rounded-lg py-1"/>`}
             </td>
+            <td class="py-2 px-2 text-center font-mono text-slate-700">${isInstructor ? r.finerTotal.toFixed(1) + '%' : '—'}</td>
           </tr>
         `;
       }).join('');
+
+      // คำเตือนอุณหภูมิ (D7928 §6.10: 22 ± 5 °C และแปรผันไม่เกิน ±2 °C)
+      const warns = [];
+      if (calc.tMin < 17 || calc.tMax > 27) warns.push(`อุณหภูมิอยู่นอกช่วง 22 ± 5 °C (17–27 °C) ที่ D7928 §6.10 กำหนด`);
+      if (calc.tSpread > 4) warns.push(`อุณหภูมิระหว่างการทดสอบแปรผัน ${calc.tSpread.toFixed(1)} °C เกิน ±2 °C (§6.10) — ควรควบคุมอุณหภูมิห้องหรือใช้อ่างน้ำ`);
+      const firstNm = calc.rows[0] ? calc.rows[0].Nm : 0;
+      if (calc.Pp > 0 && firstNm > calc.Pp + 0.05) warns.push(`N<sub>m</sub> ที่ 1 นาที (${firstNm.toFixed(1)}%) มากกว่าส่วนผ่าน No.200 ของตัวอย่างตกตะกอน (${calc.Pp.toFixed(1)}%) — ตรวจค่าที่อ่านหรือ % ผ่าน No.200 (หมายเหตุ: ดินเหนียวสูงอาจเกินได้ตาม §5.9)`);
+      const warnEl = document.getElementById('tempWarn');
+      if (warnEl) {
+        warnEl.innerHTML = warns.map(w => `<div>⚠️ ${w}</div>`).join('');
+        warnEl.classList.toggle('hidden', warns.length === 0);
+      }
+      const noteEl = document.getElementById('hydConstNote');
+      if (noteEl) {
+        noteEl.innerHTML = `ค่าคงที่ไฮโดรมิเตอร์ 152H ที่ใช้ (ตัวอย่างจาก ASTM D7928 Fig. X1.2): B = ${HYD.B} g/L, C<sub>m</sub> = ${HYD.Cm} g/L, H<sub>r1</sub> = ${HYD.Hr1} cm, H<sub>r2</sub> = ${HYD.Hr2} cm, V<sub>hb</sub> = ${HYD.Vhb} cm³, A<sub>c</sub> = ${HYD.Ac} cm², V<sub>sp</sub> = ${HYD.Vsp} cm³ · ส่วนผ่าน No.200 ของตัวอย่างตกตะกอน P<sub>p</sub> ≈ ${calc.Pp.toFixed(1)}% · รายงาน D<sub>m</sub> 2 เลขนัยสำคัญ, N<sub>m</sub> ละเอียด 0.1%`;
+      }
     }
 
     function checkStudentAnswers() {
@@ -1333,9 +1416,9 @@
       };
 
       calc.rows.forEach(r => {
-        if (checkInput(`stud-rc-${r.idx}`, r.Rc, 0.3, 'w-16')) correct++;
-        if (checkInput(`stud-d-${r.idx}`, r.D, Math.max(0.0008, r.D * 0.08), 'w-20')) correct++;
-        if (checkInput(`stud-finer-${r.idx}`, r.finerTotal, 1.0, 'w-16')) correct++;
+        if (checkInput(`stud-rd-${r.idx}`, r.rd, 0.05, 'w-16')) correct++;
+        if (checkInput(`stud-d-${r.idx}`, r.D, Math.max(0.00006, r.D * 0.06), 'w-20')) correct++;
+        if (checkInput(`stud-nm-${r.idx}`, r.Nm, 0.6, 'w-16')) correct++;
       });
 
       const badge = document.getElementById('studentScoreBadge');
@@ -1346,9 +1429,9 @@
       const calc = calculateHydrometerData();
       calc.rows.forEach(r => {
         studentInputs.rows[r.idx] = {
-          rc: r.Rc.toFixed(1),
-          d: r.D.toFixed(4),
-          finer: r.finerTotal.toFixed(1)
+          rd: r.rd.toFixed(2),
+          d: fmtD(r.D),
+          nm: r.Nm.toFixed(1)
         };
       });
       renderDataSheet();
@@ -1381,7 +1464,7 @@
       document.getElementById('txtPctSilt').textContent = `${calc.pctSilt.toFixed(1)}%`;
       document.getElementById('txtPctClay').textContent = `${calc.pctClay.toFixed(1)}%`;
 
-      document.getElementById('cardD50Value').textContent = calc.d50 ? `${calc.d50.toFixed(4)} mm` : 'N/A';
+      document.getElementById('cardD50Value').textContent = calc.d50 ? `${calc.d50.toPrecision(2)} mm` : 'N/A';
       document.getElementById('footerGsText').textContent = labParams.Gs.toFixed(2);
       document.getElementById('cardFactorA').textContent = calc.factorA.toFixed(2);
 
@@ -1543,6 +1626,13 @@
     /*************************************************************************
      * 7. PRESET LOADING, RANDOMIZER & INITIALIZATION
      *************************************************************************/
+    function syncParamInputs() {
+      document.getElementById('inputMs').value = labParams.Ms.toFixed(2);
+      document.getElementById('inputGs').value = labParams.Gs.toFixed(2);
+      document.getElementById('inputTemp').value = labParams.Temp.toFixed(1);
+      document.getElementById('inputP200').value = labParams.P200.toFixed(1);
+    }
+
     function loadSoilPreset(key) {
       const preset = SOIL_PRESETS[key];
       if (!preset) return;
@@ -1554,13 +1644,11 @@
         Temp: preset.Temp,
         P200: preset.P200,
         readingsRa: [...preset.readingsRa],
+        temps: READING_TIMES.map(() => preset.Temp),
         sieveCurve: JSON.parse(JSON.stringify(preset.sieveCurve))
       };
 
-      document.getElementById('inputMs').value = labParams.Ms.toFixed(1);
-      document.getElementById('inputGs').value = labParams.Gs.toFixed(2);
-      document.getElementById('inputTemp').value = labParams.Temp.toFixed(1);
-      document.getElementById('inputP200').value = labParams.P200.toFixed(1);
+      syncParamInputs();
 
       document.querySelectorAll('.preset-btn').forEach(btn => {
         btn.className = 'preset-btn px-3 py-1 rounded-lg text-xs font-semibold border border-slate-200 text-slate-600 hover:bg-slate-50 transition';
@@ -1579,27 +1667,39 @@
       const keys = ['ML', 'CL', 'CH'];
       const chosen = keys[Math.floor(Math.random() * keys.length)];
       const base = JSON.parse(JSON.stringify(SOIL_PRESETS[chosen]));
+      const q = x => Math.round(x * 4) / 4; // ค่าอ่านละเอียด ¼ ช่อง (§11.8.1)
 
       labParams.Gs = +(2.64 + Math.random() * 0.12).toFixed(2);
-      labParams.Temp = +(23.0 + Math.floor(Math.random() * 9) * 0.5).toFixed(1);
-      labParams.P200 = +(80.0 + Math.floor(Math.random() * 19)).toFixed(1);
-      labParams.Ms = 50.0;
+      labParams.Temp = +(20.0 + Math.floor(Math.random() * 11) * 0.5).toFixed(1); // 20.0–25.0 °C
+      labParams.Ms = +(45 + Math.random() * 10).toFixed(2);
 
-      // Generate strictly non-increasing Ra readings with slight random shift
+      // อุณหภูมิ: ใช้ค่าเริ่มต้นถึง 30 นาที (§11.9.1) จากนั้นแปรผันเล็กน้อย ไม่เกิน ±1.5 °C
+      let tNow = labParams.Temp;
+      labParams.temps = READING_TIMES.map(t => {
+        if (t <= 30) return labParams.Temp;
+        tNow = Math.max(labParams.Temp - 1.5, Math.min(labParams.Temp + 1.5, tNow + (Math.floor(Math.random() * 3) - 1) * 0.5));
+        return +tNow.toFixed(1);
+      });
+
+      // Generate strictly non-increasing readings with slight random shift
       let prevRa = base.readingsRa[0] + (Math.random() * 4 - 2);
       labParams.readingsRa = base.readingsRa.map((r, idx) => {
-        if (idx === 0) return +Math.min(52, Math.max(36, prevRa)).toFixed(1);
+        if (idx === 0) { prevRa = Math.min(52, Math.max(36, prevRa)); return q(prevRa); }
         const drop = (base.readingsRa[idx - 1] - r) * (0.85 + Math.random() * 0.3);
         prevRa = Math.max(3.0, prevRa - drop);
-        return +prevRa.toFixed(1);
+        return q(prevRa);
       });
 
       labParams.sieveCurve = base.sieveCurve;
 
-      document.getElementById('inputMs').value = labParams.Ms.toFixed(1);
-      document.getElementById('inputGs').value = labParams.Gs.toFixed(2);
-      document.getElementById('inputTemp').value = labParams.Temp.toFixed(1);
-      document.getElementById('inputP200').value = labParams.P200.toFixed(1);
+      // % ผ่าน No.200 สุ่มรอบค่าพื้นฐาน แต่ต้องไม่น้อยกว่าที่ Nm ที่ 1 นาทีบ่งชี้ และไม่เกิน % ผ่าน No.10
+      const P10 = getPassNo10();
+      const rd0 = computeOffsetRd(labParams.temps[0]);
+      const nm0 = computeFactorA(labParams.Gs) * (HYD.Vsp / labParams.Ms) * (labParams.readingsRa[0] - rd0) * 0.1;
+      const minP200 = Math.min(P10, nm0 * P10 / 100 + 2);
+      labParams.P200 = +Math.min(P10 - 0.5, Math.max(minP200, base.P200 + (Math.random() * 5 - 3))).toFixed(1);
+
+      syncParamInputs();
 
       clearStudentInputs();
       selectReadingStep(0);
@@ -1610,20 +1710,30 @@
       const calc = calculateHydrometerData();
       const row = calc.rows[simState.selectedStepIdx];
       simState.targetRaDisplay = row.Ra;
-      document.getElementById('readoutRa').textContent = row.Ra.toFixed(1);
-      document.getElementById('readoutL').textContent = row.L.toFixed(2);
-      document.getElementById('readoutD').textContent = `${row.D.toFixed(4)} mm`;
+      document.getElementById('readoutRa').textContent = row.Ra.toFixed(2);
+      document.getElementById('readoutL').textContent = row.L.toFixed(1);
+      document.getElementById('readoutD').textContent = `${fmtD(row.D)} mm`;
+      const p10El = document.getElementById('txtP10');
+      if (p10El) p10El.textContent = calc.P10.toFixed(1);
 
       drawMeniscusLens(row.Ra);
       renderDataSheet();
       updateSummaryAndGraph();
+      requestCylRender(400);
     }
 
     window.onload = function () {
       initSuspendedParticles();
       loadSoilPreset('ML');
-      requestAnimationFrame(animateCylindersLoop);
+      requestCylRender(600);
+      // ปลุกการวาดเมื่อผู้ใช้โต้ตอบ/ปรับขนาดหน้าจอ/กลับมาที่แท็บ
+      ['pointerdown', 'keydown', 'touchstart', 'wheel'].forEach(ev =>
+        window.addEventListener(ev, () => requestCylRender(300), { passive: true }));
+      window.addEventListener('resize', () => requestCylRender(300));
+      document.addEventListener('visibilitychange', () => { if (!document.hidden) requestCylRender(300); });
+      if (document.fonts && document.fonts.ready) document.fonts.ready.then(() => requestCylRender(300));
     };
   </script>
+  <script src="shared/lab-shell.js?v=1" data-course="soil-mechanics-lab"></script> <!-- แถบกลับหน้ารายวิชา (Lab Shell) -->
 </body>
 </html>
