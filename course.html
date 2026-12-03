@@ -10,7 +10,7 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+Thai:wght@400;500;600;700&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="assets/site.css?v=9" />
+  <link rel="stylesheet" href="assets/site.css?v=10" />
   <style>
     /* ---------- Course switcher (in navbar) ---------- */
     .course-tabs { display: flex; gap: .3rem; overflow-x: auto; scrollbar-width: none; }
@@ -161,6 +161,39 @@
     .quiz-app:hover .go { transform: translateX(3px); }
     .quiz-app .note { display: block; margin-top: .55rem; font-size: .76rem; opacity: .8; }
 
+    /* ---------- Course objectives (CLO) ---------- */
+    .course-obj { margin-top: .9rem; max-width: 820px; background: rgba(0,0,0,.16); border-radius: 12px; padding: .7rem 1rem; }
+    .course-obj summary { cursor: pointer; font-size: .9rem; font-weight: 600; }
+    .course-obj ol { margin: .5rem 0 0 1.3rem; font-size: .9rem; opacity: .95; }
+
+    /* ---------- Learning path (stepper) ---------- */
+    .path-section { margin-top: 2rem; }
+    .path { display: grid; grid-template-columns: repeat(auto-fit, minmax(160px, 1fr)); gap: .75rem; counter-reset: step; list-style: none; }
+    .path li {
+      position: relative; background: #fff; border: 1px solid var(--border); border-radius: 14px;
+      padding: .9rem 1rem .9rem 3.4rem; box-shadow: var(--shadow-sm); counter-increment: step;
+    }
+    .path li::before {
+      content: counter(step); position: absolute; left: .9rem; top: .9rem; width: 1.9rem; height: 1.9rem;
+      display: grid; place-items: center; border-radius: 50%; font-weight: 700; font-size: .9rem;
+      background: var(--course-light); color: var(--course-color); border: 1.5px solid var(--course-color);
+    }
+    .path .pt { display: block; font-weight: 700; font-size: .95rem; line-height: 1.35; }
+    .path .pd { display: block; font-size: .8rem; color: var(--muted); margin-top: .15rem; line-height: 1.45; }
+
+    /* ---------- Learning objectives on cards ---------- */
+    .obj { margin: -.4rem 0 1.1rem; font-size: .84rem; border-top: 1px dashed var(--border); padding-top: .6rem; }
+    .obj summary {
+      cursor: pointer; font-weight: 600; color: var(--course-color);
+      display: inline-flex; align-items: center; gap: .35rem; list-style: none;
+    }
+    .obj summary::-webkit-details-marker { display: none; }
+    .obj summary::after { content: "▾"; font-size: .8em; transition: transform .2s; }
+    .obj[open] summary::after { transform: rotate(180deg); }
+    .obj ul { margin: .45rem 0 0 1.15rem; color: var(--text); }
+    .obj li { margin-bottom: .2rem; }
+    .doc-item .obj { margin: .5rem 0 0; }
+
     @media (max-width: 640px) {
       .quiz-app { flex-direction: column; align-items: flex-start; padding: 1.3rem; gap: 1rem; }
       .quiz-app .big-ico { width: 56px; height: 56px; }
@@ -192,6 +225,12 @@
   <header class="course-hero" id="course-hero"></header>
 
   <main id="main" class="wrap">
+    <!-- ขั้นตอนการเรียน: แสดงเฉพาะเมื่อใส่ learningPath ใน data.js -->
+    <section class="path-section" id="path-section" hidden>
+      <h2 class="group-heading">ขั้นตอนการเรียนที่แนะนำ</h2>
+      <ol class="path" id="learning-path"></ol>
+    </section>
+
     <!-- แบบทดสอบก่อน/หลังเรียน: แสดงเฉพาะเมื่อใส่ลิงก์ preTest / postTest ใน data.js -->
     <section class="quiz-section" id="quiz-section" hidden>
       <h2 class="group-heading">แบบทดสอบก่อนเรียนและหลังเรียน</h2>
@@ -229,8 +268,8 @@
   </button>
 
   <script src="https://unpkg.com/lucide@1.86.0/dist/umd/lucide.min.js"></script>
-  <script src="data.js?v=9"></script>
-  <script src="assets/site.js?v=9"></script>
+  <script src="data.js?v=10"></script>
+  <script src="assets/site.js?v=10"></script>
   <script>
     const params = new URLSearchParams(location.search);
     const course = COURSES_DATA.find(c => c.id === params.get("id")) || COURSES_DATA[0];
@@ -262,9 +301,23 @@
           </div>
         </div>
         <p class="desc">${esc(course.description)}</p>
+        ${listOf(course.objectives).length ? `
+        <details class="course-obj">
+          <summary>ผลลัพธ์การเรียนรู้ของรายวิชา (${listOf(course.objectives).length} ข้อ)</summary>
+          <ol>${listOf(course.objectives).map(o => `<li>${esc(o)}</li>`).join("")}</ol>
+        </details>` : ""}
         <span class="teacher">${icon("user-round", 14)} อาจารย์ผู้สอน: ${esc(PROFILE_DATA.academicTitleTh)}</span>
       </div>`;
     renderLogos("logos-card");
+
+    // ---------- Learning path (ซ่อนอัตโนมัติถ้าไม่มี learningPath) ----------
+    const learningPath = listOf(course.learningPath).filter(s => s && s.title);
+    function renderLearningPath() {
+      const section = document.getElementById("path-section");
+      section.hidden = learningPath.length === 0;
+      document.getElementById("learning-path").innerHTML = learningPath.map(s => `
+        <li><span class="pt">${esc(s.title)}</span>${s.detail ? `<span class="pd">${esc(s.detail)}</span>` : ""}</li>`).join("");
+    }
 
     // ---------- Pre/Post test (ซ่อนอัตโนมัติถ้าไม่มีลิงก์) ----------
     function renderQuizzes() {
@@ -278,11 +331,11 @@
         <a ${linkAttrs(app.url)} class="quiz-app rise">
           <span class="big-ico">${icon("clipboard-list", 34)}</span>
           <span>
-            <span class="steps">
+            ${learningPath.length ? "" : `<span class="steps">
               <span class="step">${icon("clipboard-pen", 13)} 1. Pre-test ก่อนเรียน</span>
               <span class="step">${icon("flask-conical", 13)} 2. ทำปฏิบัติการ</span>
               <span class="step">${icon("clipboard-check", 13)} 3. Post-test หลังเรียน</span>
-            </span>
+            </span>`}
             <span class="t">${esc(app.title)}</span><br>
             <span class="h">${esc(app.hint)}</span>
             <span class="note">${icon("external-link", 12)} เปิดในแท็บใหม่ • ${esc(quizPlatform(app.url))}</span>
@@ -345,6 +398,15 @@
       </div>`;
     }
 
+    function objectives(m) {
+      const list = listOf(m.objectives);
+      if (!list.length) return "";
+      return `<details class="obj">
+        <summary>วัตถุประสงค์การเรียนรู้ (${list.length} ข้อ)</summary>
+        <ul>${list.map(o => `<li>${esc(o)}</li>`).join("")}</ul>
+      </details>`;
+    }
+
     function action(m, label, iconName, cls) {
       return isReady(m.url)
         ? `<a ${linkAttrs(m.url)} class="btn ${cls}">${icon(iconName, 16)} ${label}</a>`
@@ -357,7 +419,7 @@
 
       const items = materials.filter(m =>
         (filter === "ALL" || m.type === filter) &&
-        (!q || [m.title, m.description, m.labCode, m.astmCode, m.tag, m.type].join(" ").toLowerCase().includes(q))
+        (!q || [m.title, m.description, m.labCode, m.astmCode, m.tag, m.type, ...listOf(m.objectives)].join(" ").toLowerCase().includes(q))
       );
       document.getElementById("result-count").textContent = `แสดง ${items.length} จาก ${materials.length} รายการ`;
       const box = document.getElementById("materials");
@@ -371,8 +433,9 @@
         return;
       }
 
-      // รายการที่พร้อมใช้งานแสดงก่อน รายการ "เร็ว ๆ นี้" อยู่ท้าย
-      const byReady = (a, b) => isReady(b.url) - isReady(a.url);
+      // รายการที่พร้อมใช้งานแสดงก่อน รายการ "เร็ว ๆ นี้" อยู่ท้าย แล้วเรียงตาม order (ไม่ใส่ = ตามลำดับใน data.js)
+      const orderOf = m => (Number.isFinite(m.order) ? m.order : Infinity);
+      const byReady = (a, b) => (isReady(b.url) - isReady(a.url)) || (orderOf(a) - orderOf(b)) || 0;
       const interactive = items.filter(m => INTERACTIVE.includes(m.type)).sort(byReady);
       const docs = items.filter(m => !INTERACTIVE.includes(m.type)).sort(byReady);
       let html = "";
@@ -385,6 +448,7 @@
               <div class="card-top">${badges(m)}<span class="type-ico">${materialIcon(m, 20)}</span></div>
               <h3 class="lab-title">${esc(m.title)}</h3>
               <p class="lab-desc">${esc(m.description)}</p>
+              ${objectives(m)}
               ${action(m, m.type === "Padlet" ? "เปิดกระดาน Padlet" : "เริ่มใช้งาน", m.type === "Padlet" ? "external-link" : "play", "btn-course")}
             </article>`).join("")}
           </div>`;
@@ -400,6 +464,7 @@
                   ${badges(m)}
                   <h3 class="doc-title">${esc(m.title)}</h3>
                   <div class="doc-desc">${esc(m.description)}</div>
+                  ${objectives(m)}
                 </div>
               </div>
               ${action(m, m.type === "Video" ? "ดูวิดีโอ" : "เปิดเอกสาร", m.type === "Video" ? "circle-play" : "external-link", "btn-outline")}
@@ -425,6 +490,7 @@
       <p class="footer-copy"><strong>${esc(PROFILE_DATA.academicTitleTh)}</strong> • ${esc(PROFILE_DATA.departmentTh)} ${esc(PROFILE_DATA.universityTh)}
         <small>© <span data-year></span> สงวนสิทธิ์</small></p>`;
 
+    renderLearningPath();
     renderQuizzes();
     renderPills();
     renderMaterials();

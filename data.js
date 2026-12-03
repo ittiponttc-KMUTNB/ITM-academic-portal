@@ -42,6 +42,10 @@ const PROFILE_DATA = {
 //   quizApp: { url: "ลิงก์ /exec", title: "...", hint: "..." }
 //   แสดงเป็นการ์ดใหญ่ใบเดียวด้านบนสุดของหน้ารายวิชา (url ว่าง = ซ่อน)
 //   ⚠️ ห้ามใส่ Lab PIN หรือรหัสผู้สอนในไฟล์นี้ เพราะเว็บเป็นสาธารณะ
+//
+// ข้อมูลด้านการสอน (ไม่บังคับ — ไม่ใส่ = ไม่แสดง):
+//   objectives:   ["...", "..."]  ผลลัพธ์การเรียนรู้ของรายวิชา (CLO) แสดงใต้คำอธิบายรายวิชา
+//   learningPath: [{ title: "...", detail: "..." }, ...]  ขั้นตอนการเรียนที่แนะนำ แสดงเป็นแถบขั้นตอนบนหน้ารายวิชา
 // ============================================================================
 const COURSES_DATA = [
   {
@@ -71,6 +75,14 @@ const COURSES_DATA = [
       title: "แบบทดสอบ Pre-test & Post-test (13 LAB)",
       hint: "กรอกรหัสนักศึกษา เลือก LAB แล้วปลดล็อกด้วย Lab PIN จากอาจารย์ • ชุดละ 15 ข้อสุ่ม พร้อมสรุปคะแนน Learning Gain"
     },
+    // ขั้นตอนการเรียนแต่ละ LAB (ร่าง — อาจารย์ปรับข้อความได้)
+    learningPath: [
+      { title: "Pre-test", detail: "ทำแบบทดสอบก่อนเรียนของ LAB นั้นในแอปแบบทดสอบ" },
+      { title: "อ่านคู่มือ", detail: "ศึกษาขั้นตอนและสมการจากคู่มือปฏิบัติการ" },
+      { title: "ฝึก Virtual Lab", detail: "ทดลองเสมือนจริง เปลี่ยนค่าและลองซ้ำได้ไม่จำกัด" },
+      { title: "ทดสอบจริง", detail: "ปฏิบัติการในห้องปฏิบัติการและบันทึกผล" },
+      { title: "Post-test", detail: "ทำแบบทดสอบหลังเรียนเพื่อวัดผลสัมฤทธิ์" }
+    ],
     description: "การทดสอบสมบัติของดินในห้องปฏิบัติการและภาคสนามตามมาตรฐาน ASTM และห้องปฏิบัติการเสมือนจริง (Interactive Virtual Labs)"
   },
   {
@@ -132,6 +144,11 @@ const COURSES_DATA = [
 //   - ไฟล์เอกสาร (.pdf): วางใน Google Drive (เปิดแชร์สาธารณะ) แล้วใส่ลิงก์ Drive
 //   - แอป Google Apps Script: ใส่ลิงก์ Web App URL ที่ลงท้ายด้วย /exec
 //   - กระดาน Padlet: ใส่ลิงก์บอร์ด Padlet แล้วกำหนด type: "Padlet"
+//
+// ข้อมูลด้านการสอน (ไม่บังคับ — ไม่ใส่ = แสดงเหมือนเดิม):
+//   objectives: ["...", "..."]  วัตถุประสงค์การเรียนรู้ แสดงเป็นหัวข้อพับเก็บได้บนการ์ด
+//   order: 1, 2, 3 ...          ลำดับการเรียน (เลขน้อยแสดงก่อน) ไม่ใส่ = ตามลำดับในไฟล์นี้
+//   (รายการที่พร้อมใช้งานจะแสดงก่อนรายการ "เร็ว ๆ นี้" เสมอ)
 // ============================================================================
 const MATERIALS_DATA = [
   // --- 1. Soil Mechanics ---
@@ -184,7 +201,12 @@ const MATERIALS_DATA = [
     description: "ห้องปฏิบัติการเสมือนจริงการหาค่า Liquid Limit (Casagrande Cup) และ Plastic Limit พร้อมกราฟ Flow Curve",
     tag: "HTML5 Simulation",
     url: "labs/atterberg_limits_virtual_lab.html",
-    image: "images/labs/atterberg.jpg" // ภาพตัวอย่างบนการ์ด (ไม่ใส่ก็ได้)
+    image: "images/labs/atterberg.jpg", // ภาพตัวอย่างบนการ์ด (ไม่ใส่ก็ได้)
+    objectives: [ // วัตถุประสงค์การเรียนรู้ (ร่าง — อาจารย์ปรับได้)
+      "หาค่า Liquid Limit จาก Flow Curve ที่จำนวนครั้งเคาะ 25 ครั้ง",
+      "หาค่า Plastic Limit และคำนวณ Plasticity Index (PI)",
+      "จำแนกดินเม็ดละเอียดด้วย Plasticity Chart ตามระบบ USCS"
+    ]
   },
   {
     courseId: "soil-mechanics-lab",
@@ -195,7 +217,12 @@ const MATERIALS_DATA = [
     description: "จำลองการร่อนตะแกรงวิเคราะห์ขนาดเม็ดดิน พล็อตกราฟ Grain Size Distribution แบบโต้ตอบ",
     tag: "HTML5 Simulation",
     url: "labs/sieve_analysis.html",
-    image: "images/labs/sieve.jpg" // ภาพตัวอย่างบนการ์ด (ไม่ใส่ก็ได้)
+    image: "images/labs/sieve.jpg", // ภาพตัวอย่างบนการ์ด (ไม่ใส่ก็ได้)
+    objectives: [ // วัตถุประสงค์การเรียนรู้ (ร่าง — อาจารย์ปรับได้)
+      "คำนวณร้อยละค้างและร้อยละผ่านตะแกรงแต่ละขนาด",
+      "เขียนกราฟการกระจายขนาดเม็ดดิน (Grain Size Distribution)",
+      "หาค่า D10, D30, D60 และคำนวณ Cu, Cc เพื่อประเมินการคละตัวของดิน"
+    ]
   },
   {
     courseId: "soil-mechanics-lab",
@@ -206,7 +233,12 @@ const MATERIALS_DATA = [
     description: "การทดสอบหาความสัมพันธ์ระหว่างความชื้นและหน่วยน้ำหนักแห้งสูงสุด (OMC & MDD)",
     tag: "HTML5 Simulation",
     url: "labs/compaction_test.html",
-    image: "images/labs/compaction.jpg" // ภาพตัวอย่างบนการ์ด (ไม่ใส่ก็ได้)
+    image: "images/labs/compaction.jpg", // ภาพตัวอย่างบนการ์ด (ไม่ใส่ก็ได้)
+    objectives: [ // วัตถุประสงค์การเรียนรู้ (ร่าง — อาจารย์ปรับได้)
+      "คำนวณปริมาณความชื้นและหน่วยน้ำหนักแห้งของตัวอย่างแต่ละจุด",
+      "เขียนกราฟความสัมพันธ์ความชื้น–หน่วยน้ำหนักแห้ง พร้อมเส้น Zero Air Voids",
+      "หาค่า OMC และ MDD เพื่อใช้ควบคุมงานบดอัดในสนาม"
+    ]
   },
   {
     courseId: "soil-mechanics-lab",

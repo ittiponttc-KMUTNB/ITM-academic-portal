@@ -19,6 +19,11 @@ function isReady(url) {
   return typeof url === "string" && url.trim() !== "" && url.trim() !== "#";
 }
 
+/** ฟิลด์แบบรายการที่ไม่บังคับ (objectives, learningPath) — คืน [] ถ้าไม่ได้ใส่หรือรูปแบบไม่ถูก */
+function listOf(value) {
+  return Array.isArray(value) ? value.filter(v => v !== null && v !== undefined && v !== "") : [];
+}
+
 /** ลิงก์ภายในเว็บ (เช่น labs/...) เปิดแท็บเดิม, ลิงก์ภายนอกเปิดแท็บใหม่ */
 function linkAttrs(url) {
   const external = /^https?:\/\//i.test(url);
