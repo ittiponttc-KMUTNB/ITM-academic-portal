@@ -1,0 +1,2660 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Field Density Test by Sand-Cone Method (ASTM D1556) - Virtual Lab | TTC KMUTNB</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Prompt:wght@400;500;600;700;800&family=Sarabun:wght@400;500;600;700&family=JetBrains+Mono:wght@500;600;700&display=swap" rel="stylesheet" />
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          fontFamily: {
+            sans: ['Sarabun', 'Prompt', 'system-ui', 'sans-serif'],
+            display: ['Prompt', 'Sarabun', 'sans-serif'],
+            mono: ['JetBrains Mono', 'monospace'],
+          },
+          colors: {
+            kmutnb: {
+              orange: '#F37021',
+              dark: '#C8530E',
+              light: '#FFF3EB',
+            }
+          }
+        }
+      }
+    };
+  </script>
+  <style>
+    body {
+      font-family: 'Sarabun', 'Prompt', system-ui, sans-serif;
+      background-color: #f1f5f9;
+      color: #0f172a;
+    }
+    h1, h2, h3, h4, .font-display {
+      font-family: 'Prompt', 'Sarabun', system-ui, sans-serif;
+    }
+    .tab-btn.active {
+      background-color: #0f172a;
+      color: #ffffff;
+      box-shadow: 0 4px 12px rgba(15, 23, 42, 0.18);
+    }
+    .stage-pill.active {
+      background-color: #F37021;
+      color: #ffffff;
+      box-shadow: 0 2px 8px rgba(243, 112, 33, 0.3);
+    }
+    .station-card.active {
+      border-color: #F37021;
+      background-color: #FFF3EB;
+      box-shadow: 0 0 0 2px rgba(243, 112, 33, 0.25);
+    }
+    input[type="number"]::-webkit-inner-spin-button,
+    input[type="number"]::-webkit-outer-spin-button {
+      opacity: 1;
+    }
+    .table-scroll::-webkit-scrollbar {
+      height: 8px;
+    }
+    .table-scroll::-webkit-scrollbar-track {
+      background: #e2e8f0;
+      border-radius: 4px;
+    }
+    .table-scroll::-webkit-scrollbar-thumb {
+      background: #94a3b8;
+      border-radius: 4px;
+    }
+  </style>
+</head>
+<body class="min-h-screen flex flex-col selection:bg-orange-200 selection:text-slate-900">
+
+  <!-- ==================== TOP HEADER & BRANDING ==================== -->
+  <header class="bg-white border-b border-slate-200 shadow-sm sticky top-0 z-40">
+    <div class="max-w-[1440px] mx-auto px-3 sm:px-6 py-2.5 flex flex-col lg:flex-row lg:items-center lg:justify-between gap-3">
+      
+      <!-- Logo + Title + Instructor Credit -->
+      <div class="flex items-center gap-3.5">
+        <!-- Official TTC KMUTNB Emblem with Curved Thai Text & Local Upload Override -->
+        <div class="relative group shrink-0">
+          <button type="button" id="logoTriggerBtn" title="คลิกเพื่ออัปโหลดรูปภาพโลโก้ภาควิชา" class="w-16 h-16 sm:w-[76px] sm:h-[76px] rounded-2xl bg-white border-2 border-slate-200 hover:border-orange-500 shadow-sm flex items-center justify-center overflow-hidden transition-all focus:outline-none focus:ring-2 focus:ring-orange-400">
+            <svg id="defaultTtcSvg" viewBox="0 0 140 140" class="w-full h-full p-0.5" xmlns="http://www.w3.org/2000/svg" aria-label="โลโก้ภาควิชาครุศาสตร์โยธา มจพ.">
+              <defs>
+                <path id="ttcBottomArc" d="M 16,80 A 54,54 0 0,0 124,80" fill="none" />
+              </defs>
+              <circle cx="70" cy="70" r="67" fill="#FFFFFF" />
+              
+              <!-- 6 Upward Orange Rays radiating from crown apex (70, 10) -->
+              <g stroke="#F37021" stroke-width="2.5" stroke-linecap="round">
+                <line x1="70" y1="10" x2="32" y2="44" />
+                <line x1="70" y1="10" x2="45" y2="48" />
+                <line x1="70" y1="10" x2="57" y2="50" />
+                <line x1="70" y1="10" x2="83" y2="50" />
+                <line x1="70" y1="10" x2="95" y2="48" />
+                <line x1="70" y1="10" x2="108" y2="44" />
+              </g>
+
+              <!-- Orange Thai Royal Crown (Phra Maha Mongkut) -->
+              <g fill="#F37021">
+                <polygon points="70,13 65.5,43 74.5,43" />
+                <polygon points="70,41 55,48 85,48" />
+                <rect x="52" y="48.5" width="36" height="4.5" rx="1.5" />
+                <path d="M52,49 Q45,45 47,38 Q49,43 53,46 Z" />
+                <path d="M88,49 Q95,45 93,38 Q91,43 87,46 Z" />
+                <path d="M54,53 L56,67 L61,67 L61,57 L79,57 L79,67 L84,67 L86,53 Z" />
+                <path d="M66,64 C66,60 72,59 72,62 C72,64 68,64 69,66 C70,68 74,67 74,64" fill="none" stroke="#F37021" stroke-width="2.2" stroke-linecap="round" />
+                <path d="M53,68 Q70,71 87,68 L85,71 Q70,74 55,71 Z" />
+              </g>
+
+              <!-- Bold Black "TTC" -->
+              <text x="70" y="94" text-anchor="middle" font-family="Prompt, Arial, sans-serif" font-weight="800" font-size="25" letter-spacing="1" fill="#0F172A">TTC</text>
+              <!-- Bold Black "KMUTNB" directly below TTC -->
+              <text x="70" y="109" text-anchor="middle" font-family="Prompt, Arial, sans-serif" font-weight="800" font-size="13.5" letter-spacing="0.8" fill="#0F172A">KMUTNB</text>
+
+              <!-- Curved Black Thai Text along bottom semicircular arc -->
+              <text font-family="Prompt, Sarabun, sans-serif" font-weight="700" font-size="11.2" fill="#0F172A" letter-spacing="0.4">
+                <textPath href="#ttcBottomArc" startOffset="50%" text-anchor="middle">
+                  ภาควิชาครุศาสตร์โยธา
+                </textPath>
+              </text>
+            </svg>
+            <img id="customLogoImg" alt="Custom Department Logo" class="hidden w-full h-full object-contain p-1" />
+          </button>
+          <input type="file" id="logoFileInput" accept="image/*" class="hidden" />
+          <span class="hidden group-hover:block absolute -bottom-7 left-1/2 -translate-x-1/2 whitespace-nowrap bg-slate-800 text-white text-[10px] px-2 py-0.5 rounded shadow z-50">
+            คลิกเปลี่ยนโลโก้
+          </span>
+        </div>
+
+        <!-- Title & Exact Credit -->
+        <div>
+          <div class="flex flex-wrap items-center gap-2">
+            <span class="inline-flex items-center px-2.5 py-0.5 rounded-full text-xs font-bold bg-orange-100 text-orange-800 border border-orange-300">
+              VIRTUAL GEOTECHNICAL LAB
+            </span>
+            <span class="inline-flex items-center px-2.5 py-0.5 rounded-full text-xs font-bold bg-slate-900 text-white font-mono">
+              ASTM D1556
+            </span>
+          </div>
+          <h1 class="text-lg sm:text-2xl font-bold text-slate-900 leading-tight mt-0.5">
+            Virtual Lab: การทดสอบความหนาแน่นของดินในสนามด้วยวิธีกรวยทราย <span class="text-orange-600">(Sand-Cone Method)</span>
+          </h1>
+          <p class="text-xs sm:text-sm font-medium text-slate-600 mt-0.5">
+            พัฒนาสื่อการสอนโดย รศ.ดร.อิทธิพล มีผล ภาควิชาครุศาสตร์โยธา มจพ.
+          </p>
+        </div>
+      </div>
+
+      <!-- Right Quick Controls -->
+      <div class="flex flex-wrap items-center gap-2 self-start lg:self-center">
+        <button type="button" id="soundToggleBtn" class="inline-flex items-center gap-1.5 px-3 py-2 rounded-lg text-xs sm:text-sm font-semibold bg-slate-100 hover:bg-slate-200 text-slate-800 border border-slate-300 transition">
+          <span id="soundIcon">🔊</span>
+          <span id="soundLabel">เสียงทรายไหล/ขุดหลุม: เปิด</span>
+        </button>
+        <button type="button" id="formulaModalBtn" class="inline-flex items-center gap-1.5 px-3 py-2 rounded-lg text-xs sm:text-sm font-semibold bg-blue-50 hover:bg-blue-100 text-blue-800 border border-blue-200 transition">
+          <span>📐</span>
+          <span>สมการและมาตรฐาน ASTM D1556</span>
+        </button>
+      </div>
+    </div>
+
+    <!-- View Filter Tabs -->
+    <div class="bg-slate-100 border-t border-slate-200">
+      <div class="max-w-[1440px] mx-auto px-3 sm:px-6 py-2 flex flex-wrap items-center justify-between gap-2">
+        <div class="flex flex-wrap items-center gap-1.5" role="tablist">
+          <button type="button" data-view="all" class="tab-btn active px-3.5 py-1.5 rounded-lg text-xs sm:text-sm font-semibold transition">
+            🖥️ แสดงทั้งหมด 3 ส่วน
+          </button>
+          <button type="button" data-view="part1" class="tab-btn px-3.5 py-1.5 rounded-lg text-xs sm:text-sm font-semibold text-slate-700 hover:bg-white transition">
+            1. อุปกรณ์จำลอง (Calibration & Field Test)
+          </button>
+          <button type="button" data-view="part2" class="tab-btn px-3.5 py-1.5 rounded-lg text-xs sm:text-sm font-semibold text-slate-700 hover:bg-white transition">
+            2. ตารางบันทึกผล (3 จุดตรวจรับ)
+          </button>
+          <button type="button" data-view="part3" class="tab-btn px-3.5 py-1.5 rounded-lg text-xs sm:text-sm font-semibold text-slate-700 hover:bg-white transition">
+            3. กราฟตรวจรับงานสนาม (% Compaction)
+          </button>
+        </div>
+        <div class="text-xs text-slate-600 font-medium hidden md:block">
+          หน่วยมาตรฐานคู่ขนาน: <span class="font-bold text-slate-900">kN/m³</span> และ <span class="font-bold text-slate-900">g/cm³</span> (<span class="font-mono">1 g/cm³ = 9.81 kN/m³</span>)
+        </div>
+      </div>
+    </div>
+  </header>
+
+  <!-- ==================== MAIN WORKSPACE ==================== -->
+  <main class="flex-1 max-w-[1440px] w-full mx-auto px-3 sm:px-6 py-5 space-y-6">
+
+    <!-- ==================== PART 1: INTERACTIVE SAND-CONE APPARATUS SIMULATION ==================== -->
+    <section id="section-part1" class="bg-white rounded-2xl border border-slate-200 shadow-sm overflow-hidden">
+      <div class="bg-slate-900 text-white px-4 sm:px-6 py-3.5 flex flex-col lg:flex-row lg:items-center lg:justify-between gap-2">
+        <div class="flex items-center gap-2.5">
+          <span class="w-7 h-7 rounded-lg bg-orange-500 text-white font-bold flex items-center justify-center text-sm">1</span>
+          <div>
+            <h2 class="text-base sm:text-lg font-bold">ส่วนที่ 1: จำลองอุปกรณ์และขั้นตอนการทดสอบ Sand Cone (ASTM D1556)</h2>
+            <p class="text-xs text-slate-300">ครบทั้งขั้นตอนสอบเทียบ (Calibration: หา ρ_sand และ W_cone) และขั้นตอนทดสอบในสนาม (ขุดหลุม + ปล่อยทราย)</p>
+          </div>
+        </div>
+
+        <!-- 3-Stage Toggle Pills -->
+        <div class="inline-flex flex-wrap rounded-xl bg-slate-800 p-1 border border-slate-700 self-start lg:self-center gap-1">
+          <button type="button" id="stageCalibSandBtn" class="stage-pill px-3 py-1.5 rounded-lg text-xs font-bold text-slate-300 hover:text-white transition">
+            🧪 ก.1 สอบเทียบความหนาแน่นทราย (ρ_sand)
+          </button>
+          <button type="button" id="stageCalibConeBtn" class="stage-pill px-3 py-1.5 rounded-lg text-xs font-bold text-slate-300 hover:text-white transition">
+            🔻 ก.2 สอบเทียบทรายในกรวย (W_cone)
+          </button>
+          <button type="button" id="stageFieldBtn" class="stage-pill active px-3 py-1.5 rounded-lg text-xs font-bold transition">
+            ⛏️ ข. ทดสอบความแน่นในสนาม (Field Test)
+          </button>
+        </div>
+      </div>
+
+      <div class="p-4 sm:p-6 space-y-5">
+        <!-- Simulation Stage: Left Apparatus Canvas + Right Stage Controls -->
+        <div class="grid grid-cols-1 lg:grid-cols-12 gap-5 items-stretch">
+          
+          <!-- Left 7 Cols: High-DPI Interactive Canvas -->
+          <div class="lg:col-span-7 bg-slate-50 rounded-xl border border-slate-200 p-3 sm:p-4 flex flex-col justify-between">
+            <div class="flex flex-wrap items-center justify-between gap-2 mb-2">
+              <div class="flex items-center gap-2">
+                <span class="inline-block w-2.5 h-2.5 rounded-full bg-emerald-500"></span>
+                <span class="text-xs sm:text-sm font-bold text-slate-800" id="apparatusSpecHeader">
+                  ASTM D1556 | กรวยทรายมาตรฐาน Ø 165.1 mm (6.5 in.) | แผ่นฐานรู Ø 152.4 mm (6 in.)
+                </span>
+              </div>
+              <span class="text-xs font-mono font-semibold px-2.5 py-0.5 rounded bg-orange-100 text-orange-800 border border-orange-300" id="activeStageBadge">
+                ขั้นตอน ข: ทดสอบในสนาม (จุดที่ #1)
+              </span>
+            </div>
+
+            <div id="sandCanvasContainer" class="relative w-full h-[400px] sm:h-[445px] bg-white rounded-xl border border-slate-200 overflow-hidden shadow-inner">
+              <canvas id="sandApparatusCanvas" class="block w-full h-full"></canvas>
+
+              <!-- Floating Digital Balance & Sand Flow Readout -->
+              <div class="absolute top-3 right-3 bg-slate-900/95 text-white border border-slate-700 rounded-xl px-3.5 py-2.5 shadow-lg backdrop-blur-sm space-y-1">
+                <div class="text-[10px] uppercase tracking-wider text-slate-400 font-semibold" id="hudTopLabel">เครื่องชั่งสนาม & สถานะวาล์ว</div>
+                <div class="flex items-baseline justify-between gap-4">
+                  <span class="text-xs text-slate-300" id="hudMassLabel">มวลชุดกรวยทราย:</span>
+                  <span class="font-mono text-base sm:text-lg font-bold text-orange-400" id="hudMassVal">7,850.0 g</span>
+                </div>
+                <div class="flex items-baseline justify-between gap-4">
+                  <span class="text-xs text-slate-300" id="hudSubLabel">สถานะวาล์ว:</span>
+                  <span class="font-mono text-xs sm:text-sm font-bold text-emerald-400" id="hudSubVal">ปิดสนิท (Closed)</span>
+                </div>
+              </div>
+            </div>
+
+            <!-- Feedback Banner -->
+            <div id="simFeedbackBanner" class="mt-3 p-3 rounded-xl bg-blue-50 border border-blue-200 text-blue-900 text-xs sm:text-sm flex items-start gap-2.5">
+              <span class="text-base leading-none mt-0.5">ℹ️</span>
+              <div id="simFeedbackText">
+                <strong>พร้อมทดสอบในสนาม (6 ขั้นตอน):</strong> ลาก <strong>แผ่นฐาน (Base Plate)</strong> มุมซ้ายบนมาวางบนผิวดิน (หรือกดปุ่ม <strong>1. วางแผ่นฐาน</strong> ด้านขวา)
+              </div>
+            </div>
+          </div>
+
+          <!-- Right 5 Cols: Stage-Specific Interactive Controls -->
+          <div class="lg:col-span-5 bg-slate-50 rounded-xl border border-slate-200 p-4 flex flex-col justify-between space-y-3.5">
+            
+            <!-- ===== PANEL A1: CALIBRATION OF SAND BULK DENSITY (rho_sand) ===== -->
+            <div id="panelCalibSand" class="hidden space-y-3">
+              <div class="bg-white p-3.5 rounded-xl border border-slate-200 space-y-2">
+                <div class="flex items-center justify-between">
+                  <h3 class="font-bold text-sm text-slate-900">ก.1 สอบเทียบความหนาแน่นรวมของทรายมาตรฐาน (ρ_sand)</h3>
+                  <span class="px-2 py-0.5 rounded bg-sky-100 text-sky-800 font-mono text-xs font-bold">Calibration 1</span>
+                </div>
+                <p class="text-xs text-slate-600 leading-relaxed">
+                  ปล่อยทรายมาตรฐาน (Ottawa Sand ผ่านตะแกรง No.20 ค้าง No.30) ลงในภาชนะสอบเทียบที่ทราบปริมาตร (<strong>V_c = 2,124 cm³</strong>) ปาดเรียบและชั่งหามวลทราย
+                </p>
+
+                <div class="grid grid-cols-2 gap-2 pt-1 text-xs">
+                  <div class="p-2 rounded-lg bg-slate-50 border border-slate-200">
+                    <span class="text-slate-500 block">มวลภาชนะเปล่า (W_c):</span>
+                    <span class="font-mono font-bold text-slate-900" id="calibWcDisplay">3,820.0 g</span>
+                  </div>
+                  <div class="p-2 rounded-lg bg-slate-50 border border-slate-200">
+                    <span class="text-slate-500 block">ปริมาตรภาชนะ (V_c):</span>
+                    <span class="font-mono font-bold text-slate-900" id="calibVcDisplay">2,124 cm³</span>
+                  </div>
+                </div>
+              </div>
+
+              <div class="space-y-2">
+                <button type="button" id="btnCalibSandOpenValve" class="w-full py-2.5 px-3.5 rounded-xl bg-orange-600 hover:bg-orange-700 text-white font-bold text-sm shadow-sm transition">
+                  1. เปิดวาล์วปล่อยทรายลงภาชนะสอบเทียบ
+                </button>
+                <button type="button" id="btnCalibSandTrimWeigh" class="w-full py-2.5 px-3.5 rounded-xl bg-emerald-600 hover:bg-emerald-700 text-white font-bold text-sm shadow-sm transition">
+                  2. ปิดวาล์ว ปาดเรียบ และชั่งภาชนะ + ทราย (W_cs)
+                </button>
+                <button type="button" id="btnCalibSandReset" class="w-full py-2 px-3 rounded-xl bg-slate-200 hover:bg-slate-300 text-slate-800 font-semibold text-xs transition">
+                  🔄 รีเซ็ตการสอบเทียบความหนาแน่นทราย
+                </button>
+              </div>
+
+              <div class="bg-white p-3 rounded-xl border border-slate-200 text-xs space-y-1">
+                <div class="flex justify-between">
+                  <span class="text-slate-600">มวลภาชนะ + ทราย (W_cs):</span>
+                  <span class="font-mono font-bold text-slate-900" id="calibWcsDisplay">6,889.2 g</span>
+                </div>
+                <div class="flex justify-between">
+                  <span class="text-slate-600">มวลทรายสุทธิ (W_cs - W_c):</span>
+                  <span class="font-mono font-bold text-slate-900" id="calibNetSandDisplay">3,069.2 g</span>
+                </div>
+                <div class="pt-1.5 border-t border-slate-200 flex justify-between items-center text-sm">
+                  <span class="font-bold text-slate-900">ความหนาแน่นทราย (ρ_sand):</span>
+                  <span class="font-mono font-extrabold text-orange-600" id="calibRhoSandDisplay">1.445 g/cm³ (14.18 kN/m³)</span>
+                </div>
+              </div>
+            </div>
+
+            <!-- ===== PANEL A2: CALIBRATION OF CONE & BASE PLATE SAND (W_cone) ===== -->
+            <div id="panelCalibCone" class="hidden space-y-3">
+              <div class="bg-white p-3.5 rounded-xl border border-slate-200 space-y-2">
+                <div class="flex items-center justify-between">
+                  <h3 class="font-bold text-sm text-slate-900">ก.2 สอบเทียบมวลทรายในกรวยและแผ่นฐาน (W_cone)</h3>
+                  <span class="px-2 py-0.5 rounded bg-indigo-100 text-indigo-800 font-mono text-xs font-bold">Calibration 2</span>
+                </div>
+                <p class="text-xs text-slate-600 leading-relaxed">
+                  วางแผ่นฐาน (Base Plate) บนพื้นเรียบสนิท คว่ำขวดทรายที่ชั่งมวลเริ่มต้น (<strong>W_i</strong>) ลงบนแผ่นฐาน เปิดวาล์วให้ทรายไหลเต็มกรวยและช่องแผ่นฐาน ปิดวาล์ว แล้วชั่งมวลที่เหลือ (<strong>W_f</strong>)
+                </p>
+              </div>
+
+              <div class="space-y-2">
+                <button type="button" id="btnCalibConeOpenValve" class="w-full py-2.5 px-3.5 rounded-xl bg-orange-600 hover:bg-orange-700 text-white font-bold text-sm shadow-sm transition">
+                  1. เปิดวาล์วปล่อยทรายเต็มกรวยและแผ่นฐาน
+                </button>
+                <button type="button" id="btnCalibConeCloseWeigh" class="w-full py-2.5 px-3.5 rounded-xl bg-emerald-600 hover:bg-emerald-700 text-white font-bold text-sm shadow-sm transition">
+                  2. ปิดวาล์วและชั่งมวลชุดกรวยทรายที่เหลือ (W_f)
+                </button>
+                <button type="button" id="btnCalibConeReset" class="w-full py-2 px-3 rounded-xl bg-slate-200 hover:bg-slate-300 text-slate-800 font-semibold text-xs transition">
+                  🔄 รีเซ็ตการสอบเทียบมวลทรายในกรวย
+                </button>
+              </div>
+
+              <div class="bg-white p-3 rounded-xl border border-slate-200 text-xs space-y-1">
+                <div class="flex justify-between">
+                  <span class="text-slate-600">มวลขวด + กรวย + ทรายเริ่มต้น (W_i):</span>
+                  <span class="font-mono font-bold text-slate-900" id="calibConeWiDisplay">7,850.0 g</span>
+                </div>
+                <div class="flex justify-between">
+                  <span class="text-slate-600">มวลขวด + กรวย + ทรายหลังปล่อย (W_f):</span>
+                  <span class="font-mono font-bold text-slate-900" id="calibConeWfDisplay">6,230.0 g</span>
+                </div>
+                <div class="pt-1.5 border-t border-slate-200 flex justify-between items-center text-sm">
+                  <span class="font-bold text-slate-900">มวลทรายค้างกรวยและแผ่นฐาน (W_cone):</span>
+                  <span class="font-mono font-extrabold text-orange-600" id="calibWconeDisplay">1,620.0 g</span>
+                </div>
+              </div>
+            </div>
+
+            <!-- ===== PANEL B: FIELD DENSITY TEST PROCEDURE ===== -->
+            <div id="panelFieldTest" class="space-y-3">
+              <!-- Active Test Station Selector -->
+              <div class="bg-white p-3 rounded-xl border border-slate-200 space-y-2">
+                <div class="flex items-center justify-between">
+                  <label for="simPointSelect" class="text-xs font-bold text-slate-700">จุดตรวจรับงานสนามที่กำลังทดสอบ:</label>
+                  <button type="button" id="quickFieldDemoBtn" class="px-2.5 py-1 rounded-lg bg-orange-500 hover:bg-orange-600 text-white text-xs font-bold shadow-sm transition">
+                    ⚡ สาธิตอัตโนมัติ
+                  </button>
+                </div>
+                <select id="simPointSelect" class="w-full rounded-lg border border-slate-300 bg-slate-50 px-2.5 py-1.5 text-xs sm:text-sm font-bold text-slate-900 focus:border-orange-500 focus:outline-none">
+                  <option value="0">จุดที่ 1 (Station 0+100 - ผ่านเกณฑ์ ≥ 95%)</option>
+                  <option value="1">จุดที่ 2 (Station 0+200)</option>
+                  <option value="2">จุดที่ 3 (Station 0+300)</option>
+                </select>
+
+                <!-- Step Progress Bar -->
+                <div class="pt-1">
+                  <div class="flex justify-between text-[11px] font-bold text-slate-600 mb-1">
+                    <span>ความคืบหน้าขั้นตอนสนาม (ASTM D1556):</span>
+                    <span id="fieldStepStatusBadge" class="font-mono text-orange-700">ขั้นที่ 0 / 6</span>
+                  </div>
+                  <div class="w-full bg-slate-200 rounded-full h-2 overflow-hidden">
+                    <div id="fieldProgressBar" class="bg-orange-500 h-2 rounded-full transition-all duration-200" style="width: 0%"></div>
+                  </div>
+                </div>
+              </div>
+
+              <!-- 6 Strictly ASTM D1556 Interactive & Shortcut Action Buttons -->
+              <div class="space-y-1.5">
+                <button type="button" id="btnFieldPlacePlate" class="w-full py-1.5 px-3 rounded-xl bg-slate-800 hover:bg-slate-900 text-white font-semibold text-xs shadow-sm transition flex items-center justify-between">
+                  <span>1. วางแผ่นฐาน (Base Plate) แนบผิวดิน</span>
+                  <span class="text-[10px] bg-slate-700 px-2 py-0.5 rounded font-mono">Ø 152.4 mm</span>
+                </button>
+
+                <button type="button" id="btnFieldDigHole" class="w-full py-1.5 px-3 rounded-xl bg-amber-600 hover:bg-amber-700 text-white font-semibold text-xs shadow-sm transition flex items-center justify-between">
+                  <span>2. ใช้สกัดขุดหลุมเก็บดินชื้นใส่กะละมัง</span>
+                  <span class="text-[10px] bg-amber-800/70 px-2 py-0.5 rounded font-mono">ลึก ~125 mm</span>
+                </button>
+
+                <button type="button" id="btnFieldWeighWet" class="w-full py-1.5 px-3 rounded-xl bg-sky-700 hover:bg-sky-800 text-white font-semibold text-xs shadow-sm transition flex items-center justify-between">
+                  <span>3. ชั่งกะละมังดินชื้น (W_wet) & หาความชื้น (w%)</span>
+                  <span class="text-[10px] bg-sky-900/70 px-2 py-0.5 rounded font-mono">W_wet, w</span>
+                </button>
+
+                <button type="button" id="btnFieldWeighW1" class="w-full py-1.5 px-3 rounded-xl bg-indigo-600 hover:bg-indigo-700 text-white font-semibold text-xs shadow-sm transition flex items-center justify-between">
+                  <span>4. ชั่งน้ำหนักเริ่มต้นชุดกรวยทราย (W₁)</span>
+                  <span class="text-[10px] bg-indigo-800/70 px-2 py-0.5 rounded font-mono">ชั่ง W₁</span>
+                </button>
+
+                <button type="button" id="btnFieldOpenSand" class="w-full py-1.5 px-3 rounded-xl bg-orange-600 hover:bg-orange-700 text-white font-semibold text-xs shadow-sm transition flex items-center justify-between">
+                  <span>5. คว่ำกรวยบนแผ่นฐาน & เปิดวาล์วปล่อยทราย</span>
+                  <span class="text-[10px] bg-orange-800/70 px-2 py-0.5 rounded font-mono">เปิดวาล์ว</span>
+                </button>
+
+                <div class="grid grid-cols-1 sm:grid-cols-3 gap-1.5 pt-0.5">
+                  <button type="button" id="btnFieldCloseWeigh" class="sm:col-span-2 py-2 px-3 rounded-xl bg-emerald-600 hover:bg-emerald-700 text-white font-bold text-xs shadow transition">
+                    6. ปิดวาล์ว ย้ายไปชั่ง W₂ & บันทึกผล
+                  </button>
+                  <button type="button" id="btnFieldReset" class="py-2 px-3 rounded-xl bg-slate-200 hover:bg-slate-300 text-slate-800 font-semibold text-xs transition">
+                    เริ่มจุดนี้ใหม่
+                  </button>
+                </div>
+              </div>
+            </div>
+
+            <!-- Concise Factual ASTM D1556 Standard Note -->
+            <div class="p-2.5 rounded-xl bg-slate-100 border border-slate-300 text-[11px] sm:text-xs text-slate-700 leading-relaxed">
+              <strong>ข้อกำหนดมาตรฐาน ASTM D1556:</strong> ใช้ทรายมาตรฐานสะอาด แห้ง เม็ดกลมสม่ำเสมอ (ผ่านตะแกรง No. 20 ค้าง No. 30) หลุมทดสอบขนาด Ø 152.4 mm (6 in.) ปริมาตรขั้นต่ำ 1,415 cm³ (สำหรับเม็ดดินโตสุดไม่เกิน 19 mm) และต้องระวังไม่ให้เกิดแรงสั่นสะเทือนขณะปล่อยทรายลงหลุม
+            </div>
+
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== PART 2: DUAL-MODE DATA SHEET (CALIBRATION & 3 FIELD POINTS) ==================== -->
+    <section id="section-part2" class="bg-white rounded-2xl border border-slate-200 shadow-sm overflow-hidden">
+      <div class="bg-slate-900 text-white px-4 sm:px-6 py-3.5 flex flex-col md:flex-row md:items-center md:justify-between gap-3">
+        <div class="flex items-center gap-2.5">
+          <span class="w-7 h-7 rounded-lg bg-orange-500 text-white font-bold flex items-center justify-center text-sm">2</span>
+          <div>
+            <h2 class="text-base sm:text-lg font-bold">ส่วนที่ 2: ตารางบันทึกและคำนวณผลการทดสอบในสนาม 3 จุด (Dual-Mode Data Sheet)</h2>
+            <p class="text-xs text-slate-300">แสดงหน่วยคู่ขนาน kN/m³ และ g/cm³ พร้อมโหมดสอนหน้าชั้นและโหมดฝึกหัดนักศึกษาตรวจคำตอบอัตโนมัติ</p>
+          </div>
+        </div>
+
+        <!-- Mode Switcher -->
+        <div class="inline-flex rounded-xl bg-slate-800 p-1 border border-slate-700 self-start md:self-center">
+          <button type="button" id="modeInstructorBtn" class="px-3.5 py-1.5 rounded-lg text-xs sm:text-sm font-bold bg-orange-500 text-white shadow transition">
+            👨‍🏫 โหมดสอนหน้าชั้น (Instructor Mode)
+          </button>
+          <button type="button" id="modeStudentBtn" class="px-3.5 py-1.5 rounded-lg text-xs sm:text-sm font-bold text-slate-300 hover:text-white transition">
+            ✍️ โหมดฝึกหัดนักศึกษา (Student Practice Mode)
+          </button>
+        </div>
+      </div>
+
+      <div class="p-4 sm:p-6 space-y-5">
+        <!-- Field Case Preset, Calibration Constants & Grading Bar -->
+        <div class="bg-slate-50 p-3.5 rounded-xl border border-slate-200 flex flex-col xl:flex-row xl:items-center xl:justify-between gap-3">
+          
+          <div class="flex flex-wrap items-center gap-3">
+            <div>
+              <label for="fieldPresetSelect" class="block text-[11px] font-bold text-slate-500 uppercase">กรณีศึกษาหน้างาน (Field Cases)</label>
+              <select id="fieldPresetSelect" class="mt-0.5 rounded-lg border border-slate-300 bg-white px-3 py-1.5 text-xs sm:text-sm font-bold text-slate-900 focus:border-orange-500 focus:outline-none">
+                <option value="SUBBASE">1. ชั้นรองพื้นทางดินลูกรัง (Subbase — ผ่านเกณฑ์ทั้ง 3 จุด)</option>
+                <option value="EMBANKMENT_DRY">2. ดินถมคันทาง CL (มีจุดที่ความชื้นแห้งเกินไป & ความแน่นต่ำ)</option>
+                <option value="CLAY_WET">3. ชั้นดินเหนียวบดอัด (มีจุดที่เปียกเกินช่วง OMC ± 2%)</option>
+              </select>
+            </div>
+
+            <div>
+              <label for="rhoSandInput" class="block text-[11px] font-bold text-slate-500 uppercase">ρ_sand (g/cm³)</label>
+              <input type="number" id="rhoSandInput" step="0.001" min="1.25" max="1.65" value="1.445" class="mt-0.5 w-24 rounded-lg border border-slate-300 bg-white px-2.5 py-1.5 font-mono text-xs sm:text-sm font-bold text-slate-900 focus:border-orange-500 focus:outline-none" />
+            </div>
+
+            <div>
+              <label for="wConeInput" class="block text-[11px] font-bold text-slate-500 uppercase">W_cone (g)</label>
+              <input type="number" id="wConeInput" step="0.5" min="800" max="2500" value="1620.0" class="mt-0.5 w-24 rounded-lg border border-slate-300 bg-white px-2.5 py-1.5 font-mono text-xs sm:text-sm font-bold text-slate-900 focus:border-orange-500 focus:outline-none" />
+            </div>
+          </div>
+
+          <div class="flex flex-wrap items-center gap-2">
+            <button type="button" id="randomizeDataBtn" class="px-3.5 py-2 rounded-lg bg-slate-800 hover:bg-slate-900 text-white text-xs sm:text-sm font-semibold shadow-sm transition flex items-center gap-1.5">
+              <span>🎲</span>
+              <span>สุ่มค่าใหม่ (Randomize)</span>
+            </button>
+
+            <!-- Student Grading Buttons -->
+            <div id="studentActionGroup" class="hidden flex-wrap items-center gap-2">
+              <button type="button" id="checkStudentBtn" class="px-3.5 py-2 rounded-lg bg-emerald-600 hover:bg-emerald-700 text-white text-xs sm:text-sm font-bold shadow-sm transition flex items-center gap-1.5">
+                <span>✅</span>
+                <span>ตรวจคำตอบ (Check Answers)</span>
+              </button>
+              <button type="button" id="revealSolutionBtn" class="px-3.5 py-2 rounded-lg bg-amber-500 hover:bg-amber-600 text-slate-950 text-xs sm:text-sm font-bold shadow-sm transition flex items-center gap-1.5">
+                <span>💡</span>
+                <span>เฉลย (Show Solution)</span>
+              </button>
+            </div>
+          </div>
+        </div>
+
+        <!-- Student Practice Banner -->
+        <div id="studentBanner" class="hidden p-3.5 rounded-xl bg-amber-50 border border-amber-300 text-amber-950 text-xs sm:text-sm flex flex-col sm:flex-row sm:items-center sm:justify-between gap-2">
+          <div>
+            <strong>โหมดฝึกหัดนักศึกษา:</strong> คำนวณค่าในช่องสีเหลืองโดยใช้ <span class="font-mono font-bold">ρ_sand</span> และ <span class="font-mono font-bold">W_cone</span> ด้านบน (เกณฑ์ยอมรับความคลาดเคลื่อน <span class="font-mono font-bold">±1.5%</span>)
+          </div>
+          <div id="studentScoreBadge" class="shrink-0 px-3 py-1 rounded-lg bg-white border border-amber-300 font-bold text-slate-800">
+            คะแนน: รอตรวจคำตอบ
+          </div>
+        </div>
+
+        <!-- TABLE 2A: SAND VOLUME & FIELD UNIT WEIGHTS (3 STATIONS) -->
+        <div class="space-y-1.5">
+          <h3 class="font-bold text-sm sm:text-base text-slate-900">ตารางที่ 2ก: การหาปริมาตรหลุมทดสอบและหน่วยน้ำหนักเปียกในสนาม (Sand Volume & Wet Unit Weight)</h3>
+          <div class="table-scroll overflow-x-auto rounded-xl border border-slate-300">
+            <table class="w-full text-xs sm:text-sm text-left border-collapse min-w-[1160px]">
+              <thead>
+                <tr class="bg-slate-800 text-white text-center">
+                  <th class="p-2 border border-slate-700">จุดทดสอบ<br/><span class="font-mono text-[11px] text-orange-300">Station</span></th>
+                  <th class="p-2 border border-slate-700">กรวย + ทรายก่อนปล่อย<br/><span class="font-mono text-[11px] text-slate-300">W₁ (g)</span></th>
+                  <th class="p-2 border border-slate-700">กรวย + ทรายหลังปล่อย<br/><span class="font-mono text-[11px] text-slate-300">W₂ (g)</span></th>
+                  <th class="p-2 border border-slate-700 bg-slate-700">ทรายในหลุม<br/><span class="font-mono text-[11px] text-emerald-300">W_sand = W₁-W₂-W_cone (g)</span></th>
+                  <th class="p-2 border border-slate-700 bg-slate-700">ปริมาตรหลุม<br/><span class="font-mono text-[11px] text-emerald-300">V_hole = W_sand/ρ_sand (cm³)</span></th>
+                  <th class="p-2 border border-slate-700">มวลดินชื้นจากหลุม<br/><span class="font-mono text-[11px] text-orange-300">W_wet (g)</span></th>
+                  <th class="p-2 border border-slate-700 bg-slate-700">ความหนาแน่นเปียก<br/><span class="font-mono text-[11px] text-sky-300">ρ_wet (g/cm³)</span></th>
+                  <th class="p-2 border border-slate-700 bg-slate-700">หน่วยน้ำหนักเปียก<br/><span class="font-mono text-[11px] text-sky-300">γ_wet (kN/m³)</span></th>
+                </tr>
+              </thead>
+              <tbody id="table2aBody" class="divide-y divide-slate-200 bg-white">
+                <!-- Populated dynamically -->
+              </tbody>
+            </table>
+          </div>
+        </div>
+
+        <!-- TABLE 2B: MOISTURE CONTENT, DRY UNIT WEIGHT & % RELATIVE COMPACTION -->
+        <div class="space-y-1.5">
+          <h3 class="font-bold text-sm sm:text-base text-slate-900">ตารางที่ 2ข: การหาความชื้น หน่วยน้ำหนักแห้งในสนาม และร้อยละการบดอัด (% Relative Compaction)</h3>
+          <div class="table-scroll overflow-x-auto rounded-xl border border-slate-300">
+            <table class="w-full text-xs sm:text-sm text-left border-collapse min-w-[1160px]">
+              <thead>
+                <tr class="bg-slate-800 text-white text-center">
+                  <th class="p-2 border border-slate-700">จุดทดสอบ<br/><span class="font-mono text-[11px] text-orange-300">Station</span></th>
+                  <th class="p-2 border border-slate-700">กระป๋อง + ดินเปียก<br/><span class="font-mono text-[11px] text-slate-300">Wcs (g)</span></th>
+                  <th class="p-2 border border-slate-700">กระป๋อง + ดินแห้ง<br/><span class="font-mono text-[11px] text-slate-300">Wcd (g)</span></th>
+                  <th class="p-2 border border-slate-700">กระป๋องเปล่า<br/><span class="font-mono text-[11px] text-slate-300">Wc (g)</span></th>
+                  <th class="p-2 border border-slate-700 bg-slate-700">ความชื้นสนาม<br/><span class="font-mono text-[11px] text-amber-300">w_field (%)</span></th>
+                  <th class="p-2 border border-slate-700 bg-slate-700">ความหนาแน่นแห้งสนาม<br/><span class="font-mono text-[11px] text-emerald-300">ρ_d,field (g/cm³)</span></th>
+                  <th class="p-2 border border-slate-700 bg-slate-700">หน่วยน้ำหนักแห้งสนาม<br/><span class="font-mono text-[11px] text-emerald-300">γ_d,field (kN/m³)</span></th>
+                  <th class="p-2 border border-slate-700 bg-orange-700">% Compaction<br/><span class="font-mono text-[11px] text-white">(γ_d,field / γ_d,max)×100</span></th>
+                  <th class="p-2 border border-slate-700 bg-slate-900">ผลการตรวจรับ</th>
+                </tr>
+              </thead>
+              <tbody id="table2bBody" class="divide-y divide-slate-200 bg-white">
+                <!-- Populated dynamically -->
+              </tbody>
+            </table>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== PART 3: FIELD QC CHART & LABORATORY PROCTOR REFERENCE ==================== -->
+    <section id="section-part3" class="bg-white rounded-2xl border border-slate-200 shadow-sm overflow-hidden">
+      <div class="bg-slate-900 text-white px-4 sm:px-6 py-3.5 flex flex-col sm:flex-row sm:items-center sm:justify-between gap-2">
+        <div class="flex items-center gap-2.5">
+          <span class="w-7 h-7 rounded-lg bg-orange-500 text-white font-bold flex items-center justify-center text-sm">3</span>
+          <div>
+            <h2 class="text-base sm:text-lg font-bold">ส่วนที่ 3: กราฟประเมินผลการตรวจรับงานบดอัดสนาม (Field Compaction Acceptance Chart)</h2>
+            <p class="text-xs text-slate-300">เปรียบเทียบจุดผลการทดสอบสนามทั้ง 3 จุดกับเส้นโค้ง Proctor Lab (แกน Y คู่ kN/m³ และ g/cm³) และกรอบ Spec งานสนาม</p>
+          </div>
+        </div>
+      </div>
+
+      <div class="p-4 sm:p-6 grid grid-cols-1 lg:grid-cols-12 gap-6 items-start">
+        
+        <!-- Left 8 Cols: High-DPI Dual-Y-Axis Field QC Chart -->
+        <div class="lg:col-span-8 space-y-3">
+          <div class="flex flex-wrap items-center justify-between gap-2">
+            <div class="flex flex-wrap items-center gap-3 text-xs font-semibold">
+              <span class="inline-flex items-center gap-1.5"><span class="w-4 h-0.5 bg-slate-700 inline-block"></span> Lab Proctor Curve</span>
+              <span class="inline-flex items-center gap-1.5"><span class="w-4 h-0.5 bg-blue-600 inline-block"></span> Zero Air Voids (ZAV)</span>
+              <span class="inline-flex items-center gap-1.5"><span class="w-3 h-3 rounded bg-emerald-500/20 border border-emerald-600 inline-block"></span> Acceptance Zone</span>
+              <span class="inline-flex items-center gap-1.5"><span class="w-3 h-3 rounded-full bg-emerald-600 inline-block"></span> จุดสนามผ่านเกณฑ์</span>
+              <span class="inline-flex items-center gap-1.5"><span class="w-3 h-3 rounded-full bg-rose-600 inline-block"></span> จุดสนามไม่ผ่านเกณฑ์</span>
+            </div>
+            <button type="button" id="exportChartBtn" class="px-2.5 py-1 rounded-lg bg-slate-100 hover:bg-slate-200 text-slate-700 text-xs font-semibold border border-slate-300 transition">
+              💾 บันทึกภาพกราฟ (.PNG)
+            </button>
+          </div>
+
+          <div id="qcChartContainer" class="relative w-full h-[380px] sm:h-[445px] bg-white rounded-xl border border-slate-300 shadow-inner overflow-hidden">
+            <canvas id="qcChartCanvas" class="block w-full h-full"></canvas>
+          </div>
+        </div>
+
+        <!-- Right 4 Cols: Lab Proctor Reference & Field QC Criteria -->
+        <div class="lg:col-span-4 space-y-4">
+          
+          <!-- Lab Reference Inputs Card -->
+          <div class="bg-slate-900 text-white rounded-xl p-4 shadow-md space-y-3">
+            <div class="flex items-center justify-between border-b border-slate-700 pb-2">
+              <span class="text-xs font-bold uppercase tracking-wider text-orange-400">ค่าอ้างอิงจากห้องปฏิบัติการ (Lab Proctor)</span>
+              <span class="text-[11px] font-mono text-slate-400">Reference</span>
+            </div>
+
+            <div class="grid grid-cols-2 gap-2.5 text-xs">
+              <div>
+                <label for="labGammadMaxInput" class="block text-slate-300 mb-1">γd,max (kN/m³)</label>
+                <input type="number" id="labGammadMaxInput" step="0.05" min="12" max="24" value="19.60" class="w-full rounded-lg border border-slate-600 bg-slate-800 px-2.5 py-1.5 font-mono text-sm font-bold text-emerald-400 focus:border-orange-500 focus:outline-none" />
+                <div class="text-[11px] font-mono text-slate-400 mt-0.5" id="labRhodMaxSpan">(1.998 g/cm³)</div>
+              </div>
+
+              <div>
+                <label for="labOmcInput" class="block text-slate-300 mb-1">OMC (%)</label>
+                <input type="number" id="labOmcInput" step="0.1" min="4" max="35" value="11.5" class="w-full rounded-lg border border-slate-600 bg-slate-800 px-2.5 py-1.5 font-mono text-sm font-bold text-orange-400 focus:border-orange-500 focus:outline-none" />
+                <div class="text-[11px] font-mono text-slate-400 mt-0.5">Gs = <span id="labGsSpan">2.68</span></div>
+              </div>
+            </div>
+          </div>
+
+          <!-- Field Acceptance Specification Controls -->
+          <div class="bg-emerald-50/80 rounded-xl p-4 border-2 border-emerald-200 space-y-3">
+            <div class="flex items-center justify-between">
+              <h3 class="font-bold text-sm text-emerald-950">📋 เกณฑ์ตรวจรับงานบดอัดสนาม (Field Spec)</h3>
+              <span class="px-2 py-0.5 rounded bg-emerald-600 text-white text-[11px] font-bold">QC</span>
+            </div>
+
+            <div>
+              <div class="flex justify-between text-xs font-bold text-slate-800 mb-1">
+                <label for="specRcSlider">เกณฑ์ % Relative Compaction ขั้นต่ำ</label>
+                <span id="specRcLabel" class="font-mono text-emerald-700">≥ 95%</span>
+              </div>
+              <input type="range" id="specRcSlider" min="90" max="100" step="1" value="95" class="w-full accent-emerald-600 cursor-pointer" />
+            </div>
+
+            <div>
+              <div class="flex justify-between text-xs font-bold text-slate-800 mb-1">
+                <label for="specTolSlider">ช่วงความชื้นที่ยอมรับได้ (±Δw%)</label>
+                <span id="specTolLabel" class="font-mono text-emerald-700">OMC ± 2.0%</span>
+              </div>
+              <input type="range" id="specTolSlider" min="1.0" max="4.0" step="0.5" value="2.0" class="w-full accent-emerald-600 cursor-pointer" />
+            </div>
+
+            <div class="bg-white rounded-lg p-2.5 border border-emerald-300 text-xs space-y-1">
+              <div class="flex justify-between">
+                <span class="text-slate-600">γd,field ขั้นต่ำที่ยอมรับ:</span>
+                <span class="font-mono font-bold text-emerald-700" id="specMinGammadDisplay">≥ 18.62 kN/m³ (1.898 g/cm³)</span>
+              </div>
+              <div class="flex justify-between">
+                <span class="text-slate-600">ช่วงความชื้นหน้างานที่ยอมรับ:</span>
+                <span class="font-mono font-bold text-blue-700" id="specWaterRangeDisplay">9.5% – 13.5%</span>
+              </div>
+            </div>
+          </div>
+
+          <!-- Station-by-Station Inspection Diagnosis -->
+          <div class="bg-white rounded-xl p-3.5 border border-slate-200 space-y-2">
+            <h4 class="font-bold text-xs uppercase tracking-wider text-slate-500">สรุปผลการตรวจรับงานรายจุด (Inspection Summary)</h4>
+            <div id="stationDiagnosisList" class="space-y-2 text-xs">
+              <!-- Populated dynamically -->
+            </div>
+          </div>
+
+        </div>
+      </div>
+    </section>
+
+  </main>
+
+  <!-- ==================== FOOTER WITH EXACT INSTRUCTOR CREDIT ==================== -->
+  <footer class="bg-slate-900 text-slate-300 border-t border-slate-800 py-4 px-4 sm:px-6 mt-6">
+    <div class="max-w-[1440px] mx-auto flex flex-col sm:flex-row items-center justify-between gap-2 text-xs sm:text-sm">
+      <div class="font-semibold text-white">
+        พัฒนาสื่อการสอนโดย รศ.ดร.อิทธิพล มีผล ภาควิชาครุศาสตร์โยธา มจพ.
+      </div>
+      <div class="text-slate-400 font-mono text-xs">
+        Field Density Test by Sand-Cone Method (ASTM D1556) | Virtual Laboratory
+      </div>
+    </div>
+  </footer>
+
+  <!-- ==================== FORMULA & STANDARD MODAL ==================== -->
+  <div id="formulaModal" class="hidden fixed inset-0 z-50 bg-slate-900/60 backdrop-blur-sm flex items-center justify-center p-4">
+    <div class="bg-white rounded-2xl max-w-2xl w-full shadow-2xl border border-slate-200 overflow-hidden">
+      <div class="bg-slate-900 text-white px-5 py-3.5 flex items-center justify-between">
+        <h3 class="font-bold text-base">สมการคำนวณและรายละเอียดมาตรฐาน ASTM D1556</h3>
+        <button type="button" id="closeFormulaModalBtn" class="text-slate-300 hover:text-white text-xl font-bold leading-none">&times;</button>
+      </div>
+      <div class="p-5 space-y-3 text-xs sm:text-sm text-slate-700 max-h-[80vh] overflow-y-auto">
+        <div class="p-3 rounded-xl bg-slate-50 border border-slate-200 space-y-1.5">
+          <div class="font-bold text-slate-900">1. การสอบเทียบชุดกรวยทราย (Sand-Cone Calibration)</div>
+          <p class="font-mono bg-white p-2 rounded border border-slate-200">
+            ρ_sand = (W_cs - W_c) / V_c &nbsp;[g/cm³] &nbsp;&nbsp;|&nbsp;&nbsp; W_cone = W_i - W_f &nbsp;[g]
+          </p>
+        </div>
+        <div class="p-3 rounded-xl bg-slate-50 border border-slate-200 space-y-1.5">
+          <div class="font-bold text-slate-900">2. การคำนวณปริมาตรหลุมทดสอบ (Volume of Test Hole, V_hole)</div>
+          <p class="font-mono bg-white p-2 rounded border border-slate-200">
+            W_sand = W₁ - W₂ - W_cone &nbsp;[g] &nbsp;&nbsp;|&nbsp;&nbsp; V_hole = W_sand / ρ_sand &nbsp;[cm³]
+          </p>
+        </div>
+        <div class="p-3 rounded-xl bg-slate-50 border border-slate-200 space-y-1.5">
+          <div class="font-bold text-slate-900">3. ความหนาแน่นและหน่วยน้ำหนักในสนาม (In-Place Density & Unit Weight)</div>
+          <p class="font-mono bg-white p-2 rounded border border-slate-200">
+            ρ_wet = W_wet / V_hole &nbsp;[g/cm³] &nbsp;&nbsp;|&nbsp;&nbsp; γ_wet = ρ_wet × 9.81 &nbsp;[kN/m³]<br/>
+            ρ_d,field = ρ_wet / (1 + w_field/100) &nbsp;[g/cm³] &nbsp;&nbsp;|&nbsp;&nbsp; γ_d,field = γ_wet / (1 + w_field/100) &nbsp;[kN/m³]
+          </p>
+        </div>
+        <div class="p-3 rounded-xl bg-orange-50 border border-orange-200 space-y-1">
+          <div class="font-bold text-orange-900">4. ร้อยละการบดอัดสัมพัทธ์ (% Relative Compaction)</div>
+          <p class="font-mono bg-white p-2 rounded border border-orange-200">
+            % Relative Compaction = (γ_d,field / γ_d,max) × 100 = (ρ_d,field / ρ_d,max) × 100
+          </p>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ==================== APPLICATION SCRIPT ==================== -->
+  <script>
+    document.addEventListener('DOMContentLoaded', () => {
+      // Polyfill for CanvasRenderingContext2D.prototype.roundRect
+      if (typeof CanvasRenderingContext2D !== 'undefined' && !CanvasRenderingContext2D.prototype.roundRect) {
+        CanvasRenderingContext2D.prototype.roundRect = function (x, y, w, h, r) {
+          const radius = typeof r === 'number' ? r : (Array.isArray(r) ? r[0] : 0);
+          const rad = Math.min(radius, Math.abs(w) / 2, Math.abs(h) / 2);
+          this.beginPath();
+          this.moveTo(x + rad, y);
+          this.arcTo(x + w, y, x + w, y + h, rad);
+          this.arcTo(x + w, y + h, x, y + h, rad);
+          this.arcTo(x, y + h, x, y, rad);
+          this.arcTo(x, y, x + w, y, rad);
+          this.closePath();
+          return this;
+        };
+      }
+
+      // =========================================================================
+      // 1. CONSTANTS & ASTM D1556 SPECIFICATIONS
+      // =========================================================================
+      const G_CONV = 9.81; // 1 g/cm³ = 9.81 kN/m³
+
+      const FIELD_PRESETS = {
+        SUBBASE: {
+          code: 'SUBBASE',
+          label: 'ชั้นรองพื้นทางดินลูกรัง (Subbase)',
+          labGammadMaxKn: 19.60,
+          labOmc: 11.5,
+          gs: 2.68,
+          curvature: 0.055,
+          specRc: 95,
+          specTol: 2.0,
+          soilHue: '#9a6b3e',
+          stations: [
+            { name: 'Sta. 0+100', holeVolCm3: 1840, rcTarget: 97.2, waterField: 11.2 },
+            { name: 'Sta. 0+200', holeVolCm3: 1920, rcTarget: 95.8, waterField: 12.4 },
+            { name: 'Sta. 0+300', holeVolCm3: 1790, rcTarget: 98.1, waterField: 10.6 }
+          ]
+        },
+        EMBANKMENT_DRY: {
+          code: 'EMBANKMENT_DRY',
+          label: 'ดินถมคันทาง CL (มีจุดความชื้นแห้งเกินไป)',
+          labGammadMaxKn: 18.20,
+          labOmc: 14.5,
+          gs: 2.68,
+          curvature: 0.052,
+          specRc: 95,
+          specTol: 2.0,
+          soilHue: '#8B5A2B',
+          stations: [
+            { name: 'Sta. 1+050', holeVolCm3: 1880, rcTarget: 96.4, waterField: 14.1 },
+            { name: 'Sta. 1+150', holeVolCm3: 1950, rcTarget: 92.3, waterField: 10.8 }, // Fails both RC and dry moisture
+            { name: 'Sta. 1+250', holeVolCm3: 1820, rcTarget: 95.5, waterField: 15.3 }
+          ]
+        },
+        CLAY_WET: {
+          code: 'CLAY_WET',
+          label: 'ชั้นดินเหนียวบดอัด (มีจุดความชื้นเปียกเกินเกณฑ์)',
+          labGammadMaxKn: 16.50,
+          labOmc: 19.5,
+          gs: 2.71,
+          curvature: 0.042,
+          specRc: 95,
+          specTol: 2.0,
+          soilHue: '#6B4423',
+          stations: [
+            { name: 'Sta. 2+020', holeVolCm3: 1860, rcTarget: 96.8, waterField: 19.2 },
+            { name: 'Sta. 2+120', holeVolCm3: 1910, rcTarget: 95.6, waterField: 20.6 },
+            { name: 'Sta. 2+220', holeVolCm3: 1980, rcTarget: 93.4, waterField: 23.1 } // Fails wet side
+          ]
+        }
+      };
+
+      // =========================================================================
+      // 2. APPLICATION STATE
+      // =========================================================================
+      const state = {
+        presetKey: 'SUBBASE',
+        stage: 'field',        // 'calib_sand' | 'calib_cone' | 'field'
+        mode: 'instructor',    // 'instructor' | 'student'
+        soundEnabled: true,
+        calib: {
+          containerMassWc: 3820.0,
+          containerVolVc: 2124,
+          rhoSand: 1.445,      // g/cm³
+          coneInitialWi: 7850.0,
+          wCone: 1620.0        // g
+        },
+        labRef: {
+          gammadMaxKn: 19.60,
+          omc: 11.5,
+          gs: 2.68,
+          curvature: 0.055
+        },
+        spec: {
+          rcPercent: 95,
+          moistureTol: 2.0
+        },
+        stations: [],
+        studentInputs: {},
+        sim: {
+          stationIdx: 0,
+          // Calibration 1 (Sand Density) animation state
+          calibSandStep: 0,    // 0 = empty container, 1 = valve open filling, 2 = trimmed & weighed
+          calibSandFill: 0,    // 0..1
+          // Calibration 2 (Cone Weight) animation state
+          calibConeStep: 0,    // 0 = valve closed on plate, 1 = valve open filling cone, 2 = valve closed & weighed
+          calibConeFill: 0,    // 0..1
+          // 6-Step Interactive Field Test State:
+          // 0 = bare ground (drag Base Plate)
+          // 1 = Base Plate placed (drag/click Chisel & Scoop to dig hole into Soil Pan)
+          // 2 = Hole dug & Soil Pan full (drag Soil Pan to Digital Scale to weigh W_wet & sample moisture)
+          // 3 = W_wet weighed (drag Sand-Cone Jar to Digital Scale to weigh W1)
+          // 4 = W1 weighed (drag Sand-Cone Jar onto Base Plate & open valve to pour sand)
+          // 5 = Sand filled & valve closed (drag Sand-Cone Jar back to Digital Scale to weigh W2 & record)
+          // 6 = Completed & recorded
+          fieldStep: 0,
+          sandFillRatio: 0,    // 0..1
+          valveOpen: false,
+          valveHovered: false,
+          valveHitBox: { x: 0, y: 0, w: 0, h: 0 },
+          demoRunning: false,
+          scaleDisplayMass: 0,
+          scaleTargetMass: 0,
+          scaleLabel: 'พร้อมชั่งน้ำหนัก',
+          drag: {
+            item: null,        // 'plate' | 'chisel' | 'pan' | 'jar' | null
+            x: 0,
+            y: 0,
+            hoveredItem: null
+          },
+          hitBoxes: {
+            plate: { x: 0, y: 0, w: 0, h: 0 },
+            chisel: { x: 0, y: 0, w: 0, h: 0 },
+            pan: { x: 0, y: 0, w: 0, h: 0 },
+            jar: { x: 0, y: 0, w: 0, h: 0 },
+            scaleZone: { x: 0, y: 0, w: 0, h: 0 },
+            holeZone: { x: 0, y: 0, w: 0, h: 0 }
+          }
+        }
+      };
+
+      // =========================================================================
+      // 3. WEB AUDIO API SOUND EFFECTS
+      // =========================================================================
+      let audioCtx = null;
+
+      function playLabSound(type = 'sand') {
+        if (!state.soundEnabled) return;
+        try {
+          if (!audioCtx) {
+            const AudioCtx = window.AudioContext || window.webkitAudioContext;
+            if (!AudioCtx) return;
+            audioCtx = new AudioCtx();
+          }
+          if (audioCtx.state === 'suspended') audioCtx.resume();
+
+          const now = audioCtx.currentTime;
+          if (type === 'sand') {
+            // Filtered white noise burst simulating pouring Ottawa sand
+            const bufferSize = Math.floor(audioCtx.sampleRate * 0.28);
+            const buffer = audioCtx.createBuffer(1, bufferSize, audioCtx.sampleRate);
+            const data = buffer.getChannelData(0);
+            for (let i = 0; i < bufferSize; i++) {
+              data[i] = (Math.random() * 2 - 1) * Math.exp(-i / (bufferSize * 0.6));
+            }
+            const noise = audioCtx.createBufferSource();
+            noise.buffer = buffer;
+
+            const filter = audioCtx.createBiquadFilter();
+            filter.type = 'bandpass';
+            filter.frequency.setValueAtTime(1800, now);
+
+            const gain = audioCtx.createGain();
+            gain.gain.setValueAtTime(0.18, now);
+            gain.gain.exponentialRampToValueAtTime(0.001, now + 0.27);
+
+            noise.connect(filter);
+            filter.connect(gain);
+            gain.connect(audioCtx.destination);
+            noise.start(now);
+          } else if (type === 'dig') {
+            const osc = audioCtx.createOscillator();
+            const gain = audioCtx.createGain();
+            osc.type = 'triangle';
+            osc.frequency.setValueAtTime(135, now);
+            osc.frequency.exponentialRampToValueAtTime(48, now + 0.14);
+            gain.gain.setValueAtTime(0.28, now);
+            gain.gain.exponentialRampToValueAtTime(0.001, now + 0.15);
+            osc.connect(gain);
+            gain.connect(audioCtx.destination);
+            osc.start(now);
+            osc.stop(now + 0.16);
+          } else if (type === 'chime') {
+            const osc = audioCtx.createOscillator();
+            const gain = audioCtx.createGain();
+            osc.type = 'sine';
+            osc.frequency.setValueAtTime(587.33, now);
+            osc.frequency.setValueAtTime(880, now + 0.09);
+            gain.gain.setValueAtTime(0.15, now);
+            gain.gain.exponentialRampToValueAtTime(0.001, now + 0.28);
+            osc.connect(gain);
+            gain.connect(audioCtx.destination);
+            osc.start(now);
+            osc.stop(now + 0.3);
+          }
+        } catch (err) {
+          // Audio blocked
+        }
+      }
+
+      // =========================================================================
+      // 4. GEOTECHNICAL CALCULATIONS (ASTM D1556)
+      // =========================================================================
+      function buildStationMeasurements(stSpec, jitter = 0) {
+        const gammadTargetKn = state.labRef.gammadMaxKn * (stSpec.rcTarget / 100) +
+          (jitter > 0 ? (Math.random() - 0.5) * jitter : 0);
+        const rhodField = gammadTargetKn / G_CONV; // g/cm³
+        const waterField = Math.round((stSpec.waterField + (jitter > 0 ? (Math.random() - 0.5) * 0.6 : 0)) * 10) / 10;
+        const rhowetField = rhodField * (1 + waterField / 100);
+
+        const holeVol = Math.round(stSpec.holeVolCm3 + (jitter > 0 ? (Math.random() - 0.5) * 90 : 0));
+        const wWet = Math.round(rhowetField * holeVol * 10) / 10;
+
+        // Sand-cone masses: W1 (initial), W2 (final)
+        const w1 = Math.round((7820 + Math.random() * 140) * 10) / 10;
+        const wSandInHole = holeVol * state.calib.rhoSand;
+        const w2 = Math.round((w1 - wSandInHole - state.calib.wCone) * 10) / 10;
+
+        // Moisture content tin masses
+        const wc = Math.round((25.0 + Math.random() * 5.0) * 100) / 100;
+        const drySoil = Math.round((85.0 + Math.random() * 20.0) * 100) / 100;
+        const wcd = Math.round((wc + drySoil) * 100) / 100;
+        const wcs = Math.round((wcd + drySoil * (waterField / 100)) * 100) / 100;
+
+        return {
+          name: stSpec.name,
+          w1,
+          w2,
+          wWet,
+          wc,
+          wcd,
+          wcs
+        };
+      }
+
+      function computeStationDerived(st) {
+        const wSand = Math.max(0, st.w1 - st.w2 - state.calib.wCone);
+        const vHole = state.calib.rhoSand > 0 ? wSand / state.calib.rhoSand : 0;
+        const rhoWet = vHole > 0 ? st.wWet / vHole : 0;
+        const gammaWet = rhoWet * G_CONV;
+
+        const dryTinSoil = st.wcd - st.wc;
+        const waterMass = st.wcs - st.wcd;
+        const wField = dryTinSoil > 0 ? (waterMass / dryTinSoil) * 100 : 0;
+
+        const rhoDry = rhoWet / (1 + wField / 100);
+        const gammaDryKn = gammaWet / (1 + wField / 100);
+        const relCompaction = state.labRef.gammadMaxKn > 0
+          ? (gammaDryKn / state.labRef.gammadMaxKn) * 100
+          : 0;
+
+        const wMin = state.labRef.omc - state.spec.moistureTol;
+        const wMax = state.labRef.omc + state.spec.moistureTol;
+        const passRc = relCompaction >= state.spec.rcPercent - 0.05;
+        const passWater = wField >= wMin - 0.05 && wField <= wMax + 0.05;
+        const passedAll = passRc && passWater;
+
+        return {
+          wSand,
+          vHole,
+          rhoWet,
+          gammaWet,
+          wField,
+          rhoDry,
+          gammaDryKn,
+          relCompaction,
+          passRc,
+          passWater,
+          passedAll
+        };
+      }
+
+      // =========================================================================
+      // 5. PRESET LOADING & MASTER RECALCULATION
+      // =========================================================================
+      function loadPresetDataset(presetKey, randomize = false) {
+        state.presetKey = presetKey;
+        const preset = FIELD_PRESETS[presetKey];
+
+        state.labRef.gammadMaxKn = preset.labGammadMaxKn;
+        state.labRef.omc = preset.labOmc;
+        state.labRef.gs = preset.gs;
+        state.labRef.curvature = preset.curvature;
+
+        document.getElementById('labGammadMaxInput').value = preset.labGammadMaxKn.toFixed(2);
+        document.getElementById('labOmcInput').value = preset.labOmc.toFixed(1);
+        document.getElementById('labGsSpan').textContent = preset.gs.toFixed(2);
+
+        state.stations = preset.stations.map((st) => buildStationMeasurements(st, randomize ? 0.25 : 0));
+        state.studentInputs = {};
+        document.getElementById('studentScoreBadge').textContent = 'คะแนน: รอตรวจคำตอบ';
+
+        resetFieldSim(false);
+        recalculateAll();
+      }
+
+      function recalculateAll() {
+        const derivedList = state.stations.map(computeStationDerived);
+
+        // Update Calibration displays
+        const netSandCalib = state.calib.rhoSand * state.calib.containerVolVc;
+        const wcsCalib = state.calib.containerMassWc + netSandCalib;
+        document.getElementById('calibWcDisplay').textContent = `${state.calib.containerMassWc.toFixed(1)} g`;
+        document.getElementById('calibVcDisplay').textContent = `${state.calib.containerVolVc.toLocaleString()} cm³`;
+        document.getElementById('calibWcsDisplay').textContent = `${wcsCalib.toFixed(1)} g`;
+        document.getElementById('calibNetSandDisplay').textContent = `${netSandCalib.toFixed(1)} g`;
+        document.getElementById('calibRhoSandDisplay').textContent =
+          `${state.calib.rhoSand.toFixed(3)} g/cm³ (${(state.calib.rhoSand * G_CONV).toFixed(2)} kN/m³)`;
+
+        const wfCone = state.calib.coneInitialWi - state.calib.wCone;
+        document.getElementById('calibConeWiDisplay').textContent = `${state.calib.coneInitialWi.toFixed(1)} g`;
+        document.getElementById('calibConeWfDisplay').textContent = `${wfCone.toFixed(1)} g`;
+        document.getElementById('calibWconeDisplay').textContent = `${state.calib.wCone.toFixed(1)} g`;
+
+        // Update Lab & Field Spec displays in Part 3
+        const rhodMax = state.labRef.gammadMaxKn / G_CONV;
+        document.getElementById('labRhodMaxSpan').textContent = `(${rhodMax.toFixed(3)} g/cm³)`;
+
+        const minReqKn = state.labRef.gammadMaxKn * (state.spec.rcPercent / 100);
+        const minReqGcm = minReqKn / G_CONV;
+        const wMin = Math.max(0, state.labRef.omc - state.spec.moistureTol);
+        const wMax = state.labRef.omc + state.spec.moistureTol;
+
+        document.getElementById('specRcLabel').textContent = `≥ ${state.spec.rcPercent}%`;
+        document.getElementById('specTolLabel').textContent = `OMC ± ${state.spec.moistureTol.toFixed(1)}%`;
+        document.getElementById('specMinGammadDisplay').textContent =
+          `≥ ${minReqKn.toFixed(2)} kN/m³ (${minReqGcm.toFixed(3)} g/cm³)`;
+        document.getElementById('specWaterRangeDisplay').textContent =
+          `${wMin.toFixed(1)}% – ${wMax.toFixed(1)}%`;
+
+        // Update Inspection Summary Cards in Part 3
+        const diagList = document.getElementById('stationDiagnosisList');
+        diagList.innerHTML = '';
+        state.stations.forEach((st, idx) => {
+          const d = derivedList[idx];
+          const card = document.createElement('div');
+          card.className = d.passedAll
+            ? 'p-2.5 rounded-lg bg-emerald-50 border border-emerald-200'
+            : 'p-2.5 rounded-lg bg-rose-50 border border-rose-200';
+
+          let reason = 'ความแน่นและความชื้นอยู่ในเกณฑ์ที่กำหนด';
+          if (!d.passedAll) {
+            const issues = [];
+            if (!d.passRc) issues.push(`%R = ${d.relCompaction.toFixed(1)}% < ${state.spec.rcPercent}%`);
+            if (!d.passWater) issues.push(`w = ${d.wField.toFixed(1)}% นอกช่วง [${wMin.toFixed(1)}–${wMax.toFixed(1)}%]`);
+            reason = issues.join(' และ ');
+          }
+
+          card.innerHTML = `
+            <div class="flex items-center justify-between font-bold">
+              <span class="text-slate-900">#${idx + 1} ${st.name}</span>
+              <span class="px-2 py-0.5 rounded text-[11px] ${d.passedAll ? 'bg-emerald-600 text-white' : 'bg-rose-600 text-white'}">
+                ${d.passedAll ? '✔ ผ่านเกณฑ์' : '✘ ไม่ผ่านเกณฑ์'}
+              </span>
+            </div>
+            <div class="mt-1 text-slate-700 font-mono text-[11px]">
+              γd = ${d.gammaDryKn.toFixed(2)} kN/m³ (${d.rhoDry.toFixed(3)} g/cm³) | %R = ${d.relCompaction.toFixed(1)}%
+            </div>
+            <div class="mt-0.5 text-slate-600">${reason}</div>
+          `;
+          diagList.appendChild(card);
+        });
+
+        renderTables(derivedList);
+        drawFieldQcChart(derivedList);
+      }
+
+      // =========================================================================
+      // 6. PART 2: DATA TABLES RENDERING & STUDENT GRADING
+      // =========================================================================
+      function renderTables(derivedList) {
+        const isStu = state.mode === 'student';
+        const tbody2a = document.getElementById('table2aBody');
+        const tbody2b = document.getElementById('table2bBody');
+        tbody2a.innerHTML = '';
+        tbody2b.innerHTML = '';
+
+        state.stations.forEach((st, idx) => {
+          const d = derivedList[idx];
+          const isCurrent = idx === state.sim.stationIdx;
+
+          const renderCalcCell = (key, val, decimals, step) => {
+            if (!isStu) {
+              return `<td class="p-2 border border-slate-200 text-right font-mono font-bold text-slate-900 bg-slate-50/70">${val.toFixed(decimals)}</td>`;
+            }
+            const k = `${idx}_${key}`;
+            const saved = state.studentInputs[k] ?? '';
+            return `
+              <td class="p-1.5 border border-slate-200 bg-amber-50/60">
+                <input type="number" step="${step}" data-stu-key="${k}" data-target-val="${val.toFixed(decimals)}" value="${saved}" placeholder="?" class="stu-input w-20 text-right font-mono text-xs font-bold rounded border border-amber-300 bg-white px-1.5 py-1 focus:border-orange-500 focus:outline-none" />
+              </td>
+            `;
+          };
+
+          // --- Row in Table 2A ---
+          const trA = document.createElement('tr');
+          trA.className = isCurrent ? 'bg-orange-50/50' : 'hover:bg-slate-50';
+          trA.innerHTML = `
+            <td class="p-2 border border-slate-200 font-bold text-slate-900 text-center">#${idx + 1} ${st.name}</td>
+            <td class="p-1.5 border border-slate-200">
+              <input type="number" step="0.1" data-st="${idx}" data-field="w1" value="${st.w1.toFixed(1)}" class="raw-input w-22 text-right font-mono text-xs font-semibold rounded border border-slate-300 px-1.5 py-1 focus:border-orange-500 focus:outline-none" />
+            </td>
+            <td class="p-1.5 border border-slate-200">
+              <input type="number" step="0.1" data-st="${idx}" data-field="w2" value="${st.w2.toFixed(1)}" class="raw-input w-22 text-right font-mono text-xs font-semibold rounded border border-slate-300 px-1.5 py-1 focus:border-orange-500 focus:outline-none" />
+            </td>
+            ${renderCalcCell('wSand', d.wSand, 1, '0.1')}
+            ${renderCalcCell('vHole', d.vHole, 1, '0.1')}
+            <td class="p-1.5 border border-slate-200">
+              <input type="number" step="0.1" data-st="${idx}" data-field="wWet" value="${st.wWet.toFixed(1)}" class="raw-input w-22 text-right font-mono text-xs font-semibold rounded border border-slate-300 px-1.5 py-1 focus:border-orange-500 focus:outline-none" />
+            </td>
+            ${renderCalcCell('rhoWet', d.rhoWet, 3, '0.001')}
+            ${renderCalcCell('gammaWet', d.gammaWet, 2, '0.01')}
+          `;
+          tbody2a.appendChild(trA);
+
+          // --- Row in Table 2B ---
+          const trB = document.createElement('tr');
+          trB.className = isCurrent ? 'bg-orange-50/50' : 'hover:bg-slate-50';
+          trB.innerHTML = `
+            <td class="p-2 border border-slate-200 font-bold text-slate-900 text-center">#${idx + 1} ${st.name}</td>
+            <td class="p-1.5 border border-slate-200">
+              <input type="number" step="0.01" data-st="${idx}" data-field="wcs" value="${st.wcs.toFixed(2)}" class="raw-input w-20 text-right font-mono text-xs font-semibold rounded border border-slate-300 px-1.5 py-1 focus:border-orange-500 focus:outline-none" />
+            </td>
+            <td class="p-1.5 border border-slate-200">
+              <input type="number" step="0.01" data-st="${idx}" data-field="wcd" value="${st.wcd.toFixed(2)}" class="raw-input w-20 text-right font-mono text-xs font-semibold rounded border border-slate-300 px-1.5 py-1 focus:border-orange-500 focus:outline-none" />
+            </td>
+            <td class="p-1.5 border border-slate-200">
+              <input type="number" step="0.01" data-st="${idx}" data-field="wc" value="${st.wc.toFixed(2)}" class="raw-input w-20 text-right font-mono text-xs font-semibold rounded border border-slate-300 px-1.5 py-1 focus:border-orange-500 focus:outline-none" />
+            </td>
+            ${renderCalcCell('wField', d.wField, 2, '0.01')}
+            ${renderCalcCell('rhoDry', d.rhoDry, 3, '0.001')}
+            ${renderCalcCell('gammaDryKn', d.gammaDryKn, 2, '0.01')}
+            ${renderCalcCell('relCompaction', d.relCompaction, 1, '0.1')}
+            <td class="p-2 border border-slate-200 text-center font-bold">
+              ${isStu ? '<span class="text-slate-400">—</span>' : (
+                d.passedAll
+                  ? '<span class="px-2 py-0.5 rounded bg-emerald-100 text-emerald-800 border border-emerald-300">ผ่านเกณฑ์</span>'
+                  : '<span class="px-2 py-0.5 rounded bg-rose-100 text-rose-800 border border-rose-300">ไม่ผ่านเกณฑ์</span>'
+              )}
+            </td>
+          `;
+          tbody2b.appendChild(trB);
+        });
+
+        // Raw Measurement Input Listeners
+        document.querySelectorAll('.raw-input').forEach((inp) => {
+          inp.addEventListener('change', (e) => {
+            const stIdx = parseInt(e.target.dataset.st, 10);
+            const field = e.target.dataset.field;
+            const val = parseFloat(e.target.value);
+            if (!Number.isNaN(val) && val >= 0) {
+              state.stations[stIdx][field] = val;
+              recalculateAll();
+            }
+          });
+        });
+
+        // Student Input Listeners
+        document.querySelectorAll('.stu-input').forEach((inp) => {
+          inp.addEventListener('input', (e) => {
+            state.studentInputs[e.target.dataset.stuKey] = e.target.value;
+          });
+        });
+      }
+
+      function gradeStudentAnswers() {
+        const inputs = document.querySelectorAll('.stu-input');
+        let total = 0;
+        let correct = 0;
+
+        inputs.forEach((inp) => {
+          total += 1;
+          const userVal = parseFloat(inp.value);
+          const targetVal = parseFloat(inp.dataset.targetVal);
+          const tol = Math.max(0.03, Math.abs(targetVal) * 0.015); // ±1.5% tolerance
+
+          if (!Number.isNaN(userVal) && Math.abs(userVal - targetVal) <= tol) {
+            correct += 1;
+            inp.classList.remove('border-amber-300', 'border-rose-500', 'bg-rose-50');
+            inp.classList.add('border-emerald-600', 'bg-emerald-50', 'text-emerald-900');
+          } else {
+            inp.classList.remove('border-amber-300', 'border-emerald-600', 'bg-emerald-50');
+            inp.classList.add('border-rose-500', 'bg-rose-50', 'text-rose-900');
+          }
+        });
+
+        const pct = total > 0 ? Math.round((correct / total) * 100) : 0;
+        document.getElementById('studentScoreBadge').textContent = `คะแนน: ${correct} / ${total} ช่อง (${pct}%)`;
+        playLabSound('chime');
+      }
+
+      function revealStudentSolutions() {
+        document.querySelectorAll('.stu-input').forEach((inp) => {
+          inp.value = inp.dataset.targetVal;
+          state.studentInputs[inp.dataset.stuKey] = inp.dataset.targetVal;
+          inp.classList.remove('border-amber-300', 'border-rose-500', 'bg-rose-50');
+          inp.classList.add('border-emerald-600', 'bg-emerald-50', 'text-emerald-900');
+        });
+        document.getElementById('studentScoreBadge').textContent = 'แสดงเฉลยครบทุกช่องแล้ว';
+      }
+
+      // =========================================================================
+      // 7. PART 1: INTERACTIVE SAND-CONE APPARATUS CANVAS
+      // =========================================================================
+      const sandCanvas = document.getElementById('sandApparatusCanvas');
+      const sandCtx = sandCanvas.getContext('2d');
+
+      function setSimFeedback(type, html) {
+        const banner = document.getElementById('simFeedbackBanner');
+        const styles = {
+          info: 'mt-3 p-3 rounded-xl bg-blue-50 border border-blue-200 text-blue-900 text-xs sm:text-sm flex items-start gap-2.5',
+          warn: 'mt-3 p-3 rounded-xl bg-amber-50 border border-amber-300 text-amber-950 text-xs sm:text-sm flex items-start gap-2.5',
+          success: 'mt-3 p-3 rounded-xl bg-emerald-50 border border-emerald-300 text-emerald-950 text-xs sm:text-sm flex items-start gap-2.5'
+        };
+        banner.className = styles[type] || styles.info;
+        document.getElementById('simFeedbackText').innerHTML = html;
+      }
+
+      function updateHudAndProgress() {
+        const sim = state.sim;
+        const st = state.stations[sim.stationIdx];
+
+        if (state.stage === 'calib_sand') {
+          const netSand = state.calib.rhoSand * state.calib.containerVolVc * sim.calibSandFill;
+          const totalMass = state.calib.containerMassWc + netSand;
+          document.getElementById('hudTopLabel').textContent = 'Calibration 1: ภาชนะสอบเทียบ (V_c)';
+          document.getElementById('hudMassLabel').textContent = 'มวลภาชนะ + ทราย:';
+          document.getElementById('hudMassVal').textContent = `${totalMass.toFixed(1)} g`;
+          document.getElementById('hudSubLabel').textContent = 'สถานะวาล์ว:';
+          document.getElementById('hudSubVal').textContent = sim.valveOpen ? 'เปิด (ทรายกำลังไหล)' : 'ปิด (Closed)';
+        } else if (state.stage === 'calib_cone') {
+          const currMass = state.calib.coneInitialWi - state.calib.wCone * sim.calibConeFill;
+          document.getElementById('hudTopLabel').textContent = 'Calibration 2: ทรายในกรวยและแผ่นฐาน';
+          document.getElementById('hudMassLabel').textContent = 'มวลชุดกรวยทราย:';
+          document.getElementById('hudMassVal').textContent = `${currMass.toFixed(1)} g`;
+          document.getElementById('hudSubLabel').textContent = 'มวลทรายค้างกรวย:';
+          document.getElementById('hudSubVal').textContent = `${(state.calib.wCone * sim.calibConeFill).toFixed(1)} g`;
+        } else {
+          if (!st) return;
+          const sandOut = (st.w1 - st.w2) * sim.sandFillRatio;
+          const currJarMass = st.w1 - sandOut;
+          document.getElementById('hudTopLabel').textContent = `Field Test: ${st.name}`;
+          if (sim.fieldStep === 2 || sim.fieldStep === 3) {
+            document.getElementById('hudMassLabel').textContent = 'เครื่องชั่งสนาม:';
+            document.getElementById('hudMassVal').textContent = `${sim.scaleTargetMass.toFixed(1)} g`;
+          } else {
+            document.getElementById('hudMassLabel').textContent = 'มวลชุดกรวยทราย:';
+            document.getElementById('hudMassVal').textContent = `${currJarMass.toFixed(1)} g`;
+          }
+          document.getElementById('hudSubLabel').textContent = 'สถานะวาล์ว:';
+          document.getElementById('hudSubVal').textContent = sim.valveOpen ? 'เปิด (ทรายไหลลงหลุม)' : 'ปิดสนิท (Closed)';
+
+          const pct = Math.min(100, Math.round((sim.fieldStep / 6) * 100));
+          document.getElementById('fieldProgressBar').style.width = `${pct}%`;
+          document.getElementById('fieldStepStatusBadge').textContent = `ขั้นที่ ${sim.fieldStep} / 6`;
+        }
+      }
+
+      function resetFieldSim(announce = true) {
+        const sim = state.sim;
+        sim.fieldStep = 0;
+        sim.sandFillRatio = 0;
+        sim.valveOpen = false;
+        sim.demoRunning = false;
+        sim.scaleDisplayMass = 0;
+        sim.scaleTargetMass = 0;
+        sim.scaleLabel = 'พร้อมชั่งน้ำหนัก';
+        sim.drag.item = null;
+        sim.drag.hoveredItem = null;
+        updateHudAndProgress();
+        if (announce) {
+          setSimFeedback('info', 'รีเซ็ตจุดทดสอบนี้เรียบร้อย เริ่มจาก <strong>ลากแผ่นฐาน (Base Plate)</strong> มุมซ้ายบนมาวางบนผิวดิน (หรือกดปุ่ม <strong>1. วางแผ่นฐาน</strong>)');
+        }
+      }
+
+      // 6-Step Field Action Handlers (Callable both from Drag/Click on Canvas & Shortcut Buttons)
+      function execFieldStep1PlacePlate() {
+        const sim = state.sim;
+        if (sim.fieldStep >= 1) {
+          setSimFeedback('info', 'วางแผ่นฐานเรียบร้อยแล้ว ขั้นที่ 2: <strong>ลาก/คลิกสกัดและช้อนขุดดิน</strong> เพื่อขุดหลุมทดสอบและเก็บดินใส่กะละมัง');
+          return;
+        }
+        sim.fieldStep = 1;
+        playLabSound('dig');
+        updateHudAndProgress();
+        setSimFeedback('info', '<strong>ขั้นที่ 1 สำเร็จ:</strong> วางแผ่นฐาน (Ø 152.4 mm) แนบผิวดินแล้ว ขั้นที่ 2: <strong>ลาก/คลิกสกัดขุดหลุม</strong> เพื่อเก็บดินชื้นทั้งหมดใส่กะละมัง');
+      }
+
+      function execFieldStep2DigHole() {
+        const sim = state.sim;
+        if (sim.fieldStep < 1) {
+          setSimFeedback('warn', '<strong>ลำดับไม่ถูกต้อง:</strong> กรุณาวางแผ่นฐาน (Base Plate) บนผิวดินก่อนขุดหลุมทดสอบ');
+          return;
+        }
+        if (sim.fieldStep >= 2) {
+          setSimFeedback('info', 'ขุดหลุมและเก็บดินใส่กะละมังเรียบร้อยแล้ว ขั้นที่ 3: <strong>ลากกะละมังดินชื้นไปวางบนแท่นเครื่องชั่ง</strong>');
+          return;
+        }
+        sim.fieldStep = 2;
+        playLabSound('dig');
+        updateHudAndProgress();
+        setSimFeedback('info', '<strong>ขั้นที่ 2 สำเร็จ:</strong> ขุดหลุมลึก ~125 mm และเก็บดินชื้นทั้งหมดใส่กะละมังปิดฝาแล้ว ขั้นที่ 3: <strong>ลากกะละมังดินชื้นไปวางบนแท่นเครื่องชั่ง</strong> เพื่อชั่ง W_wet และเก็บตัวอย่างหาความชื้น');
+      }
+
+      function execFieldStep3WeighWet() {
+        const sim = state.sim;
+        const st = state.stations[sim.stationIdx];
+        if (sim.fieldStep < 2) {
+          setSimFeedback('warn', '<strong>ลำดับไม่ถูกต้อง:</strong> กรุณาขุดหลุมทดสอบและเก็บดินชื้นใส่กะละมังก่อนนำไปชั่งน้ำหนัก');
+          return;
+        }
+        if (sim.fieldStep >= 3) {
+          setSimFeedback('info', 'ชั่ง W_wet และเก็บตัวอย่างความชื้นแล้ว ขั้นที่ 4: <strong>ลากชุดกรวยทรายไปชั่งน้ำหนักเริ่มต้น W₁</strong>');
+          return;
+        }
+        sim.fieldStep = 3;
+        sim.scaleDisplayMass = 0;
+        sim.scaleTargetMass = st.wWet;
+        sim.scaleLabel = 'W_wet (ดินชื้น)';
+        playLabSound('chime');
+        updateHudAndProgress();
+        const d = computeStationDerived(st);
+        setSimFeedback('info', `<strong>ขั้นที่ 3 สำเร็จ:</strong> ชั่งมวลดินชื้นได้ <strong>W_wet = ${st.wWet.toFixed(1)} g</strong> และเก็บตัวอย่างหาความชื้นได้ <strong>w = ${d.wField.toFixed(2)}%</strong> | ขั้นที่ 4: <strong>ลากชุดกรวยทรายไปวางบนแท่นเครื่องชั่ง</strong> เพื่อชั่ง W₁`);
+      }
+
+      function execFieldStep4WeighW1() {
+        const sim = state.sim;
+        const st = state.stations[sim.stationIdx];
+        if (sim.fieldStep < 3) {
+          setSimFeedback('warn', '<strong>ลำดับไม่ถูกต้อง:</strong> กรุณาชั่งกะละมังดินชื้น (W_wet) ให้เรียบร้อยก่อนชั่งชุดกรวยทราย');
+          return;
+        }
+        if (sim.fieldStep >= 4) {
+          setSimFeedback('info', 'ชั่งมวลเริ่มต้น W₁ แล้ว ขั้นที่ 5: <strong>ลากชุดกรวยทรายไปวางคว่ำบนแผ่นฐานและเปิดวาล์วปล่อยทราย</strong>');
+          return;
+        }
+        sim.fieldStep = 4;
+        sim.scaleDisplayMass = 0;
+        sim.scaleTargetMass = st.w1;
+        sim.scaleLabel = 'W₁ (ก่อนปล่อย)';
+        playLabSound('chime');
+        updateHudAndProgress();
+        setSimFeedback('info', `<strong>ขั้นที่ 4 สำเร็จ:</strong> ชั่งน้ำหนักเริ่มต้นชุดกรวยทรายได้ <strong>W₁ = ${st.w1.toFixed(1)} g</strong> | ขั้นที่ 5: <strong>ลากชุดกรวยทรายมาวางคว่ำบนแผ่นฐาน</strong> แล้วเปิดวาล์วปล่อยทรายลงหลุม`);
+      }
+
+      function execFieldStep5InvertAndPour() {
+        const sim = state.sim;
+        if (sim.fieldStep < 4) {
+          setSimFeedback('warn', '<strong>ลำดับไม่ถูกต้องตาม ASTM D1556:</strong> ต้องชั่งมวลเริ่มต้นชุดกรวยทราย (W₁) ก่อนนำไปคว่ำบนแผ่นฐาน');
+          return;
+        }
+        if (sim.fieldStep >= 5 && sim.sandFillRatio >= 1) {
+          setSimFeedback('info', 'ทรายไหลเต็มหลุมและกรวยแล้ว ขั้นที่ 6: <strong>ปิดวาล์วและลากชุดกรวยทรายกลับไปชั่ง W₂ บนแท่นเครื่องชั่ง</strong>');
+          return;
+        }
+        sim.fieldStep = 5;
+        sim.valveOpen = true;
+        playLabSound('sand');
+        updateHudAndProgress();
+        setSimFeedback('info', '<strong>ขั้นที่ 5:</strong> คว่ำกรวยทรายบนแผ่นฐานและเปิดวาล์วแล้ว! ทรายมาตรฐานกำลังไหลลงเติมเต็มหลุมทดสอบและกรวย...');
+      }
+
+      function execFieldStep6CloseAndWeighW2() {
+        const sim = state.sim;
+        const st = state.stations[sim.stationIdx];
+        if (sim.fieldStep < 5 || sim.sandFillRatio < 0.95) {
+          setSimFeedback('warn', 'กรุณาคว่ำกรวยทรายและเปิดวาล์วปล่อยทรายให้เต็มหลุมทดสอบก่อนย้ายไปชั่ง W₂');
+          return;
+        }
+        sim.fieldStep = 6;
+        sim.valveOpen = false;
+        sim.sandFillRatio = 1;
+        sim.scaleDisplayMass = 0;
+        sim.scaleTargetMass = st.w2;
+        sim.scaleLabel = 'W₂ (หลังปล่อย)';
+        playLabSound('chime');
+        recalculateAll();
+        updateHudAndProgress();
+
+        const d = computeStationDerived(st);
+        setSimFeedback(
+          'success',
+          `<strong>ขั้นที่ 6 สำเร็จครบวงจร!</strong> ย้ายชุดกรวยทรายชั่งได้ <strong>W₂ = ${st.w2.toFixed(1)} g</strong> → ปริมาตรหลุม <strong>V_hole = ${d.vHole.toFixed(1)} cm³</strong> | <strong>γ_d,field = ${d.gammaDryKn.toFixed(2)} kN/m³ (%R = ${d.relCompaction.toFixed(1)}%)</strong>`
+        );
+      }
+
+      function renderSandApparatusCanvas() {
+        try {
+          const container = document.getElementById('sandCanvasContainer');
+          if (!container) return;
+          const rect = container.getBoundingClientRect();
+          const dpr = window.devicePixelRatio || 1;
+          const W = Math.max(300, rect.width);
+          const H = Math.max(360, rect.height);
+        if (sandCanvas.width !== Math.round(W * dpr) || sandCanvas.height !== Math.round(H * dpr)) {
+          sandCanvas.width = Math.round(W * dpr);
+          sandCanvas.height = Math.round(H * dpr);
+        }
+
+        const ctx = sandCtx;
+        ctx.save();
+        ctx.scale(dpr, dpr);
+        ctx.clearRect(0, 0, W, H);
+
+        // Light Engineering Grid
+        ctx.strokeStyle = '#f1f5f9';
+        ctx.lineWidth = 1;
+        for (let gx = 0; gx < W; gx += 20) {
+          ctx.beginPath();
+          ctx.moveTo(gx, 0);
+          ctx.lineTo(gx, H);
+          ctx.stroke();
+        }
+        for (let gy = 0; gy < H; gy += 20) {
+          ctx.beginPath();
+          ctx.moveTo(0, gy);
+          ctx.lineTo(W, gy);
+          ctx.stroke();
+        }
+
+        const sim = state.sim;
+        const preset = FIELD_PRESETS[state.presetKey];
+        const cx = state.stage === 'field' ? W * 0.48 : W * 0.44;
+        const groundY = H - 104;
+
+        // Smoothly animate sand flow when valve is open
+        if (sim.valveOpen) {
+          if (state.stage === 'calib_sand' && sim.calibSandFill < 1) {
+            sim.calibSandFill = Math.min(1, sim.calibSandFill + 0.025);
+            updateHudAndProgress();
+            if (sim.calibSandFill >= 1) {
+              sim.valveOpen = false;
+              updateHudAndProgress();
+              setSimFeedback('success', 'ทรายไหลเต็มภาชนะสอบเทียบแล้ว กด <strong>"2. ปิดวาล์ว ปาดเรียบ และชั่งภาชนะ + ทราย (W_cs)"</strong>');
+            }
+          } else if (state.stage === 'calib_cone' && sim.calibConeFill < 1) {
+            sim.calibConeFill = Math.min(1, sim.calibConeFill + 0.03);
+            updateHudAndProgress();
+            if (sim.calibConeFill >= 1) {
+              sim.valveOpen = false;
+              updateHudAndProgress();
+              setSimFeedback('success', 'ทรายไหลเต็มกรวยและช่องแผ่นฐานแล้ว กด <strong>"2. ปิดวาล์วและชั่งมวลชุดกรวยทรายที่เหลือ (W_f)"</strong>');
+            }
+          } else if (state.stage === 'field' && sim.sandFillRatio < 1) {
+            sim.sandFillRatio = Math.min(1, sim.sandFillRatio + 0.024);
+            updateHudAndProgress();
+            if (sim.sandFillRatio >= 1) {
+              sim.valveOpen = false;
+              updateHudAndProgress();
+              setSimFeedback('success', 'ทรายไหลเต็มหลุมและกรวยแล้ว! ปิดวาล์วและ <strong>ลากชุดกรวยทรายกลับไปวางบนแท่นเครื่องชั่ง</strong> (หรือกดปุ่ม <strong>6. ปิดวาล์ว ย้ายไปชั่ง W₂</strong>)');
+            }
+          }
+        }
+
+        // Helper to draw Inverted Sand-Cone Jar + Valve + Funnel at (drawCx, funnelBottomY)
+        const drawSandConeAssembly = (drawCx, funnelBottomY, sandRemainingFrac, fillInsideConeFrac, compactScale = 1.0) => {
+          const funnelTopY = funnelBottomY - 50 * compactScale;
+          const funnelHalfW = 44 * compactScale;
+          const neckHalfW = 10 * compactScale;
+          const valveY = funnelTopY - 11 * compactScale;
+          const jarBottomY = valveY - 11 * compactScale;
+          const jarTopY = jarBottomY - 106 * compactScale;
+          const jarHalfW = 45 * compactScale;
+
+          // 1. Glass/Plastic Sand Jar
+          ctx.fillStyle = 'rgba(226, 232, 240, 0.35)';
+          ctx.strokeStyle = '#334155';
+          ctx.lineWidth = 1.8;
+          ctx.beginPath();
+          ctx.roundRect(drawCx - jarHalfW, jarTopY, jarHalfW * 2, jarBottomY - jarTopY, 10 * compactScale);
+          ctx.fill();
+          ctx.stroke();
+
+          // Ottawa Sand inside Jar
+          const sandH = (jarBottomY - jarTopY - 8 * compactScale) * Math.max(0.15, sandRemainingFrac);
+          ctx.fillStyle = '#eab308';
+          ctx.beginPath();
+          ctx.roundRect(drawCx - jarHalfW + 3, jarBottomY - sandH - 2, (jarHalfW - 3) * 2, sandH, 6 * compactScale);
+          ctx.fill();
+
+          // Sand surface angle inside jar
+          ctx.fillStyle = '#ca8a04';
+          ctx.beginPath();
+          ctx.moveTo(drawCx - jarHalfW + 3, jarBottomY - sandH - 2);
+          ctx.lineTo(drawCx, jarBottomY - sandH + 6 * compactScale);
+          ctx.lineTo(drawCx + jarHalfW - 3, jarBottomY - sandH - 2);
+          ctx.closePath();
+          ctx.fill();
+
+          // 2. Metal Valve Collar & Interactive Valve Lever
+          ctx.fillStyle = '#475569';
+          ctx.fillRect(drawCx - neckHalfW - 4, jarBottomY, (neckHalfW + 4) * 2, funnelTopY - jarBottomY);
+
+          if (compactScale >= 0.95) {
+            sim.valveHitBox = { x: drawCx - 36, y: valveY - 14, w: 72, h: 28 };
+          }
+          ctx.save();
+          ctx.translate(drawCx, valveY);
+          if (sim.valveOpen) ctx.rotate(Math.PI / 2);
+          ctx.fillStyle = sim.valveHovered ? '#F37021' : '#dc2626';
+          ctx.strokeStyle = '#0f172a';
+          ctx.lineWidth = 1.4;
+          ctx.beginPath();
+          ctx.roundRect(-22 * compactScale, -4, 44 * compactScale, 8, 3);
+          ctx.fill();
+          ctx.stroke();
+          ctx.restore();
+
+          // 3. Inverted Metal Cone Funnel
+          ctx.fillStyle = 'rgba(203, 213, 225, 0.45)';
+          ctx.strokeStyle = '#334155';
+          ctx.lineWidth = 1.8;
+          ctx.beginPath();
+          ctx.moveTo(drawCx - neckHalfW, funnelTopY);
+          ctx.lineTo(drawCx + neckHalfW, funnelTopY);
+          ctx.lineTo(drawCx + funnelHalfW, funnelBottomY);
+          ctx.lineTo(drawCx - funnelHalfW, funnelBottomY);
+          ctx.closePath();
+          ctx.fill();
+          ctx.stroke();
+
+          // Sand filling inside Cone Funnel
+          if (fillInsideConeFrac > 0) {
+            const fh = (funnelBottomY - funnelTopY) * fillInsideConeFrac;
+            const topWAtLevel = funnelHalfW - (funnelHalfW - neckHalfW) * fillInsideConeFrac;
+            ctx.fillStyle = '#eab308';
+            ctx.beginPath();
+            ctx.moveTo(drawCx - topWAtLevel + 2, funnelBottomY - fh);
+            ctx.lineTo(drawCx + topWAtLevel - 2, funnelBottomY - fh);
+            ctx.lineTo(drawCx + funnelHalfW - 2, funnelBottomY);
+            ctx.lineTo(drawCx - funnelHalfW + 2, funnelBottomY);
+            ctx.closePath();
+            ctx.fill();
+          }
+
+          // Pouring Sand Stream when Valve is Open
+          if (sim.valveOpen && compactScale >= 0.95) {
+            ctx.fillStyle = '#facc15';
+            ctx.fillRect(drawCx - 4, funnelTopY, 8, funnelBottomY - funnelTopY + 18);
+          }
+
+          return {
+            x: drawCx - jarHalfW - 6,
+            y: jarTopY - 6,
+            w: jarHalfW * 2 + 12,
+            h: funnelBottomY - jarTopY + 12
+          };
+        };
+
+        if (state.stage === 'calib_sand') {
+          // =========================================================================
+          // STAGE A1: CALIBRATION CONTAINER (V_c = 2,124 cm³)
+          // =========================================================================
+          const benchY = H - 28;
+          ctx.fillStyle = '#cbd5e1';
+          ctx.fillRect(16, benchY, W - 32, 6);
+
+          const contW = 112;
+          const contH = 112;
+          const contTopY = benchY - contH;
+
+          // Sand inside Calibration Container
+          if (sim.calibSandFill > 0) {
+            const sh = (contH - 4) * sim.calibSandFill;
+            ctx.fillStyle = '#eab308';
+            ctx.fillRect(cx - contW / 2 + 4, benchY - sh - 2, contW - 8, sh);
+          }
+
+          // Steel Calibration Mold Container
+          ctx.strokeStyle = '#1e293b';
+          ctx.lineWidth = 3;
+          ctx.strokeRect(cx - contW / 2, contTopY, contW, contH);
+
+          // Sand-Cone positioned right over Calibration Container
+          drawSandConeAssembly(cx, contTopY, 1 - sim.calibSandFill * 0.45, 0, 1.0);
+
+          ctx.fillStyle = '#0f172a';
+          ctx.font = 'bold 11.5px Prompt, Sarabun, sans-serif';
+          ctx.fillText('ภาชนะสอบเทียบ (Calibration Container)', cx + contW / 2 + 12, contTopY + 46);
+          ctx.font = '500 11px JetBrains Mono, monospace';
+          ctx.fillStyle = '#0369a1';
+          ctx.fillText(`V_c = ${state.calib.containerVolVc} cm³`, cx + contW / 2 + 12, contTopY + 64);
+
+        } else if (state.stage === 'calib_cone') {
+          // =========================================================================
+          // STAGE A2: BASE PLATE ON FLAT SURFACE (W_cone CALIBRATION)
+          // =========================================================================
+          const flatPlateY = H - 56;
+          ctx.fillStyle = '#94a3b8';
+          ctx.fillRect(30, flatPlateY, W - 60, 14);
+          ctx.fillStyle = '#334155';
+          ctx.font = 'bold 11px Prompt, Sarabun, sans-serif';
+          ctx.fillText('แผ่นฐานเรียบสนิท (Flat Calibration Plate)', 42, flatPlateY + 28);
+
+          // Metal Base Plate (12 in. x 12 in. with 6 in. center hole)
+          const plateW = 160;
+          const holeHalfW = 42;
+          const plateH = 10;
+          const plateTopY = flatPlateY - plateH;
+
+          ctx.fillStyle = '#475569';
+          ctx.fillRect(cx - plateW / 2, plateTopY, plateW / 2 - holeHalfW, plateH);
+          ctx.fillRect(cx + holeHalfW, plateTopY, plateW / 2 - holeHalfW, plateH);
+
+          // Sand inside Base Plate Central Recess
+          if (sim.calibConeFill > 0) {
+            ctx.fillStyle = '#eab308';
+            ctx.fillRect(cx - holeHalfW, plateTopY + plateH * (1 - sim.calibConeFill), holeHalfW * 2, plateH * sim.calibConeFill);
+          }
+
+          drawSandConeAssembly(cx, plateTopY, 1 - sim.calibConeFill * 0.25, sim.calibConeFill, 1.0);
+
+        } else {
+          // =========================================================================
+          // STAGE B: INTERACTIVE 6-STEP FIELD DENSITY WORKFLOW
+          // =========================================================================
+          // Compacted Soil Subgrade/Subbase Cross-Section
+          ctx.fillStyle = preset.soilHue;
+          ctx.fillRect(14, groundY, W - 28, H - groundY - 12);
+
+          // Soil Aggregate Texture
+          ctx.fillStyle = 'rgba(255, 255, 255, 0.14)';
+          for (let sx = 24; sx < W - 24; sx += 18) {
+            for (let sy = groundY + 10; sy < H - 18; sy += 14) {
+              ctx.fillRect(sx + (sy % 7), sy, 3, 3);
+            }
+          }
+
+          // Ground Surface Line
+          ctx.strokeStyle = '#1e293b';
+          ctx.lineWidth = 2;
+          ctx.beginPath();
+          ctx.moveTo(14, groundY);
+          ctx.lineTo(W - 14, groundY);
+          ctx.stroke();
+
+          const leftX = Math.max(66, W * 0.15);
+          const rightX = Math.min(W - 68, W * 0.84);
+          const plateW = 152;
+          const holeHalfW = 40;
+          const plateH = 10;
+          const plateTopY = groundY - plateH;
+          const holeDepth = 72;
+
+          sim.hitBoxes.holeZone = {
+            x: cx - plateW / 2 - 12,
+            y: plateTopY - 36,
+            w: plateW + 24,
+            h: holeDepth + 46
+          };
+
+          // --- DIGITAL SCALE PLATFORM ON LOWER RIGHT ---
+          const scaleW = 106;
+          const scaleH = 22;
+          const scaleTopY = groundY - scaleH;
+          sim.hitBoxes.scaleZone = {
+            x: rightX - scaleW / 2 - 12,
+            y: scaleTopY - 115,
+            w: scaleW + 24,
+            h: 138
+          };
+
+          // Animate Scale Roll-Up
+          if (Math.abs(sim.scaleTargetMass - sim.scaleDisplayMass) > 0.2) {
+            sim.scaleDisplayMass += (sim.scaleTargetMass - sim.scaleDisplayMass) * 0.2;
+          } else {
+            sim.scaleDisplayMass = sim.scaleTargetMass;
+          }
+
+          // Scale Base & Pan
+          ctx.fillStyle = '#1e293b';
+          ctx.beginPath();
+          ctx.roundRect(rightX - scaleW / 2 + 6, scaleTopY + 5, scaleW - 12, scaleH - 5, 4);
+          ctx.fill();
+          ctx.fillStyle = '#cbd5e1';
+          ctx.strokeStyle = '#475569';
+          ctx.lineWidth = 1.4;
+          ctx.beginPath();
+          ctx.roundRect(rightX - scaleW / 2, scaleTopY, scaleW, 5, 2);
+          ctx.fill();
+          ctx.stroke();
+
+          // Scale Mini LED
+          ctx.fillStyle = '#0f172a';
+          ctx.fillRect(rightX - 32, scaleTopY + 8, 64, 11);
+          ctx.fillStyle = '#10b981';
+          ctx.font = 'bold 8.5px JetBrains Mono, monospace';
+          ctx.textAlign = 'center';
+          ctx.fillText(`${sim.scaleDisplayMass.toFixed(1)}g`, rightX, scaleTopY + 16.5);
+          ctx.fillStyle = '#334155';
+          ctx.font = 'bold 10px Prompt, Sarabun, sans-serif';
+          ctx.fillText(`เครื่องชั่ง (${sim.scaleLabel})`, rightX, groundY + 14);
+          ctx.textAlign = 'left';
+
+          // Highlight Scale Drop Zone when Pan or Jar should be weighed
+          const expectPanWeigh = sim.fieldStep === 2;
+          const expectJarWeigh = sim.fieldStep === 3 || (sim.fieldStep === 5 && sim.sandFillRatio >= 0.95);
+          if (expectPanWeigh || expectJarWeigh || sim.drag.item === 'pan' || sim.drag.item === 'jar') {
+            ctx.save();
+            ctx.strokeStyle = '#059669';
+            ctx.fillStyle = 'rgba(16, 185, 129, 0.12)';
+            ctx.lineWidth = 1.8;
+            ctx.setLineDash([4, 3]);
+            ctx.beginPath();
+            ctx.roundRect(rightX - scaleW / 2 - 4, scaleTopY - 76, scaleW + 8, 74, 8);
+            ctx.fill();
+            ctx.stroke();
+            ctx.setLineDash([]);
+            ctx.fillStyle = '#065f46';
+            ctx.font = 'bold 9.5px Prompt, Sarabun, sans-serif';
+            ctx.textAlign = 'center';
+            ctx.fillText(expectPanWeigh ? 'วางกะละมังชั่ง W_wet' : (sim.fieldStep === 3 ? 'วางกรวยชั่ง W₁' : 'วางกรวยชั่ง W₂'), rightX, scaleTopY - 40);
+            ctx.textAlign = 'left';
+            ctx.restore();
+          }
+
+          // --- BASE PLATE (Draggable at Step 0 -> Placed at Center at Step >= 1) ---
+          let bpCenterX = leftX;
+          let bpTopY = 126;
+          if (sim.drag.item === 'plate') {
+            bpCenterX = sim.drag.x;
+            bpTopY = sim.drag.y;
+          } else if (sim.fieldStep >= 1) {
+            bpCenterX = cx;
+            bpTopY = plateTopY;
+          }
+
+          const bpDrawW = sim.fieldStep >= 1 || sim.drag.item === 'plate' ? plateW : 94;
+          const bpHoleHalf = sim.fieldStep >= 1 || sim.drag.item === 'plate' ? holeHalfW : 24;
+
+          ctx.save();
+          if (sim.fieldStep === 0 && (sim.drag.hoveredItem === 'plate' || sim.drag.item === 'plate')) {
+            ctx.shadowColor = 'rgba(243, 112, 33, 0.55)';
+            ctx.shadowBlur = 10;
+          }
+          ctx.fillStyle = '#475569';
+          ctx.strokeStyle = sim.fieldStep === 0 ? '#ea580c' : '#0f172a';
+          ctx.lineWidth = 1.5;
+          ctx.fillRect(bpCenterX - bpDrawW / 2, bpTopY, bpDrawW / 2 - bpHoleHalf, plateH);
+          ctx.strokeRect(bpCenterX - bpDrawW / 2, bpTopY, bpDrawW / 2 - bpHoleHalf, plateH);
+          ctx.fillRect(bpCenterX + bpHoleHalf, bpTopY, bpDrawW / 2 - bpHoleHalf, plateH);
+          ctx.strokeRect(bpCenterX + bpHoleHalf, bpTopY, bpDrawW / 2 - bpHoleHalf, plateH);
+          ctx.restore();
+
+          if (sim.fieldStep === 0) {
+            sim.hitBoxes.plate = { x: bpCenterX - bpDrawW / 2 - 8, y: bpTopY - 14, w: bpDrawW + 16, h: 36 };
+            ctx.fillStyle = '#0f172a';
+            ctx.font = 'bold 10px Prompt, Sarabun, sans-serif';
+            ctx.textAlign = 'center';
+            ctx.fillText('1. แผ่นฐาน (ลากวาง)', bpCenterX, bpTopY - 8);
+
+            // Drop Halo at Center Ground
+            ctx.save();
+            ctx.strokeStyle = '#F37021';
+            ctx.fillStyle = 'rgba(243, 112, 33, 0.10)';
+            ctx.lineWidth = 1.8;
+            ctx.setLineDash([4, 3]);
+            ctx.beginPath();
+            ctx.roundRect(cx - plateW / 2 - 4, plateTopY - 8, plateW + 8, 22, 6);
+            ctx.fill();
+            ctx.stroke();
+            ctx.fillStyle = '#9a3412';
+            ctx.fillText('วางแผ่นฐานตรงนี้', cx, plateTopY - 13);
+            ctx.restore();
+            ctx.textAlign = 'left';
+          } else {
+            sim.hitBoxes.plate = { x: 0, y: 0, w: 0, h: 0 };
+          }
+
+          // --- EXCAVATED TEST HOLE AT CENTER (Step >= 2) ---
+          if (sim.fieldStep >= 2) {
+            ctx.fillStyle = '#3f2e21';
+            ctx.beginPath();
+            ctx.moveTo(cx - holeHalfW, groundY);
+            ctx.lineTo(cx - holeHalfW + 3, groundY + holeDepth - 6);
+            ctx.quadraticCurveTo(cx, groundY + holeDepth + 4, cx + holeHalfW - 3, groundY + holeDepth - 6);
+            ctx.lineTo(cx + holeHalfW, groundY);
+            ctx.closePath();
+            ctx.fill();
+
+            if (sim.sandFillRatio > 0) {
+              const holeFillFrac = Math.min(1, sim.sandFillRatio / 0.72);
+              const fillTopY = (groundY + holeDepth) - (holeDepth + plateH) * holeFillFrac;
+              ctx.fillStyle = '#eab308';
+              ctx.beginPath();
+              ctx.moveTo(cx - holeHalfW + 1, fillTopY);
+              ctx.lineTo(cx + holeHalfW - 1, fillTopY);
+              ctx.lineTo(cx + holeHalfW - 3, groundY + holeDepth - 6);
+              ctx.quadraticCurveTo(cx, groundY + holeDepth + 4, cx - holeHalfW + 3, groundY + holeDepth - 6);
+              ctx.closePath();
+              ctx.fill();
+            }
+
+            ctx.fillStyle = '#ffffff';
+            ctx.font = 'bold 10px Prompt, Sarabun, sans-serif';
+            ctx.textAlign = 'center';
+            ctx.fillText('หลุมทดสอบ Ø 152.4 mm', cx, groundY + holeDepth + 15);
+            ctx.textAlign = 'left';
+          }
+
+          // --- CHISEL & SPOON (Active at Step 1 to dig hole) ---
+          let chiselX = leftX;
+          let chiselY = 186;
+          if (sim.drag.item === 'chisel') {
+            chiselX = sim.drag.x;
+            chiselY = sim.drag.y;
+          }
+          ctx.save();
+          ctx.translate(chiselX, chiselY);
+          ctx.rotate(-0.35);
+          if (sim.fieldStep === 1 && (sim.drag.hoveredItem === 'chisel' || sim.drag.item === 'chisel')) {
+            ctx.shadowColor = 'rgba(217, 119, 6, 0.6)';
+            ctx.shadowBlur = 10;
+          }
+          // Steel Chisel Blade + Orange Handle
+          ctx.fillStyle = '#cbd5e1';
+          ctx.strokeStyle = '#1e293b';
+          ctx.lineWidth = 1.4;
+          ctx.fillRect(-4, -3, 28, 6);
+          ctx.strokeRect(-4, -3, 28, 6);
+          ctx.fillStyle = '#ea580c';
+          ctx.beginPath();
+          ctx.roundRect(-24, -4.5, 20, 9, 3);
+          ctx.fill();
+          ctx.stroke();
+          ctx.restore();
+
+          if (sim.fieldStep === 1) {
+            sim.hitBoxes.chisel = { x: chiselX - 30, y: chiselY - 18, w: 62, h: 36 };
+            ctx.fillStyle = '#92400e';
+            ctx.font = 'bold 10px Prompt, Sarabun, sans-serif';
+            ctx.textAlign = 'center';
+            ctx.fillText('2. สกัดขุดดิน (คลิก/ลาก)', chiselX, chiselY - 16);
+            ctx.textAlign = 'left';
+          } else {
+            sim.hitBoxes.chisel = { x: 0, y: 0, w: 0, h: 0 };
+          }
+
+          // --- MOISTURE-TIGHT SOIL PAN (กะละมังดินชื้น) ON LOWER LEFT ---
+          let panX = leftX;
+          let panY = groundY;
+          if (sim.drag.item === 'pan') {
+            panX = sim.drag.x;
+            panY = sim.drag.y;
+          } else if (sim.fieldStep === 3 && sim.drag.item !== 'jar') {
+            panX = rightX;
+            panY = scaleTopY;
+          }
+
+          const panW = 78;
+          const panH = 20;
+          if (sim.fieldStep >= 2) {
+            // Moist Soil Mound inside Pan
+            ctx.fillStyle = preset.soilHue;
+            ctx.beginPath();
+            ctx.moveTo(panX - panW / 2 + 6, panY - panH + 3);
+            ctx.quadraticCurveTo(panX, panY - panH - 15, panX + panW / 2 - 6, panY - panH + 3);
+            ctx.closePath();
+            ctx.fill();
+          }
+
+          ctx.save();
+          if (sim.fieldStep === 2 && (sim.drag.hoveredItem === 'pan' || sim.drag.item === 'pan')) {
+            ctx.shadowColor = 'rgba(2, 132, 199, 0.6)';
+            ctx.shadowBlur = 10;
+          }
+          ctx.fillStyle = '#94a3b8';
+          ctx.strokeStyle = sim.fieldStep === 2 ? '#0284c7' : '#334155';
+          ctx.lineWidth = 1.5;
+          ctx.beginPath();
+          ctx.moveTo(panX - panW / 2, panY - panH);
+          ctx.lineTo(panX + panW / 2, panY - panH);
+          ctx.lineTo(panX + panW / 2 - 9, panY);
+          ctx.lineTo(panX - panW / 2 + 9, panY);
+          ctx.closePath();
+          ctx.fill();
+          ctx.stroke();
+          ctx.restore();
+
+          sim.hitBoxes.pan = { x: panX - panW / 2 - 6, y: panY - panH - 18, w: panW + 12, h: panH + 22 };
+          ctx.fillStyle = '#0f172a';
+          ctx.font = 'bold 9.5px Prompt, Sarabun, sans-serif';
+          ctx.textAlign = 'center';
+          ctx.fillText(sim.fieldStep === 2 ? '3. ลากชั่ง W_wet →' : 'กะละมังดินชื้น', panX, panY + 13);
+          ctx.textAlign = 'left';
+
+          // --- SAND-CONE JAR ASSEMBLY (Step 3: Scale W1 -> Step 4-5: Inverted on Plate -> Step 6: Scale W2) ---
+          let jarX = leftX;
+          let jarBottomY = 106;
+          let jarScale = 0.56;
+
+          if (sim.drag.item === 'jar') {
+            jarX = sim.drag.x;
+            jarBottomY = sim.drag.y + 40;
+            jarScale = 0.85;
+          } else if (sim.fieldStep === 4) {
+            jarX = rightX;
+            jarBottomY = scaleTopY;
+            jarScale = 0.68;
+          } else if (sim.fieldStep === 5) {
+            jarX = cx;
+            jarBottomY = plateTopY;
+            jarScale = 1.0;
+          } else if (sim.fieldStep === 6) {
+            jarX = rightX;
+            jarBottomY = scaleTopY;
+            jarScale = 0.68;
+          }
+
+          const coneFillInField = sim.sandFillRatio > 0.72
+            ? Math.min(1, (sim.sandFillRatio - 0.72) / 0.28)
+            : 0;
+          const remFrac = 1 - sim.sandFillRatio * 0.42;
+
+          ctx.save();
+          if (sim.drag.hoveredItem === 'jar' || sim.drag.item === 'jar') {
+            ctx.shadowColor = 'rgba(243, 112, 33, 0.55)';
+            ctx.shadowBlur = 12;
+          }
+          sim.hitBoxes.jar = drawSandConeAssembly(jarX, jarBottomY, remFrac, coneFillInField, jarScale);
+          ctx.restore();
+
+          ctx.fillStyle = '#0f172a';
+          ctx.font = 'bold 9.5px Prompt, Sarabun, sans-serif';
+          ctx.textAlign = 'center';
+          if (sim.fieldStep === 3) {
+            ctx.fillText('4. ลากกรวยชั่ง W₁ →', jarX, jarBottomY + 12);
+          } else if (sim.fieldStep === 4) {
+            ctx.fillText('← 5. ลากคว่ำบนแผ่นฐาน', jarX, jarBottomY - 126 * jarScale);
+          } else if (sim.fieldStep === 5 && sim.sandFillRatio >= 0.95) {
+            ctx.fillStyle = '#059669';
+            ctx.fillText('6. ลากกลับไปชั่ง W₂ →', jarX, jarBottomY - 184);
+          }
+          ctx.textAlign = 'left';
+        }
+
+        ctx.restore();
+        } catch (err) {
+          console.error('Apparatus render error:', err);
+        }
+        requestAnimationFrame(renderSandApparatusCanvas);
+      }
+
+      // =========================================================================
+      // 8. PART 3: HIGH-DPI FIELD QC CHART (COMPACTION CURVE + FIELD STATIONS)
+      // =========================================================================
+      const qcCanvas = document.getElementById('qcChartCanvas');
+      const qcCtx = qcCanvas.getContext('2d');
+
+      function drawFieldQcChart(derivedList) {
+        try {
+          const container = document.getElementById('qcChartContainer');
+          if (!container) return;
+          const rect = container.getBoundingClientRect();
+          const dpr = window.devicePixelRatio || 1;
+          const W = Math.max(320, rect.width);
+          const H = Math.max(340, rect.height);
+
+          if (qcCanvas.width !== Math.round(W * dpr) || qcCanvas.height !== Math.round(H * dpr)) {
+            qcCanvas.width = Math.round(W * dpr);
+            qcCanvas.height = Math.round(H * dpr);
+          }
+
+          const ctx = qcCtx;
+          ctx.save();
+          ctx.scale(dpr, dpr);
+          ctx.clearRect(0, 0, W, H);
+
+          ctx.fillStyle = '#ffffff';
+          ctx.fillRect(0, 0, W, H);
+
+          const pad = { left: 66, right: 68, top: 28, bottom: 52 };
+          const plotW = W - pad.left - pad.right;
+          const plotH = H - pad.top - pad.bottom;
+
+          const omc = state.labRef.omc;
+          const gdMax = state.labRef.gammadMaxKn;
+          const curv = state.labRef.curvature;
+          const gs = state.labRef.gs;
+
+          const allW = [omc, ...derivedList.map((d) => d.wField)];
+          const xMin = Math.max(0, Math.floor((Math.min(...allW) - 4) / 2) * 2);
+          const xMax = Math.ceil((Math.max(...allW) + 5) / 2) * 2;
+
+          const allY = [gdMax, ...derivedList.map((d) => d.gammaDryKn)];
+          const yMinKn = Math.floor(Math.min(...allY) - 1.5);
+          const yMaxKn = Math.ceil(Math.max(...allY) + 1.2);
+
+          const toX = (w) => pad.left + ((w - xMin) / (xMax - xMin)) * plotW;
+          const toY = (gd) => pad.top + plotH - ((gd - yMinKn) / (yMaxKn - yMinKn)) * plotH;
+
+          // Horizontal Gridlines & Dual Y-Axes (kN/m³ Left, g/cm³ Right)
+          ctx.strokeStyle = '#e2e8f0';
+          ctx.lineWidth = 1;
+          ctx.font = '500 11px JetBrains Mono, monospace';
+
+          for (let yKn = Math.ceil(yMinKn); yKn <= yMaxKn; yKn += 1.0) {
+            const py = toY(yKn);
+            ctx.beginPath();
+            ctx.moveTo(pad.left, py);
+            ctx.lineTo(pad.left + plotW, py);
+            ctx.stroke();
+
+            ctx.fillStyle = '#0f172a';
+            ctx.textAlign = 'right';
+            ctx.fillText(yKn.toFixed(1), pad.left - 8, py + 4);
+
+            ctx.fillStyle = '#475569';
+            ctx.textAlign = 'left';
+            ctx.fillText((yKn / G_CONV).toFixed(2), pad.left + plotW + 8, py + 4);
+          }
+
+          // Vertical Gridlines (Moisture Content w %)
+          const xStep = (xMax - xMin) > 16 ? 2 : 1;
+          for (let w = xMin; w <= xMax; w += xStep) {
+            const px = toX(w);
+            ctx.beginPath();
+            ctx.moveTo(px, pad.top);
+            ctx.lineTo(px, pad.top + plotH);
+            ctx.stroke();
+
+            ctx.fillStyle = '#0f172a';
+            ctx.textAlign = 'center';
+            ctx.fillText(w.toFixed(0), px, pad.top + plotH + 18);
+          }
+
+          // Plot Frame
+          ctx.strokeStyle = '#64748b';
+          ctx.lineWidth = 1.5;
+          ctx.strokeRect(pad.left, pad.top, plotW, plotH);
+
+          ctx.save();
+          ctx.beginPath();
+          ctx.rect(pad.left, pad.top, plotW, plotH);
+          ctx.clip();
+
+          // 1. Field Compaction Acceptance Zone
+          const reqKn = gdMax * (state.spec.rcPercent / 100);
+          const wLow = omc - state.spec.moistureTol;
+          const wHigh = omc + state.spec.moistureTol;
+          const bx1 = toX(wLow);
+          const bx2 = toX(wHigh);
+          const by2 = toY(reqKn);
+
+          if (by2 > pad.top) {
+            ctx.fillStyle = 'rgba(16, 185, 129, 0.14)';
+            ctx.fillRect(bx1, pad.top, bx2 - bx1, by2 - pad.top);
+
+            ctx.strokeStyle = '#059669';
+            ctx.lineWidth = 1.6;
+            ctx.setLineDash([5, 4]);
+            ctx.strokeRect(bx1, pad.top, bx2 - bx1, by2 - pad.top);
+            ctx.setLineDash([]);
+
+            ctx.fillStyle = '#065f46';
+            ctx.font = 'bold 11px Prompt, Sarabun, sans-serif';
+            ctx.textAlign = 'center';
+            ctx.fillText(`Acceptance Zone (≥ ${state.spec.rcPercent}%)`, (bx1 + bx2) / 2, by2 - 7);
+          }
+
+          // 2. Zero Air Voids Curve (ZAV, S = 100%)
+          ctx.save();
+          ctx.strokeStyle = '#2563eb';
+          ctx.lineWidth = 2;
+          ctx.beginPath();
+          let startedZav = false;
+          let zavLabelPos = null;
+          for (let w = xMin; w <= xMax; w += 0.25) {
+            const gdZav = (gs * G_CONV) / (1 + (w / 100) * gs);
+            const px = toX(w);
+            const py = toY(gdZav);
+            if (!startedZav) {
+              ctx.moveTo(px, py);
+              startedZav = true;
+            } else {
+              ctx.lineTo(px, py);
+            }
+            if (py >= pad.top + 18 && py <= pad.top + plotH - 18 && px <= pad.left + plotW - 60) {
+              zavLabelPos = { x: px, y: py };
+            }
+          }
+          ctx.stroke();
+          ctx.restore();
+
+          if (zavLabelPos) {
+            ctx.fillStyle = '#2563eb';
+            ctx.font = 'bold 10.5px JetBrains Mono, monospace';
+            ctx.textAlign = 'left';
+            ctx.fillText(`ZAV (Gs=${gs.toFixed(2)})`, zavLabelPos.x + 6, zavLabelPos.y - 6);
+          }
+
+          // 3. Reference Laboratory Proctor Curve
+          ctx.strokeStyle = '#334155';
+          ctx.lineWidth = 2.6;
+          ctx.beginPath();
+          let startedLab = false;
+          for (let w = Math.max(xMin, omc - 6.5); w <= Math.min(xMax, omc + 6.5); w += 0.2) {
+            const dw = w - omc;
+            const penalty = dw > 0 ? 1.15 : 1.0;
+            const gdLab = gdMax - curv * penalty * dw * dw;
+            const px = toX(w);
+            const py = toY(gdLab);
+            if (!startedLab) {
+              ctx.moveTo(px, py);
+              startedLab = true;
+            } else {
+              ctx.lineTo(px, py);
+            }
+          }
+          ctx.stroke();
+
+          // Lab Peak Marker
+          const peakX = toX(omc);
+          const peakY = toY(gdMax);
+          ctx.fillStyle = '#0f172a';
+          ctx.beginPath();
+          ctx.moveTo(peakX, peakY - 6);
+          ctx.lineTo(peakX + 6, peakY);
+          ctx.lineTo(peakX, peakY + 6);
+          ctx.lineTo(peakX - 6, peakY);
+          ctx.closePath();
+          ctx.fill();
+
+          ctx.fillStyle = '#0f172a';
+          ctx.font = 'bold 10.5px JetBrains Mono, monospace';
+          ctx.textAlign = 'center';
+          ctx.fillText(`Lab Peak (${omc.toFixed(1)}%, ${gdMax.toFixed(2)})`, peakX, peakY - 10);
+
+          // 4. Plot the 3 Field Test Points
+          derivedList.forEach((d, idx) => {
+            const px = toX(d.wField);
+            const py = toY(d.gammaDryKn);
+            const color = d.passedAll ? '#059669' : '#e11d48';
+
+            ctx.fillStyle = color;
+            ctx.strokeStyle = '#ffffff';
+            ctx.lineWidth = 2;
+            ctx.beginPath();
+            ctx.arc(px, py, 6.5, 0, Math.PI * 2);
+            ctx.fill();
+            ctx.stroke();
+
+            ctx.fillStyle = color;
+            ctx.font = 'bold 10.5px Prompt, Sarabun, sans-serif';
+            ctx.textAlign = 'left';
+            ctx.fillText(`#${idx + 1} (${d.relCompaction.toFixed(1)}%)`, px + 9, py + 4);
+          });
+
+          ctx.restore();
+
+          // Axis Titles
+          ctx.fillStyle = '#0f172a';
+          ctx.font = 'bold 12px Prompt, Sarabun, sans-serif';
+          ctx.textAlign = 'center';
+          ctx.fillText('ปริมาณความชื้นในสนาม, Field Water Content, w (%)', pad.left + plotW / 2, H - 12);
+
+          ctx.save();
+          ctx.translate(18, pad.top + plotH / 2);
+          ctx.rotate(-Math.PI / 2);
+          ctx.fillText('หน่วยน้ำหนักแห้ง, Dry Unit Weight, γd (kN/m³)', 0, 0);
+          ctx.restore();
+
+          ctx.save();
+          ctx.translate(W - 14, pad.top + plotH / 2);
+          ctx.rotate(Math.PI / 2);
+          ctx.fillStyle = '#475569';
+          ctx.fillText('ความหนาแน่นแห้ง, Dry Density, ρd (g/cm³)', 0, 0);
+          ctx.restore();
+
+          ctx.restore();
+        } catch (err) {
+          console.error('QC chart render error:', err);
+        }
+      }
+
+      // =========================================================================
+      // 9. EVENT LISTENERS FOR CALIBRATION, FIELD TEST, MODES & TABS
+      // =========================================================================
+      // Stage Switcher (Calibration 1 / Calibration 2 / Field Test)
+      const stageBtns = {
+        calib_sand: document.getElementById('stageCalibSandBtn'),
+        calib_cone: document.getElementById('stageCalibConeBtn'),
+        field: document.getElementById('stageFieldBtn')
+      };
+
+      function setSimulationStage(stageName) {
+        state.stage = stageName;
+        state.sim.valveOpen = false;
+
+        Object.entries(stageBtns).forEach(([key, btn]) => {
+          btn.className = key === stageName
+            ? 'stage-pill active px-3 py-1.5 rounded-lg text-xs font-bold transition'
+            : 'stage-pill px-3 py-1.5 rounded-lg text-xs font-bold text-slate-300 hover:text-white transition';
+        });
+
+        document.getElementById('panelCalibSand').classList.toggle('hidden', stageName !== 'calib_sand');
+        document.getElementById('panelCalibCone').classList.toggle('hidden', stageName !== 'calib_cone');
+        document.getElementById('panelFieldTest').classList.toggle('hidden', stageName !== 'field');
+
+        const badge = document.getElementById('activeStageBadge');
+        if (stageName === 'calib_sand') {
+          badge.textContent = 'ขั้นตอน ก.1: สอบเทียบความหนาแน่นทราย (ρ_sand)';
+          setSimFeedback('info', '<strong>การสอบเทียบความหนาแน่นทราย:</strong> กดปุ่ม <strong>"1. เปิดวาล์วปล่อยทรายลงภาชนะสอบเทียบ"</strong> หรือคลิกที่วาล์วบนภาพ');
+        } else if (stageName === 'calib_cone') {
+          badge.textContent = 'ขั้นตอน ก.2: สอบเทียบมวลทรายในกรวย (W_cone)';
+          setSimFeedback('info', '<strong>การสอบเทียบมวลทรายในกรวย:</strong> กดปุ่ม <strong>"1. เปิดวาล์วปล่อยทรายเต็มกรวยและแผ่นฐาน"</strong> เพื่อหาค่า W_cone');
+        } else {
+          badge.textContent = `ขั้นตอน ข: ทดสอบในสนาม (จุดที่ #${state.sim.stationIdx + 1})`;
+          setSimFeedback('info', '<strong>พร้อมทดสอบในสนาม (6 ขั้นตอน):</strong> ลาก <strong>แผ่นฐาน (Base Plate)</strong> มุมซ้ายบนมาวางบนผิวดิน (หรือกดปุ่มลัดด้านขวา)');
+        }
+        updateHudAndProgress();
+      }
+
+      stageBtns.calib_sand.addEventListener('click', () => setSimulationStage('calib_sand'));
+      stageBtns.calib_cone.addEventListener('click', () => setSimulationStage('calib_cone'));
+      stageBtns.field.addEventListener('click', () => setSimulationStage('field'));
+
+      // Calibration 1 Controls (Sand Bulk Density: rho_sand)
+      document.getElementById('btnCalibSandOpenValve').addEventListener('click', () => {
+        const sim = state.sim;
+        if (sim.calibSandFill >= 1) {
+          setSimFeedback('info', 'ทรายเต็มภาชนะสอบเทียบแล้ว กด <strong>"2. ปิดวาล์ว ปาดเรียบ และชั่งภาชนะ + ทราย (W_cs)"</strong>');
+          return;
+        }
+        sim.calibSandStep = 1;
+        sim.valveOpen = true;
+        playLabSound('sand');
+        updateHudAndProgress();
+        setSimFeedback('info', 'เปิดวาล์วแล้ว ทรายมาตรฐานกำลังไหลลงในภาชนะสอบเทียบ (V_c = 2,124 cm³)...');
+      });
+
+      document.getElementById('btnCalibSandTrimWeigh').addEventListener('click', () => {
+        const sim = state.sim;
+        if (sim.calibSandFill < 0.95 && sim.calibSandStep === 0) {
+          setSimFeedback('warn', 'กรุณาเปิดวาล์วปล่อยทรายมาตรฐานลงภาชนะสอบเทียบให้เต็มก่อนปาดเรียบและชั่งน้ำหนัก');
+          return;
+        }
+        sim.valveOpen = false;
+        sim.calibSandFill = 1;
+        sim.calibSandStep = 2;
+        playLabSound('chime');
+        recalculateAll();
+        updateHudAndProgress();
+        setSimFeedback('success', `ปาดเรียบและชั่งน้ำหนักเรียบร้อย! ได้ค่าความหนาแน่นรวมของทราย <strong>ρ_sand = ${state.calib.rhoSand.toFixed(3)} g/cm³</strong>`);
+      });
+
+      document.getElementById('btnCalibSandReset').addEventListener('click', () => {
+        const sim = state.sim;
+        sim.calibSandStep = 0;
+        sim.calibSandFill = 0;
+        sim.valveOpen = false;
+        updateHudAndProgress();
+        setSimFeedback('info', 'รีเซ็ตภาชนะสอบเทียบเรียบร้อย กด <strong>"1. เปิดวาล์วปล่อยทรายลงภาชนะสอบเทียบ"</strong>');
+      });
+
+      // Calibration 2 Controls (Cone & Base Plate Sand Mass: W_cone)
+      document.getElementById('btnCalibConeOpenValve').addEventListener('click', () => {
+        const sim = state.sim;
+        if (sim.calibConeFill >= 1) {
+          setSimFeedback('info', 'ทรายเต็มกรวยและช่องแผ่นฐานแล้ว กด <strong>"2. ปิดวาล์วและชั่งมวลชุดกรวยทรายที่เหลือ (W_f)"</strong>');
+          return;
+        }
+        sim.calibConeStep = 1;
+        sim.valveOpen = true;
+        playLabSound('sand');
+        updateHudAndProgress();
+        setSimFeedback('info', 'เปิดวาล์วแล้ว ทรายกำลังไหลเติมเต็มกรวยและช่องแผ่นฐานบนพื้นเรียบ...');
+      });
+
+      document.getElementById('btnCalibConeCloseWeigh').addEventListener('click', () => {
+        const sim = state.sim;
+        if (sim.calibConeFill < 0.95 && sim.calibConeStep === 0) {
+          setSimFeedback('warn', 'กรุณาเปิดวาล์วปล่อยทรายให้เต็มกรวยและช่องแผ่นฐานก่อนปิดวาล์วและชั่งน้ำหนัก');
+          return;
+        }
+        sim.valveOpen = false;
+        sim.calibConeFill = 1;
+        sim.calibConeStep = 2;
+        playLabSound('chime');
+        recalculateAll();
+        updateHudAndProgress();
+        setSimFeedback('success', `ปิดวาล์วและชั่งน้ำหนักเรียบร้อย! ได้มวลทรายค้างกรวยและแผ่นฐาน <strong>W_cone = ${state.calib.wCone.toFixed(1)} g</strong>`);
+      });
+
+      document.getElementById('btnCalibConeReset').addEventListener('click', () => {
+        const sim = state.sim;
+        sim.calibConeStep = 0;
+        sim.calibConeFill = 0;
+        sim.valveOpen = false;
+        updateHudAndProgress();
+        setSimFeedback('info', 'รีเซ็ตการสอบเทียบมวลทรายในกรวยเรียบร้อย กด <strong>"1. เปิดวาล์วปล่อยทรายเต็มกรวยและแผ่นฐาน"</strong>');
+      });
+
+      // Field Test Controls (6 Shortcut Buttons + Direct Canvas Drag & Click)
+      document.getElementById('simPointSelect').addEventListener('change', (e) => {
+        state.sim.stationIdx = parseInt(e.target.value, 10);
+        document.getElementById('activeStageBadge').textContent = `ขั้นตอน ข: ทดสอบในสนาม (จุดที่ #${state.sim.stationIdx + 1})`;
+        resetFieldSim(false);
+        recalculateAll();
+      });
+
+      document.getElementById('btnFieldPlacePlate').addEventListener('click', execFieldStep1PlacePlate);
+      document.getElementById('btnFieldDigHole').addEventListener('click', execFieldStep2DigHole);
+      document.getElementById('btnFieldWeighWet').addEventListener('click', execFieldStep3WeighWet);
+      document.getElementById('btnFieldWeighW1').addEventListener('click', execFieldStep4WeighW1);
+      document.getElementById('btnFieldOpenSand').addEventListener('click', execFieldStep5InvertAndPour);
+      document.getElementById('btnFieldCloseWeigh').addEventListener('click', execFieldStep6CloseAndWeighW2);
+      document.getElementById('btnFieldReset').addEventListener('click', () => resetFieldSim(true));
+
+      // Quick Demo Button for 6-Step Field Test
+      document.getElementById('quickFieldDemoBtn').addEventListener('click', () => {
+        if (state.sim.demoRunning) return;
+        resetFieldSim(false);
+        state.sim.demoRunning = true;
+
+        setTimeout(() => {
+          execFieldStep1PlacePlate();
+          setTimeout(() => {
+            execFieldStep2DigHole();
+            setTimeout(() => {
+              execFieldStep3WeighWet();
+              setTimeout(() => {
+                execFieldStep4WeighW1();
+                setTimeout(() => {
+                  execFieldStep5InvertAndPour();
+                  setTimeout(() => {
+                    state.sim.demoRunning = false;
+                    execFieldStep6CloseAndWeighW2();
+                  }, 1150);
+                }, 550);
+              }, 550);
+            }, 500);
+          }, 450);
+        }, 250);
+      });
+
+      // Direct Canvas Drag-and-Drop & Valve Click Interactions
+      function inBox(px, py, b) {
+        return px >= b.x && px <= b.x + b.w && py >= b.y && py <= b.y + b.h;
+      }
+
+      function handleFieldPointerDown(clientX, clientY) {
+        const rect = sandCanvas.getBoundingClientRect();
+        const x = clientX - rect.left;
+        const y = clientY - rect.top;
+        const sim = state.sim;
+
+        if (state.stage !== 'field') {
+          const hb = sim.valveHitBox;
+          if (inBox(x, y, hb)) {
+            sim.valveOpen = !sim.valveOpen;
+            if (sim.valveOpen) playLabSound('sand');
+            updateHudAndProgress();
+          }
+          return;
+        }
+
+        if (sim.demoRunning) return;
+
+        // Check Valve click when Sand-Cone Jar is inverted on Base Plate (Step 5)
+        if (sim.fieldStep === 5 && inBox(x, y, sim.valveHitBox)) {
+          sim.valveOpen = !sim.valveOpen;
+          if (sim.valveOpen) playLabSound('sand');
+          updateHudAndProgress();
+          return;
+        }
+
+        // Step 0: Drag Base Plate
+        if (sim.fieldStep === 0 && inBox(x, y, sim.hitBoxes.plate)) {
+          sim.drag.item = 'plate';
+          sim.drag.x = x;
+          sim.drag.y = y;
+          return;
+        }
+
+        // Step 1: Click or Drag Chisel & Scoop to dig hole
+        if (sim.fieldStep === 1 && inBox(x, y, sim.hitBoxes.chisel)) {
+          sim.drag.item = 'chisel';
+          sim.drag.x = x;
+          sim.drag.y = y;
+          return;
+        }
+
+        // Step 2: Drag Soil Pan to Digital Scale
+        if (sim.fieldStep === 2 && inBox(x, y, sim.hitBoxes.pan)) {
+          sim.drag.item = 'pan';
+          sim.drag.x = x;
+          sim.drag.y = y;
+          return;
+        }
+
+        // Step 3 (Jar -> Scale W1), Step 4 (Jar -> Base Plate), Step 5 (Jar -> Scale W2)
+        if ((sim.fieldStep === 3 || sim.fieldStep === 4 || (sim.fieldStep === 5 && sim.sandFillRatio >= 0.95)) &&
+            inBox(x, y, sim.hitBoxes.jar)) {
+          sim.drag.item = 'jar';
+          sim.drag.x = x;
+          sim.drag.y = y;
+        }
+      }
+
+      function handleFieldPointerMove(clientX, clientY) {
+        const rect = sandCanvas.getBoundingClientRect();
+        const x = clientX - rect.left;
+        const y = clientY - rect.top;
+        const sim = state.sim;
+
+        if (sim.drag.item) {
+          sim.drag.x = Math.max(30, Math.min(rect.width - 30, x));
+          sim.drag.y = Math.max(24, Math.min(rect.height - 24, y));
+          sandCanvas.style.cursor = 'grabbing';
+          return;
+        }
+
+        const hb = sim.valveHitBox;
+        const showValve = state.stage !== 'field' || sim.fieldStep === 5;
+        sim.valveHovered = showValve && inBox(x, y, hb);
+
+        sim.drag.hoveredItem = null;
+        if (state.stage === 'field' && !sim.demoRunning) {
+          if (sim.fieldStep === 0 && inBox(x, y, sim.hitBoxes.plate)) sim.drag.hoveredItem = 'plate';
+          else if (sim.fieldStep === 1 && inBox(x, y, sim.hitBoxes.chisel)) sim.drag.hoveredItem = 'chisel';
+          else if (sim.fieldStep === 2 && inBox(x, y, sim.hitBoxes.pan)) sim.drag.hoveredItem = 'pan';
+          else if ((sim.fieldStep === 3 || sim.fieldStep === 4 || (sim.fieldStep === 5 && sim.sandFillRatio >= 0.95)) &&
+                   inBox(x, y, sim.hitBoxes.jar)) {
+            sim.drag.hoveredItem = 'jar';
+          }
+        }
+
+        if (sim.drag.hoveredItem) sandCanvas.style.cursor = 'grab';
+        else if (sim.valveHovered) sandCanvas.style.cursor = 'pointer';
+        else sandCanvas.style.cursor = 'default';
+      }
+
+      function handleFieldPointerUp() {
+        const sim = state.sim;
+        const item = sim.drag.item;
+        if (!item) return;
+
+        const { x, y } = sim.drag;
+        sim.drag.item = null;
+        sandCanvas.style.cursor = 'default';
+
+        if (item === 'plate' && inBox(x, y, sim.hitBoxes.holeZone)) {
+          execFieldStep1PlacePlate();
+        } else if (item === 'chisel' && inBox(x, y, sim.hitBoxes.holeZone)) {
+          execFieldStep2DigHole();
+        } else if (item === 'pan' && inBox(x, y, sim.hitBoxes.scaleZone)) {
+          execFieldStep3WeighWet();
+        } else if (item === 'jar') {
+          if (sim.fieldStep === 3 && inBox(x, y, sim.hitBoxes.scaleZone)) {
+            execFieldStep4WeighW1();
+          } else if (sim.fieldStep === 4 && inBox(x, y, sim.hitBoxes.holeZone)) {
+            execFieldStep5InvertAndPour();
+          } else if (sim.fieldStep === 5 && inBox(x, y, sim.hitBoxes.scaleZone)) {
+            execFieldStep6CloseAndWeighW2();
+          }
+        }
+      }
+
+      sandCanvas.addEventListener('mousedown', (e) => handleFieldPointerDown(e.clientX, e.clientY));
+      window.addEventListener('mousemove', (e) => handleFieldPointerMove(e.clientX, e.clientY));
+      window.addEventListener('mouseup', handleFieldPointerUp);
+
+      sandCanvas.addEventListener('touchstart', (e) => {
+        if (e.touches.length > 0) {
+          const t = e.touches[0];
+          handleFieldPointerDown(t.clientX, t.clientY);
+          if (state.sim.drag.item) e.preventDefault();
+        }
+      }, { passive: false });
+
+      window.addEventListener('touchmove', (e) => {
+        if (state.sim.drag.item) {
+          e.preventDefault();
+          const t = e.touches[0];
+          handleFieldPointerMove(t.clientX, t.clientY);
+        }
+      }, { passive: false });
+
+      window.addEventListener('touchend', handleFieldPointerUp);
+
+      // Calibration Inputs & Field Case Presets
+      document.getElementById('fieldPresetSelect').addEventListener('change', (e) => {
+        loadPresetDataset(e.target.value, false);
+      });
+
+      document.getElementById('rhoSandInput').addEventListener('change', (e) => {
+        const val = parseFloat(e.target.value);
+        if (!Number.isNaN(val) && val > 1.0 && val < 2.0) {
+          state.calib.rhoSand = val;
+          recalculateAll();
+        }
+      });
+
+      document.getElementById('wConeInput').addEventListener('change', (e) => {
+        const val = parseFloat(e.target.value);
+        if (!Number.isNaN(val) && val > 200 && val < 4000) {
+          state.calib.wCone = val;
+          recalculateAll();
+        }
+      });
+
+      document.getElementById('randomizeDataBtn').addEventListener('click', () => {
+        loadPresetDataset(state.presetKey, true);
+        playLabSound('chime');
+      });
+
+      // Instructor vs Student Practice Mode
+      const modeInstBtn = document.getElementById('modeInstructorBtn');
+      const modeStuBtn = document.getElementById('modeStudentBtn');
+
+      function setAppMode(newMode) {
+        state.mode = newMode;
+        const isStu = newMode === 'student';
+
+        modeInstBtn.className = isStu
+          ? 'px-3.5 py-1.5 rounded-lg text-xs sm:text-sm font-bold text-slate-300 hover:text-white transition'
+          : 'px-3.5 py-1.5 rounded-lg text-xs sm:text-sm font-bold bg-orange-500 text-white shadow transition';
+
+        modeStuBtn.className = isStu
+          ? 'px-3.5 py-1.5 rounded-lg text-xs sm:text-sm font-bold bg-orange-500 text-white shadow transition'
+          : 'px-3.5 py-1.5 rounded-lg text-xs sm:text-sm font-bold text-slate-300 hover:text-white transition';
+
+        document.getElementById('studentActionGroup').classList.toggle('hidden', !isStu);
+        document.getElementById('studentActionGroup').classList.toggle('flex', isStu);
+        document.getElementById('studentBanner').classList.toggle('hidden', !isStu);
+
+        recalculateAll();
+      }
+
+      modeInstBtn.addEventListener('click', () => setAppMode('instructor'));
+      modeStuBtn.addEventListener('click', () => setAppMode('student'));
+      document.getElementById('checkStudentBtn').addEventListener('click', gradeStudentAnswers);
+      document.getElementById('revealSolutionBtn').addEventListener('click', revealStudentSolutions);
+
+      // Part 3 Lab Reference & Field Spec Controls
+      document.getElementById('labGammadMaxInput').addEventListener('change', (e) => {
+        const val = parseFloat(e.target.value);
+        if (!Number.isNaN(val) && val > 10 && val < 26) {
+          state.labRef.gammadMaxKn = val;
+          recalculateAll();
+        }
+      });
+
+      document.getElementById('labOmcInput').addEventListener('change', (e) => {
+        const val = parseFloat(e.target.value);
+        if (!Number.isNaN(val) && val > 2 && val < 40) {
+          state.labRef.omc = val;
+          recalculateAll();
+        }
+      });
+
+      document.getElementById('specRcSlider').addEventListener('input', (e) => {
+        state.spec.rcPercent = parseInt(e.target.value, 10);
+        recalculateAll();
+      });
+
+      document.getElementById('specTolSlider').addEventListener('input', (e) => {
+        state.spec.moistureTol = parseFloat(e.target.value);
+        recalculateAll();
+      });
+
+      // Top View Tabs
+      document.querySelectorAll('.tab-btn').forEach((btn) => {
+        btn.addEventListener('click', () => {
+          document.querySelectorAll('.tab-btn').forEach((b) => {
+            b.classList.remove('active');
+            b.classList.add('text-slate-700');
+          });
+          btn.classList.add('active');
+          btn.classList.remove('text-slate-700');
+
+          const view = btn.dataset.view;
+          ['part1', 'part2', 'part3'].forEach((p) => {
+            document.getElementById(`section-${p}`).classList.toggle('hidden', view !== 'all' && view !== p);
+          });
+          recalculateAll();
+        });
+      });
+
+      // Sound Toggle
+      document.getElementById('soundToggleBtn').addEventListener('click', () => {
+        state.soundEnabled = !state.soundEnabled;
+        document.getElementById('soundIcon').textContent = state.soundEnabled ? '🔊' : '🔇';
+        document.getElementById('soundLabel').textContent = state.soundEnabled ? 'เสียงทรายไหล/ขุดหลุม: เปิด' : 'เสียงทรายไหล/ขุดหลุม: ปิด';
+      });
+
+      // Formula Modal
+      const formulaModal = document.getElementById('formulaModal');
+      document.getElementById('formulaModalBtn').addEventListener('click', () => formulaModal.classList.remove('hidden'));
+      document.getElementById('closeFormulaModalBtn').addEventListener('click', () => formulaModal.classList.add('hidden'));
+      formulaModal.addEventListener('click', (e) => {
+        if (e.target === formulaModal) formulaModal.classList.add('hidden');
+      });
+
+      // Custom Logo Upload Override
+      const logoFileInput = document.getElementById('logoFileInput');
+      document.getElementById('logoTriggerBtn').addEventListener('click', () => logoFileInput.click());
+      logoFileInput.addEventListener('change', (e) => {
+        const file = e.target.files && e.target.files[0];
+        if (!file) return;
+        const reader = new FileReader();
+        reader.onload = (ev) => {
+          const img = document.getElementById('customLogoImg');
+          img.src = ev.target.result;
+          img.classList.remove('hidden');
+          document.getElementById('defaultTtcSvg').classList.add('hidden');
+        };
+        reader.readAsDataURL(file);
+      });
+
+      // Export Chart as PNG
+      document.getElementById('exportChartBtn').addEventListener('click', () => {
+        const link = document.createElement('a');
+        link.download = `ASTM_D1556_Sand_Cone_Field_QC_${state.presetKey}.png`;
+        link.href = qcCanvas.toDataURL('image/png');
+        link.click();
+      });
+
+      // Window Resize Handler
+      window.addEventListener('resize', () => {
+        recalculateAll();
+      });
+
+      // =========================================================================
+      // 10. INITIALIZE VIRTUAL LAB
+      // =========================================================================
+      loadPresetDataset('SUBBASE', false);
+      setSimulationStage('field');
+      requestAnimationFrame(renderSandApparatusCanvas);
+    });
+  </script>
+</body>
+</html>
