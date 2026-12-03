@@ -1,0 +1,2371 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>California Bearing Ratio (CBR) Test (ASTM D1883) - Virtual Lab | TTC KMUTNB</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Prompt:wght@400;500;600;700;800&family=Sarabun:wght@400;500;600;700&family=JetBrains+Mono:wght@500;600;700&display=swap" rel="stylesheet" />
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          fontFamily: {
+            sans: ['Sarabun', 'Prompt', 'system-ui', 'sans-serif'],
+            display: ['Prompt', 'Sarabun', 'sans-serif'],
+            mono: ['JetBrains Mono', 'monospace'],
+          },
+          colors: {
+            kmutnb: {
+              orange: '#F37021',
+              dark: '#C8530E',
+              light: '#FFF3EB',
+            }
+          }
+        }
+      }
+    };
+  </script>
+  <style>
+    body {
+      font-family: 'Sarabun', 'Prompt', system-ui, sans-serif;
+      background-color: #f1f5f9;
+      color: #0f172a;
+    }
+    h1, h2, h3, h4, .font-display {
+      font-family: 'Prompt', 'Sarabun', system-ui, sans-serif;
+    }
+    .tab-btn.active {
+      background-color: #0f172a;
+      color: #ffffff;
+      box-shadow: 0 4px 12px rgba(15, 23, 42, 0.18);
+    }
+    .mold-card.active {
+      border-color: #F37021;
+      background-color: #FFF3EB;
+      box-shadow: 0 0 0 2px rgba(243, 112, 33, 0.25);
+    }
+    .stage-pill.active {
+      background-color: #F37021;
+      color: #ffffff;
+      box-shadow: 0 2px 8px rgba(243, 112, 33, 0.3);
+    }
+    input[type="number"]::-webkit-inner-spin-button,
+    input[type="number"]::-webkit-outer-spin-button {
+      opacity: 1;
+    }
+    .table-scroll::-webkit-scrollbar {
+      height: 8px;
+    }
+    .table-scroll::-webkit-scrollbar-track {
+      background: #e2e8f0;
+      border-radius: 4px;
+    }
+    .table-scroll::-webkit-scrollbar-thumb {
+      background: #94a3b8;
+      border-radius: 4px;
+    }
+  </style>
+</head>
+<body class="min-h-screen flex flex-col selection:bg-orange-200 selection:text-slate-900">
+
+  <!-- ==================== TOP HEADER & BRANDING ==================== -->
+  <header class="bg-white border-b border-slate-200 shadow-sm sticky top-0 z-40">
+    <div class="max-w-[1440px] mx-auto px-3 sm:px-6 py-2.5 flex flex-col lg:flex-row lg:items-center lg:justify-between gap-3">
+      
+      <!-- Logo + Title + Instructor Credit -->
+      <div class="flex items-center gap-3.5">
+        <!-- Official TTC KMUTNB Emblem with Curved Thai Text & Local Upload Override -->
+        <div class="relative group shrink-0">
+          <button type="button" id="logoTriggerBtn" title="คลิกเพื่ออัปโหลดรูปภาพโลโก้ภาควิชา" class="w-16 h-16 sm:w-[76px] sm:h-[76px] rounded-2xl bg-white border-2 border-slate-200 hover:border-orange-500 shadow-sm flex items-center justify-center overflow-hidden transition-all focus:outline-none focus:ring-2 focus:ring-orange-400">
+            <svg id="defaultTtcSvg" viewBox="0 0 140 140" class="w-full h-full p-0.5" xmlns="http://www.w3.org/2000/svg" aria-label="โลโก้ภาควิชาครุศาสตร์โยธา มจพ.">
+              <defs>
+                <path id="ttcBottomArc" d="M 16,80 A 54,54 0 0,0 124,80" fill="none" />
+              </defs>
+              <circle cx="70" cy="70" r="67" fill="#FFFFFF" />
+              
+              <!-- 6 Upward Orange Rays radiating from crown apex (70, 10) -->
+              <g stroke="#F37021" stroke-width="2.5" stroke-linecap="round">
+                <line x1="70" y1="10" x2="32" y2="44" />
+                <line x1="70" y1="10" x2="45" y2="48" />
+                <line x1="70" y1="10" x2="57" y2="50" />
+                <line x1="70" y1="10" x2="83" y2="50" />
+                <line x1="70" y1="10" x2="95" y2="48" />
+                <line x1="70" y1="10" x2="108" y2="44" />
+              </g>
+
+              <!-- Orange Thai Royal Crown (Phra Maha Mongkut) -->
+              <g fill="#F37021">
+                <polygon points="70,13 65.5,43 74.5,43" />
+                <polygon points="70,41 55,48 85,48" />
+                <rect x="52" y="48.5" width="36" height="4.5" rx="1.5" />
+                <path d="M52,49 Q45,45 47,38 Q49,43 53,46 Z" />
+                <path d="M88,49 Q95,45 93,38 Q91,43 87,46 Z" />
+                <path d="M54,53 L56,67 L61,67 L61,57 L79,57 L79,67 L84,67 L86,53 Z" />
+                <path d="M66,64 C66,60 72,59 72,62 C72,64 68,64 69,66 C70,68 74,67 74,64" fill="none" stroke="#F37021" stroke-width="2.2" stroke-linecap="round" />
+                <path d="M53,68 Q70,71 87,68 L85,71 Q70,74 55,71 Z" />
+              </g>
+
+              <!-- Bold Black "TTC" -->
+              <text x="70" y="94" text-anchor="middle" font-family="Prompt, Arial, sans-serif" font-weight="800" font-size="25" letter-spacing="1" fill="#0F172A">TTC</text>
+              <!-- Bold Black "KMUTNB" directly below TTC -->
+              <text x="70" y="109" text-anchor="middle" font-family="Prompt, Arial, sans-serif" font-weight="800" font-size="13.5" letter-spacing="0.8" fill="#0F172A">KMUTNB</text>
+
+              <!-- Curved Black Thai Text along bottom semicircular arc -->
+              <text font-family="Prompt, Sarabun, sans-serif" font-weight="700" font-size="11.2" fill="#0F172A" letter-spacing="0.4">
+                <textPath href="#ttcBottomArc" startOffset="50%" text-anchor="middle">
+                  ภาควิชาครุศาสตร์โยธา
+                </textPath>
+              </text>
+            </svg>
+            <img id="customLogoImg" alt="Custom Department Logo" class="hidden w-full h-full object-contain p-1" />
+          </button>
+          <input type="file" id="logoFileInput" accept="image/*" class="hidden" />
+          <span class="hidden group-hover:block absolute -bottom-7 left-1/2 -translate-x-1/2 whitespace-nowrap bg-slate-800 text-white text-[10px] px-2 py-0.5 rounded shadow z-50">
+            คลิกเปลี่ยนโลโก้
+          </span>
+        </div>
+
+        <!-- Title & Exact Credit -->
+        <div>
+          <div class="flex flex-wrap items-center gap-2">
+            <span class="inline-flex items-center px-2.5 py-0.5 rounded-full text-xs font-bold bg-orange-100 text-orange-800 border border-orange-300">
+              VIRTUAL GEOTECHNICAL LAB
+            </span>
+            <span class="inline-flex items-center px-2.5 py-0.5 rounded-full text-xs font-bold bg-slate-900 text-white font-mono">
+              ASTM D1883
+            </span>
+          </div>
+          <h1 class="text-lg sm:text-2xl font-bold text-slate-900 leading-tight mt-0.5">
+            Virtual Lab: การทดสอบหาค่าอัตราส่วนการแบกทานของแคลิฟอร์เนีย <span class="text-orange-600">(CBR Test)</span>
+          </h1>
+          <p class="text-xs sm:text-sm font-medium text-slate-600 mt-0.5">
+            พัฒนาสื่อการสอนโดย รศ.ดร.อิทธิพล มีผล ภาควิชาครุศาสตร์โยธา มจพ.
+          </p>
+        </div>
+      </div>
+
+      <!-- Right Quick Controls -->
+      <div class="flex flex-wrap items-center gap-2 self-start lg:self-center">
+        <button type="button" id="soundToggleBtn" class="inline-flex items-center gap-1.5 px-3 py-2 rounded-lg text-xs sm:text-sm font-semibold bg-slate-100 hover:bg-slate-200 text-slate-800 border border-slate-300 transition">
+          <span id="soundIcon">🔊</span>
+          <span id="soundLabel">เสียงเครื่องกด: เปิด</span>
+        </button>
+        <button type="button" id="formulaModalBtn" class="inline-flex items-center gap-1.5 px-3 py-2 rounded-lg text-xs sm:text-sm font-semibold bg-blue-50 hover:bg-blue-100 text-blue-800 border border-blue-200 transition">
+          <span>📐</span>
+          <span>สมการและมาตรฐาน ASTM D1883</span>
+        </button>
+      </div>
+    </div>
+
+    <!-- View Filter Tabs -->
+    <div class="bg-slate-100 border-t border-slate-200">
+      <div class="max-w-[1440px] mx-auto px-3 sm:px-6 py-2 flex flex-wrap items-center justify-between gap-2">
+        <div class="flex flex-wrap items-center gap-1.5" role="tablist">
+          <button type="button" data-view="all" class="tab-btn active px-3.5 py-1.5 rounded-lg text-xs sm:text-sm font-semibold transition">
+            🖥️ แสดงทั้งหมด 3 ส่วน
+          </button>
+          <button type="button" data-view="part1" class="tab-btn px-3.5 py-1.5 rounded-lg text-xs sm:text-sm font-semibold text-slate-700 hover:bg-white transition">
+            1. อุปกรณ์จำลอง (Soaking & Penetration)
+          </button>
+          <button type="button" data-view="part2" class="tab-btn px-3.5 py-1.5 rounded-lg text-xs sm:text-sm font-semibold text-slate-700 hover:bg-white transition">
+            2. ตารางบันทึกผล (3 Mold)
+          </button>
+          <button type="button" data-view="part3" class="tab-btn px-3.5 py-1.5 rounded-lg text-xs sm:text-sm font-semibold text-slate-700 hover:bg-white transition">
+            3. กราฟ Stress–Penetration & Design CBR
+          </button>
+        </div>
+        <div class="text-xs text-slate-600 font-medium hidden md:block">
+          หน่วยความเค้นคู่ขนาน: <span class="font-bold text-slate-900">kPa</span> และ <span class="font-bold text-slate-900">psi</span> (<span class="font-mono">1 psi = 6.8948 kPa</span> | พื้นที่หัวกด <span class="font-mono">1,935 mm²</span>)
+        </div>
+      </div>
+    </div>
+  </header>
+
+  <!-- ==================== MAIN WORKSPACE ==================== -->
+  <main class="flex-1 max-w-[1440px] w-full mx-auto px-3 sm:px-6 py-5 space-y-6">
+
+    <!-- ==================== PART 1: INTERACTIVE CBR APPARATUS SIMULATION ==================== -->
+    <section id="section-part1" class="bg-white rounded-2xl border border-slate-200 shadow-sm overflow-hidden">
+      <div class="bg-slate-900 text-white px-4 sm:px-6 py-3.5 flex flex-col sm:flex-row sm:items-center sm:justify-between gap-2">
+        <div class="flex items-center gap-2.5">
+          <span class="w-7 h-7 rounded-lg bg-orange-500 text-white font-bold flex items-center justify-center text-sm">1</span>
+          <div>
+            <h2 class="text-base sm:text-lg font-bold">ส่วนที่ 1: จำลองอุปกรณ์และการทดสอบ CBR ตามมาตรฐาน ASTM D1883</h2>
+            <p class="text-xs text-slate-300">เลือกตัวอย่าง Mold (10, 25, 56 ครั้ง) → ขั้นตอนแช่น้ำ 96 ชม. (% Swell) → ขั้นตอนกดเจาะทะลุ (1.27 mm/min)</p>
+          </div>
+        </div>
+
+        <!-- Stage Toggle Pills -->
+        <div class="inline-flex rounded-xl bg-slate-800 p-1 border border-slate-700 self-start sm:self-center">
+          <button type="button" id="stageSoakBtn" class="stage-pill px-3 py-1.5 rounded-lg text-xs sm:text-sm font-bold text-slate-300 hover:text-white transition">
+            💧 ขั้นตอน ก: แช่น้ำ 96 ชม. (Swell)
+          </button>
+          <button type="button" id="stagePenBtn" class="stage-pill active px-3 py-1.5 rounded-lg text-xs sm:text-sm font-bold transition">
+            ⚙️ ขั้นตอน ข: กดเจาะทะลุ (Penetration)
+          </button>
+        </div>
+      </div>
+
+      <div class="p-4 sm:p-6 space-y-5">
+        <!-- 3-Mold Compaction Energy Selector -->
+        <div>
+          <label class="block text-xs font-bold uppercase tracking-wider text-slate-500 mb-2">
+            เลือกตัวอย่างดินบดอัด 3 ระดับพลังงาน (3-Mold Compaction Effort — Mold Ø 152.4 mm, H_net = 116.43 mm, V = 2,124 cm³)
+          </label>
+          <div class="grid grid-cols-1 md:grid-cols-3 gap-3" id="moldSelectorGrid">
+            <!-- Mold 1 -->
+            <button type="button" data-mold="0" class="mold-card text-left p-3.5 rounded-xl border-2 border-slate-200 transition">
+              <div class="flex items-center justify-between">
+                <span class="font-display font-bold text-base text-slate-900">Mold #1 (พลังงานต่ำ)</span>
+                <span class="px-2 py-0.5 rounded bg-slate-700 text-white text-xs font-bold font-mono">10 Blows/Layer</span>
+              </div>
+              <div class="mt-1.5 text-xs text-slate-700 flex items-center justify-between">
+                <span>γd = <strong class="font-mono" id="cardMold0Gammad">17.85 kN/m³</strong></span>
+                <span>CBR = <strong class="font-mono text-orange-700" id="cardMold0Cbr">28.4%</strong></span>
+              </div>
+            </button>
+
+            <!-- Mold 2 -->
+            <button type="button" data-mold="1" class="mold-card active text-left p-3.5 rounded-xl border-2 border-slate-200 transition">
+              <div class="flex items-center justify-between">
+                <span class="font-display font-bold text-base text-slate-900">Mold #2 (พลังงานปานกลาง)</span>
+                <span class="px-2 py-0.5 rounded bg-orange-600 text-white text-xs font-bold font-mono">25 Blows/Layer</span>
+              </div>
+              <div class="mt-1.5 text-xs text-slate-700 flex items-center justify-between">
+                <span>γd = <strong class="font-mono" id="cardMold1Gammad">19.10 kN/m³</strong></span>
+                <span>CBR = <strong class="font-mono text-orange-700" id="cardMold1Cbr">52.0%</strong></span>
+              </div>
+            </button>
+
+            <!-- Mold 3 -->
+            <button type="button" data-mold="2" class="mold-card text-left p-3.5 rounded-xl border-2 border-slate-200 transition">
+              <div class="flex items-center justify-between">
+                <span class="font-display font-bold text-base text-slate-900">Mold #3 (พลังงานสูง)</span>
+                <span class="px-2 py-0.5 rounded bg-indigo-700 text-white text-xs font-bold font-mono">56 Blows/Layer</span>
+              </div>
+              <div class="mt-1.5 text-xs text-slate-700 flex items-center justify-between">
+                <span>γd = <strong class="font-mono" id="cardMold2Gammad">20.25 kN/m³</strong></span>
+                <span>CBR = <strong class="font-mono text-orange-700" id="cardMold2Cbr">78.5%</strong></span>
+              </div>
+            </button>
+          </div>
+        </div>
+
+        <!-- Simulation Stage: Left Apparatus Canvas + Right Stage Controls -->
+        <div class="grid grid-cols-1 lg:grid-cols-12 gap-5 items-stretch">
+          
+          <!-- Left 7 Cols: High-DPI Interactive Canvas -->
+          <div class="lg:col-span-7 bg-slate-50 rounded-xl border border-slate-200 p-3 sm:p-4 flex flex-col justify-between">
+            <div class="flex flex-wrap items-center justify-between gap-2 mb-2">
+              <div class="flex items-center gap-2">
+                <span class="inline-block w-2.5 h-2.5 rounded-full bg-emerald-500"></span>
+                <span class="text-xs sm:text-sm font-bold text-slate-800" id="apparatusHeaderSpec">
+                  ASTM D1883 | Piston Ø 49.63 mm (A = 1,935 mm² = 3.00 in.²) | Rate 1.27 mm/min
+                </span>
+              </div>
+              <span class="text-xs font-mono font-semibold px-2.5 py-0.5 rounded bg-orange-100 text-orange-800 border border-orange-300" id="activeMoldBadge">
+                กำลังทดสอบ: Mold #2 (25 Blows/Layer)
+              </span>
+            </div>
+
+            <div id="cbrCanvasContainer" class="relative w-full h-[390px] sm:h-[440px] bg-white rounded-xl border border-slate-200 overflow-hidden shadow-inner">
+              <canvas id="cbrApparatusCanvas" class="block w-full h-full"></canvas>
+
+              <!-- Floating Digital Load & Penetration Readout -->
+              <div class="absolute top-3 right-3 bg-slate-900/95 text-white border border-slate-700 rounded-xl px-3.5 py-2.5 shadow-lg backdrop-blur-sm space-y-1">
+                <div class="text-[10px] uppercase tracking-wider text-slate-400 font-semibold" id="hudTopTitle">Load Cell & Penetration Gauge</div>
+                <div class="flex items-baseline justify-between gap-4">
+                  <span class="text-xs text-slate-300" id="hudRow1Label">แรงกด (Load):</span>
+                  <span class="font-mono text-base sm:text-lg font-bold text-orange-400" id="hudRow1Val">0.00 kN</span>
+                </div>
+                <div class="flex items-baseline justify-between gap-4">
+                  <span class="text-xs text-slate-300" id="hudRow2Label">ระยะจม (Pen.):</span>
+                  <span class="font-mono text-sm sm:text-base font-bold text-emerald-400" id="hudRow2Val">0.00 mm</span>
+                </div>
+              </div>
+            </div>
+
+            <!-- Feedback Banner -->
+            <div id="cbrFeedbackBanner" class="mt-3 p-3 rounded-xl bg-blue-50 border border-blue-200 text-blue-900 text-xs sm:text-sm flex items-start gap-2.5">
+              <span class="text-base leading-none mt-0.5">ℹ️</span>
+              <div id="cbrFeedbackText">
+                <strong>พร้อมทดสอบการกดเจาะทะลุ:</strong> คลิกที่ <strong>พวงมาลัย/หัวกดบนภาพจำลอง</strong> หรือกดปุ่ม <strong>"กดเจาะ +1 จุดอ่าน"</strong> เพื่อบันทึกแรงกดตามระยะจมมาตรฐาน ASTM D1883
+              </div>
+            </div>
+          </div>
+
+          <!-- Right 5 Cols: Stage A (Soaking) & Stage B (Penetration) Controls -->
+          <div class="lg:col-span-5 bg-slate-50 rounded-xl border border-slate-200 p-4 flex flex-col justify-between space-y-3.5">
+            
+            <!-- ===== STAGE A PANEL: 96-HOUR SOAKING & SWELL ===== -->
+            <div id="panelStageSoak" class="hidden space-y-3.5">
+              <div class="bg-white p-3.5 rounded-xl border border-slate-200 space-y-2.5">
+                <div class="flex items-center justify-between">
+                  <h3 class="font-bold text-sm text-slate-900">การแช่น้ำและวัดการบวมตัว (96-hr Soaking)</h3>
+                  <span class="px-2 py-0.5 rounded bg-sky-100 text-sky-800 font-mono text-xs font-bold">ASTM D1883</span>
+                </div>
+                <p class="text-xs text-slate-600 leading-relaxed">
+                  วางตุ้มน้ำหนักกดทับวงแหวน (Surcharge Weights) ไม่น้อยกว่า <strong>4.54 kg (10 lbf)</strong> ติดตั้งขาตั้งและ Dial Gauge (ความละเอียด 0.01 mm) แล้วแช่น้ำนาน <strong>96 ชั่วโมง (4 วัน)</strong>
+                </p>
+
+                <div class="pt-1">
+                  <div class="flex justify-between text-xs font-bold text-slate-700 mb-1">
+                    <label for="soakTimeSlider">ระยะเวลาแช่น้ำ (Soaking Duration)</label>
+                    <span id="soakTimeLabel" class="font-mono text-sky-700">96 ชั่วโมง (4 วัน)</span>
+                  </div>
+                  <input type="range" id="soakTimeSlider" min="0" max="96" step="24" value="96" class="w-full accent-sky-600 cursor-pointer" />
+                  <div class="flex justify-between text-[10px] font-mono text-slate-500 mt-1">
+                    <span>0 ชม.</span>
+                    <span>24 ชม.</span>
+                    <span>48 ชม.</span>
+                    <span>72 ชม.</span>
+                    <span>96 ชม.</span>
+                  </div>
+                </div>
+              </div>
+
+              <!-- Swell Dial Reading & Formula Card -->
+              <div class="bg-white p-3.5 rounded-xl border border-slate-200 space-y-2 text-xs">
+                <div class="font-bold text-slate-800 border-b border-slate-100 pb-1">ผลการอ่านค่า Swell Dial Gauge (Mold ปัจจุบัน):</div>
+                <div class="flex justify-between">
+                  <span class="text-slate-600">ค่าอ่านเริ่มต้น (Initial Reading, t = 0 hr):</span>
+                  <span class="font-mono font-bold text-slate-900" id="swellInitDisplay">0.00 mm</span>
+                </div>
+                <div class="flex justify-between">
+                  <span class="text-slate-600">ค่าอ่านปัจจุบัน (Current Reading):</span>
+                  <span class="font-mono font-bold text-sky-700" id="swellCurrDisplay">0.42 mm</span>
+                </div>
+                <div class="flex justify-between">
+                  <span class="text-slate-600">ความสูงดินสุทธิเริ่มต้น (H₀):</span>
+                  <span class="font-mono font-bold text-slate-900">116.43 mm</span>
+                </div>
+                <div class="pt-1.5 border-t border-slate-200 flex justify-between items-center text-sm">
+                  <span class="font-bold text-slate-900">ร้อยละการบวมตัว (% Swell):</span>
+                  <span class="font-mono font-extrabold text-orange-600" id="swellPercentDisplay">0.36 %</span>
+                </div>
+              </div>
+
+              <button type="button" id="proceedToPenBtn" class="w-full py-2.5 px-4 rounded-xl bg-orange-600 hover:bg-orange-700 text-white font-bold text-sm shadow transition">
+                ครบ 96 ชม. → ย้ายไปเครื่องกดเจาะทะลุ (Stage ข)
+              </button>
+            </div>
+
+            <!-- ===== STAGE B PANEL: PENETRATION LOADING TEST ===== -->
+            <div id="panelStagePen" class="space-y-3.5">
+              <!-- Live 3-Metric Readout Cards -->
+              <div class="grid grid-cols-3 gap-2">
+                <div class="bg-white p-2.5 rounded-xl border border-slate-200 text-center">
+                  <div class="text-[11px] font-semibold text-slate-500">ระยะจม (Pen.)</div>
+                  <div class="font-mono text-sm sm:text-base font-bold text-slate-900 mt-0.5" id="cardPenMm">0.00 mm</div>
+                  <div class="font-mono text-[11px] text-slate-500" id="cardPenIn">0.000 in.</div>
+                </div>
+                <div class="bg-white p-2.5 rounded-xl border border-slate-200 text-center">
+                  <div class="text-[11px] font-semibold text-slate-500">แรงกด (Load)</div>
+                  <div class="font-mono text-sm sm:text-base font-bold text-orange-600 mt-0.5" id="cardLoadKn">0.00 kN</div>
+                  <div class="font-mono text-[11px] text-slate-500" id="cardLoadLbf">0 lbf</div>
+                </div>
+                <div class="bg-white p-2.5 rounded-xl border border-slate-200 text-center">
+                  <div class="text-[11px] font-semibold text-slate-500">ความเค้น (Stress)</div>
+                  <div class="font-mono text-sm sm:text-base font-bold text-blue-700 mt-0.5" id="cardStressKpa">0 kPa</div>
+                  <div class="font-mono text-[11px] text-slate-500" id="cardStressPsi">0 psi</div>
+                </div>
+              </div>
+
+              <!-- Progress Bar across 12 Standard Readings -->
+              <div class="bg-white p-3.5 rounded-xl border border-slate-200 space-y-2">
+                <div class="flex items-center justify-between text-xs font-bold">
+                  <span class="text-slate-700">ความคืบหน้าการกดเจาะทะลุ (0.00 – 12.70 mm):</span>
+                  <span id="penStepBadge" class="px-2 py-0.5 rounded bg-slate-800 text-white font-mono">จุดที่ 1 / 12</span>
+                </div>
+                <div class="w-full bg-slate-200 rounded-full h-2.5 overflow-hidden">
+                  <div id="penProgressBar" class="bg-orange-500 h-2.5 rounded-full transition-all duration-200" style="width: 0%"></div>
+                </div>
+                <div class="flex justify-between text-[11px] text-slate-600 font-mono">
+                  <span>จุดมาตรฐาน: 2.54 mm (0.10") & 5.08 mm (0.20")</span>
+                  <span id="penTimeElapsed">เวลา: 0.0 นาที</span>
+                </div>
+              </div>
+
+              <!-- Action Buttons -->
+              <div class="space-y-2">
+                <button type="button" id="btnNextPenStep" class="w-full py-2.5 px-3.5 rounded-xl bg-slate-900 hover:bg-slate-800 text-white font-bold text-sm shadow-sm transition flex items-center justify-between">
+                  <span>⬇️ กดเจาะ +1 จุดอ่าน (Next Reading)</span>
+                  <span class="text-xs bg-slate-700 px-2 py-0.5 rounded font-mono" id="nextPenTargetTag">ถัดไป: 0.64 mm</span>
+                </button>
+
+                <div class="grid grid-cols-2 gap-2">
+                  <button type="button" id="btnAutoPenRun" class="py-2.5 px-3 rounded-xl bg-orange-600 hover:bg-orange-700 text-white font-bold text-xs sm:text-sm shadow-sm transition">
+                    ▶️ เดินเครื่องอัตโนมัติ (1.27 mm/min)
+                  </button>
+                  <button type="button" id="btnResetPen" class="py-2.5 px-3 rounded-xl bg-slate-200 hover:bg-slate-300 text-slate-800 font-semibold text-xs sm:text-sm transition">
+                    🔄 รีเซ็ตการกด Mold นี้
+                  </button>
+                </div>
+              </div>
+            </div>
+
+            <!-- Concise Factual ASTM D1883 Standard Note -->
+            <div class="p-2.5 rounded-xl bg-slate-100 border border-slate-300 text-[11px] sm:text-xs text-slate-700 leading-relaxed">
+              <strong>ข้อกำหนดมาตรฐาน ASTM D1883:</strong> แท่งกดทรงกระบอกเส้นผ่านศูนย์กลาง <strong>49.63 mm</strong> (พื้นที่หน้าตัด <strong>1,935 mm²</strong> หรือ <strong>3.00 in.²</strong>) กดด้วยอัตราคงที่ <strong>1.27 mm/min (0.05 in./min)</strong> ภายใต้ตุ้มน้ำหนักกดทับ (Surcharge) ไม่น้อยกว่า 4.54 kg (10 lbf)
+            </div>
+
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== PART 2: DUAL-MODE DATA SHEET (3 MOLDS) ==================== -->
+    <section id="section-part2" class="bg-white rounded-2xl border border-slate-200 shadow-sm overflow-hidden">
+      <div class="bg-slate-900 text-white px-4 sm:px-6 py-3.5 flex flex-col md:flex-row md:items-center md:justify-between gap-3">
+        <div class="flex items-center gap-2.5">
+          <span class="w-7 h-7 rounded-lg bg-orange-500 text-white font-bold flex items-center justify-center text-sm">2</span>
+          <div>
+            <h2 class="text-base sm:text-lg font-bold">ส่วนที่ 2: ตารางบันทึกและคำนวณผลการทดสอบ CBR 3 Mold (Dual-Mode Data Sheet)</h2>
+            <p class="text-xs text-slate-300">แสดงหน่วยคู่ขนาน kPa และ psi พร้อมโหมดสอนหน้าชั้นและโหมดฝึกหัดนักศึกษาตรวจคำตอบอัตโนมัติ</p>
+          </div>
+        </div>
+
+        <!-- Mode Switcher -->
+        <div class="inline-flex rounded-xl bg-slate-800 p-1 border border-slate-700 self-start md:self-center">
+          <button type="button" id="modeInstructorBtn" class="px-3.5 py-1.5 rounded-lg text-xs sm:text-sm font-bold bg-orange-500 text-white shadow transition">
+            👨‍🏫 โหมดสอนหน้าชั้น (Instructor Mode)
+          </button>
+          <button type="button" id="modeStudentBtn" class="px-3.5 py-1.5 rounded-lg text-xs sm:text-sm font-bold text-slate-300 hover:text-white transition">
+            ✍️ โหมดฝึกหัดนักศึกษา (Student Practice Mode)
+          </button>
+        </div>
+      </div>
+
+      <div class="p-4 sm:p-6 space-y-5">
+        <!-- Soil Preset, Randomize & Student Grading Bar -->
+        <div class="bg-slate-50 p-3.5 rounded-xl border border-slate-200 flex flex-col xl:flex-row xl:items-center xl:justify-between gap-3">
+          
+          <div class="flex flex-wrap items-center gap-3">
+            <div>
+              <label for="soilPresetSelect" class="block text-[11px] font-bold text-slate-500 uppercase">ชนิดดินตัวอย่าง (Soil Presets)</label>
+              <select id="soilPresetSelect" class="mt-0.5 rounded-lg border border-slate-300 bg-white px-3 py-1.5 text-xs sm:text-sm font-bold text-slate-900 focus:border-orange-500 focus:outline-none">
+                <option value="BASE">1. Crushed Aggregate Base (หินคลุก / ลูกรังคุณภาพดี — CBR สูง)</option>
+                <option value="SUBBASE">2. Clayey Sand Subbase (ทรายปนดินเหนียว — CBR ปานกลาง)</option>
+                <option value="SUBGRADE">3. Soft Clay Subgrade (ดินเหนียวอ่อน — มีจุดหักงอช่วงต้นกราฟ Concave Upward)</option>
+              </select>
+            </div>
+
+            <div>
+              <label class="block text-[11px] font-bold text-slate-500 uppercase">พื้นที่หน้าตัดแท่งกดมาตรฐาน (A)</label>
+              <div class="mt-0.5 px-3 py-1.5 rounded-lg bg-slate-200 font-mono text-xs sm:text-sm font-bold text-slate-800">
+                1,935 mm² (3.00 in.²)
+              </div>
+            </div>
+          </div>
+
+          <div class="flex flex-wrap items-center gap-2">
+            <button type="button" id="randomizeDataBtn" class="px-3.5 py-2 rounded-lg bg-slate-800 hover:bg-slate-900 text-white text-xs sm:text-sm font-semibold shadow-sm transition flex items-center gap-1.5">
+              <span>🎲</span>
+              <span>สุ่มค่าใหม่ (Randomize)</span>
+            </button>
+
+            <!-- Student Grading Buttons -->
+            <div id="studentActionGroup" class="hidden flex-wrap items-center gap-2">
+              <button type="button" id="checkStudentBtn" class="px-3.5 py-2 rounded-lg bg-emerald-600 hover:bg-emerald-700 text-white text-xs sm:text-sm font-bold shadow-sm transition flex items-center gap-1.5">
+                <span>✅</span>
+                <span>ตรวจคำตอบ (Check Answers)</span>
+              </button>
+              <button type="button" id="revealSolutionBtn" class="px-3.5 py-2 rounded-lg bg-amber-500 hover:bg-amber-600 text-slate-950 text-xs sm:text-sm font-bold shadow-sm transition flex items-center gap-1.5">
+                <span>💡</span>
+                <span>เฉลย (Show Solution)</span>
+              </button>
+            </div>
+          </div>
+        </div>
+
+        <!-- Student Practice Banner -->
+        <div id="studentBanner" class="hidden p-3.5 rounded-xl bg-amber-50 border border-amber-300 text-amber-950 text-xs sm:text-sm flex flex-col sm:flex-row sm:items-center sm:justify-between gap-2">
+          <div>
+            <strong>โหมดฝึกหัดนักศึกษา:</strong> คำนวณค่าความเค้น <span class="font-mono font-bold">Stress (kPa, psi)</span> ในตาราง 2ข และค่า <span class="font-mono font-bold">CBR (%)</span> ในตาราง 2ก (เกณฑ์ความคลาดเคลื่อน <span class="font-mono font-bold">±2.0%</span>)
+          </div>
+          <div id="studentScoreBadge" class="shrink-0 px-3 py-1 rounded-lg bg-white border border-amber-300 font-bold text-slate-800">
+            คะแนน: รอตรวจคำตอบ
+          </div>
+        </div>
+
+        <!-- TABLE 2A: 3-MOLD COMPACTION, SWELL & CBR SUMMARY -->
+        <div class="space-y-2">
+          <div class="flex items-center justify-between">
+            <h3 class="font-bold text-sm sm:text-base text-slate-900">ตารางที่ 2ก: สรุปผลการบดอัด การบวมตัว และค่า CBR ของทั้ง 3 Mold (คลิกแถวเพื่อเลือก Mold)</h3>
+            <span class="text-xs text-slate-500 hidden sm:inline">เกณฑ์ ASTM D1883: ใช้ค่า CBR ที่ 2.54 mm เว้นแต่ CBR ที่ 5.08 mm มากกว่า</span>
+          </div>
+          <div class="table-scroll overflow-x-auto rounded-xl border border-slate-300">
+            <table class="w-full text-xs sm:text-sm text-left border-collapse min-w-[1060px]">
+              <thead>
+                <tr class="bg-slate-800 text-white text-center">
+                  <th class="p-2 border border-slate-700">Mold</th>
+                  <th class="p-2 border border-slate-700">จำนวนครั้งตอก<br/><span class="font-mono text-[11px] text-orange-300">Blows/Layer</span></th>
+                  <th class="p-2 border border-slate-700">ความชื้น<br/><span class="font-mono text-[11px] text-slate-300">w (%)</span></th>
+                  <th class="p-2 border border-slate-700">หน่วยน้ำหนักแห้ง<br/><span class="font-mono text-[11px] text-emerald-300">γd (kN/m³)</span></th>
+                  <th class="p-2 border border-slate-700">ความหนาแน่นแห้ง<br/><span class="font-mono text-[11px] text-emerald-300">ρd (g/cm³)</span></th>
+                  <th class="p-2 border border-slate-700">การบวมตัว<br/><span class="font-mono text-[11px] text-sky-300">% Swell</span></th>
+                  <th class="p-2 border border-slate-700">ค่าแก้จุดศูนย์<br/><span class="font-mono text-[11px] text-amber-300">x₀ (mm)</span></th>
+                  <th class="p-2 border border-slate-700 bg-slate-700">CBR @ 2.54 mm<br/><span class="font-mono text-[11px] text-orange-300">(%)</span></th>
+                  <th class="p-2 border border-slate-700 bg-slate-700">CBR @ 5.08 mm<br/><span class="font-mono text-[11px] text-orange-300">(%)</span></th>
+                  <th class="p-2 border border-slate-700 bg-orange-700">Governing CBR<br/><span class="font-mono text-[11px] text-white">(%)</span></th>
+                </tr>
+              </thead>
+              <tbody id="summaryTableBody" class="divide-y divide-slate-200 bg-white">
+                <!-- Populated dynamically -->
+              </tbody>
+            </table>
+          </div>
+        </div>
+
+        <!-- TABLE 2B: PENETRATION TEST RECORD FOR SELECTED MOLD -->
+        <div class="space-y-2">
+          <div class="flex flex-wrap items-center justify-between gap-2">
+            <h3 class="font-bold text-sm sm:text-base text-slate-900" id="penTableTitle">
+              ตารางที่ 2ข: บันทึกผลการกดเจาะทะลุของ Mold #2 (25 Blows/Layer)
+            </h3>
+            <span class="text-xs font-mono text-slate-600">
+              Stress (kPa) = Load (kN) × 1,000,000 / 1,935 mm² &nbsp;|&nbsp; Stress (psi) = Load (lbf) / 3.00 in.²
+            </span>
+          </div>
+          <div class="table-scroll overflow-x-auto rounded-xl border border-slate-300">
+            <table class="w-full text-xs sm:text-sm text-left border-collapse min-w-[900px]">
+              <thead>
+                <tr class="bg-slate-800 text-white text-center">
+                  <th class="p-2 border border-slate-700 w-16">ลำดับ</th>
+                  <th class="p-2 border border-slate-700">ระยะจม<br/><span class="font-mono text-[11px] text-emerald-300">Penetration (mm)</span></th>
+                  <th class="p-2 border border-slate-700">ระยะจม<br/><span class="font-mono text-[11px] text-slate-300">Penetration (in.)</span></th>
+                  <th class="p-2 border border-slate-700">แรงกดที่อ่านได้<br/><span class="font-mono text-[11px] text-orange-300">Load (kN)</span></th>
+                  <th class="p-2 border border-slate-700">แรงกดที่อ่านได้<br/><span class="font-mono text-[11px] text-orange-300">Load (lbf)</span></th>
+                  <th class="p-2 border border-slate-700 bg-slate-700">ความเค้นหัวกด<br/><span class="font-mono text-[11px] text-sky-300">Stress (kPa)</span></th>
+                  <th class="p-2 border border-slate-700 bg-slate-700">ความเค้นหัวกด<br/><span class="font-mono text-[11px] text-sky-300">Stress (psi)</span></th>
+                </tr>
+              </thead>
+              <tbody id="penTableBody" class="divide-y divide-slate-200 bg-white">
+                <!-- Populated dynamically -->
+              </tbody>
+            </table>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== PART 3: DUAL ENGINEERING CHARTS & DESIGN CBR ==================== -->
+    <section id="section-part3" class="bg-white rounded-2xl border border-slate-200 shadow-sm overflow-hidden">
+      <div class="bg-slate-900 text-white px-4 sm:px-6 py-3.5 flex flex-col sm:flex-row sm:items-center sm:justify-between gap-2">
+        <div class="flex items-center gap-2.5">
+          <span class="w-7 h-7 rounded-lg bg-orange-500 text-white font-bold flex items-center justify-center text-sm">3</span>
+          <div>
+            <h2 class="text-base sm:text-lg font-bold">ส่วนที่ 3: กราฟวิเคราะห์ Stress–Penetration (พร้อม Zero Correction) และกราฟหา Design CBR</h2>
+            <p class="text-xs text-slate-300">วิเคราะห์การปรับแก้จุดเริ่มต้นกราฟตาม ASTM D1883 และหาค่า Design CBR ที่เกณฑ์ความแน่นงานสนาม</p>
+          </div>
+        </div>
+      </div>
+
+      <div class="p-4 sm:p-6 space-y-6">
+        
+        <!-- ROW 1: CHART 1 (STRESS vs PENETRATION WITH ZERO CORRECTION) -->
+        <div class="grid grid-cols-1 lg:grid-cols-12 gap-6 items-start">
+          
+          <!-- Left 8 Cols: Stress-Penetration Canvas -->
+          <div class="lg:col-span-8 space-y-2.5">
+            <div class="flex flex-wrap items-center justify-between gap-2">
+              <div class="flex flex-wrap items-center gap-3 text-xs font-semibold">
+                <span class="inline-flex items-center gap-1.5"><span class="w-3 h-3 rounded-full bg-orange-600 inline-block"></span> Mold ที่เลือก</span>
+                <span class="inline-flex items-center gap-1.5"><span class="w-3 h-3 rounded-full bg-slate-400 inline-block"></span> Mold อื่นๆ</span>
+                <span class="inline-flex items-center gap-1.5"><span class="w-4 h-0.5 border-b-2 border-dashed border-rose-600 inline-block"></span> เส้นสัมผัสปรับแก้จุดศูนย์ (x₀)</span>
+                <span class="inline-flex items-center gap-1.5"><span class="w-3 h-3 rotate-45 bg-emerald-600 inline-block"></span> จุดอ่าน CBR (x₀+2.54 & x₀+5.08 mm)</span>
+              </div>
+              <button type="button" id="exportStressChartBtn" class="px-2.5 py-1 rounded-lg bg-slate-100 hover:bg-slate-200 text-slate-700 text-xs font-semibold border border-slate-300 transition">
+                💾 บันทึกภาพกราฟที่ 1 (.PNG)
+              </button>
+            </div>
+
+            <div id="stressChartContainer" class="relative w-full h-[380px] sm:h-[440px] bg-white rounded-xl border border-slate-300 shadow-inner overflow-hidden">
+              <canvas id="stressChartCanvas" class="block w-full h-full"></canvas>
+            </div>
+          </div>
+
+          <!-- Right 4 Cols: Selected Mold Zero-Correction & CBR Breakdown -->
+          <div class="lg:col-span-4 space-y-3.5">
+            <div class="bg-slate-900 text-white rounded-xl p-4 shadow-md space-y-3">
+              <div class="flex items-center justify-between border-b border-slate-700 pb-2">
+                <span class="text-xs font-bold uppercase tracking-wider text-orange-400" id="detailMoldTitle">ผลวิเคราะห์ Mold #2 (25 Blows)</span>
+                <span class="text-[11px] font-mono text-slate-400">ASTM D1883</span>
+              </div>
+
+              <!-- Zero Correction Box -->
+              <div class="bg-slate-800/90 rounded-lg p-3 border border-slate-700 space-y-1">
+                <div class="flex justify-between items-center text-xs">
+                  <span class="text-slate-300">การปรับแก้จุดเริ่มต้นกราฟ (Zero Shift, <strong>x₀</strong>):</span>
+                  <span class="font-mono font-bold text-rose-400 text-sm" id="detailZeroShift">0.00 mm</span>
+                </div>
+                <p class="text-[11px] text-slate-400 leading-snug" id="detailZeroNote">
+                  ช่วงต้นกราฟเป็นเส้นตรง/เว้าคว่ำปกติ ไม่ต้องปรับแก้จุดเริ่มต้น (x₀ = 0.00 mm)
+                </p>
+              </div>
+
+              <!-- Corrected Stress & CBR at 2.54 mm and 5.08 mm -->
+              <div class="grid grid-cols-2 gap-2.5 text-xs">
+                <div class="bg-slate-800/90 rounded-lg p-2.5 border border-slate-700">
+                  <div class="text-slate-400">ที่ระยะ <strong class="text-white" id="detailPen1Label">2.54 mm</strong> (0.10")</div>
+                  <div class="font-mono text-sm font-bold text-sky-300 mt-1" id="detailStress1">0 kPa (0 psi)</div>
+                  <div class="text-[10px] text-slate-400 mt-0.5">Std: 6,900 kPa (1,000 psi)</div>
+                  <div class="font-mono text-base font-bold text-emerald-400 mt-1" id="detailCbr1">CBR = 0.0%</div>
+                </div>
+
+                <div class="bg-slate-800/90 rounded-lg p-2.5 border border-slate-700">
+                  <div class="text-slate-400">ที่ระยะ <strong class="text-white" id="detailPen2Label">5.08 mm</strong> (0.20")</div>
+                  <div class="font-mono text-sm font-bold text-sky-300 mt-1" id="detailStress2">0 kPa (0 psi)</div>
+                  <div class="text-[10px] text-slate-400 mt-0.5">Std: 10,300 kPa (1,500 psi)</div>
+                  <div class="font-mono text-base font-bold text-emerald-400 mt-1" id="detailCbr2">CBR = 0.0%</div>
+                </div>
+              </div>
+
+              <!-- Governing CBR Highlight -->
+              <div class="bg-orange-600/20 border border-orange-500/60 rounded-lg p-3 flex items-center justify-between">
+                <div>
+                  <div class="text-xs font-bold text-orange-200">ค่า CBR ประจำ Mold นี้ (Governing CBR)</div>
+                  <div class="text-[11px] text-slate-300" id="detailGovRule">เลือกใช้ค่าที่ระยะจม 2.54 mm ตามมาตรฐาน</div>
+                </div>
+                <div class="font-mono text-2xl font-extrabold text-orange-400" id="detailGovCbr">0.0 %</div>
+              </div>
+            </div>
+
+            <!-- Standard ASTM D1883 Correction Explanation -->
+            <div class="p-3 rounded-xl bg-rose-50/80 border border-rose-200 text-xs text-slate-700 space-y-1">
+              <div class="font-bold text-rose-900">📌 หลักการ Zero-Slope Correction (ASTM D1883):</div>
+              <p class="leading-relaxed">
+                หากช่วงต้นของกราฟ Stress–Penetration มีลักษณะเว้าขึ้น (Concave Upward) เนื่องจากการปรับตัวของผิวดิน ให้ลากเส้นสัมผัสผ่านจุดเปลี่ยนโค้ง (Inflection Point) ลงมาตัดแกนนอนเพื่อกำหนดจุดเริ่มต้นใหม่ (<strong>x₀</strong>) แล้วจึงอ่านค่าความเค้นที่ระยะ <strong>x₀ + 2.54 mm</strong> และ <strong>x₀ + 5.08 mm</strong>
+              </p>
+            </div>
+          </div>
+        </div>
+
+        <hr class="border-slate-200" />
+
+        <!-- ROW 2: CHART 2 (DESIGN CBR vs DRY UNIT WEIGHT CURVE FROM 3 MOLDS) -->
+        <div class="grid grid-cols-1 lg:grid-cols-12 gap-6 items-start">
+          
+          <!-- Left 8 Cols: Design CBR vs Dry Density Canvas -->
+          <div class="lg:col-span-8 space-y-2.5">
+            <div class="flex flex-wrap items-center justify-between gap-2">
+              <h3 class="font-bold text-sm sm:text-base text-slate-900">
+                กราฟที่ 2: ความสัมพันธ์ระหว่าง Governing CBR (%) กับหน่วยน้ำหนักแห้ง γd (3-Mold Design CBR Method)
+              </h3>
+              <button type="button" id="exportDesignChartBtn" class="px-2.5 py-1 rounded-lg bg-slate-100 hover:bg-slate-200 text-slate-700 text-xs font-semibold border border-slate-300 transition">
+                💾 บันทึกภาพกราฟที่ 2 (.PNG)
+              </button>
+            </div>
+
+            <div id="designChartContainer" class="relative w-full h-[350px] sm:h-[400px] bg-white rounded-xl border border-slate-300 shadow-inner overflow-hidden">
+              <canvas id="designChartCanvas" class="block w-full h-full"></canvas>
+            </div>
+          </div>
+
+          <!-- Right 4 Cols: Field Compaction Spec & Design CBR Result -->
+          <div class="lg:col-span-4 space-y-4">
+            <div class="bg-emerald-50/80 rounded-xl p-4 border-2 border-emerald-200 space-y-3.5">
+              <div class="flex items-center justify-between">
+                <h3 class="font-bold text-sm text-emerald-950">🏗️ กำหนดเกณฑ์ความแน่นเพื่อหา Design CBR</h3>
+                <span class="px-2 py-0.5 rounded bg-emerald-600 text-white text-[11px] font-bold">3-Mold</span>
+              </div>
+
+              <!-- Lab Max Dry Unit Weight Input -->
+              <div>
+                <div class="flex justify-between text-xs font-bold text-slate-800 mb-1">
+                  <label for="labGammadMaxInput">หน่วยน้ำหนักแห้งสูงสุดจาก Lab (γd,max)</label>
+                  <span id="labGammadGcmSpan" class="font-mono text-slate-600">(2.039 g/cm³)</span>
+                </div>
+                <div class="flex items-center gap-2">
+                  <input type="number" id="labGammadMaxInput" step="0.05" min="12" max="24" value="20.00" class="w-full rounded-lg border border-slate-300 bg-white px-3 py-1.5 font-mono text-sm font-bold text-slate-900 focus:border-emerald-600 focus:outline-none" />
+                  <span class="text-xs font-bold text-slate-700 shrink-0">kN/m³</span>
+                </div>
+              </div>
+
+              <!-- Target % Compaction Slider -->
+              <div>
+                <div class="flex justify-between text-xs font-bold text-slate-800 mb-1">
+                  <label for="targetRcSlider">เกณฑ์ % Compaction งานสนาม</label>
+                  <span id="targetRcLabel" class="font-mono text-emerald-700">95% of γd,max</span>
+                </div>
+                <input type="range" id="targetRcSlider" min="90" max="100" step="1" value="95" class="w-full accent-emerald-600 cursor-pointer" />
+                <div class="flex justify-between text-[10px] font-mono text-slate-500">
+                  <span>90% (ดินถม)</span>
+                  <span>95% (ชั้นทางมาตรฐาน)</span>
+                  <span>100%</span>
+                </div>
+              </div>
+
+              <!-- Target Dry Unit Weight Readout -->
+              <div class="bg-white rounded-lg p-3 border border-emerald-300 space-y-2 text-xs">
+                <div class="flex justify-between items-center">
+                  <span class="text-slate-600">หน่วยน้ำหนักแห้งเป้าหมาย (γd,target):</span>
+                  <span class="font-mono font-bold text-slate-900" id="targetGammadDisplay">19.00 kN/m³ (1.937 g/cm³)</span>
+                </div>
+                <div class="pt-2 border-t border-slate-200 flex justify-between items-center">
+                  <span class="font-bold text-sm text-emerald-950">ค่า Design CBR ที่ได้:</span>
+                  <span class="font-mono text-2xl font-extrabold text-emerald-600" id="designCbrDisplay">49.5 %</span>
+                </div>
+              </div>
+            </div>
+
+            <!-- Pavement Layer Suitability Classification -->
+            <div class="bg-slate-900 text-white rounded-xl p-4 space-y-2">
+              <div class="text-xs font-bold uppercase tracking-wider text-orange-400">การประเมินความเหมาะสมในโครงสร้างชั้นทาง</div>
+              <div class="text-sm font-bold text-white" id="pavementRatingTitle">
+                เหมาะสมสำหรับชั้นรองพื้นทาง (Subbase Course)
+              </div>
+              <p class="text-xs text-slate-300 leading-relaxed" id="pavementRatingDesc">
+                ค่า Design CBR อยู่ในช่วง 20% – 50% สามารถใช้เป็นวัสดุชั้นรองพื้นทาง (Subbase) หรือดินถมคันทางคุณภาพสูงได้
+              </p>
+              <div class="pt-1 text-[11px] font-mono text-slate-400 border-t border-slate-700">
+                เกณฑ์อ้างอิงทั่วไป: Subgrade (3–15%) | Subbase (20–50%) | Base (≥ 80%)
+              </div>
+            </div>
+          </div>
+
+        </div>
+      </div>
+    </section>
+
+  </main>
+
+  <!-- ==================== FOOTER WITH EXACT INSTRUCTOR CREDIT ==================== -->
+  <footer class="bg-slate-900 text-slate-300 border-t border-slate-800 py-4 px-4 sm:px-6 mt-6">
+    <div class="max-w-[1440px] mx-auto flex flex-col sm:flex-row items-center justify-between gap-2 text-xs sm:text-sm">
+      <div class="font-semibold text-white">
+        พัฒนาสื่อการสอนโดย รศ.ดร.อิทธิพล มีผล ภาควิชาครุศาสตร์โยธา มจพ.
+      </div>
+      <div class="text-slate-400 font-mono text-xs">
+        California Bearing Ratio (CBR) Test (ASTM D1883) | Virtual Laboratory
+      </div>
+    </div>
+  </footer>
+
+  <!-- ==================== FORMULA & STANDARD MODAL ==================== -->
+  <div id="formulaModal" class="hidden fixed inset-0 z-50 bg-slate-900/60 backdrop-blur-sm flex items-center justify-center p-4">
+    <div class="bg-white rounded-2xl max-w-2xl w-full shadow-2xl border border-slate-200 overflow-hidden">
+      <div class="bg-slate-900 text-white px-5 py-3.5 flex items-center justify-between">
+        <h3 class="font-bold text-base">สมการคำนวณและรายละเอียดมาตรฐาน ASTM D1883</h3>
+        <button type="button" id="closeFormulaModalBtn" class="text-slate-300 hover:text-white text-xl font-bold leading-none">&times;</button>
+      </div>
+      <div class="p-5 space-y-3 text-xs sm:text-sm text-slate-700 max-h-[80vh] overflow-y-auto">
+        <div class="p-3 rounded-xl bg-slate-50 border border-slate-200 space-y-1.5">
+          <div class="font-bold text-slate-900">1. การคำนวณความเค้นใต้หัวกดมาตรฐาน (Piston Stress)</div>
+          <p class="font-mono bg-white p-2 rounded border border-slate-200">
+            Stress (kPa) = [Load (kN) × 1,000,000] / 1,935 mm² &nbsp;|&nbsp; Stress (psi) = Load (lbf) / 3.00 in.²
+          </p>
+        </div>
+        <div class="p-3 rounded-xl bg-slate-50 border border-slate-200 space-y-1.5">
+          <div class="font-bold text-slate-900">2. การคำนวณค่า California Bearing Ratio (CBR)</div>
+          <p class="font-mono bg-white p-2 rounded border border-slate-200">
+            CBR @ 2.54 mm (%) = [Stress @ 2.54 mm / 6,900 kPa (หรือ 1,000 psi)] × 100<br/>
+            CBR @ 5.08 mm (%) = [Stress @ 5.08 mm / 10,300 kPa (หรือ 1,500 psi)] × 100
+          </p>
+        </div>
+        <div class="p-3 rounded-xl bg-slate-50 border border-slate-200 space-y-1.5">
+          <div class="font-bold text-slate-900">3. ร้อยละการบวมตัวจากการแช่น้ำ 96 ชั่วโมง (% Swell)</div>
+          <p class="font-mono bg-white p-2 rounded border border-slate-200">
+            % Swell = (ΔH / H₀) × 100 &nbsp;&nbsp;(โดยความสูงตัวอย่างดินสุทธิ H₀ = 116.43 mm)
+          </p>
+        </div>
+        <div class="p-3 rounded-xl bg-orange-50 border border-orange-200 space-y-1">
+          <div class="font-bold text-orange-900">4. เกณฑ์การเลือกค่า CBR ตามมาตรฐาน ASTM D1883</div>
+          <p class="text-xs text-slate-800 leading-relaxed">
+            โดยปกติใช้ค่า <strong>CBR ที่ระยะจม 2.54 mm (0.10 in.)</strong> หากค่า CBR ที่ 5.08 mm (0.20 in.) มากกว่า ให้ทำการทดสอบซ้ำบนตัวอย่างใหม่ และหากผลทดสอบซ้ำยังให้ค่าที่ 5.08 mm มากกว่า ให้รายงานค่า CBR ที่ <strong>5.08 mm</strong> เป็นค่าประจำตัวอย่าง
+          </p>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ==================== APPLICATION SCRIPT ==================== -->
+  <script>
+    document.addEventListener('DOMContentLoaded', () => {
+      // =========================================================================
+      // 1. CONSTANTS & ASTM D1883 SPECIFICATIONS
+      // =========================================================================
+      const G_CONV = 9.81;             // 1 g/cm³ = 9.81 kN/m³
+      const KN_TO_LBF = 224.80894;     // 1 kN = 224.80894 lbf
+      const PSI_TO_KPA = 6.894757;     // 1 psi = 6.894757 kPa
+      const PISTON_AREA_MM2 = 1935;    // 49.63 mm diameter -> 1,935 mm² (3.00 in.²)
+      const PISTON_AREA_IN2 = 3.00;
+      const SPECIMEN_HEIGHT_MM = 116.43;
+      const STD_STRESS_254_KPA = 6900; // 1,000 psi
+      const STD_STRESS_508_KPA = 10300;// 1,500 psi
+
+      // Standard ASTM D1883 Penetration Readings (mm)
+      const PEN_STEPS_MM = [0.00, 0.64, 1.27, 1.91, 2.54, 3.18, 3.81, 4.45, 5.08, 7.62, 10.16, 12.70];
+
+      const SOIL_PRESETS = {
+        BASE: {
+          code: 'BASE',
+          label: 'Crushed Aggregate Base (หินคลุก / ลูกรังคุณภาพดี)',
+          labGammadMaxKn: 21.40,
+          targetRc: 95,
+          soilHue: '#78716c',
+          molds: [
+            { blows: 10, water: 7.4, gammadKn: 19.35, swellMm: 0.12, cbrTarget: 36.0, concaveShift: 0.0 },
+            { blows: 25, water: 7.2, gammadKn: 20.45, swellMm: 0.06, cbrTarget: 64.0, concaveShift: 0.0 },
+            { blows: 56, water: 7.1, gammadKn: 21.38, swellMm: 0.02, cbrTarget: 92.0, concaveShift: 0.0 }
+          ]
+        },
+        SUBBASE: {
+          code: 'SUBBASE',
+          label: 'Clayey Sand Subbase (ทรายปนดินเหนียว)',
+          labGammadMaxKn: 19.80,
+          targetRc: 95,
+          soilHue: '#9a6b3e',
+          molds: [
+            { blows: 10, water: 10.8, gammadKn: 17.80, swellMm: 0.48, cbrTarget: 14.5, concaveShift: 0.35 },
+            { blows: 25, water: 10.5, gammadKn: 18.90, swellMm: 0.28, cbrTarget: 26.5, concaveShift: 0.20 },
+            { blows: 56, water: 10.4, gammadKn: 19.75, swellMm: 0.14, cbrTarget: 41.0, concaveShift: 0.0 }
+          ]
+        },
+        SUBGRADE: {
+          code: 'SUBGRADE',
+          label: 'Soft Clay Subgrade (ดินเหนียวอ่อน — มีจุดหักงอช่วงต้นกราฟ Concave Upward)',
+          labGammadMaxKn: 16.80,
+          targetRc: 95,
+          soilHue: '#6b4423',
+          molds: [
+            { blows: 10, water: 18.6, gammadKn: 15.10, swellMm: 2.45, cbrTarget: 3.6, concaveShift: 1.15 },
+            { blows: 25, water: 18.2, gammadKn: 16.05, swellMm: 1.65, cbrTarget: 6.2, concaveShift: 0.95 },
+            { blows: 56, water: 18.0, gammadKn: 16.75, swellMm: 1.05, cbrTarget: 9.8, concaveShift: 0.75 }
+          ]
+        }
+      };
+
+      // =========================================================================
+      // 2. APPLICATION STATE
+      // =========================================================================
+      const state = {
+        presetKey: 'SUBBASE',
+        selectedMoldIdx: 1, // 0 = 10 blows, 1 = 25 blows, 2 = 56 blows
+        stage: 'penetration', // 'soaking' | 'penetration'
+        soakHours: 96,
+        mode: 'instructor',   // 'instructor' | 'student'
+        soundEnabled: true,
+        molds: [],
+        studentInputs: {},
+        designSpec: {
+          labGammadMaxKn: 19.80,
+          targetRc: 95
+        },
+        sim: {
+          penStepIdx: 0,       // 0 to PEN_STEPS_MM.length - 1
+          autoRunning: false,
+          wheelAngle: 0,
+          wheelHovered: false,
+          wheelHitBox: { x: 0, y: 0, w: 0, h: 0 }
+        }
+      };
+
+      // =========================================================================
+      // 3. WEB AUDIO API MECHANICAL SOUND
+      // =========================================================================
+      let audioCtx = null;
+
+      function playLabSound(type = 'tick') {
+        if (!state.soundEnabled) return;
+        try {
+          if (!audioCtx) {
+            const AudioCtx = window.AudioContext || window.webkitAudioContext;
+            if (!AudioCtx) return;
+            audioCtx = new AudioCtx();
+          }
+          if (audioCtx.state === 'suspended') audioCtx.resume();
+
+          const now = audioCtx.currentTime;
+          const osc = audioCtx.createOscillator();
+          const gain = audioCtx.createGain();
+
+          if (type === 'tick') {
+            osc.type = 'triangle';
+            osc.frequency.setValueAtTime(220, now);
+            osc.frequency.exponentialRampToValueAtTime(95, now + 0.08);
+            gain.gain.setValueAtTime(0.18, now);
+            gain.gain.exponentialRampToValueAtTime(0.001, now + 0.09);
+            osc.connect(gain);
+            gain.connect(audioCtx.destination);
+            osc.start(now);
+            osc.stop(now + 0.1);
+          } else if (type === 'chime') {
+            osc.type = 'sine';
+            osc.frequency.setValueAtTime(587.33, now);
+            osc.frequency.setValueAtTime(880, now + 0.09);
+            gain.gain.setValueAtTime(0.15, now);
+            gain.gain.exponentialRampToValueAtTime(0.001, now + 0.28);
+            osc.connect(gain);
+            gain.connect(audioCtx.destination);
+            osc.start(now);
+            osc.stop(now + 0.3);
+          }
+        } catch (err) {
+          // Ignore if browser blocks audio
+        }
+      }
+
+      // =========================================================================
+      // 4. CBR STRESS CURVE GENERATION & ASTM D1883 ZERO-SLOPE CORRECTION
+      // =========================================================================
+      function buildMoldLoadSeries(cbrTarget, concaveShiftMm, jitter = 0) {
+        // Target stress at effective 2.54 mm penetration:
+        const targetStress254 = (cbrTarget / 100) * STD_STRESS_254_KPA;
+        // Hyperbolic post-seating stress curve: sigma(u) = (A * u) / (B + u)
+        // Choose B = 3.2 mm so curve rises smoothly and slightly flattens after 5 mm
+        const B = 3.2;
+        const A = targetStress254 * (B + 2.54) / 2.54;
+
+        return PEN_STEPS_MM.map((p) => {
+          if (p === 0) return 0;
+          let stressKpa = 0;
+          if (concaveShiftMm <= 0.02) {
+            stressKpa = (A * p) / (B + p);
+          } else {
+            // Concave upward seating toe for p < x0 + 1.0 mm, smoothly blending into hyperbolic curve
+            const u = p - concaveShiftMm;
+            const transitionCenter = concaveShiftMm + 0.8;
+            const blend = 1 / (1 + Math.exp(-(p - transitionCenter) / 0.35));
+            const mainCurve = u > 0 ? (A * u) / (B + u) : 0;
+            const toeCurve = (A * 0.22) * Math.pow(p / (concaveShiftMm + 1.4), 2.3);
+            stressKpa = (1 - blend) * toeCurve + blend * mainCurve;
+          }
+
+          if (jitter > 0) {
+            stressKpa *= 1 + (Math.random() - 0.5) * jitter;
+          }
+
+          // Convert Stress (kPa) to Piston Load (kN): Load_kN = Stress_kPa * Area_mm2 / 1e6
+          const loadKn = Math.max(0, (stressKpa * PISTON_AREA_MM2) / 1e6);
+          return Math.round(loadKn * 1000) / 1000;
+        });
+      }
+
+      function interpolateStressAtPen(points, targetPen) {
+        if (targetPen <= points[0].pen) return points[0].stressKpa;
+        const last = points[points.length - 1];
+        if (targetPen >= last.pen) return last.stressKpa;
+
+        for (let i = 0; i < points.length - 1; i++) {
+          const p0 = points[i];
+          const p1 = points[i + 1];
+          if (targetPen >= p0.pen && targetPen <= p1.pen) {
+            const t = (targetPen - p0.pen) / (p1.pen - p0.pen);
+            return p0.stressKpa + t * (p1.stressKpa - p0.stressKpa);
+          }
+        }
+        return last.stressKpa;
+      }
+
+      // Analyze a Mold's loads -> stresses, ASTM D1883 zero-slope correction x0, and CBR values
+      function analyzeMold(mold) {
+        const points = PEN_STEPS_MM.map((pen, idx) => {
+          const loadKn = mold.loadsKn[idx] ?? 0;
+          const loadLbf = loadKn * KN_TO_LBF;
+          const stressKpa = (loadKn * 1e6) / PISTON_AREA_MM2;
+          const stressPsi = loadLbf / PISTON_AREA_IN2;
+          return { pen, loadKn, loadLbf, stressKpa, stressPsi };
+        });
+
+        // Compute segment slopes (dStress / dPen) for first 6 intervals (up to 3.81 mm)
+        const slopes = [];
+        for (let i = 0; i < Math.min(6, points.length - 1); i++) {
+          const dp = points[i + 1].pen - points[i].pen;
+          const ds = points[i + 1].stressKpa - points[i].stressKpa;
+          slopes.push({
+            idx: i,
+            slope: dp > 0 ? ds / dp : 0,
+            midPen: (points[i].pen + points[i + 1].pen) / 2,
+            p0: points[i],
+            p1: points[i + 1]
+          });
+        }
+
+        // Detect concave-upward initial curve: slope increases significantly up to an inflection segment
+        let maxSlopeSeg = slopes[0];
+        for (const s of slopes) {
+          if (s.slope > maxSlopeSeg.slope) {
+            maxSlopeSeg = s;
+          }
+        }
+
+        let x0 = 0;
+        let tangentInfo = null;
+        if (maxSlopeSeg.idx >= 1 && slopes[0].slope < maxSlopeSeg.slope * 0.78) {
+          // Tangent line through inflection segment: stress - s_mid = m * (pen - p_mid)
+          // X-intercept (stress = 0): x0 = p_mid - s_mid / m
+          const pMid = (maxSlopeSeg.p0.pen + maxSlopeSeg.p1.pen) / 2;
+          const sMid = (maxSlopeSeg.p0.stressKpa + maxSlopeSeg.p1.stressKpa) / 2;
+          const m = maxSlopeSeg.slope;
+          const rawX0 = m > 0 ? pMid - sMid / m : 0;
+          if (rawX0 > 0.05 && rawX0 < 2.2) {
+            x0 = Math.round(rawX0 * 100) / 100;
+            tangentInfo = {
+              x0,
+              slope: m,
+              anchorPen: maxSlopeSeg.p1.pen,
+              anchorStress: maxSlopeSeg.p1.stressKpa
+            };
+          }
+        }
+
+        const effPen254 = x0 + 2.54;
+        const effPen508 = x0 + 5.08;
+
+        const stress254Kpa = interpolateStressAtPen(points, effPen254);
+        const stress508Kpa = interpolateStressAtPen(points, effPen508);
+
+        const cbr254 = (stress254Kpa / STD_STRESS_254_KPA) * 100;
+        const cbr508 = (stress508Kpa / STD_STRESS_508_KPA) * 100;
+        const governingCbr = Math.max(cbr254, cbr508);
+        const governedBy508 = cbr508 > cbr254;
+
+        const swellPercent = (mold.swellMm / SPECIMEN_HEIGHT_MM) * 100;
+
+        return {
+          points,
+          x0,
+          tangentInfo,
+          effPen254,
+          effPen508,
+          stress254Kpa,
+          stress254Psi: stress254Kpa / PSI_TO_KPA,
+          stress508Kpa,
+          stress508Psi: stress508Kpa / PSI_TO_KPA,
+          cbr254,
+          cbr508,
+          governingCbr,
+          governedBy508,
+          swellPercent
+        };
+      }
+
+      function computeDesignCbr(analyses) {
+        const pts = state.molds.map((m, idx) => ({
+          x: m.gammadKn,
+          y: analyses[idx].governingCbr
+        })).sort((a, b) => a.x - b.x);
+
+        const targetGamma = state.designSpec.labGammadMaxKn * (state.designSpec.targetRc / 100);
+
+        // Quadratic fit through the 3 points (x0,y0), (x1,y1), (x2,y2)
+        const [p0, p1, p2] = pts;
+        const denom = (p0.x - p1.x) * (p0.x - p2.x) * (p1.x - p2.x);
+        let coeffs = null;
+        let designCbr = 0;
+
+        if (Math.abs(denom) > 1e-6) {
+          const a = (p2.x * (p1.y - p0.y) + p1.x * (p0.y - p2.y) + p0.x * (p2.y - p1.y)) / denom;
+          const b = (p2.x * p2.x * (p0.y - p1.y) + p1.x * p1.x * (p2.y - p0.y) + p0.x * p0.x * (p1.y - p2.y)) / denom;
+          const c = (p1.x * p2.x * (p1.x - p2.x) * p0.y + p2.x * p0.x * (p2.x - p0.x) * p1.y + p0.x * p1.x * (p0.x - p1.x) * p2.y) / denom;
+          coeffs = { a, b, c };
+          designCbr = a * targetGamma * targetGamma + b * targetGamma + c;
+        } else {
+          designCbr = p1.y;
+        }
+
+        // Clamp within reasonable bounds around data range
+        const minCbr = Math.min(...pts.map((p) => p.y)) * 0.65;
+        const maxCbr = Math.max(...pts.map((p) => p.y)) * 1.25;
+        designCbr = Math.max(1.0, Math.min(maxCbr, Math.max(minCbr, designCbr)));
+
+        return { pts, coeffs, targetGamma, designCbr };
+      }
+
+      // =========================================================================
+      // 5. LOAD PRESET DATASET & MASTER RECALCULATION
+      // =========================================================================
+      function loadPresetDataset(presetKey, randomize = false) {
+        state.presetKey = presetKey;
+        const preset = SOIL_PRESETS[presetKey];
+
+        const gShift = randomize ? (Math.random() - 0.5) * 0.35 : 0;
+        const cbrMult = randomize ? 0.92 + Math.random() * 0.16 : 1.0;
+
+        state.designSpec.labGammadMaxKn = Math.round((preset.labGammadMaxKn + gShift) * 100) / 100;
+        document.getElementById('labGammadMaxInput').value = state.designSpec.labGammadMaxKn.toFixed(2);
+        document.getElementById('labGammadGcmSpan').textContent = `(${(state.designSpec.labGammadMaxKn / G_CONV).toFixed(3)} g/cm³)`;
+
+        state.molds = preset.molds.map((m) => {
+          const gammadKn = Math.round((m.gammadKn + gShift) * 100) / 100;
+          const cbrT = m.cbrTarget * cbrMult;
+          const swellMm = Math.round(m.swellMm * (randomize ? (0.85 + Math.random() * 0.3) : 1.0) * 100) / 100;
+          return {
+            blows: m.blows,
+            water: Math.round((m.water + (randomize ? (Math.random() - 0.5) * 0.4 : 0)) * 10) / 10,
+            gammadKn,
+            swellMm,
+            loadsKn: buildMoldLoadSeries(cbrT, m.concaveShift, randomize ? 0.04 : 0)
+          };
+        });
+
+        state.studentInputs = {};
+        document.getElementById('studentScoreBadge').textContent = 'คะแนน: รอตรวจคำตอบ';
+
+        recalculateAll();
+        updateSimUI();
+      }
+
+      function recalculateAll() {
+        const analyses = state.molds.map(analyzeMold);
+        const designResult = computeDesignCbr(analyses);
+
+        // Update Top 3 Mold Cards in Part 1
+        state.molds.forEach((m, idx) => {
+          document.getElementById(`cardMold${idx}Gammad`).textContent = `${m.gammadKn.toFixed(2)} kN/m³`;
+          document.getElementById(`cardMold${idx}Cbr`).textContent = `${analyses[idx].governingCbr.toFixed(1)}%`;
+        });
+
+        // Update Part 3 Selected Mold Breakdown Card
+        const selIdx = state.selectedMoldIdx;
+        const selMold = state.molds[selIdx];
+        const selAn = analyses[selIdx];
+
+        document.getElementById('detailMoldTitle').textContent = `ผลวิเคราะห์ Mold #${selIdx + 1} (${selMold.blows} Blows)`;
+        document.getElementById('detailZeroShift').textContent = `${selAn.x0.toFixed(2)} mm`;
+        document.getElementById('detailZeroNote').textContent = selAn.x0 > 0
+          ? `พบความเว้าช่วงต้นกราฟ จึงเลื่อนจุดเริ่มต้นไปที่ x₀ = ${selAn.x0.toFixed(2)} mm และอ่านค่าที่ ${selAn.effPen254.toFixed(2)} mm กับ ${selAn.effPen508.toFixed(2)} mm`
+          : 'ช่วงต้นกราฟเป็นเส้นตรง/เว้าคว่ำปกติ ไม่ต้องปรับแก้จุดเริ่มต้น (x₀ = 0.00 mm)';
+
+        document.getElementById('detailPen1Label').textContent = `${selAn.effPen254.toFixed(2)} mm`;
+        document.getElementById('detailStress1').textContent = `${Math.round(selAn.stress254Kpa).toLocaleString()} kPa (${Math.round(selAn.stress254Psi)} psi)`;
+        document.getElementById('detailCbr1').textContent = `CBR = ${selAn.cbr254.toFixed(1)}%`;
+
+        document.getElementById('detailPen2Label').textContent = `${selAn.effPen508.toFixed(2)} mm`;
+        document.getElementById('detailStress2').textContent = `${Math.round(selAn.stress508Kpa).toLocaleString()} kPa (${Math.round(selAn.stress508Psi)} psi)`;
+        document.getElementById('detailCbr2').textContent = `CBR = ${selAn.cbr508.toFixed(1)}%`;
+
+        document.getElementById('detailGovCbr').textContent = `${selAn.governingCbr.toFixed(1)} %`;
+        document.getElementById('detailGovRule').textContent = selAn.governedBy508
+          ? 'CBR @ 5.08 mm > 2.54 mm → ใช้ค่าที่ 5.08 mm ตาม ASTM D1883'
+          : 'เลือกใช้ค่า CBR ที่ระยะจม 2.54 mm (0.10 in.) ตามมาตรฐาน';
+
+        // Update Part 3 Design CBR & Pavement Suitability
+        document.getElementById('targetRcLabel').textContent = `${state.designSpec.targetRc}% of γd,max`;
+        document.getElementById('targetGammadDisplay').textContent =
+          `${designResult.targetGamma.toFixed(2)} kN/m³ (${(designResult.targetGamma / G_CONV).toFixed(3)} g/cm³)`;
+        document.getElementById('designCbrDisplay').textContent = `${designResult.designCbr.toFixed(1)} %`;
+
+        const dCbr = designResult.designCbr;
+        const rateTitle = document.getElementById('pavementRatingTitle');
+        const rateDesc = document.getElementById('pavementRatingDesc');
+        if (dCbr >= 80) {
+          rateTitle.textContent = 'เหมาะสมสำหรับชั้นพื้นทาง (Base Course)';
+          rateDesc.textContent = `ค่า Design CBR = ${dCbr.toFixed(1)}% (≥ 80%) มีกำลังรับแรงแบกทานสูง เหมาะสำหรับใช้เป็นวัสดุหินคลุก/ลูกรังชั้นพื้นทาง (Base)`;
+        } else if (dCbr >= 20) {
+          rateTitle.textContent = 'เหมาะสมสำหรับชั้นรองพื้นทาง (Subbase Course)';
+          rateDesc.textContent = `ค่า Design CBR = ${dCbr.toFixed(1)}% (อยู่ในช่วง 20% – 79%) เหมาะสำหรับใช้เป็นวัสดุชั้นรองพื้นทาง (Subbase) หรือวัสดุคัดเลือก ก`;
+        } else if (dCbr >= 8) {
+          rateTitle.textContent = 'เหมาะสมสำหรับชั้นดินถมคันทาง / วัสดุคัดเลือก (Subgrade / Selected Material)';
+          rateDesc.textContent = `ค่า Design CBR = ${dCbr.toFixed(1)}% (อยู่ในช่วง 8% – 19%) เหมาะสำหรับชั้นดินถมคันทางคุณภาพดีหรือวัสดุคัดเลือก`;
+        } else {
+          rateTitle.textContent = 'ดินเดิมฐานรากกำลังต่ำ (Weak Subgrade — ควรปรับปรุงคุณภาพดิน)';
+          rateDesc.textContent = `ค่า Design CBR = ${dCbr.toFixed(1)}% (< 8%) มีกำลังแบกทานต่ำ ควรเพิ่มความหนาโครงสร้างชั้นทางหรือปรับปรุงคุณภาพดินก่อนก่อสร้าง`;
+        }
+
+        renderTables(analyses);
+        drawStressPenetrationChart(analyses);
+        drawDesignCbrChart(designResult);
+      }
+
+      // =========================================================================
+      // 6. PART 2: TABLE 2A (3-MOLD SUMMARY) & TABLE 2B (PENETRATION RECORD)
+      // =========================================================================
+      function renderTables(analyses) {
+        const isStu = state.mode === 'student';
+
+        // --- Table 2A: 3-Mold Summary ---
+        const sumBody = document.getElementById('summaryTableBody');
+        sumBody.innerHTML = '';
+
+        state.molds.forEach((m, idx) => {
+          const an = analyses[idx];
+          const isSelected = idx === state.selectedMoldIdx;
+          const tr = document.createElement('tr');
+          tr.className = `cursor-pointer transition ${isSelected ? 'bg-orange-50/70 font-semibold' : 'hover:bg-slate-50'}`;
+
+          const renderStuSummaryCell = (fieldKey, targetVal, decimals) => {
+            if (!isStu) {
+              return `<td class="p-2 border border-slate-200 text-right font-mono font-bold text-slate-900">${targetVal.toFixed(decimals)}</td>`;
+            }
+            const k = `sum_${idx}_${fieldKey}`;
+            const saved = state.studentInputs[k] ?? '';
+            return `
+              <td class="p-1.5 border border-slate-200 bg-amber-50/60">
+                <input type="number" step="0.1" data-stu-key="${k}" data-target-val="${targetVal.toFixed(decimals)}" value="${saved}" placeholder="?" class="stu-input w-20 text-right font-mono text-xs font-bold rounded border border-amber-300 bg-white px-1.5 py-1 focus:border-orange-500 focus:outline-none" />
+              </td>
+            `;
+          };
+
+          tr.innerHTML = `
+            <td class="p-2 border border-slate-200 text-center font-bold text-slate-900">
+              ${isSelected ? '▶ ' : ''}Mold #${idx + 1}
+            </td>
+            <td class="p-2 border border-slate-200 text-center font-mono font-bold text-orange-700">${m.blows}</td>
+            <td class="p-2 border border-slate-200 text-right font-mono">${m.water.toFixed(1)}</td>
+            <td class="p-2 border border-slate-200 text-right font-mono font-bold text-slate-800">${m.gammadKn.toFixed(2)}</td>
+            <td class="p-2 border border-slate-200 text-right font-mono text-slate-600">${(m.gammadKn / G_CONV).toFixed(3)}</td>
+            <td class="p-2 border border-slate-200 text-right font-mono text-sky-700">${an.swellPercent.toFixed(2)}%</td>
+            <td class="p-2 border border-slate-200 text-right font-mono text-rose-700">${an.x0.toFixed(2)}</td>
+            ${renderStuSummaryCell('cbr254', an.cbr254, 1)}
+            ${renderStuSummaryCell('cbr508', an.cbr508, 1)}
+            <td class="p-2 border border-slate-200 text-right font-mono font-extrabold text-orange-700 bg-orange-50">${isStu ? '—' : an.governingCbr.toFixed(1) + '%'}</td>
+          `;
+
+          tr.addEventListener('click', (e) => {
+            if (e.target.tagName === 'INPUT') return;
+            selectActiveMold(idx);
+          });
+
+          sumBody.appendChild(tr);
+        });
+
+        // --- Table 2B: Penetration Record for Selected Mold ---
+        const selIdx = state.selectedMoldIdx;
+        const selMold = state.molds[selIdx];
+        const selAn = analyses[selIdx];
+
+        document.getElementById('penTableTitle').textContent =
+          `ตารางที่ 2ข: บันทึกผลการกดเจาะทะลุของ Mold #${selIdx + 1} (${selMold.blows} Blows/Layer)`;
+
+        const penBody = document.getElementById('penTableBody');
+        penBody.innerHTML = '';
+
+        selAn.points.forEach((pt, pIdx) => {
+          const isStdPoint = Math.abs(pt.pen - 2.54) < 0.01 || Math.abs(pt.pen - 5.08) < 0.01;
+          const isCurrentSimRow = pIdx === state.sim.penStepIdx;
+          const tr = document.createElement('tr');
+          tr.className = isCurrentSimRow
+            ? 'bg-emerald-50/80'
+            : isStdPoint
+              ? 'bg-orange-50/50'
+              : 'hover:bg-slate-50';
+
+          const renderStressCell = (fieldKey, val, decimals) => {
+            if (!isStu || pt.pen === 0) {
+              return `<td class="p-2 border border-slate-200 text-right font-mono font-bold text-slate-900 bg-slate-50/60">${val.toFixed(decimals)}</td>`;
+            }
+            const k = `pen_${selIdx}_${pIdx}_${fieldKey}`;
+            const saved = state.studentInputs[k] ?? '';
+            return `
+              <td class="p-1.5 border border-slate-200 bg-amber-50/60">
+                <input type="number" step="1" data-stu-key="${k}" data-target-val="${val.toFixed(decimals)}" value="${saved}" placeholder="?" class="stu-input w-24 text-right font-mono text-xs font-bold rounded border border-amber-300 bg-white px-1.5 py-1 focus:border-orange-500 focus:outline-none" />
+              </td>
+            `;
+          };
+
+          tr.innerHTML = `
+            <td class="p-2 border border-slate-200 text-center font-mono text-slate-600">${pIdx + 1}</td>
+            <td class="p-2 border border-slate-200 text-right font-mono font-bold ${isStdPoint ? 'text-orange-700' : 'text-slate-900'}">
+              ${pt.pen.toFixed(2)} ${isStdPoint ? '★' : ''}
+            </td>
+            <td class="p-2 border border-slate-200 text-right font-mono text-slate-600">${(pt.pen / 25.4).toFixed(3)}</td>
+            <td class="p-1.5 border border-slate-200">
+              <input type="number" step="0.01" data-pidx="${pIdx}" value="${pt.loadKn.toFixed(3)}" class="load-kn-input w-24 text-right font-mono text-xs font-semibold rounded border border-slate-300 px-1.5 py-1 focus:border-orange-500 focus:outline-none" />
+            </td>
+            <td class="p-2 border border-slate-200 text-right font-mono text-slate-700">${Math.round(pt.loadLbf).toLocaleString()}</td>
+            ${renderStressCell('kpa', pt.stressKpa, 0)}
+            ${renderStressCell('psi', pt.stressPsi, 0)}
+          `;
+          penBody.appendChild(tr);
+        });
+
+        // Raw Load Input Listeners
+        penBody.querySelectorAll('.load-kn-input').forEach((inp) => {
+          inp.addEventListener('change', (e) => {
+            const pIdx = parseInt(e.target.dataset.pidx, 10);
+            const val = parseFloat(e.target.value);
+            if (!Number.isNaN(val) && val >= 0) {
+              state.molds[state.selectedMoldIdx].loadsKn[pIdx] = val;
+              recalculateAll();
+              updateSimUI();
+            }
+          });
+        });
+
+        // Student Input Listeners
+        document.querySelectorAll('.stu-input').forEach((inp) => {
+          inp.addEventListener('input', (e) => {
+            state.studentInputs[e.target.dataset.stuKey] = e.target.value;
+          });
+        });
+      }
+
+      function gradeStudentAnswers() {
+        const inputs = document.querySelectorAll('.stu-input');
+        let total = 0;
+        let correct = 0;
+
+        inputs.forEach((inp) => {
+          total += 1;
+          const userVal = parseFloat(inp.value);
+          const targetVal = parseFloat(inp.dataset.targetVal);
+          const tol = Math.max(1.5, Math.abs(targetVal) * 0.02); // ±2% tolerance
+
+          if (!Number.isNaN(userVal) && Math.abs(userVal - targetVal) <= tol) {
+            correct += 1;
+            inp.classList.remove('border-amber-300', 'border-rose-500', 'bg-rose-50');
+            inp.classList.add('border-emerald-600', 'bg-emerald-50', 'text-emerald-900');
+          } else {
+            inp.classList.remove('border-amber-300', 'border-emerald-600', 'bg-emerald-50');
+            inp.classList.add('border-rose-500', 'bg-rose-50', 'text-rose-900');
+          }
+        });
+
+        const pct = total > 0 ? Math.round((correct / total) * 100) : 0;
+        document.getElementById('studentScoreBadge').textContent = `คะแนน: ${correct} / ${total} ช่อง (${pct}%)`;
+        playLabSound('chime');
+      }
+
+      function revealStudentSolutions() {
+        document.querySelectorAll('.stu-input').forEach((inp) => {
+          inp.value = inp.dataset.targetVal;
+          state.studentInputs[inp.dataset.stuKey] = inp.dataset.targetVal;
+          inp.classList.remove('border-amber-300', 'border-rose-500', 'bg-rose-50');
+          inp.classList.add('border-emerald-600', 'bg-emerald-50', 'text-emerald-900');
+        });
+        document.getElementById('studentScoreBadge').textContent = 'แสดงเฉลยครบทุกช่องแล้ว';
+      }
+
+      // =========================================================================
+      // 7. PART 1: INTERACTIVE CBR APPARATUS CANVAS (SOAKING & PENETRATION)
+      // =========================================================================
+      const cbrCanvas = document.getElementById('cbrApparatusCanvas');
+      const cbrCtx = cbrCanvas.getContext('2d');
+
+      function selectActiveMold(idx) {
+        state.selectedMoldIdx = idx;
+        state.sim.penStepIdx = 0;
+        state.sim.autoRunning = false;
+
+        document.querySelectorAll('#moldSelectorGrid .mold-card').forEach((card, i) => {
+          card.classList.toggle('active', i === idx);
+        });
+
+        document.getElementById('activeMoldBadge').textContent =
+          `กำลังทดสอบ: Mold #${idx + 1} (${state.molds[idx].blows} Blows/Layer)`;
+
+        recalculateAll();
+        updateSimUI();
+      }
+
+      function setSimFeedback(type, html) {
+        const banner = document.getElementById('cbrFeedbackBanner');
+        const styles = {
+          info: 'mt-3 p-3 rounded-xl bg-blue-50 border border-blue-200 text-blue-900 text-xs sm:text-sm flex items-start gap-2.5',
+          success: 'mt-3 p-3 rounded-xl bg-emerald-50 border border-emerald-300 text-emerald-950 text-xs sm:text-sm flex items-start gap-2.5'
+        };
+        banner.className = styles[type] || styles.info;
+        document.getElementById('cbrFeedbackText').innerHTML = html;
+      }
+
+      function updateSimUI() {
+        const selIdx = state.selectedMoldIdx;
+        const mold = state.molds[selIdx];
+        const an = analyzeMold(mold);
+
+        if (state.stage === 'soaking') {
+          const frac = state.soakHours / 96;
+          const currSwellMm = mold.swellMm * frac;
+          const currSwellPct = (currSwellMm / SPECIMEN_HEIGHT_MM) * 100;
+
+          document.getElementById('soakTimeLabel').textContent = `${state.soakHours} ชั่วโมง (${(state.soakHours / 24).toFixed(0)} วัน)`;
+          document.getElementById('swellCurrDisplay').textContent = `${currSwellMm.toFixed(2)} mm`;
+          document.getElementById('swellPercentDisplay').textContent = `${currSwellPct.toFixed(2)} %`;
+
+          document.getElementById('hudTopTitle').textContent = 'Swell Dial Gauge (0.01 mm/div)';
+          document.getElementById('hudRow1Label').textContent = 'เวลาแช่น้ำ:';
+          document.getElementById('hudRow1Val').textContent = `${state.soakHours} / 96 hr`;
+          document.getElementById('hudRow2Label').textContent = 'การบวมตัว:';
+          document.getElementById('hudRow2Val').textContent = `+${currSwellMm.toFixed(2)} mm (${currSwellPct.toFixed(2)}%)`;
+        } else {
+          const stepIdx = state.sim.penStepIdx;
+          const pt = an.points[stepIdx];
+          const pct = Math.round((stepIdx / (PEN_STEPS_MM.length - 1)) * 100);
+
+          document.getElementById('cardPenMm').textContent = `${pt.pen.toFixed(2)} mm`;
+          document.getElementById('cardPenIn').textContent = `${(pt.pen / 25.4).toFixed(3)} in.`;
+          document.getElementById('cardLoadKn').textContent = `${pt.loadKn.toFixed(2)} kN`;
+          document.getElementById('cardLoadLbf').textContent = `${Math.round(pt.loadLbf).toLocaleString()} lbf`;
+          document.getElementById('cardStressKpa').textContent = `${Math.round(pt.stressKpa).toLocaleString()} kPa`;
+          document.getElementById('cardStressPsi').textContent = `${Math.round(pt.stressPsi).toLocaleString()} psi`;
+
+          document.getElementById('penStepBadge').textContent = `จุดที่ ${stepIdx + 1} / ${PEN_STEPS_MM.length}`;
+          document.getElementById('penProgressBar').style.width = `${pct}%`;
+          document.getElementById('penTimeElapsed').textContent = `เวลา: ${(pt.pen / 1.27).toFixed(1)} นาที`;
+
+          const nextTag = document.getElementById('nextPenTargetTag');
+          if (stepIdx < PEN_STEPS_MM.length - 1) {
+            nextTag.textContent = `ถัดไป: ${PEN_STEPS_MM[stepIdx + 1].toFixed(2)} mm`;
+          } else {
+            nextTag.textContent = 'ครบ 12.70 mm แล้ว';
+          }
+
+          document.getElementById('hudTopTitle').textContent = 'Load Cell & Penetration Gauge';
+          document.getElementById('hudRow1Label').textContent = 'แรงกด (Load):';
+          document.getElementById('hudRow1Val').textContent = `${pt.loadKn.toFixed(2)} kN (${Math.round(pt.loadLbf)} lbf)`;
+          document.getElementById('hudRow2Label').textContent = 'ระยะจม (Pen.):';
+          document.getElementById('hudRow2Val').textContent = `${pt.pen.toFixed(2)} mm (${(pt.pen / 25.4).toFixed(3)}")`;
+        }
+      }
+
+      function advancePenetrationStep() {
+        if (state.stage !== 'penetration') return false;
+        if (state.sim.penStepIdx >= PEN_STEPS_MM.length - 1) {
+          state.sim.autoRunning = false;
+          setSimFeedback(
+            'success',
+            `กดเจาะทะลุ Mold #${state.selectedMoldIdx + 1} ครบระยะ <strong>12.70 mm (0.500 in.)</strong> เรียบร้อยแล้ว ตรวจสอบค่า CBR ในตารางและกราฟด้านล่าง`
+          );
+          return false;
+        }
+        state.sim.penStepIdx += 1;
+        state.sim.wheelAngle += 0.65;
+        playLabSound('tick');
+        updateSimUI();
+        renderTables(state.molds.map(analyzeMold));
+
+        const currPen = PEN_STEPS_MM[state.sim.penStepIdx];
+        if (Math.abs(currPen - 2.54) < 0.01) {
+          setSimFeedback('success', 'ถึงจุดอ่านมาตรฐานที่ 1: <strong>ระยะจม 2.54 mm (0.100 in.)</strong> บันทึกค่าแรงกดเรียบร้อย');
+        } else if (Math.abs(currPen - 5.08) < 0.01) {
+          setSimFeedback('success', 'ถึงจุดอ่านมาตรฐานที่ 2: <strong>ระยะจม 5.08 mm (0.200 in.)</strong> บันทึกค่าแรงกดเรียบร้อย');
+        } else if (state.sim.penStepIdx === PEN_STEPS_MM.length - 1) {
+          playLabSound('chime');
+          setSimFeedback('success', `สิ้นสุดการกดทดสอบ Mold #${state.selectedMoldIdx + 1} ที่ระยะ <strong>12.70 mm</strong>`);
+        }
+        return true;
+      }
+
+      function renderCbrApparatusCanvas() {
+        const container = document.getElementById('cbrCanvasContainer');
+        if (!container) return;
+        const rect = container.getBoundingClientRect();
+        const dpr = window.devicePixelRatio || 1;
+        const W = Math.max(300, rect.width);
+        const H = Math.max(360, rect.height);
+
+        if (cbrCanvas.width !== Math.round(W * dpr) || cbrCanvas.height !== Math.round(H * dpr)) {
+          cbrCanvas.width = Math.round(W * dpr);
+          cbrCanvas.height = Math.round(H * dpr);
+        }
+
+        const ctx = cbrCtx;
+        ctx.save();
+        ctx.scale(dpr, dpr);
+        ctx.clearRect(0, 0, W, H);
+
+        // Blueprint grid
+        ctx.strokeStyle = '#f1f5f9';
+        ctx.lineWidth = 1;
+        for (let gx = 0; gx < W; gx += 20) {
+          ctx.beginPath();
+          ctx.moveTo(gx, 0);
+          ctx.lineTo(gx, H);
+          ctx.stroke();
+        }
+        for (let gy = 0; gy < H; gy += 20) {
+          ctx.beginPath();
+          ctx.moveTo(0, gy);
+          ctx.lineTo(W, gy);
+          ctx.stroke();
+        }
+
+        const preset = SOIL_PRESETS[state.presetKey];
+        const mold = state.molds[state.selectedMoldIdx];
+        const cx = W * 0.44;
+        const baseY = H - 24;
+
+        // Lab Bench
+        ctx.fillStyle = '#cbd5e1';
+        ctx.fillRect(16, baseY, W - 32, 6);
+
+        if (state.stage === 'soaking') {
+          // =========================================================================
+          // STAGE A: 96-HOUR SOAKING TANK & SWELL DIAL GAUGE
+          // =========================================================================
+          const tankW = 240;
+          const tankH = 220;
+          const tankTopY = baseY - tankH;
+
+          // Water Fill inside Soaking Tank
+          ctx.fillStyle = 'rgba(56, 189, 248, 0.22)';
+          ctx.fillRect(cx - tankW / 2 + 4, tankTopY + 26, tankW - 8, tankH - 30);
+
+          // Water Surface Ripple Line
+          ctx.strokeStyle = '#0284c7';
+          ctx.lineWidth = 1.5;
+          ctx.beginPath();
+          ctx.moveTo(cx - tankW / 2 + 4, tankTopY + 26);
+          ctx.lineTo(cx + tankW / 2 - 4, tankTopY + 26);
+          ctx.stroke();
+
+          // Glass/Acrylic Soaking Tank Walls
+          ctx.strokeStyle = '#475569';
+          ctx.lineWidth = 2;
+          ctx.strokeRect(cx - tankW / 2, tankTopY, tankW, tankH);
+
+          // 6-inch CBR Mold inside Tank
+          const moldW = 136;
+          const moldH = 148;
+          const moldTopY = baseY - 12 - moldH;
+          const swellLift = (mold.swellMm * (state.soakHours / 96)) * 4.5;
+
+          // Perforated Base Plate
+          ctx.fillStyle = '#334155';
+          ctx.fillRect(cx - moldW / 2 - 14, baseY - 12, moldW + 28, 12);
+
+          // Soil Specimen inside Mold
+          const soilTopY = moldTopY + 34 - swellLift;
+          ctx.fillStyle = preset.soilHue;
+          ctx.fillRect(cx - moldW / 2, soilTopY, moldW, baseY - 12 - soilTopY);
+
+          // Mold Steel Walls
+          ctx.fillStyle = '#64748b';
+          ctx.fillRect(cx - moldW / 2 - 8, moldTopY, 8, moldH);
+          ctx.fillRect(cx + moldW / 2, moldTopY, 8, moldH);
+
+          // Perforated Swell Plate & Stem
+          ctx.fillStyle = '#94a3b8';
+          ctx.fillRect(cx - moldW / 2 + 4, soilTopY - 6, moldW - 8, 6);
+          ctx.fillRect(cx - 3, soilTopY - 58, 6, 52);
+
+          // Annular Surcharge Weights (>= 4.54 kg / 10 lbf)
+          ctx.fillStyle = '#1e293b';
+          ctx.fillRect(cx - moldW / 2 + 10, soilTopY - 22, 42, 16);
+          ctx.fillRect(cx + moldW / 2 - 52, soilTopY - 22, 42, 16);
+
+          // Tripod Frame straddling Mold Rim
+          ctx.strokeStyle = '#0f172a';
+          ctx.lineWidth = 3;
+          ctx.beginPath();
+          ctx.moveTo(cx - moldW / 2 - 12, moldTopY);
+          ctx.lineTo(cx - moldW / 2 - 12, tankTopY - 24);
+          ctx.lineTo(cx + moldW / 2 + 12, tankTopY - 24);
+          ctx.lineTo(cx + moldW / 2 + 12, moldTopY);
+          ctx.stroke();
+
+          // Swell Dial Gauge at Top Center
+          const dialY = tankTopY - 52;
+          ctx.fillStyle = '#ffffff';
+          ctx.strokeStyle = '#0f172a';
+          ctx.lineWidth = 2;
+          ctx.beginPath();
+          ctx.arc(cx, dialY, 24, 0, Math.PI * 2);
+          ctx.fill();
+          ctx.stroke();
+
+          // Dial Needle rotating with Swell
+          const needleAngle = -Math.PI / 2 + (mold.swellMm * (state.soakHours / 96)) * 1.4;
+          ctx.strokeStyle = '#F37021';
+          ctx.lineWidth = 2;
+          ctx.beginPath();
+          ctx.moveTo(cx, dialY);
+          ctx.lineTo(cx + Math.cos(needleAngle) * 18, dialY + Math.sin(needleAngle) * 18);
+          ctx.stroke();
+
+          // Annotations
+          ctx.fillStyle = '#0369a1';
+          ctx.font = 'bold 11px Prompt, Sarabun, sans-serif';
+          ctx.fillText('ระดับน้ำท่วมเหนือตัวอย่าง', cx + tankW / 2 + 10, tankTopY + 30);
+          ctx.fillStyle = '#1e293b';
+          ctx.fillText('ตุ้มน้ำหนัก Surcharge ≥ 4.54 kg', cx + tankW / 2 + 10, soilTopY - 10);
+          ctx.fillText('Swell Dial Gauge (0.01 mm)', cx + 30, dialY + 4);
+
+        } else {
+          // =========================================================================
+          // STAGE B: CBR PENETRATION LOADING MACHINE
+          // =========================================================================
+          const frameW = 220;
+          const frameTopY = 24;
+          const penMm = PEN_STEPS_MM[state.sim.penStepIdx];
+          const visualPenPx = penMm * 1.65; // Exaggerated slightly for clear visual penetration
+
+          // Loading Frame Columns & Top Crosshead
+          ctx.fillStyle = '#334155';
+          ctx.fillRect(cx - frameW / 2, frameTopY, 12, baseY - frameTopY);
+          ctx.fillRect(cx + frameW / 2 - 12, frameTopY, 12, baseY - frameTopY);
+          ctx.fillRect(cx - frameW / 2 - 6, frameTopY, frameW + 12, 16);
+
+          // Proving Ring / Load Cell under Top Crosshead
+          const ringCenterY = frameTopY + 46;
+          ctx.strokeStyle = '#0f172a';
+          ctx.lineWidth = 5;
+          ctx.beginPath();
+          ctx.arc(cx, ringCenterY, 26, 0, Math.PI * 2);
+          ctx.stroke();
+
+          // Load Dial inside Proving Ring
+          ctx.fillStyle = '#ffffff';
+          ctx.strokeStyle = '#64748b';
+          ctx.lineWidth = 1.5;
+          ctx.beginPath();
+          ctx.arc(cx, ringCenterY, 13, 0, Math.PI * 2);
+          ctx.fill();
+          ctx.stroke();
+
+          const loadFraction = Math.min(1, mold.loadsKn[state.sim.penStepIdx] / 35);
+          const loadNeedleAngle = -Math.PI / 2 + loadFraction * Math.PI * 1.7;
+          ctx.strokeStyle = '#F37021';
+          ctx.lineWidth = 2;
+          ctx.beginPath();
+          ctx.moveTo(cx, ringCenterY);
+          ctx.lineTo(cx + Math.cos(loadNeedleAngle) * 10, ringCenterY + Math.sin(loadNeedleAngle) * 10);
+          ctx.stroke();
+
+          // Lower Screw Jack Platen (rises as penetration advances)
+          const jackBaseH = 38 + visualPenPx;
+          const platenTopY = baseY - jackBaseH;
+
+          // Screw Jack Column & Interactive Handwheel
+          ctx.fillStyle = '#475569';
+          ctx.fillRect(cx - 14, platenTopY, 28, jackBaseH);
+
+          // Handwheel on Right Side of Screw Jack (Clickable to advance penetration)
+          const wheelX = cx + 46;
+          const wheelY = baseY - 22;
+          state.sim.wheelHitBox = { x: wheelX - 24, y: wheelY - 24, w: 48, h: 48 };
+
+          ctx.save();
+          ctx.translate(wheelX, wheelY);
+          ctx.rotate(state.sim.wheelAngle);
+          ctx.strokeStyle = state.sim.wheelHovered ? '#F37021' : '#0f172a';
+          ctx.lineWidth = 4;
+          ctx.beginPath();
+          ctx.arc(0, 0, 17, 0, Math.PI * 2);
+          ctx.stroke();
+          ctx.lineWidth = 2.5;
+          ctx.beginPath();
+          ctx.moveTo(-17, 0);
+          ctx.lineTo(17, 0);
+          ctx.moveTo(0, -17);
+          ctx.lineTo(0, 17);
+          ctx.stroke();
+          ctx.restore();
+
+          // Horizontal Shaft connecting Handwheel to Jack
+          ctx.fillStyle = '#1e293b';
+          ctx.fillRect(cx + 14, wheelY - 3, 28, 6);
+
+          // Platen Table
+          ctx.fillStyle = '#1e293b';
+          ctx.fillRect(cx - 86, platenTopY - 8, 172, 8);
+
+          // 6-inch CBR Mold on Platen
+          const moldW = 132;
+          const moldH = 128;
+          const moldTopY = platenTopY - 8 - moldH;
+          const soilTopY = moldTopY + 18;
+
+          // Soil Specimen
+          ctx.fillStyle = preset.soilHue;
+          ctx.fillRect(cx - moldW / 2, soilTopY, moldW, platenTopY - 8 - soilTopY);
+
+          // Mold Steel Walls
+          ctx.fillStyle = '#64748b';
+          ctx.fillRect(cx - moldW / 2 - 8, moldTopY, 8, moldH);
+          ctx.fillRect(cx + moldW / 2, moldTopY, 8, moldH);
+
+          // Annular Surcharge Weights on Soil Surface
+          ctx.fillStyle = '#1e293b';
+          ctx.fillRect(cx - moldW / 2 + 6, soilTopY - 14, 38, 14);
+          ctx.fillRect(cx + moldW / 2 - 44, soilTopY - 14, 38, 14);
+
+          // Standard Penetration Piston (Ø 49.63 mm) penetrating into soil
+          const pistonW = 42;
+          const pistonTopY = ringCenterY + 26;
+          const pistonTipY = soilTopY + visualPenPx;
+
+          ctx.fillStyle = '#cbd5e1';
+          ctx.strokeStyle = '#0f172a';
+          ctx.lineWidth = 1.6;
+          ctx.fillRect(cx - pistonW / 2, pistonTopY, pistonW, pistonTipY - pistonTopY);
+          ctx.strokeRect(cx - pistonW / 2, pistonTopY, pistonW, pistonTipY - pistonTopY);
+
+          // Penetration Dial Gauge attached to Piston
+          const penGaugeX = cx - pistonW / 2 - 26;
+          const penGaugeY = moldTopY - 22;
+          ctx.fillStyle = '#ffffff';
+          ctx.strokeStyle = '#059669';
+          ctx.lineWidth = 2;
+          ctx.beginPath();
+          ctx.arc(penGaugeX, penGaugeY, 16, 0, Math.PI * 2);
+          ctx.fill();
+          ctx.stroke();
+
+          const penAngle = -Math.PI / 2 + (penMm / 12.7) * Math.PI * 1.9;
+          ctx.strokeStyle = '#059669';
+          ctx.lineWidth = 2;
+          ctx.beginPath();
+          ctx.moveTo(penGaugeX, penGaugeY);
+          ctx.lineTo(penGaugeX + Math.cos(penAngle) * 12, penGaugeY + Math.sin(penAngle) * 12);
+          ctx.stroke();
+
+          // Callout Labels
+          ctx.fillStyle = '#0f172a';
+          ctx.font = 'bold 11px Prompt, Sarabun, sans-serif';
+          ctx.fillText('Proving Ring / Load Cell', cx + 34, ringCenterY + 4);
+          ctx.fillText('แท่งกด Ø 49.63 mm', cx + pistonW / 2 + 8, pistonTopY + 34);
+          ctx.fillStyle = '#059669';
+          ctx.textAlign = 'right';
+          ctx.fillText('Pen. Gauge', penGaugeX - 20, penGaugeY + 4);
+          ctx.textAlign = 'left';
+
+          // Handwheel Click Prompt
+          ctx.fillStyle = state.sim.wheelHovered ? '#ea580c' : '#475569';
+          ctx.font = 'bold 10.5px Prompt, Sarabun, sans-serif';
+          ctx.fillText('คลิกพวงมาลัยเพื่อกด +1 จุด', wheelX + 24, wheelY + 4);
+        }
+
+        ctx.restore();
+        requestAnimationFrame(renderCbrApparatusCanvas);
+      }
+
+      // =========================================================================
+      // 8. PART 3: HIGH-DPI DUAL ENGINEERING CHARTS
+      // =========================================================================
+      const stressCanvas = document.getElementById('stressChartCanvas');
+      const stressCtx = stressCanvas.getContext('2d');
+
+      function drawStressPenetrationChart(analyses) {
+        const container = document.getElementById('stressChartContainer');
+        if (!container) return;
+        const rect = container.getBoundingClientRect();
+        const dpr = window.devicePixelRatio || 1;
+        const W = Math.max(320, rect.width);
+        const H = Math.max(340, rect.height);
+
+        if (stressCanvas.width !== Math.round(W * dpr) || stressCanvas.height !== Math.round(H * dpr)) {
+          stressCanvas.width = Math.round(W * dpr);
+          stressCanvas.height = Math.round(H * dpr);
+        }
+
+        const ctx = stressCtx;
+        ctx.save();
+        ctx.scale(dpr, dpr);
+        ctx.clearRect(0, 0, W, H);
+
+        ctx.fillStyle = '#ffffff';
+        ctx.fillRect(0, 0, W, H);
+
+        const pad = { left: 68, right: 68, top: 28, bottom: 52 };
+        const plotW = W - pad.left - pad.right;
+        const plotH = H - pad.top - pad.bottom;
+
+        // Determine max stress across all 3 molds
+        let maxStressKpa = 500;
+        analyses.forEach((an) => {
+          an.points.forEach((p) => {
+            if (p.stressKpa > maxStressKpa) maxStressKpa = p.stressKpa;
+          });
+        });
+
+        const yMaxKpa = Math.ceil((maxStressKpa * 1.15) / 500) * 500;
+        const xMax = 13.0;
+
+        const toX = (pen) => pad.left + (pen / xMax) * plotW;
+        const toY = (sKpa) => pad.top + plotH - (sKpa / yMaxKpa) * plotH;
+
+        // Horizontal Gridlines + Dual Y-Axes (kPa Left, psi Right)
+        const yStep = yMaxKpa <= 2000 ? 250 : yMaxKpa <= 5000 ? 500 : 1000;
+        ctx.strokeStyle = '#e2e8f0';
+        ctx.lineWidth = 1;
+        ctx.font = '500 10.5px JetBrains Mono, monospace';
+
+        for (let sKpa = 0; sKpa <= yMaxKpa; sKpa += yStep) {
+          const py = toY(sKpa);
+          ctx.beginPath();
+          ctx.moveTo(pad.left, py);
+          ctx.lineTo(pad.left + plotW, py);
+          ctx.stroke();
+
+          ctx.fillStyle = '#0f172a';
+          ctx.textAlign = 'right';
+          ctx.fillText(sKpa.toLocaleString(), pad.left - 8, py + 4);
+
+          const sPsi = sKpa / PSI_TO_KPA;
+          ctx.fillStyle = '#475569';
+          ctx.textAlign = 'left';
+          ctx.fillText(Math.round(sPsi).toLocaleString(), pad.left + plotW + 8, py + 4);
+        }
+
+        // Vertical Gridlines (Penetration mm)
+        for (let p = 0; p <= 12; p += 1) {
+          const px = toX(p);
+          ctx.beginPath();
+          ctx.moveTo(px, pad.top);
+          ctx.lineTo(px, pad.top + plotH);
+          ctx.stroke();
+
+          ctx.fillStyle = '#0f172a';
+          ctx.textAlign = 'center';
+          ctx.fillText(p.toFixed(0), px, pad.top + plotH + 18);
+        }
+
+        // Plot Frame
+        ctx.strokeStyle = '#64748b';
+        ctx.lineWidth = 1.5;
+        ctx.strokeRect(pad.left, pad.top, plotW, plotH);
+
+        ctx.save();
+        ctx.beginPath();
+        ctx.rect(pad.left, pad.top, plotW, plotH);
+        ctx.clip();
+
+        // Draw Non-Selected Molds first in muted slate
+        analyses.forEach((an, idx) => {
+          if (idx === state.selectedMoldIdx) return;
+          ctx.strokeStyle = '#94a3b8';
+          ctx.lineWidth = 2;
+          ctx.beginPath();
+          an.points.forEach((pt, i) => {
+            const px = toX(pt.pen);
+            const py = toY(pt.stressKpa);
+            if (i === 0) ctx.moveTo(px, py);
+            else ctx.lineTo(px, py);
+          });
+          ctx.stroke();
+
+          const lastPt = an.points[an.points.length - 1];
+          ctx.fillStyle = '#64748b';
+          ctx.font = 'bold 10px Prompt, Sarabun, sans-serif';
+          ctx.textAlign = 'right';
+          ctx.fillText(`Mold #${idx + 1} (${state.molds[idx].blows})`, toX(lastPt.pen) - 4, toY(lastPt.stressKpa) - 6);
+        });
+
+        // Draw Selected Mold Curve in Bold KMUTNB Orange
+        const selIdx = state.selectedMoldIdx;
+        const selAn = analyses[selIdx];
+
+        ctx.strokeStyle = '#ea580c';
+        ctx.lineWidth = 3.2;
+        ctx.beginPath();
+        selAn.points.forEach((pt, i) => {
+          const px = toX(pt.pen);
+          const py = toY(pt.stressKpa);
+          if (i === 0) ctx.moveTo(px, py);
+          else ctx.lineTo(px, py);
+        });
+        ctx.stroke();
+
+        // Draw Zero-Slope Correction Tangent Line if x0 > 0
+        if (selAn.tangentInfo) {
+          const ti = selAn.tangentInfo;
+          const x0Px = toX(ti.x0);
+          const y0Px = toY(0);
+          const xAncPx = toX(ti.anchorPen);
+          const yAncPx = toY(ti.anchorStress);
+
+          ctx.save();
+          ctx.strokeStyle = '#e11d48';
+          ctx.lineWidth = 2;
+          ctx.setLineDash([5, 4]);
+          ctx.beginPath();
+          ctx.moveTo(x0Px, y0Px);
+          ctx.lineTo(xAncPx, yAncPx);
+          ctx.stroke();
+          ctx.restore();
+
+          // Mark New Zero Point x0 on X-axis
+          ctx.fillStyle = '#e11d48';
+          ctx.beginPath();
+          ctx.arc(x0Px, y0Px - 3, 5, 0, Math.PI * 2);
+          ctx.fill();
+
+          ctx.font = 'bold 10.5px JetBrains Mono, monospace';
+          ctx.textAlign = 'left';
+          ctx.fillText(`x₀=${ti.x0.toFixed(2)}mm`, x0Px + 6, y0Px - 8);
+        }
+
+        // Draw Shifted Reading Drop-Lines & Markers at (x0 + 2.54 mm) and (x0 + 5.08 mm)
+        const stdMarkers = [
+          { pen: selAn.effPen254, stress: selAn.stress254Kpa, label: `2.54mm (CBR=${selAn.cbr254.toFixed(1)}%)` },
+          { pen: selAn.effPen508, stress: selAn.stress508Kpa, label: `5.08mm (CBR=${selAn.cbr508.toFixed(1)}%)` }
+        ];
+
+        stdMarkers.forEach((m) => {
+          const mx = toX(m.pen);
+          const my = toY(m.stress);
+
+          ctx.save();
+          ctx.strokeStyle = '#059669';
+          ctx.lineWidth = 1.4;
+          ctx.setLineDash([4, 3]);
+          ctx.beginPath();
+          ctx.moveTo(mx, my);
+          ctx.lineTo(mx, pad.top + plotH);
+          ctx.moveTo(pad.left, my);
+          ctx.lineTo(mx, my);
+          ctx.stroke();
+          ctx.restore();
+
+          // Emerald Diamond Marker
+          ctx.fillStyle = '#059669';
+          ctx.beginPath();
+          ctx.moveTo(mx, my - 6);
+          ctx.lineTo(mx + 6, my);
+          ctx.lineTo(mx, my + 6);
+          ctx.lineTo(mx - 6, my);
+          ctx.closePath();
+          ctx.fill();
+
+          ctx.fillStyle = '#065f46';
+          ctx.font = 'bold 10.5px JetBrains Mono, monospace';
+          ctx.textAlign = 'left';
+          ctx.fillText(m.label, mx + 8, my - 6);
+        });
+
+        // Data Points on Selected Mold
+        selAn.points.forEach((pt) => {
+          const px = toX(pt.pen);
+          const py = toY(pt.stressKpa);
+          ctx.fillStyle = '#F37021';
+          ctx.strokeStyle = '#ffffff';
+          ctx.lineWidth = 1.8;
+          ctx.beginPath();
+          ctx.arc(px, py, 4.5, 0, Math.PI * 2);
+          ctx.fill();
+          ctx.stroke();
+        });
+
+        ctx.restore();
+
+        // Axis Titles
+        ctx.fillStyle = '#0f172a';
+        ctx.font = 'bold 12px Prompt, Sarabun, sans-serif';
+        ctx.textAlign = 'center';
+        ctx.fillText('ระยะจมของหัวกด, Penetration (mm)', pad.left + plotW / 2, H - 12);
+
+        ctx.save();
+        ctx.translate(18, pad.top + plotH / 2);
+        ctx.rotate(-Math.PI / 2);
+        ctx.fillText('ความเค้นใต้หัวกด, Piston Stress (kPa)', 0, 0);
+        ctx.restore();
+
+        ctx.save();
+        ctx.translate(W - 14, pad.top + plotH / 2);
+        ctx.rotate(Math.PI / 2);
+        ctx.fillStyle = '#475569';
+        ctx.fillText('ความเค้นใต้หัวกด, Piston Stress (psi)', 0, 0);
+        ctx.restore();
+
+        ctx.restore();
+      }
+
+      // Chart 2: Design CBR vs Dry Unit Weight
+      const designCanvas = document.getElementById('designChartCanvas');
+      const designCtx = designCanvas.getContext('2d');
+
+      function drawDesignCbrChart(designResult) {
+        const container = document.getElementById('designChartContainer');
+        if (!container) return;
+        const rect = container.getBoundingClientRect();
+        const dpr = window.devicePixelRatio || 1;
+        const W = Math.max(320, rect.width);
+        const H = Math.max(320, rect.height);
+
+        if (designCanvas.width !== Math.round(W * dpr) || designCanvas.height !== Math.round(H * dpr)) {
+          designCanvas.width = Math.round(W * dpr);
+          designCanvas.height = Math.round(H * dpr);
+        }
+
+        const ctx = designCtx;
+        ctx.save();
+        ctx.scale(dpr, dpr);
+        ctx.clearRect(0, 0, W, H);
+
+        ctx.fillStyle = '#ffffff';
+        ctx.fillRect(0, 0, W, H);
+
+        const pad = { left: 62, right: 32, top: 28, bottom: 52 };
+        const plotW = W - pad.left - pad.right;
+        const plotH = H - pad.top - pad.bottom;
+
+        const { pts, coeffs, targetGamma, designCbr } = designResult;
+        const xVals = [...pts.map((p) => p.x), targetGamma];
+        const xMin = Math.floor((Math.min(...xVals) - 0.6) * 2) / 2;
+        const xMax = Math.ceil((Math.max(...xVals) + 0.6) * 2) / 2;
+
+        const maxYVal = Math.max(...pts.map((p) => p.y), designCbr, 10);
+        const yMax = Math.ceil((maxYVal * 1.18) / 10) * 10;
+
+        const toX = (g) => pad.left + ((g - xMin) / (xMax - xMin)) * plotW;
+        const toY = (cbr) => pad.top + plotH - (cbr / yMax) * plotH;
+
+        // Gridlines
+        const yStep = yMax <= 20 ? 2 : yMax <= 50 ? 5 : 10;
+        ctx.strokeStyle = '#e2e8f0';
+        ctx.lineWidth = 1;
+        ctx.font = '500 10.5px JetBrains Mono, monospace';
+
+        for (let y = 0; y <= yMax; y += yStep) {
+          const py = toY(y);
+          ctx.beginPath();
+          ctx.moveTo(pad.left, py);
+          ctx.lineTo(pad.left + plotW, py);
+          ctx.stroke();
+
+          ctx.fillStyle = '#0f172a';
+          ctx.textAlign = 'right';
+          ctx.fillText(y.toFixed(0), pad.left - 8, py + 4);
+        }
+
+        const xStep = (xMax - xMin) > 4 ? 1.0 : 0.5;
+        for (let x = xMin; x <= xMax + 0.01; x += xStep) {
+          const px = toX(x);
+          ctx.beginPath();
+          ctx.moveTo(px, pad.top);
+          ctx.lineTo(px, pad.top + plotH);
+          ctx.stroke();
+
+          ctx.fillStyle = '#0f172a';
+          ctx.textAlign = 'center';
+          ctx.fillText(x.toFixed(1), px, pad.top + plotH + 18);
+        }
+
+        ctx.strokeStyle = '#64748b';
+        ctx.lineWidth = 1.5;
+        ctx.strokeRect(pad.left, pad.top, plotW, plotH);
+
+        ctx.save();
+        ctx.beginPath();
+        ctx.rect(pad.left, pad.top, plotW, plotH);
+        ctx.clip();
+
+        // Fitted 3-Mold Curve
+        if (coeffs) {
+          ctx.strokeStyle = '#2563eb';
+          ctx.lineWidth = 3;
+          ctx.beginPath();
+          let started = false;
+          for (let g = xMin; g <= xMax; g += 0.05) {
+            const cbr = coeffs.a * g * g + coeffs.b * g + coeffs.c;
+            const px = toX(g);
+            const py = toY(cbr);
+            if (!started) {
+              ctx.moveTo(px, py);
+              started = true;
+            } else {
+              ctx.lineTo(px, py);
+            }
+          }
+          ctx.stroke();
+        }
+
+        // Target Compaction Vertical & Horizontal Crosshairs
+        const tx = toX(targetGamma);
+        const ty = toY(designCbr);
+
+        ctx.save();
+        ctx.strokeStyle = '#059669';
+        ctx.lineWidth = 1.8;
+        ctx.setLineDash([5, 4]);
+        ctx.beginPath();
+        ctx.moveTo(tx, pad.top + plotH);
+        ctx.lineTo(tx, ty);
+        ctx.lineTo(pad.left, ty);
+        ctx.stroke();
+        ctx.restore();
+
+        // Design CBR Intersection Star/Diamond
+        ctx.fillStyle = '#059669';
+        ctx.beginPath();
+        ctx.moveTo(tx, ty - 8);
+        ctx.lineTo(tx + 8, ty);
+        ctx.lineTo(tx, ty + 8);
+        ctx.lineTo(tx - 8, ty);
+        ctx.closePath();
+        ctx.fill();
+
+        // Callout Label for Design CBR
+        const callout = `Design CBR = ${designCbr.toFixed(1)}% @ ${targetGamma.toFixed(2)} kN/m³`;
+        ctx.font = 'bold 11px JetBrains Mono, monospace';
+        const cw = ctx.measureText(callout).width + 12;
+        const cxBox = Math.min(pad.left + plotW - cw - 6, Math.max(pad.left + 6, tx - cw / 2));
+        const cyBox = Math.max(pad.top + 6, ty - 28);
+
+        ctx.fillStyle = 'rgba(6, 95, 70, 0.94)';
+        ctx.beginPath();
+        ctx.roundRect(cxBox, cyBox, cw, 20, 5);
+        ctx.fill();
+        ctx.fillStyle = '#ffffff';
+        ctx.textAlign = 'center';
+        ctx.fillText(callout, cxBox + cw / 2, cyBox + 14);
+
+        // Plot the 3 Mold Points
+        state.molds.forEach((m, idx) => {
+          const an = analyzeMold(m);
+          const px = toX(m.gammadKn);
+          const py = toY(an.governingCbr);
+
+          ctx.fillStyle = '#F37021';
+          ctx.strokeStyle = '#ffffff';
+          ctx.lineWidth = 2;
+          ctx.beginPath();
+          ctx.arc(px, py, 6, 0, Math.PI * 2);
+          ctx.fill();
+          ctx.stroke();
+
+          ctx.fillStyle = '#1e293b';
+          ctx.font = 'bold 10.5px Prompt, Sarabun, sans-serif';
+          ctx.textAlign = 'left';
+          ctx.fillText(`Mold #${idx + 1} (${m.blows} ครั้ง)`, px + 8, py + 4);
+        });
+
+        ctx.restore();
+
+        // Axis Titles
+        ctx.fillStyle = '#0f172a';
+        ctx.font = 'bold 12px Prompt, Sarabun, sans-serif';
+        ctx.textAlign = 'center';
+        ctx.fillText('หน่วยน้ำหนักแห้ง, Dry Unit Weight, γd (kN/m³)', pad.left + plotW / 2, H - 12);
+
+        ctx.save();
+        ctx.translate(18, pad.top + plotH / 2);
+        ctx.rotate(-Math.PI / 2);
+        ctx.fillText('อัตราส่วนการแบกทาน, Governing CBR (%)', 0, 0);
+        ctx.restore();
+
+        ctx.restore();
+      }
+
+      // =========================================================================
+      // 9. EVENT LISTENERS & INTERACTIONS
+      // =========================================================================
+      // Mold Cards in Part 1
+      document.querySelectorAll('#moldSelectorGrid .mold-card').forEach((card) => {
+        card.addEventListener('click', () => {
+          selectActiveMold(parseInt(card.dataset.mold, 10));
+        });
+      });
+
+      // Stage Toggle (Soaking vs Penetration)
+      const stageSoakBtn = document.getElementById('stageSoakBtn');
+      const stagePenBtn = document.getElementById('stagePenBtn');
+
+      function setSimulationStage(stageName) {
+        state.stage = stageName;
+        const isSoak = stageName === 'soaking';
+
+        stageSoakBtn.className = isSoak
+          ? 'stage-pill active px-3 py-1.5 rounded-lg text-xs sm:text-sm font-bold transition'
+          : 'stage-pill px-3 py-1.5 rounded-lg text-xs sm:text-sm font-bold text-slate-300 hover:text-white transition';
+
+        stagePenBtn.className = !isSoak
+          ? 'stage-pill active px-3 py-1.5 rounded-lg text-xs sm:text-sm font-bold transition'
+          : 'stage-pill px-3 py-1.5 rounded-lg text-xs sm:text-sm font-bold text-slate-300 hover:text-white transition';
+
+        document.getElementById('panelStageSoak').classList.toggle('hidden', !isSoak);
+        document.getElementById('panelStagePen').classList.toggle('hidden', isSoak);
+
+        updateSimUI();
+        if (isSoak) {
+          setSimFeedback('info', '<strong>ขั้นตอนแช่น้ำ 96 ชั่วโมง:</strong> เลื่อนสไลเดอร์เวลาแช่น้ำ (0 → 96 ชม.) เพื่อสังเกตการบวมตัวบน Swell Dial Gauge');
+        } else {
+          setSimFeedback('info', '<strong>ขั้นตอนกดเจาะทะลุ:</strong> คลิกที่พวงมาลัยเครื่องกดหรือกดปุ่ม <strong>"กดเจาะ +1 จุดอ่าน"</strong> เพื่อบันทึกแรงกด');
+        }
+      }
+
+      stageSoakBtn.addEventListener('click', () => setSimulationStage('soaking'));
+      stagePenBtn.addEventListener('click', () => setSimulationStage('penetration'));
+      document.getElementById('proceedToPenBtn').addEventListener('click', () => setSimulationStage('penetration'));
+
+      // Soaking Time Slider
+      document.getElementById('soakTimeSlider').addEventListener('input', (e) => {
+        state.soakHours = parseInt(e.target.value, 10);
+        playLabSound('tick');
+        updateSimUI();
+      });
+
+      // Penetration Controls
+      document.getElementById('btnNextPenStep').addEventListener('click', advancePenetrationStep);
+
+      document.getElementById('btnResetPen').addEventListener('click', () => {
+        state.sim.penStepIdx = 0;
+        state.sim.autoRunning = false;
+        state.sim.wheelAngle = 0;
+        updateSimUI();
+        renderTables(state.molds.map(analyzeMold));
+        setSimFeedback('info', 'รีเซ็ตระยะจมกลับสู่ <strong>0.00 mm</strong> เรียบร้อย พร้อมเริ่มกดทดสอบใหม่');
+      });
+
+      document.getElementById('btnAutoPenRun').addEventListener('click', () => {
+        if (state.sim.autoRunning) return;
+        if (state.sim.penStepIdx >= PEN_STEPS_MM.length - 1) {
+          state.sim.penStepIdx = 0;
+        }
+        state.sim.autoRunning = true;
+
+        const timer = setInterval(() => {
+          if (!state.sim.autoRunning) {
+            clearInterval(timer);
+            return;
+          }
+          const cont = advancePenetrationStep();
+          if (!cont) {
+            clearInterval(timer);
+          }
+        }, 280);
+      });
+
+      // Direct Canvas Handwheel Click & Hover
+      cbrCanvas.addEventListener('mousemove', (e) => {
+        if (state.stage !== 'penetration') {
+          state.sim.wheelHovered = false;
+          cbrCanvas.style.cursor = 'default';
+          return;
+        }
+        const rect = cbrCanvas.getBoundingClientRect();
+        const x = e.clientX - rect.left;
+        const y = e.clientY - rect.top;
+        const hb = state.sim.wheelHitBox;
+        state.sim.wheelHovered = x >= hb.x && x <= hb.x + hb.w && y >= hb.y && y <= hb.y + hb.h;
+        cbrCanvas.style.cursor = state.sim.wheelHovered ? 'pointer' : 'default';
+      });
+
+      cbrCanvas.addEventListener('click', (e) => {
+        if (state.stage !== 'penetration') return;
+        const rect = cbrCanvas.getBoundingClientRect();
+        const x = e.clientX - rect.left;
+        const y = e.clientY - rect.top;
+        const hb = state.sim.wheelHitBox;
+        if (x >= hb.x && x <= hb.x + hb.w && y >= hb.y && y <= hb.y + hb.h) {
+          advancePenetrationStep();
+        }
+      });
+
+      // Soil Preset & Randomize
+      document.getElementById('soilPresetSelect').addEventListener('change', (e) => {
+        loadPresetDataset(e.target.value, false);
+      });
+
+      document.getElementById('randomizeDataBtn').addEventListener('click', () => {
+        loadPresetDataset(state.presetKey, true);
+        playLabSound('chime');
+      });
+
+      // Instructor vs Student Practice Mode
+      const modeInstBtn = document.getElementById('modeInstructorBtn');
+      const modeStuBtn = document.getElementById('modeStudentBtn');
+
+      function setAppMode(newMode) {
+        state.mode = newMode;
+        const isStu = newMode === 'student';
+
+        modeInstBtn.className = isStu
+          ? 'px-3.5 py-1.5 rounded-lg text-xs sm:text-sm font-bold text-slate-300 hover:text-white transition'
+          : 'px-3.5 py-1.5 rounded-lg text-xs sm:text-sm font-bold bg-orange-500 text-white shadow transition';
+
+        modeStuBtn.className = isStu
+          ? 'px-3.5 py-1.5 rounded-lg text-xs sm:text-sm font-bold bg-orange-500 text-white shadow transition'
+          : 'px-3.5 py-1.5 rounded-lg text-xs sm:text-sm font-bold text-slate-300 hover:text-white transition';
+
+        document.getElementById('studentActionGroup').classList.toggle('hidden', !isStu);
+        document.getElementById('studentActionGroup').classList.toggle('flex', isStu);
+        document.getElementById('studentBanner').classList.toggle('hidden', !isStu);
+
+        recalculateAll();
+      }
+
+      modeInstBtn.addEventListener('click', () => setAppMode('instructor'));
+      modeStuBtn.addEventListener('click', () => setAppMode('student'));
+      document.getElementById('checkStudentBtn').addEventListener('click', gradeStudentAnswers);
+      document.getElementById('revealSolutionBtn').addEventListener('click', revealStudentSolutions);
+
+      // Design CBR Specification Controls
+      document.getElementById('labGammadMaxInput').addEventListener('change', (e) => {
+        const val = parseFloat(e.target.value);
+        if (!Number.isNaN(val) && val > 10 && val < 26) {
+          state.designSpec.labGammadMaxKn = val;
+          document.getElementById('labGammadGcmSpan').textContent = `(${(val / G_CONV).toFixed(3)} g/cm³)`;
+          recalculateAll();
+        }
+      });
+
+      document.getElementById('targetRcSlider').addEventListener('input', (e) => {
+        state.designSpec.targetRc = parseInt(e.target.value, 10);
+        recalculateAll();
+      });
+
+      // Top Navigation Tabs
+      document.querySelectorAll('.tab-btn').forEach((btn) => {
+        btn.addEventListener('click', () => {
+          document.querySelectorAll('.tab-btn').forEach((b) => {
+            b.classList.remove('active');
+            b.classList.add('text-slate-700');
+          });
+          btn.classList.add('active');
+          btn.classList.remove('text-slate-700');
+
+          const view = btn.dataset.view;
+          ['part1', 'part2', 'part3'].forEach((p) => {
+            document.getElementById(`section-${p}`).classList.toggle('hidden', view !== 'all' && view !== p);
+          });
+          recalculateAll();
+        });
+      });
+
+      // Sound Toggle
+      document.getElementById('soundToggleBtn').addEventListener('click', () => {
+        state.soundEnabled = !state.soundEnabled;
+        document.getElementById('soundIcon').textContent = state.soundEnabled ? '🔊' : '🔇';
+        document.getElementById('soundLabel').textContent = state.soundEnabled ? 'เสียงเครื่องกด: เปิด' : 'เสียงเครื่องกด: ปิด';
+      });
+
+      // Formula Modal
+      const formulaModal = document.getElementById('formulaModal');
+      document.getElementById('formulaModalBtn').addEventListener('click', () => formulaModal.classList.remove('hidden'));
+      document.getElementById('closeFormulaModalBtn').addEventListener('click', () => formulaModal.classList.add('hidden'));
+      formulaModal.addEventListener('click', (e) => {
+        if (e.target === formulaModal) formulaModal.classList.add('hidden');
+      });
+
+      // Custom Logo Upload Override
+      const logoFileInput = document.getElementById('logoFileInput');
+      document.getElementById('logoTriggerBtn').addEventListener('click', () => logoFileInput.click());
+      logoFileInput.addEventListener('change', (e) => {
+        const file = e.target.files && e.target.files[0];
+        if (!file) return;
+        const reader = new FileReader();
+        reader.onload = (ev) => {
+          const img = document.getElementById('customLogoImg');
+          img.src = ev.target.result;
+          img.classList.remove('hidden');
+          document.getElementById('defaultTtcSvg').classList.add('hidden');
+        };
+        reader.readAsDataURL(file);
+      });
+
+      // Export Charts as PNG
+      document.getElementById('exportStressChartBtn').addEventListener('click', () => {
+        const link = document.createElement('a');
+        link.download = `ASTM_D1883_CBR_Stress_Penetration_${state.presetKey}.png`;
+        link.href = stressCanvas.toDataURL('image/png');
+        link.click();
+      });
+
+      document.getElementById('exportDesignChartBtn').addEventListener('click', () => {
+        const link = document.createElement('a');
+        link.download = `ASTM_D1883_Design_CBR_Curve_${state.presetKey}.png`;
+        link.href = designCanvas.toDataURL('image/png');
+        link.click();
+      });
+
+      // Window Resize Handler
+      window.addEventListener('resize', () => {
+        recalculateAll();
+      });
+
+      // =========================================================================
+      // 10. INITIALIZE VIRTUAL LAB
+      // =========================================================================
+      loadPresetDataset('SUBBASE', false);
+      requestAnimationFrame(renderCbrApparatusCanvas);
+    });
+  </script>
+</body>
+</html>
