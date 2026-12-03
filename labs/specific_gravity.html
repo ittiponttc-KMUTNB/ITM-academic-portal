@@ -1,0 +1,579 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>LAB 03: ความถ่วงจำเพาะของเม็ดดิน (ASTM D854-23) - Virtual Lab | KMUTNB</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+Thai:wght@400;500;600;700&family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;600&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="shared/lab-shell.css?v=1" />
+  <style>
+    .lab-page { --lab-color: #C2410C; --lab-light: #FFF3ED; }
+
+    /* ---------- ตัวเลือกชนิดดิน ---------- */
+    .soil-bar { display: flex; flex-wrap: wrap; gap: .6rem; align-items: center; }
+    .soil-bar select { font: inherit; padding: .45rem .6rem; border: 1px solid var(--border); border-radius: 10px; background: #fff; max-width: 100%; }
+    .soil-info { display: grid; grid-template-columns: repeat(auto-fit, minmax(170px, 1fr)); gap: .5rem; margin-top: .8rem; }
+    .soil-info div { background: #F8FAFC; border: 1px solid var(--border); border-radius: 10px; padding: .5rem .7rem; font-size: .86rem; }
+    .soil-info b { display: block; font-size: .95rem; }
+
+    /* ---------- ขั้นตอน ---------- */
+    .steps { display: flex; gap: .35rem; flex-wrap: wrap; margin-bottom: .9rem; padding: 0; list-style: none; }
+    .steps li { font-size: .8rem; padding: .3rem .65rem; border-radius: 999px; background: #F1F5F9; color: var(--muted); border: 1px solid var(--border); }
+    .steps li.now { background: var(--lab-color); color: #fff; border-color: var(--lab-color); font-weight: 600; }
+    .steps li.ok { background: var(--ok-bg); color: var(--ok); border-color: #86EFAC; }
+    .sim-grid { display: grid; grid-template-columns: 300px 1fr; gap: 1.1rem; align-items: start; }
+    @media (max-width: 760px) { .sim-grid { grid-template-columns: 1fr; } }
+    .sim-fig { background: linear-gradient(#F8FAFC, #EEF2F7); border: 1px solid var(--border); border-radius: 14px; padding: .4rem; }
+    .sim-fig svg { display: block; width: 100%; height: auto; max-height: 420px; }
+    .panel h3 { margin: 0 0 .4rem; font-size: 1rem; }
+    .panel p { margin: .3rem 0 .6rem; font-size: .92rem; }
+    .ref { font-size: .78rem; color: var(--muted); }
+    .q { margin: .8rem 0 .4rem; font-weight: 600; font-size: .92rem; }
+    .opts { display: grid; gap: .4rem; }
+    .opt { text-align: left; font: inherit; font-size: .9rem; padding: .55rem .75rem; border: 1.5px solid var(--border); border-radius: 10px; background: #fff; cursor: pointer; }
+    .opt:hover:not(:disabled) { border-color: var(--lab-color); background: var(--lab-light); }
+    .opt.sel-ok { border-color: var(--ok); background: var(--ok-bg); }
+    .opt.sel-bad { border-color: var(--bad); background: var(--bad-bg); }
+    .opt:disabled { cursor: default; color: inherit; opacity: 1; }
+    .opts.row { grid-template-columns: repeat(auto-fit, minmax(90px, 1fr)); }
+    .fb { margin-top: .6rem; padding: .55rem .75rem; border-radius: 10px; font-size: .88rem; display: none; }
+    .fb.show { display: block; }
+    .fb.ok { background: var(--ok-bg); color: #14532D; }
+    .fb.bad { background: var(--bad-bg); color: #7F1D1D; }
+    .fb.info { background: #E0F2FE; color: #0C4A6E; }
+    .readings { width: 100%; border-collapse: collapse; font-size: .86rem; margin: .5rem 0; }
+    .readings th, .readings td { border: 1px solid var(--border); padding: .3rem .45rem; text-align: center; }
+    .readings th { background: #F1F5F9; font-weight: 600; }
+    .readings td { font-family: 'JetBrains Mono', ui-monospace, monospace; }
+    .inline-ans { display: flex; gap: .5rem; align-items: center; flex-wrap: wrap; margin-top: .4rem; }
+    .lab-btn:disabled { opacity: .45; cursor: not-allowed; filter: none; }
+    .muted-box { padding: 1rem; border: 2px dashed var(--border); border-radius: 12px; color: var(--muted); text-align: center; }
+    .eq { font-family: 'JetBrains Mono', ui-monospace, monospace; font-size: .85rem; background: #F8FAFC; border: 1px solid var(--border); border-radius: 8px; padding: .45rem .6rem; margin: .3rem 0; overflow-x: auto; white-space: nowrap; }
+    .lab-table td.given { background: #F8FAFC; }
+    .lab-table th[scope=row] { text-align: left; }
+    .sub-h { font-size: .95rem; margin: 1rem 0 .4rem; }
+    #chart svg { width: 100%; max-width: 760px; height: auto; display: block; margin: 0 auto; }
+    .verdict { padding: .7rem .9rem; border-radius: 12px; margin: .5rem 0; font-size: .92rem; }
+    .verdict.ok { background: var(--ok-bg); color: #14532D; }
+    .verdict.bad { background: var(--bad-bg); color: #7F1D1D; }
+    .range-tbl td:first-child, .range-tbl th:first-child { text-align: left; }
+    .range-tbl tr.me td { background: var(--lab-light); font-weight: 600; }
+  </style>
+</head>
+<body class="lab-page">
+  <header class="lab-head">
+    <div class="lab-wrap">
+      <span class="lab-code">LAB 03 • ASTM D854-23 (Method A)</span>
+      <h1>ความถ่วงจำเพาะของเม็ดดิน (Specific Gravity of Soil Solids, G<sub>s</sub>)</h1>
+      <p>หาค่า G<sub>s</sub> ที่ 20 °C ด้วยขวด pycnometer (วิธีแทนที่น้ำ) ใช้คำนวณอัตราส่วนช่องว่าง ระดับความอิ่มตัว และการวิเคราะห์ไฮโดรมิเตอร์</p>
+    </div>
+  </header>
+
+  <main class="lab-wrap">
+    <section class="lab-card">
+      <h2>วัตถุประสงค์การเรียนรู้</h2>
+      <ol>
+        <li>สอบเทียบปริมาตรขวด pycnometer (V<sub>p</sub>) และคำนวณมวลขวด + น้ำที่อุณหภูมิทดสอบได้</li>
+        <li>เลือกมวลตัวอย่างและเวลาไล่อากาศให้ถูกต้องตาม ASTM D854-23</li>
+        <li>คำนวณ G<sub>t</sub>, ค่าปรับแก้อุณหภูมิ K และ G<sub>s</sub> ที่ 20 °C แล้วตรวจความเที่ยงของผล 2 ครั้ง</li>
+        <li>แปลผล G<sub>s</sub> และอธิบายผลของการไล่อากาศไม่หมด</li>
+      </ol>
+    </section>
+
+    <section class="lab-card">
+      <h2>ตัวอย่างดินที่ได้รับ</h2>
+      <div class="soil-bar">
+        <label for="soil-sel">ชนิดดิน:</label>
+        <select id="soil-sel"></select>
+        <button type="button" class="lab-btn outline" id="btn-new">สุ่มชุดข้อมูลใหม่</button>
+      </div>
+      <div class="soil-info" id="soil-info"></div>
+      <p class="lab-note">ใช้ขวดวัดปริมาตร (volumetric flask) ขนาด 500 mL • เครื่องชั่งอ่านได้ 0.01 g • เทอร์โมมิเตอร์อ่านได้ 0.1 °C • ใช้ Method A (ตัวอย่างชื้น หามวลแห้งเมื่อจบการทดสอบ) ซึ่ง ASTM แนะนำ และบังคับใช้กับดินอินทรีย์ ดินเม็ดละเอียดพลาสติกสูง และดินเขตร้อน</p>
+    </section>
+
+    <section class="lab-card">
+      <h2>1. การทดลองจำลอง</h2>
+      <ol class="steps" id="steps"></ol>
+      <div class="sim-grid">
+        <div class="sim-fig" id="fig" aria-label="ภาพจำลองอุปกรณ์"></div>
+        <div class="panel" id="panel" aria-live="polite"></div>
+      </div>
+    </section>
+
+    <section class="lab-card" id="record">
+      <h2>2. ตารางบันทึกผลและการคำนวณ</h2>
+      <div class="lab-actions" style="margin-top:0;margin-bottom:.8rem">
+        <div class="lab-mode" role="group" aria-label="เลือกโหมด">
+          <button type="button" data-mode="practice" aria-pressed="true">โหมดฝึกหัด (กรอกคำตอบเอง)</button>
+          <button type="button" data-mode="solution" aria-pressed="false">แสดงเฉลย</button>
+        </div>
+      </div>
+      <div id="record-body"></div>
+      <p class="lab-note">ช่องสีเหลืองคือช่องที่ต้องคำนวณเอง • ปัดเศษตาม ASTM: มวล 0.01 g, V<sub>p</sub> 0.001 mL, K 5 ตำแหน่ง, G<sub>t</sub> 4 ตำแหน่ง, G<sub>20°C</sub> 3 ตำแหน่ง • คะแนนนี้ใช้ฝึกเท่านั้น ไม่มีการบันทึก</p>
+      <div class="lab-actions" id="check-actions">
+        <button type="button" class="lab-btn" id="btn-check">ตรวจคำตอบ</button>
+        <button type="button" class="lab-btn outline" id="btn-clear">ล้างคำตอบ</button>
+      </div>
+      <span class="lab-score" id="score" hidden></span>
+    </section>
+
+    <section class="lab-card">
+      <h2>3. กราฟมวลขวด + น้ำ กับอุณหภูมิ</h2>
+      <div id="chart"><div class="muted-box">ทำขั้นที่ 1 (สอบเทียบขวด) ก่อน</div></div>
+      <p class="lab-note">เส้นโค้งคำนวณจาก M<sub>pw,t</sub> = M<sub>p</sub> + V<sub>p</sub>·ρ<sub>w,t</sub> (สมการ 6) ความหนาแน่นน้ำไม่เป็นเส้นตรงกับอุณหภูมิ D854 ฉบับปัจจุบันจึงให้คำนวณจาก V<sub>p</sub> แทนการอ่านจากกราฟ และใช้ได้ในช่วง 15–30 °C (Table 2)</p>
+    </section>
+
+    <section class="lab-card">
+      <h2>4. สรุปผลและแปลผล</h2>
+      <div id="summary"><div class="muted-box">คำนวณในตารางให้ถูกครบทุกช่อง หรือเลือก "แสดงเฉลย" เพื่อดูการแปลผล</div></div>
+    </section>
+  </main>
+
+  <script src="shared/lab-shell.js?v=1" data-course="soil-mechanics-lab"></script>
+  <script>
+  (function () {
+    "use strict";
+    const R = LabShell.round, rand = LabShell.rand;
+
+    // ---------------- ค่าคงที่ตาม ASTM D854-23 ----------------
+    const RHO20 = 0.99821;                      // Table 2 ที่ 20.0 °C
+    function rhoW(T) {                          // สมการ 2 (ปัดเป็นค่าแบบ Table 2)
+      return R(1.00034038 - 7.77e-6 * T - 4.95e-6 * T * T, 5);
+    }
+    const mean = a => a.reduce((s, x) => s + x, 0) / a.length;
+    const sd = a => { const m = mean(a); return Math.sqrt(a.reduce((s, x) => s + (x - m) ** 2, 0) / (a.length - 1)); };
+    const f = (x, dp) => Number(x).toFixed(dp);
+
+    // Table 1 (ขวด 500 mL) และค่าโดยประมาณของดินแต่ละชนิด
+    const SOILS = {
+      CH: { name: "ดินเหนียวอ่อนกรุงเทพฯ (CH)", fine: true, sieve: "No. 40 (0.425 mm)", min: 40, max: 100, w: [60, 85], gs: [2.69, 2.75], d2s: 0.03 },
+      CL: { name: "ดินเหนียวปนทราย (CL)", fine: true, sieve: "No. 10 (2.00 mm)", min: 50, max: 125, w: [18, 28], gs: [2.66, 2.71], d2s: 0.02 },
+      ML: { name: "ดินตะกอนทราย (ML)", fine: true, sieve: "No. 100 (0.150 mm)", min: 30, max: 75, w: [22, 32], gs: [2.66, 2.72], d2s: 0.02 },
+      SP: { name: "ทรายสะอาด คละไม่ดี (SP)", fine: false, sieve: "No. 4 (4.75 mm)", min: 75, max: 200, w: [3, 8], gs: [2.64, 2.67], d2s: 0.02 }
+    };
+    const MASS_OPTS = [25, 45, 60, 90, 150, 250];
+    const TIME_OPTS = [5, 10, 20, 30, 45];
+    const STEP_NAMES = ["สอบเทียบขวด", "มวลตัวอย่าง", "ทำ slurry + ไล่อากาศ", "เติมน้ำ + สมดุลความร้อน", "ชั่ง วัดอุณหภูมิ อบแห้ง"];
+
+    const S = { step: 1, mode: "practice", allOk: false };
+
+    // ---------------- สร้างชุดข้อมูล ----------------
+    function newData(keepSoil) {
+      const key = keepSoil ? S.soilKey : document.getElementById("soil-sel").value;
+      const soil = SOILS[key];
+      Object.assign(S, {
+        soilKey: key, soil,
+        w: rand(soil.w[0], soil.w[1], 1),
+        gsTrue: (() => { const g = rand(soil.gs[0], soil.gs[1], 3); return [R(g + rand(-0.004, 0.004, 4), 4), R(g + rand(-0.004, 0.004, 4), 4)]; })(),
+        MpTrue: rand(168, 182, 3),
+        VpTrue: rand(499.6, 500.6, 3),
+        step: 1, calDone: false, massTarget: null, massOk: false, wetOk: false,
+        water: null, slurry: null, deair: { method: null, time: null }, airVa: 0, deairDone: false,
+        equil: null, weighed: false, ovened: false, trials: null, allOk: false, answered: {}
+      });
+      S.mpRead = Array.from({ length: 5 }, () => R(S.MpTrue + rand(-0.012, 0.012, 3), 2));
+      const temps = Array.from({ length: 5 }, () => rand(23.5, 27.5, 1)).sort((a, b) => a - b);
+      S.cal = temps.map(T => ({ T, Mpw: R(S.MpTrue + S.VpTrue * rhoW(T) + rand(-0.025, 0.025, 3), 2) }));
+      renderAll();
+    }
+
+    function makeTrials() {
+      S.trials = [0, 1].map(i => {
+        const Ms = R(S.massTarget * rand(0.93, 1.07, 3), 2);
+        const Mt = rand(185, 260, 2);
+        const T = rand(23.0, 27.5, 1);
+        const rw = rhoW(T);
+        const K = R(rw / RHO20, 5);
+        const GtTrue = S.gsTrue[i] / K;
+        const Va = S.airVa * rand(0.85, 1.15, 3);
+        const Mpws = R(S.MpTrue + S.VpTrue * rw + Ms - Ms / GtTrue - Va * rw + rand(-0.008, 0.008, 3), 2);
+        return { Mt, Mts: R(Mt + Ms, 2), T, Mpws };
+      });
+    }
+
+    // ---------------- คำตอบ (คำนวณจากค่าที่แสดง) ----------------
+    function answers() {
+      const MpAvg = R(mean(S.mpRead), 2);
+      const MpSD = R(sd(S.mpRead), 3);
+      const cal = S.cal.map(c => { const rw = rhoW(c.T); return { rw, Vp: R((c.Mpw - MpAvg) / rw, 3) }; });
+      const VpAvg = R(mean(cal.map(c => c.Vp)), 3);
+      const VpSD = R(sd(cal.map(c => c.Vp)), 2);
+      const A = { MpAvg, MpSD, cal, VpAvg, VpSD };
+      if (S.trials) {
+        A.tr = S.trials.map(t => {
+          const Ms = R(t.Mts - t.Mt, 2), rw = rhoW(t.T), K = R(rw / RHO20, 5);
+          const Mpw = R(MpAvg + VpAvg * rw, 2);
+          const Gt = R(Ms / (Mpw - (t.Mpws - Ms)), 4);
+          return { Ms, rw, K, Mpw, Gt, G20: R(K * Gt, 3) };
+        });
+        A.avg = R((A.tr[0].G20 + A.tr[1].G20) / 2, 3);
+        A.diff = R(Math.abs(A.tr[0].G20 - A.tr[1].G20), 3);
+      }
+      return A;
+    }
+
+    // ---------------- ภาพจำลอง (SVG) ----------------
+    function bubbles(n, x0, x1, y0, y1, seed) {
+      let s = seed || 7, out = "";
+      const rnd = () => (s = (s * 9301 + 49297) % 233280) / 233280;
+      for (let i = 0; i < n; i++) {
+        const x = x0 + rnd() * (x1 - x0), y = y0 + rnd() * (y1 - y0), r = 1.5 + rnd() * 3;
+        out += `<circle cx="${x.toFixed(1)}" cy="${y.toFixed(1)}" r="${r.toFixed(1)}" fill="#fff" fill-opacity=".85" stroke="#64748B" stroke-width=".6"/>`;
+      }
+      return out;
+    }
+    function figure() {
+      // สถานะของภาพตามขั้นตอน
+      let water = 0, slurry = 0, nb = 0, heat = false, vac = false, read = "", temp = "", cap = "", oven = false;
+      const st = S.step;
+      if (st === 1) { water = S.calDone ? 1 : 0; read = S.calDone ? f(S.cal[4].Mpw, 2) : f(S.mpRead[0], 2); temp = S.calDone ? f(S.cal[4].T, 1) : ""; cap = S.calDone ? "ขวด + น้ำถึงขีด (M_pw,i)" : "ขวดเปล่าแห้ง (M_p)"; }
+      else if (st === 2) { cap = "ชั่งดินชื้นตามช่วงที่คำนวณ"; read = S.wetOk ? f(S.massTarget * (1 + S.w / 100), 2) : "0.00"; }
+      else if (st === 3) {
+        slurry = S.slurry === 170 ? 0.34 : 0; water = 0;
+        if (S.deairDone) { nb = S.airVa > 0 ? 18 : 0; heat = S.deair.method !== "vac"; vac = S.deair.method !== "boil"; cap = `ไล่อากาศ ${S.deair.time} นาที`; }
+        else { nb = slurry ? 40 : 0; cap = slurry ? "slurry มีฟองอากาศค้าง" : "ทำ slurry ด้วยน้ำกลั่น ~1/3 ขวด"; }
+      }
+      else if (st === 4) { slurry = 0.34; water = 1; nb = S.airVa > 0 ? 14 : 0; cap = S.equil === "ok" ? "สมดุลความร้อนในกล่องฉนวน" : "เติมน้ำถึงขีดด้วยท่อเติมน้ำ"; }
+      else if (st === 5) {
+        if (S.ovened) { oven = true; cap = "อบ 110 ± 5 °C จนมวลคงที่"; read = f(S.trials[1].Mts, 2); }
+        else { slurry = 0.34; water = 1; nb = S.airVa > 0 ? 14 : 0; read = S.weighed ? f(S.trials[1].Mpws, 2) : "–"; temp = S.weighed ? f(S.trials[1].T, 1) : ""; cap = "ชั่ง M_pws,t และวัด T_t"; }
+      }
+      // ขวด: กระเปาะกลม cx=150 cy=230 r=78, คอ x 138–162 จาก y=60 ถึง 158, ขีด y=95
+      const bulbTop = 152, bulbBot = 308;
+      const lvl = frac => bulbBot - frac * (bulbBot - bulbTop);
+      const flaskPath = "M138,60 L138,158 A78,78 0 1,0 162,158 L162,60";
+      let body = "";
+      if (oven) {
+        body = `<rect x="55" y="120" width="190" height="160" rx="10" fill="#475569"/><rect x="70" y="138" width="160" height="110" rx="6" fill="#FDBA74" opacity=".55"/>
+          <rect x="95" y="215" width="110" height="18" rx="4" fill="#94A3B8"/><path d="M100 215 q50 -22 100 0z" fill="#8B5E34"/>
+          <text x="150" y="268" fill="#fff" font-size="13" text-anchor="middle" font-weight="700">110 ± 5 °C</text>`;
+      } else {
+        const clip = `<clipPath id="fc"><path d="${flaskPath} Z"/></clipPath>`;
+        let fill = "";
+        if (water) fill += `<rect x="60" y="95" width="180" height="230" fill="#BAE6FD" clip-path="url(#fc)"/>`;
+        if (slurry) fill += `<rect x="60" y="${lvl(slurry)}" width="180" height="${bulbBot - lvl(slurry) + 10}" fill="#92643A" clip-path="url(#fc)"/>`;
+        if (nb) fill += `<g clip-path="url(#fc)">${bubbles(nb, 90, 210, slurry ? lvl(slurry) : 200, 300, nb)}</g>`;
+        body = `<defs>${clip}</defs>${fill}
+          <path d="${flaskPath}" fill="none" stroke="#334155" stroke-width="3"/>
+          <line x1="132" y1="95" x2="168" y2="95" stroke="#DC2626" stroke-width="2"/><text x="172" y="99" font-size="11" fill="#DC2626">500 mL</text>`;
+        if (temp) body += `<rect x="146" y="30" width="8" height="190" rx="4" fill="#fff" stroke="#64748B"/><circle cx="150" cy="222" r="7" fill="#EF4444"/>
+          <rect x="196" y="40" width="70" height="26" rx="6" fill="#0F172A"/><text x="231" y="58" font-size="13" fill="#FDE68A" text-anchor="middle" font-family="monospace">${temp} °C</text>`;
+        if (heat) body += `<path d="M120 345 q10 -22 0 -34 q22 12 14 34z M160 345 q10 -22 0 -34 q22 12 14 34z" fill="#F97316"/>`;
+        if (vac) body += `<path d="M162 70 C 220 70 230 40 270 40" fill="none" stroke="#64748B" stroke-width="5"/><text x="268" y="32" font-size="11" fill="#334155" text-anchor="end">vacuum</text>`;
+      }
+      const scale = read ? `<rect x="40" y="350" width="220" height="16" rx="4" fill="#94A3B8"/><rect x="70" y="366" width="160" height="38" rx="6" fill="#334155"/>
+        <rect x="95" y="372" width="110" height="24" rx="4" fill="#0F172A"/><text x="150" y="389" font-size="14" fill="#86EFAC" text-anchor="middle" font-family="monospace">${read} g</text>` : "";
+      return `<svg viewBox="0 0 300 420" role="img" aria-label="${cap}">${body}${scale}
+        <text x="150" y="415" font-size="12" fill="#334155" text-anchor="middle">${cap}</text></svg>`;
+    }
+
+    // ---------------- แผงขั้นตอน ----------------
+    function opt(id, label, cls) { return `<button type="button" class="opt ${cls || ""}" data-id="${id}">${label}</button>`; }
+    function fb(id, kind, html) { return `<div class="fb ${kind ? "show " + kind : ""}" id="${id}">${html || ""}</div>`; }
+
+    function panelHtml() {
+      const soil = S.soil, st = S.step;
+      if (st === 1) {
+        let h = `<h3>ขั้นที่ 1: สอบเทียบขวด pycnometer (ข้อ 10)</h3>
+          <p>ชั่งขวดเปล่าที่สะอาดแห้ง 5 ครั้ง (SD ต้องไม่เกิน 0.02 g) แล้วเติมน้ำที่ไล่อากาศและอยู่ในสมดุลกับอุณหภูมิห้องจนถึงขีด ชั่งและวัดอุณหภูมิอย่างน้อย 5 รอบ เพื่อหาปริมาตรขวด V<sub>p</sub> (SD ต้องไม่เกิน 0.05 mL) อุณหภูมิแต่ละรอบไม่จำเป็นต้องคร่อมช่วงใด</p>`;
+        h += `<table class="readings"><tr><th>ครั้งที่</th>${S.mpRead.map((_, i) => `<th>${i + 1}</th>`).join("")}</tr>
+          <tr><th>M<sub>p</sub> (g)</th>${S.mpRead.map(v => `<td>${f(v, 2)}</td>`).join("")}</tr></table>`;
+        h += `<p class="q">ก่อนชั่งขวด + น้ำในแต่ละรอบ ต้องทำอย่างไร</p><div class="opts" id="q1">
+          ${opt("a", "เติมน้ำประปาถึงขีดแล้วชั่งทันที", S.answered.q1 === "a" ? "sel-bad" : "")}
+          ${opt("b", "วางขวด น้ำทดสอบ และเทอร์โมมิเตอร์ในกล่องฉนวนให้ถึงสมดุลความร้อน (ครั้งแรก ≥ 3 ชม. ระหว่างรอบ ≥ 30 นาที) แล้วจับเฉพาะขอบขวด", S.answered.q1 === "b" ? "sel-ok" : "")}
+          ${opt("c", "อุ่นหรือแช่เย็นน้ำให้ได้ 20.0 °C พอดีทุกครั้ง", S.answered.q1 === "c" ? "sel-bad" : "")}</div>`;
+        const m = { a: ["bad", "ห้ามใช้น้ำประปา (ข้อ 7.1) และต้องรอให้อุณหภูมิสม่ำเสมอก่อน"], b: ["ok", "ถูกต้อง (ข้อ 10.3, 10.7) ความร้อนจากมือหรืออุณหภูมิไม่สม่ำเสมอทำให้ปริมาตรน้ำคลาดเคลื่อน"], c: ["bad", "ไม่จำเป็น ค่า K ปรับแก้เป็น 20 °C ให้อยู่แล้ว แต่ต้องอยู่ในสมดุลกับอุณหภูมิห้องช่วง 15–30 °C"] };
+        const a = m[S.answered.q1];
+        h += fb("fb1", a && a[0], a && a[1]);
+        if (S.calDone) {
+          h += `<table class="readings"><tr><th>รอบ</th><th>T<sub>i</sub> (°C)</th><th>M<sub>pw,i</sub> (g)</th></tr>
+            ${S.cal.map((c, i) => `<tr><td>${i + 1}</td><td>${f(c.T, 1)}</td><td>${f(c.Mpw, 2)}</td></tr>`).join("")}</table>
+            <p class="ref">บันทึกค่าลงตารางข้อ 2 แล้ว คำนวณ V<sub>p,i</sub> = (M<sub>pw,i</sub> − M<sub>p</sub>) / ρ<sub>w,i</sub> (สมการ 1)</p>`;
+        }
+        h += `<div class="lab-actions"><button type="button" class="lab-btn" id="btn-cal" ${S.answered.q1 === "b" && !S.calDone ? "" : "disabled"}>ชั่งขวด + น้ำ 5 รอบ</button>
+          <button type="button" class="lab-btn" id="btn-next" ${S.calDone ? "" : "disabled"}>ถัดไป →</button></div>`;
+        return h;
+      }
+      if (st === 2) {
+        let h = `<h3>ขั้นที่ 2: เลือกมวลตัวอย่าง (ข้อ 9 และ Table 1)</h3>
+          <p>ตัวอย่างนี้ 99% ผ่านตะแกรง <b>${soil.sieve}</b> ใช้ขวด 500 mL ปริมาณความชื้นโดยประมาณ w = <b>${f(S.w, 1)}%</b></p>
+          <p class="q">ควรใช้มวลดินแห้งประมาณเท่าไร</p><div class="opts row" id="q2">
+          ${MASS_OPTS.map(m => opt(m, m + " g", S.massTarget === m ? (S.massOk ? "sel-ok" : "sel-bad") : "")).join("")}</div>`;
+        let msg = null;
+        if (S.massTarget != null) {
+          if (S.massTarget < soil.min) msg = ["bad", `น้อยกว่าขั้นต่ำ ${soil.min} g สำหรับดินผ่าน ${soil.sieve} (Table 1) ผลจะได้เลขนัยสำคัญไม่พอและความแม่นยำต่ำ`];
+          else if (S.massTarget > soil.max) msg = ["bad", `เกินช่วงแนะนำ ${soil.min}–${soil.max} g ของขวด 500 mL — slurry ข้นเกินไป ไล่อากาศยาก ${soil.fine ? "และดินพลาสติกสูงจะพองตัว" : ""} (ข้อ 9.1)`];
+          else msg = ["ok", `ถูกต้อง อยู่ในช่วงแนะนำ ${soil.min}–${soil.max} g (ขั้นต่ำ ${soil.min} g)`];
+        }
+        h += fb("fb2", msg && msg[0], msg && msg[1]);
+        if (S.massOk) {
+          const wet = R(S.massTarget * (1 + S.w / 100), 1);
+          h += `<p class="q">Method A ใช้ดินชื้น — ต้องชั่งดินชื้นประมาณกี่กรัม (M<sub>wet</sub> = M<sub>s</sub>(1 + w))</p>
+            <div class="inline-ans"><input class="lab-answer" id="wet-ans" inputmode="decimal" data-answer="${wet}" aria-label="มวลดินชื้น" ${S.wetOk ? `value="${wet}" disabled` : ""}> g
+            <button type="button" class="lab-btn outline" id="btn-wet" ${S.wetOk ? "disabled" : ""}>ตรวจ</button></div>`;
+          h += fb("fb2b", S.wetOk ? "ok" : "", S.wetOk ? `ถูกต้อง ≈ ${f(wet, 1)} g — ไม่ต้องปรับให้ได้มวลพอดี เพราะมวลแห้งจริงจะหาหลังจบการทดสอบ (ข้อ 11.1.1.2)` : "");
+        }
+        h += `<div class="lab-actions"><button type="button" class="lab-btn outline" id="btn-back">← ย้อนกลับ</button><button type="button" class="lab-btn" id="btn-next" ${S.wetOk ? "" : "disabled"}>ถัดไป →</button></div>`;
+        return h;
+      }
+      if (st === 3) {
+        let h = `<h3>ขั้นที่ 3: ทำ slurry และไล่อากาศ (ข้อ 11.2–11.4)</h3>
+          <p class="q">ก) ใช้น้ำอะไรและปริมาณเท่าไรทำ slurry (ขวด 500 mL)</p><div class="opts" id="q3a">
+          ${opt("tap", "น้ำประปา 170 mL", S.answered.q3a === "tap" ? "sel-bad" : "")}
+          ${opt(170, "น้ำกลั่น ประมาณ 170 mL (≈ 1/3 ของขวด)", S.slurry === 170 ? "sel-ok" : "")}
+          ${opt(400, "น้ำกลั่น 400 mL", S.answered.q3a === "400" ? "sel-bad" : "")}</div>`;
+        const ma = { tap: ["bad", "ห้ามใช้น้ำประปา ใช้ได้เฉพาะน้ำกลั่น น้ำ deionized หรือ RO (ข้อ 7.1)"], 400: ["bad", "มากเกินไป ขวดต้องมีปริมาตร 2–3 เท่าของ slurry ระหว่างไล่อากาศ (ข้อ 6.1) ไม่งั้นเดือดล้นหรือฟองล้น"], 170: ["ok", "ถูกต้อง ใช้น้ำประมาณ 1/3 ของขวด (ข้อ 11.1.2) ตีให้ดินกระจายตัวเป็น slurry แล้วเทลงขวด"] };
+        const a = ma[S.answered.q3a];
+        h += fb("fb3a", a && a[0], a && a[1]);
+        if (S.slurry === 170) {
+          h += `<p class="q">ข) วิธีไล่อากาศ</p><div class="opts row" id="q3m">
+            ${opt("boil", "ต้ม (heat)", S.deair.method === "boil" ? "sel-ok" : "")}${opt("vac", "สุญญากาศ (vacuum)", S.deair.method === "vac" ? "sel-ok" : "")}${opt("both", "ต้ม + สุญญากาศ", S.deair.method === "both" ? "sel-ok" : "")}</div>
+            <p class="q">ค) เวลาไล่อากาศ (นับจากเริ่มเดือดเต็มที่)</p><div class="opts row" id="q3t">
+            ${TIME_OPTS.map(t => opt(t, t + " นาที", S.deair.time === t ? "sel-ok" : "")).join("")}</div>
+            <p class="ref">วิธีสุญญากาศต้องเขย่าตลอดและความดันสัมบูรณ์ต่ำกว่า 100 mmHg (ข้อ 11.4.3) • ระวังขวดแก้วแตกภายใต้สุญญากาศ ใส่อุปกรณ์ป้องกันเสมอ (ข้อ 8)</p>`;
+          if (S.deairDone) {
+            const need = soil.fine ? 30 : 10;
+            h += S.airVa > 0
+              ? fb("fb3", "bad", `ยังเห็นฟองอากาศค้างใน slurry — ASTM กำหนดอย่างน้อย <b>${need} นาที</b> สำหรับ${soil.fine ? "ดินเม็ดละเอียด" : "ทรายสะอาด"} (ข้อ 11.4.1) ทดลองต่อได้ แต่ลองสังเกตผล G<sub>s</sub> ตอนท้าย`)
+              : fb("fb3", "ok", `ไม่มีฟองอากาศค้าง เวลา ${S.deair.time} นาที ไม่น้อยกว่าขั้นต่ำ ${need} นาทีสำหรับ${soil.fine ? "ดินเม็ดละเอียด" : "ทรายสะอาด"} (ข้อ 11.4.1)`);
+          }
+          h += `<div class="lab-actions"><button type="button" class="lab-btn" id="btn-deair" ${S.deair.method && S.deair.time ? "" : "disabled"}>${S.deairDone ? "ไล่อากาศใหม่" : "เริ่มไล่อากาศ"}</button></div>`;
+        }
+        h += `<div class="lab-actions"><button type="button" class="lab-btn outline" id="btn-back">← ย้อนกลับ</button><button type="button" class="lab-btn" id="btn-next" ${S.deairDone ? "" : "disabled"}>ถัดไป →</button></div>`;
+        return h;
+      }
+      if (st === 4) {
+        let h = `<h3>ขั้นที่ 4: เติมน้ำและปรับสมดุลความร้อน (ข้อ 11.5–11.7)</h3>
+          <p>เติมน้ำทดสอบด้วยท่อเติมน้ำ ให้น้ำไหลเหนือผิว slurry อย่างช้า ๆ เพื่อไม่ให้ slurry ฟุ้ง จนเกือบถึงขีด</p>
+          <p class="q">ขั้นต่อไปควรทำอย่างไร</p><div class="opts" id="q4">
+          ${opt("now", "ปรับน้ำถึงขีดแล้วชั่งทันทีขณะขวดยังอุ่น", S.answered.q4 === "now" ? "sel-bad" : "")}
+          ${opt("ok", "ปล่อยให้เย็นลงใกล้อุณหภูมิห้อง แล้วเก็บในกล่องฉนวนพร้อมน้ำทดสอบและเทอร์โมมิเตอร์ข้ามคืน จึงปรับน้ำถึงขีดและชั่ง", S.equil === "ok" ? "sel-ok" : "")}
+          ${opt("cold", "แช่ตู้เย็นให้ได้ 20 °C แล้วชั่ง", S.answered.q4 === "cold" ? "sel-bad" : "")}</div>`;
+        const m = { now: ["bad", "ขวดยังร้อนและอุณหภูมิไม่สม่ำเสมอ ค่า T<sub>t</sub> ที่วัดจะไม่ตรงกับน้ำทั้งขวด ต้องรอให้ถึงสมดุลความร้อน (ข้อ 11.6–11.7)"], ok: ["ok", "ถูกต้อง (ข้อ 11.6–11.7) และหยดน้ำนอกขวดต้องเช็ดให้แห้งก่อนชั่ง"], cold: ["bad", "ไม่จำเป็นและอาจเกิดหยดน้ำเกาะนอกขวด ค่า K ปรับแก้เป็น 20 °C ให้อยู่แล้ว"] };
+        const a = m[S.answered.q4];
+        h += fb("fb4", a && a[0], a && a[1]);
+        h += `<div class="lab-actions"><button type="button" class="lab-btn outline" id="btn-back">← ย้อนกลับ</button><button type="button" class="lab-btn" id="btn-next" ${S.equil === "ok" ? "" : "disabled"}>ถัดไป →</button></div>`;
+        return h;
+      }
+      // step 5
+      let h = `<h3>ขั้นที่ 5: ชั่ง วัดอุณหภูมิ และหามวลดินแห้ง (ข้อ 11.8–11.11)</h3>
+        <p>ทำตัวอย่าง 2 ชุด (trial 1, 2) ด้วยขั้นตอนเดียวกัน ชั่ง M<sub>pws,t</sub> และวัด T<sub>t</sub> ทันทีหลังนำขวดออกจากกล่องฉนวน แล้วเท slurry ทั้งหมดลงถาด อบที่ 110 ± 5 °C จนมวลคงที่ ทิ้งให้เย็นในโถดูดความชื้น และชั่ง</p>`;
+      if (S.weighed) {
+        h += `<table class="readings"><tr><th></th><th>Trial 1</th><th>Trial 2</th></tr>
+          <tr><th>M<sub>pws,t</sub> (g)</th>${S.trials.map(t => `<td>${f(t.Mpws, 2)}</td>`).join("")}</tr>
+          <tr><th>T<sub>t</sub> (°C)</th>${S.trials.map(t => `<td>${f(t.T, 1)}</td>`).join("")}</tr>
+          ${S.ovened ? `<tr><th>M<sub>t</sub> ถาด (g)</th>${S.trials.map(t => `<td>${f(t.Mt, 2)}</td>`).join("")}</tr>
+          <tr><th>M<sub>ts</sub> ถาด + ดินแห้ง (g)</th>${S.trials.map(t => `<td>${f(t.Mts, 2)}</td>`).join("")}</tr>` : ""}</table>`;
+      }
+      h += `<div class="lab-actions"><button type="button" class="lab-btn" id="btn-weigh" ${S.weighed ? "disabled" : ""}>ชั่งและวัดอุณหภูมิ</button>
+        <button type="button" class="lab-btn" id="btn-oven" ${S.weighed && !S.ovened ? "" : "disabled"}>เทลงถาดและอบแห้ง</button>
+        <button type="button" class="lab-btn outline" id="btn-back">← ย้อนกลับ</button></div>`;
+      if (S.ovened) h += fb("fb5", "info", "ได้ข้อมูลครบแล้ว ไปคำนวณในตารางข้อ 2 ได้เลย");
+      return h;
+    }
+
+    function renderStepsAndSim() {
+      document.getElementById("steps").innerHTML = STEP_NAMES.map((n, i) => {
+        const k = i + 1, done = k < S.step || (k === 5 && S.ovened);
+        return `<li class="${k === S.step && !done ? "now" : done ? "ok" : ""}">${k}. ${n}</li>`;
+      }).join("");
+      document.getElementById("fig").innerHTML = figure();
+      document.getElementById("panel").innerHTML = panelHtml();
+      bindPanel();
+    }
+
+    function bindPanel() {
+      const P = document.getElementById("panel");
+      const on = (sel, fn) => P.querySelectorAll(sel).forEach(b => b.addEventListener("click", () => fn(b.dataset.id)));
+      on("#q1 .opt", id => { if (S.answered.q1 === "b") return; S.answered.q1 = id; renderStepsAndSim(); });
+      on("#btn-cal", () => { S.calDone = true; renderAll(); });
+      on("#q2 .opt", id => {
+        if (S.wetOk) return;
+        S.massTarget = Number(id);
+        S.massOk = S.massTarget >= S.soil.min && S.massTarget <= S.soil.max;
+        renderStepsAndSim();
+      });
+      on("#btn-wet", () => {
+        const inp = document.getElementById("wet-ans");
+        if (LabShell.checkAnswer(inp, Number(inp.dataset.answer), 3)) { S.wetOk = true; renderStepsAndSim(); }
+        else { const e = document.getElementById("fb2b"); e.className = "fb show bad"; e.textContent = "ยังไม่ถูก ลองคำนวณ M_s × (1 + w/100) อีกครั้ง"; }
+      });
+      on("#q3a .opt", id => { if (S.slurry === 170) return; S.answered.q3a = String(id); if (id === "170") S.slurry = 170; renderStepsAndSim(); });
+      on("#q3m .opt", id => { S.deair.method = id; S.deairDone = false; renderStepsAndSim(); });
+      on("#q3t .opt", id => { S.deair.time = Number(id); S.deairDone = false; renderStepsAndSim(); });
+      on("#btn-deair", () => {
+        const need = S.soil.fine ? 30 : 10, t = S.deair.time;
+        S.airVa = t >= need ? 0 : R((S.soil.fine ? 0.9 : 0.5) * (1 - t / need) + 0.05, 3);
+        S.deairDone = true; renderStepsAndSim();
+      });
+      on("#q4 .opt", id => { if (S.equil === "ok") return; S.answered.q4 = id; if (id === "ok") S.equil = "ok"; renderStepsAndSim(); });
+      on("#btn-weigh", () => { if (!S.trials) makeTrials(); S.weighed = true; renderStepsAndSim(); });
+      on("#btn-oven", () => { S.ovened = true; renderAll(); });
+      on("#btn-next", () => { S.step = Math.min(5, S.step + 1); renderStepsAndSim(); });
+      on("#btn-back", () => {
+        // ย้อนไปแก้ขั้นก่อนหน้า: ล้างผลชั่งเดิมเพื่อให้สร้างข้อมูลใหม่ตามตัวเลือกใหม่
+        if (S.step === 5 || S.trials) { S.trials = null; S.weighed = false; S.ovened = false; S.allOk = false; }
+        S.step = Math.max(1, S.step - 1); renderAll();
+      });
+    }
+
+    // ---------------- ตารางบันทึกผล ----------------
+    function cell(value, dp, tol) {
+      return S.mode === "solution"
+        ? `<td class="num">${f(value, dp)}</td>`
+        : `<td><input class="lab-answer" inputmode="decimal" data-answer="${value}" data-tol="${tol}" aria-label="คำตอบ"></td>`;
+    }
+    const given = (v, dp) => `<td class="num given">${f(v, dp)}</td>`;
+
+    function renderRecord() {
+      const el = document.getElementById("record-body");
+      if (!S.calDone) { el.innerHTML = `<div class="muted-box">ทำขั้นที่ 1 (สอบเทียบขวด) ในส่วนการทดลองจำลองก่อน</div>`; document.getElementById("check-actions").hidden = true; return; }
+      const A = answers();
+      let h = `<h3 class="sub-h">ก. สอบเทียบขวด pycnometer</h3>
+        <div class="eq">V<sub>p,i</sub> = (M<sub>pw,i</sub> − M<sub>p</sub>) / ρ<sub>w,i</sub>   (สมการ 1)</div>
+        <div class="lab-table-wrap"><table class="lab-table"><thead><tr><th>รายการ</th>${S.mpRead.map((_, i) => `<th>${i + 1}</th>`).join("")}</tr></thead><tbody>
+        <tr><th scope="row">M<sub>p</sub> ขวดเปล่า (g)</th>${S.mpRead.map(v => given(v, 2)).join("")}</tr>
+        <tr><th scope="row">T<sub>i</sub> (°C)</th>${S.cal.map(c => given(c.T, 1)).join("")}</tr>
+        <tr><th scope="row">M<sub>pw,i</sub> ขวด + น้ำ (g)</th>${S.cal.map(c => given(c.Mpw, 2)).join("")}</tr>
+        <tr><th scope="row">ρ<sub>w,i</sub> (g/mL) จาก Table 2</th>${A.cal.map(c => given(c.rw, 5)).join("")}</tr>
+        <tr><th scope="row">V<sub>p,i</sub> (mL)</th>${A.cal.map(c => cell(c.Vp, 3, 0.002)).join("")}</tr>
+        </tbody></table></div>
+        <div class="lab-table-wrap" style="margin-top:.6rem"><table class="lab-table"><tbody>
+        <tr><th scope="row">M<sub>p</sub> เฉลี่ย (g)</th>${cell(A.MpAvg, 2, 0.003)}<th scope="row">SD(M<sub>p</sub>) (g) ต้อง ≤ 0.02</th>${cell(A.MpSD, 3, 30)}</tr>
+        <tr><th scope="row">V<sub>p</sub> เฉลี่ย (mL)</th>${cell(A.VpAvg, 3, 0.002)}<th scope="row">SD(V<sub>p</sub>) (mL) ต้อง ≤ 0.05</th>${cell(A.VpSD, 2, 40)}</tr>
+        </tbody></table></div>`;
+      if (S.ovened && A.tr) {
+        h += `<h3 class="sub-h">ข. การทดสอบ (Method A)</h3>
+          <div class="eq">M<sub>s</sub> = M<sub>ts</sub> − M<sub>t</sub>   (4)   |   M<sub>pw,t</sub> = M<sub>p</sub> + V<sub>p</sub>·ρ<sub>w,t</sub>   (6)</div>
+          <div class="eq">G<sub>t</sub> = M<sub>s</sub> / [M<sub>pw,t</sub> − (M<sub>pws,t</sub> − M<sub>s</sub>)]   (7)   |   K = ρ<sub>w,t</sub> / 0.99821   (3)   |   G<sub>20°C</sub> = K·G<sub>t</sub>   (8)</div>
+          <div class="lab-table-wrap"><table class="lab-table"><thead><tr><th>รายการ</th><th>Trial 1</th><th>Trial 2</th></tr></thead><tbody>
+          <tr><th scope="row">M<sub>t</sub> ถาด (g)</th>${S.trials.map(t => given(t.Mt, 2)).join("")}</tr>
+          <tr><th scope="row">M<sub>ts</sub> ถาด + ดินแห้ง (g)</th>${S.trials.map(t => given(t.Mts, 2)).join("")}</tr>
+          <tr><th scope="row">M<sub>pws,t</sub> ขวด + น้ำ + ดิน (g)</th>${S.trials.map(t => given(t.Mpws, 2)).join("")}</tr>
+          <tr><th scope="row">T<sub>t</sub> (°C)</th>${S.trials.map(t => given(t.T, 1)).join("")}</tr>
+          <tr><th scope="row">ρ<sub>w,t</sub> (g/mL) จาก Table 2</th>${A.tr.map(t => given(t.rw, 5)).join("")}</tr>
+          <tr><th scope="row">M<sub>s</sub> ดินแห้ง (g)</th>${A.tr.map(t => cell(t.Ms, 2, 0.05)).join("")}</tr>
+          <tr><th scope="row">M<sub>pw,t</sub> (g)</th>${A.tr.map(t => cell(t.Mpw, 2, 0.003)).join("")}</tr>
+          <tr><th scope="row">G<sub>t</sub></th>${A.tr.map(t => cell(t.Gt, 4, 0.06)).join("")}</tr>
+          <tr><th scope="row">K</th>${A.tr.map(t => cell(t.K, 5, 0.002)).join("")}</tr>
+          <tr><th scope="row">G<sub>20°C</sub></th>${A.tr.map(t => cell(t.G20, 3, 0.06)).join("")}</tr>
+          </tbody></table></div>
+          <div class="lab-table-wrap" style="margin-top:.6rem"><table class="lab-table"><tbody>
+          <tr><th scope="row">G<sub>20°C</sub> เฉลี่ย</th>${cell(A.avg, 3, 0.06)}<th scope="row">|G<sub>1</sub> − G<sub>2</sub>| (ต้อง ≤ ${f(S.soil.d2s, 2)})</th>${cell(A.diff, 3, A.diff > 0 ? 0.0015 / A.diff * 100 : 0)}</tr>
+          </tbody></table></div>`;
+      } else {
+        h += `<div class="muted-box" style="margin-top:1rem">ส่วน ข. (การทดสอบ) จะแสดงเมื่อทำขั้นที่ 5 เสร็จ</div>`;
+      }
+      el.innerHTML = h;
+      document.getElementById("check-actions").hidden = S.mode === "solution";
+      document.getElementById("score").hidden = true;
+    }
+
+    // ---------------- กราฟ ----------------
+    function renderChart() {
+      const el = document.getElementById("chart");
+      if (!S.calDone) { el.innerHTML = `<div class="muted-box">ทำขั้นที่ 1 (สอบเทียบขวด) ก่อน</div>`; return; }
+      const A = answers();
+      const W = 640, H = 300, L = 70, Rm = 20, T0 = 20, B = 45;
+      const Mpw = T => A.MpAvg + A.VpAvg * rhoW(T);
+      const yMin = Math.floor(Mpw(30) * 2) / 2 - 0.5, yMax = Math.ceil(Mpw(15) * 2) / 2 + 0.5;
+      const X = T => L + (T - 15) / 15 * (W - L - Rm), Y = m => T0 + (yMax - m) / (yMax - yMin) * (H - T0 - B);
+      let g = "";
+      for (let T = 15; T <= 30; T += 2.5) g += `<line x1="${X(T)}" y1="${T0}" x2="${X(T)}" y2="${H - B}" stroke="#E5E7EB"/><text x="${X(T)}" y="${H - B + 16}" font-size="11" text-anchor="middle" fill="#526071">${T}</text>`;
+      for (let m = yMin; m <= yMax + 1e-9; m += 0.5) g += `<line x1="${L}" y1="${Y(m)}" x2="${W - Rm}" y2="${Y(m)}" stroke="#E5E7EB"/><text x="${L - 6}" y="${Y(m) + 4}" font-size="11" text-anchor="end" fill="#526071">${f(m, 1)}</text>`;
+      let d = "";
+      for (let T = 15; T <= 30.001; T += 0.25) d += (d ? "L" : "M") + X(T).toFixed(1) + "," + Y(Mpw(T)).toFixed(1);
+      g += `<path d="${d}" fill="none" stroke="#C2410C" stroke-width="2.5"/>`;
+      g += S.cal.map(c => `<circle cx="${X(c.T)}" cy="${Y(c.Mpw)}" r="4.5" fill="#0EA5E9" stroke="#fff" stroke-width="1.5"><title>${f(c.T, 1)} °C, ${f(c.Mpw, 2)} g</title></circle>`).join("");
+      if (S.ovened && A.tr) g += S.trials.map((t, i) => `<rect x="${X(t.T) - 4.5}" y="${Y(A.tr[i].Mpw) - 4.5}" width="9" height="9" fill="#16A34A" stroke="#fff" stroke-width="1.5"><title>Trial ${i + 1}: ${f(t.T, 1)} °C, M_pw,t = ${f(A.tr[i].Mpw, 2)} g</title></rect>`).join("");
+      g += `<text x="${(L + W - Rm) / 2}" y="${H - 8}" font-size="12" text-anchor="middle" fill="#1E293B">อุณหภูมิ (°C)</text>
+        <text transform="translate(16 ${(T0 + H - B) / 2}) rotate(-90)" font-size="12" text-anchor="middle" fill="#1E293B">M_pw (g)</text>
+        <g font-size="11" fill="#1E293B"><line x1="${W - 230}" y1="30" x2="${W - 205}" y2="30" stroke="#C2410C" stroke-width="2.5"/><text x="${W - 200}" y="34">M_p + V_p·ρ_w (คำนวณ)</text>
+        <circle cx="${W - 217}" cy="48" r="4.5" fill="#0EA5E9"/><text x="${W - 200}" y="52">จุดสอบเทียบ</text>
+        ${S.ovened ? `<rect x="${W - 221.5}" y="61.5" width="9" height="9" fill="#16A34A"/><text x="${W - 200}" y="70">M_pw,t ของ trial 1, 2</text>` : ""}</g>`;
+      el.innerHTML = `<svg viewBox="0 0 ${W} ${H}" role="img" aria-label="กราฟมวลขวดและน้ำกับอุณหภูมิ">${g}</svg>`;
+    }
+
+    // ---------------- สรุปผล ----------------
+    const RANGES = [
+      ["SP", "ทราย (ควอตซ์เป็นหลัก)", "2.63 – 2.67"],
+      ["ML", "ดินตะกอนทรายอนินทรีย์", "2.65 – 2.72"],
+      ["CL", "ดินเหนียวอนินทรีย์ พลาสติกต่ำ", "2.66 – 2.72"],
+      ["CH", "ดินเหนียวอนินทรีย์ พลาสติกสูง", "2.68 – 2.76"],
+      ["OR", "ดินที่มีสารอินทรีย์", "ต่ำกว่า ~2.60"]
+    ];
+    function renderSummary() {
+      const el = document.getElementById("summary");
+      if (!(S.ovened && (S.mode === "solution" || S.allOk))) {
+        el.innerHTML = `<div class="muted-box">คำนวณในตารางให้ถูกครบทุกช่อง หรือเลือก "แสดงเฉลย" เพื่อดูการแปลผล</div>`; return;
+      }
+      const A = answers(), soil = S.soil, lo = { SP: 2.63, ML: 2.65, CL: 2.66, CH: 2.68 }[S.soilKey];
+      const precOk = A.diff <= soil.d2s;
+      let h = `<p>G<sub>20°C</sub> = <b>${f(A.tr[0].G20, 3)}</b> และ <b>${f(A.tr[1].G20, 3)}</b> → ค่าเฉลี่ย <b style="font-size:1.1rem">G<sub>s</sub> = ${f(A.avg, 3)}</b> (รายงานทศนิยม 3 ตำแหน่ง ข้อ 13.12)</p>`;
+      h += `<div class="verdict ${precOk ? "ok" : "bad"}">ความเที่ยง: |G<sub>1</sub> − G<sub>2</sub>| = ${f(A.diff, 3)} ${precOk ? "≤" : ">"} ${f(soil.d2s, 2)} (ค่า d2s ผู้ทดสอบคนเดียว สำหรับดิน ${S.soilKey === "SP" ? "SP" : S.soilKey}, Table 3) → ${precOk ? "ยอมรับผลได้" : "ผล 2 ครั้งต่างกันเกินเกณฑ์ ควรทดสอบซ้ำ"}</div>`;
+      const ref = R(mean(S.gsTrue), 3);
+      const redoBtn = `<div class="lab-actions"><button type="button" class="lab-btn" id="btn-redo">ทำตัวอย่างใหม่ (เริ่มขั้นที่ 2 ใช้การสอบเทียบเดิม)</button></div>`;
+      if (S.airVa > 0) {
+        h += `<div class="verdict bad"><b>ไล่อากาศไม่หมด</b> (ใช้ ${S.deair.time} นาที น้อยกว่าขั้นต่ำ ${soil.fine ? 30 : 10} นาที ข้อ 11.4.1) — ค่าจริงของตัวอย่างจำลองนี้คือ G<sub>s</sub> ≈ <b>${f(ref, 3)}</b> แต่คุณได้ ${f(A.avg, 3)} (ต่ำไป ${f(ref - A.avg, 3)})
+          อากาศที่ค้างแทนที่น้ำ ทำให้ M<sub>pws,t</sub> น้อยลงและ G<sub>s</sub> ต่ำกว่าจริง ${A.avg >= lo ? "สังเกตว่าค่าที่ได้ยังดู \"ปกติ\" ในงานจริงเราไม่รู้ค่าจริง ความผิดพลาดแบบนี้จึงตรวจไม่พบ ต้องป้องกันด้วยการทำตามมาตรฐาน" : ""}</div>${redoBtn}`;
+      } else if (A.avg < lo - 0.005) {
+        h += `<div class="verdict bad">ค่า G<sub>s</sub> ต่ำกว่าช่วงปกติของ${soil.name} อาจมีสารอินทรีย์หรือมีอากาศค้าง</div>${redoBtn}`;
+      } else {
+        h += `<div class="verdict ok">ค่า G<sub>s</sub> อยู่ในช่วงปกติของ${soil.name} และใกล้ค่าจริงของตัวอย่างจำลอง (≈ ${f(ref, 3)}) เพราะทำตามขั้นตอน ASTM ครบ</div>`;
+      }
+      h += `<div class="lab-table-wrap"><table class="lab-table range-tbl"><thead><tr><th>ชนิดดิน</th><th>G<sub>s</sub> โดยทั่วไป</th></tr></thead><tbody>
+        ${RANGES.map(r => `<tr class="${r[0] === S.soilKey ? "me" : ""}"><td>${r[1]}</td><td>${r[2]}</td></tr>`).join("")}</tbody></table></div>
+        <p class="lab-note">ช่วงค่าเป็นค่าโดยประมาณจากตำราปฐพีกลศาสตร์ ใช้เพื่อตรวจความสมเหตุสมผล ไม่ใช่เกณฑ์ของ ASTM</p>
+        <p><b>คำถามชวนคิด</b></p><ol>
+        <li>ถ้าเทอร์โมมิเตอร์อ่านค่าสูงกว่าจริง 1 °C ค่า M<sub>pw,t</sub> และ G<sub>s</sub> จะเปลี่ยนไปทางใด</li>
+        <li>ทำไม Method A จึงหามวลดินแห้ง <i>หลัง</i> การทดสอบ แทนการอบดินก่อน (ดู Note 10)</li>
+        <li>นำ G<sub>s</sub> ที่ได้ไปคำนวณอัตราส่วนช่องว่าง e ของดินนี้ เมื่อ γ<sub>d</sub> = 15 kN/m³ ได้เท่าไร</li></ol>`;
+      el.innerHTML = h;
+      const redo = document.getElementById("btn-redo");
+      if (redo) redo.addEventListener("click", () => {
+        Object.assign(S, { step: 2, massTarget: null, massOk: false, wetOk: false, slurry: null, deair: { method: null, time: null }, airVa: 0, deairDone: false, equil: null, weighed: false, ovened: false, trials: null, allOk: false });
+        S.answered = { q1: "b" };
+        renderAll();
+        document.getElementById("panel").scrollIntoView({ behavior: "smooth", block: "start" });
+      });
+    }
+
+    function renderAll() { renderStepsAndSim(); renderRecord(); renderChart(); renderSummary(); renderSoilInfo(); }
+    function renderSoilInfo() {
+      const s = S.soil;
+      document.getElementById("soil-info").innerHTML = `
+        <div><b>${s.name}</b>${s.fine ? "ดินเม็ดละเอียด" : "ทรายสะอาด"}</div>
+        <div>ขนาดเม็ดโตสุด<b>99% ผ่าน ${s.sieve}</b></div>
+        <div>ความชื้นโดยประมาณ<b>w ≈ ${f(S.w, 1)}%</b></div>
+        <div>ขวด pycnometer<b>500 mL (volumetric flask)</b></div>`;
+    }
+
+    // ---------------- เริ่มต้น ----------------
+    const sel = document.getElementById("soil-sel");
+    sel.innerHTML = Object.entries(SOILS).map(([k, s]) => `<option value="${k}">${s.name}</option>`).join("");
+    sel.addEventListener("change", () => newData(false));
+    document.getElementById("btn-new").addEventListener("click", () => newData(false));
+    document.querySelectorAll(".lab-mode button").forEach(btn => btn.addEventListener("click", () => {
+      S.mode = btn.dataset.mode;
+      document.querySelectorAll(".lab-mode button").forEach(b => b.setAttribute("aria-pressed", String(b === btn)));
+      renderRecord(); renderSummary();
+    }));
+    document.getElementById("btn-check").addEventListener("click", () => {
+      const r = LabShell.checkAll(document.getElementById("record"), document.getElementById("score"));
+      S.allOk = S.ovened && r.total > 0 && r.correct === r.total;
+      renderSummary();
+    });
+    document.getElementById("btn-clear").addEventListener("click", () => {
+      LabShell.clearAnswers(document.getElementById("record"));
+      document.getElementById("score").hidden = true;
+      S.allOk = false; renderSummary();
+    });
+
+    window.GsLab = { state: S, answers, rhoW, SOILS };
+    newData(false);
+  })();
+  </script>
+</body>
+</html>
