@@ -58,9 +58,11 @@
     .settings label { display: grid; gap: .2rem; font-size: .85rem; color: var(--muted); }
 
     /* ---------- Drilling ---------- */
-    .drill-grid { display: grid; grid-template-columns: minmax(0, 1fr) 240px; gap: 1rem; align-items: start; }
+    .drill-grid { display: grid; grid-template-columns: minmax(0, 1fr) 220px; gap: 1rem; align-items: start; }
+    .drill-main { display: grid; grid-template-columns: 330px minmax(0, 1fr); gap: 1rem; align-items: start; }
+    .drill-ctrl .status-row { margin-top: 0; }
     .rig-wrap { position: relative; border-radius: 12px; overflow: hidden; border: 1px solid var(--border); }
-    #rig { display: block; width: 100%; height: 300px; }
+    #rig { display: block; width: 100%; height: auto; max-height: 640px; background: #fff; }
     .rig-tag { position: absolute; left: .6rem; top: .6rem; background: rgba(15,23,42,.78); color: #fff; font-size: .78rem; padding: .25rem .55rem; border-radius: 6px; }
     .column-wrap { border: 1px solid var(--border); border-radius: 12px; background: #fff; padding: .4rem; }
     .column-wrap h3 { font-size: .85rem; margin: .1rem .3rem .3rem; }
@@ -104,8 +106,23 @@
     .lab-answer { width: 6.5rem; }
 
     @media (max-width: 860px) {
-      .drill-grid, .log-grid { grid-template-columns: 1fr; }
+      .log-grid { grid-template-columns: 1fr; }
       .column-wrap { max-width: 340px; }
+    }
+    @media (max-width: 1000px) {
+      .drill-grid { grid-template-columns: 1fr; }
+      .column-wrap { max-width: 340px; }
+    }
+    @media (max-width: 640px) {
+      .drill-main { grid-template-columns: 1fr; gap: 0; }
+      .drill-ctrl { display: contents; }   /* ให้ปุ่ม sticky อยู่ในกรอบเดียวกับภาพ */
+      #rig { max-height: 520px; }
+      #drill-status { margin-top: .9rem; }
+      #drill-actions {
+        position: sticky; bottom: 0; z-index: 5; margin: .6rem -1.25rem 0; padding: .6rem 1.25rem;
+        background: rgba(255,255,255,.97); border-top: 1px solid var(--border); box-shadow: 0 -4px 12px rgba(15,23,42,.08);
+      }
+      #drill-actions:empty { display: none; }
     }
     @media print {
       .tabs, .head-actions, #drill-actions, .no-print { display: none !important; }
@@ -175,15 +192,17 @@
       <h2>② เจาะสำรวจ (Wash Boring) และทดสอบ SPT</h2>
       <p class="lab-note">เจาะลงทีละ 1.5 ม. ถึง 30 ม. • ทุกครั้งที่เจอชั้นดินใหม่ต้องเลือกวิธีเก็บตัวอย่าง • จุด <span class="star">★</span> ให้ตอก SPT เอง ส่วนจุดอื่นกด “ทำอัตโนมัติ” ได้</p>
       <div class="drill-grid" style="margin-top:.8rem">
-        <div>
+        <div class="drill-main">
           <div class="rig-wrap">
-            <canvas id="rig" aria-label="ภาพจำลองเครื่องเจาะแบบสามขาและค้อน SPT"></canvas>
+            <svg id="rig" viewBox="0 0 360 640" role="img" aria-label="ภาพจำลองเครื่องเจาะแบบสามขา ค้อน SPT และภาพขยายก้นหลุม"></svg>
             <span class="rig-tag" id="rig-tag">เครื่องเจาะแบบสามขา (Tripod)</span>
           </div>
-          <div class="status-row" id="drill-status"></div>
-          <div id="drill-panel"></div>
-          <div class="lab-actions" id="drill-actions"></div>
-          <div id="drill-fb" aria-live="polite"></div>
+          <div class="drill-ctrl">
+            <div class="status-row" id="drill-status"></div>
+            <div id="drill-panel"></div>
+            <div id="drill-fb" aria-live="polite"></div>
+            <div class="lab-actions" id="drill-actions"></div>
+          </div>
         </div>
         <div class="column-wrap">
           <h3>หลุมเจาะ BH-1</h3>
@@ -423,6 +442,7 @@
         cur: 0,               // จุดถัดไปที่ต้องทำ
         phase: "drill",       // drill | choose | sample | finished
         drilledTo: 0,
+        lastTool: null,       // เครื่องมือที่เพิ่งเก็บตัวอย่างเสร็จ (ค้างไว้ให้ดูจนกว่าจะเจาะต่อ)
         chosen: {},           // layer -> sampler ที่เลือกถูกแล้ว
         wrongChoices: 0,
         blowInc: 0, blowN: 0, pen: [0, 0, 0],
@@ -469,50 +489,164 @@
       } catch (e) { /* ไม่มีเสียงก็ใช้งานได้ */ }
     }
 
-    // ---------------- ภาพเครื่องเจาะ (canvas) ----------------
-    const rig = { lift: 0, drilling: false, label: "" };
+    // ---------------- ภาพเครื่องเจาะแนวตั้ง (SVG) ----------------
+    // ส่วนบน = เครื่องเจาะ (ไม่ตามสเกล) • เส้นตัดช่วง • ส่วนล่าง = ขยายก้นหลุม (K px ต่อ 1 ม.)
+    const rig = { lift: 0, impact: 0, push: 0, label: "" };
+    const RG = { G: 232, brk: 300, win: 328, H: 640, K: 170, z0off: 0.85, x: 180 };
+    function currentTool() {
+      if (S.phase === "sample") {
+        const p = curPoint();
+        if (p.sampler === "ST") return { type: "ST", pen: rig.push * 600, layer: p.layer };
+        return { type: "SS", pen: S.pen[0] + S.pen[1] + S.pen[2], layer: p.layer, inc: S.blowInc, n: S.blowN };
+      }
+      const L = S.lastTool;
+      if (L && Math.abs(L.z - S.drilledTo) < 1e-6) return { type: L.sampler, pen: L.pen, layer: L.layer, done: true };
+      return { type: "bit" };
+    }
+    const TXT = 'paint-order="stroke" stroke="#fff" stroke-width="3" stroke-linejoin="round"';
     function drawRig() {
-      const cv = $("#rig");
-      if (!cv || cv.offsetParent === null) return;
-      const dpr = window.devicePixelRatio || 1, w = cv.clientWidth, h = cv.clientHeight;
-      if (cv.width !== Math.round(w * dpr)) { cv.width = Math.round(w * dpr); cv.height = Math.round(h * dpr); }
-      const c = cv.getContext("2d");
-      c.setTransform(dpr, 0, 0, dpr, 0, 0);
-      const gy = h * 0.72, cx = w * 0.42;
-      const sky = c.createLinearGradient(0, 0, 0, gy); sky.addColorStop(0, "#E0F2FE"); sky.addColorStop(1, "#F8FAFC");
-      c.fillStyle = sky; c.fillRect(0, 0, w, gy);
-      c.fillStyle = "#B08968"; c.fillRect(0, gy, w, h - gy);
-      c.strokeStyle = "rgba(0,0,0,.12)"; c.lineWidth = 1;
-      for (let x = -h; x < w; x += 14) { c.beginPath(); c.moveTo(x, h); c.lineTo(x + (h - gy), gy); c.stroke(); }
-      // หลุมเจาะ + น้ำโคลน
-      c.fillStyle = "#5B4636"; c.fillRect(cx - 9, gy, 18, h - gy);
-      // ขาตั้งสามขา
-      const ax = cx, ay = 18;
-      c.strokeStyle = "#334155"; c.lineWidth = 5; c.lineCap = "round";
-      [[cx - w * 0.3, gy], [cx + w * 0.26, gy]].forEach(([x, y]) => { c.beginPath(); c.moveTo(ax, ay); c.lineTo(x, y); c.stroke(); });
-      c.strokeStyle = "#64748B"; c.lineWidth = 3; c.beginPath(); c.moveTo(ax, ay); c.lineTo(cx + w * 0.05, gy - 4); c.stroke();
-      // รอก
-      c.fillStyle = "#0F172A"; c.beginPath(); c.arc(ax, ay + 4, 7, 0, Math.PI * 2); c.fill();
-      // cathead
-      const kx = cx + w * 0.2, ky = gy - 34;
-      c.fillStyle = "#475569"; c.fillRect(kx - 16, ky - 8, 32, 16);
-      // ก้านเจาะ + anvil + guide
-      const anvilY = gy - 46;
-      c.fillStyle = "#94A3B8"; c.fillRect(cx - 3, anvilY - 110, 6, h - anvilY + 110);
-      c.fillStyle = "#1E293B"; c.fillRect(cx - 12, anvilY, 24, 12);
-      // ค้อน
-      const hy = anvilY - 30 - rig.lift * 62;
-      c.fillStyle = "#DC2626"; c.fillRect(cx - 22, hy, 44, 30);
-      c.fillStyle = "rgba(255,255,255,.35)"; c.fillRect(cx - 18, hy + 4, 8, 22);
-      c.fillStyle = "#fff"; c.font = "600 10px 'IBM Plex Sans Thai', sans-serif"; c.textAlign = "center"; c.fillText("63.5 kg", cx, hy + 19);
-      // เชือก
-      c.strokeStyle = "#A16207"; c.lineWidth = 2;
-      c.beginPath(); c.moveTo(ax, ay + 4); c.lineTo(cx, hy); c.stroke();
-      c.beginPath(); c.moveTo(ax + 5, ay + 6); c.lineTo(kx, ky - 8); c.stroke();
-      // ป้ายความลึก
-      c.textAlign = "left"; c.fillStyle = "#fff"; c.font = "700 13px 'IBM Plex Sans Thai', sans-serif";
-      c.fillText(`ปลายหลุม ↓ ${S.drilledTo.toFixed(1)} ม.`, cx + 16, h - 12);
-      if (rig.label) { c.fillStyle = "#0F172A"; c.font = "600 12px 'IBM Plex Sans Thai', sans-serif"; c.fillText(rig.label, 12, gy - 10); }
+      if (!S || $("#step-2").hidden) return;
+      const x = RG.x, G = RG.G, D = S.drilledTo, K = RG.K;
+      const d0 = D - RG.z0off, d1 = d0 + (RG.H - RG.win) / K;
+      const yw = d => RG.win + (d - d0) * K;
+      const Z0 = yw(D);
+      const t = currentTool();
+      let g = `<defs>
+        <linearGradient id="rg-sky" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#DBEAFE"/><stop offset="1" stop-color="#F8FAFC"/></linearGradient>
+        <linearGradient id="rg-steel" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#64748B"/><stop offset=".5" stop-color="#E2E8F0"/><stop offset="1" stop-color="#64748B"/></linearGradient>
+        <linearGradient id="rg-ham" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#7F1D1D"/><stop offset=".45" stop-color="#EF4444"/><stop offset="1" stop-color="#7F1D1D"/></linearGradient>
+        <pattern id="rg-hatch" width="8" height="8" patternUnits="userSpaceOnUse" patternTransform="rotate(45)"><line x1="0" y1="0" x2="0" y2="8" stroke="#000" stroke-opacity=".13" stroke-width="2"/></pattern>
+        <pattern id="rg-dots" width="7" height="7" patternUnits="userSpaceOnUse"><circle cx="2" cy="2" r="1.1" fill="#000" fill-opacity=".18"/><circle cx="5.5" cy="5" r=".8" fill="#000" fill-opacity=".14"/></pattern>
+        <clipPath id="rg-win"><rect y="${RG.win}" width="360" height="${RG.H - RG.win}"/></clipPath>
+      </defs>`;
+      const fillOf = key => LAYER[key].soil === "sand" ? "url(#rg-dots)" : "url(#rg-hatch)";
+
+      // ---------- ฉากบน: ท้องฟ้า อาคารกรุงเทพฯ ผิวดิน ----------
+      g += `<rect width="360" height="${G}" fill="url(#rg-sky)"/>`;
+      [[6, 150, 34], [44, 126, 26], [74, 166, 28], [262, 140, 30], [296, 116, 24], [324, 160, 32]].forEach(([bx, by, bw]) => {
+        g += `<rect x="${bx}" y="${by}" width="${bw}" height="${G - by}" fill="#CBD5E1" opacity=".6"/>`;
+        for (let wy = by + 8; wy < G - 8; wy += 12) g += `<rect x="${bx + 5}" y="${wy}" width="${bw - 10}" height="3" fill="#fff" opacity=".55"/>`;
+      });
+      const topKey = S.prof.layers[0].key;
+      g += `<rect y="${G}" width="360" height="${RG.brk - G}" fill="${LAYER[topKey].color}"/><rect y="${G}" width="360" height="${RG.brk - G}" fill="url(#rg-hatch)"/>`;
+      g += `<rect y="${G - 3}" width="360" height="4" fill="#65A30D" opacity=".75"/>`;
+      // บ่อน้ำโคลน + ปั๊ม + สายส่งน้ำ (wash boring)
+      g += `<path d="M18 ${G} h74 l-6 15 h-62 z" fill="#5B4636"/><rect x="22" y="${G}" width="66" height="5" fill="#60A5FA" opacity=".85"/>`;
+      g += `<text x="55" y="${G + 30}" font-size="9" text-anchor="middle" fill="#fff" font-weight="600">บ่อน้ำโคลน</text>`;
+      g += `<rect x="96" y="${G - 17}" width="28" height="16" rx="3" fill="#0F766E"/><text x="110" y="${G - 6}" font-size="8" text-anchor="middle" fill="#fff">ปั๊ม</text>`;
+      g += `<path d="M124 ${G - 10} Q150 ${G - 34} ${x - 17} ${G - 8}" stroke="#1D4ED8" stroke-width="3" fill="none"/>`;
+      // หลุมเจาะช่วงบน + ท่อกันดิน (casing)
+      g += `<rect x="${x - 14}" y="${G}" width="28" height="${RG.brk - G}" fill="#5B4636"/>`;
+      g += `<rect x="${x - 17}" y="${G - 8}" width="4" height="${RG.brk - G + 8}" fill="url(#rg-steel)"/><rect x="${x + 13}" y="${G - 8}" width="4" height="${RG.brk - G + 8}" fill="url(#rg-steel)"/>`;
+      g += `<text x="${x + 22}" y="${G + 26}" font-size="8.5" fill="#fff" font-weight="600">Casing</text>`;
+
+      // ---------- สามขา รอก กว้าน ----------
+      const AY = G - 40, HH = 36, hy = AY - HH - rig.lift * 64;
+      g += `<line x1="${x}" y1="30" x2="${x + 34}" y2="${G - 16}" stroke="#94A3B8" stroke-width="4" stroke-linecap="round"/>`;
+      [[64, G], [296, G]].forEach(([fx, fy]) => {
+        g += `<line x1="${x}" y1="30" x2="${fx}" y2="${fy}" stroke="#334155" stroke-width="7" stroke-linecap="round"/><line x1="${x}" y1="30" x2="${fx}" y2="${fy}" stroke="#64748B" stroke-width="2"/>`;
+        g += `<rect x="${fx - 7}" y="${fy - 3}" width="14" height="5" rx="1" fill="#1E293B"/>`;
+      });
+      g += `<rect x="236" y="${G - 30}" width="54" height="28" rx="4" fill="#475569"/><rect x="242" y="${G - 24}" width="18" height="12" rx="2" fill="#334155"/>`;
+      g += `<rect x="280" y="${G - 42}" width="4" height="13" fill="#334155"/>`;
+      g += `<circle cx="248" cy="${G - 38}" r="9" fill="#1E293B" stroke="#94A3B8" stroke-width="2"/>`;
+      g += `<text x="263" y="${G + 13}" font-size="8.5" text-anchor="middle" fill="#fff" font-weight="600">เครื่องยนต์ + กว้าน</text>`;
+      // เชือก: รอก → ค้อน และ รอก → กว้าน
+      g += `<line x1="${x - 6}" y1="34" x2="${x - 6}" y2="${hy}" stroke="#A16207" stroke-width="2"/>`;
+      g += `<line x1="${x + 7}" y1="32" x2="239" y2="${G - 40}" stroke="#A16207" stroke-width="2"/>`;
+      g += `<circle cx="${x}" cy="30" r="10" fill="#0F172A"/><circle cx="${x}" cy="30" r="4" fill="#94A3B8"/>`;
+      // ก้านนำ + ก้านเจาะ + หัวรับแรง (anvil) + ค้อน
+      g += `<rect x="${x - 2}" y="${AY - 118}" width="4" height="118" fill="url(#rg-steel)"/>`;
+      g += `<rect x="${x - 3}" y="${AY + 10}" width="6" height="${RG.brk - AY - 10}" fill="url(#rg-steel)"/>`;
+      g += `<rect x="${x - 13}" y="${AY}" width="26" height="10" rx="2" fill="#1E293B"/>`;
+      g += `<rect x="${x - 21}" y="${hy}" width="42" height="${HH}" rx="5" fill="url(#rg-ham)"/><rect x="${x - 3}" y="${hy}" width="6" height="${HH}" fill="#000" opacity=".25"/>`;
+      g += `<text x="${x}" y="${hy + 22}" font-size="8.5" text-anchor="middle" fill="#fff" font-weight="700">63.5 kg</text>`;
+      if (t.type === "SS") {
+        const ya = AY - HH, yb = ya - 64, dx = x + 34;
+        g += `<g stroke="#475569" stroke-width="1"><line x1="${dx}" y1="${ya}" x2="${dx}" y2="${yb}"/><line x1="${dx - 4}" y1="${ya}" x2="${dx + 4}" y2="${ya}"/><line x1="${dx - 4}" y1="${yb}" x2="${dx + 4}" y2="${yb}"/></g>`;
+        g += `<text x="${dx + 6}" y="${(ya + yb) / 2 + 3}" font-size="9" fill="#334155" ${TXT}>ยก 76 ซม.</text>`;
+      }
+      if (rig.impact > 0) {
+        g += `<g opacity="${rig.impact.toFixed(2)}" stroke="#F59E0B" stroke-width="2.2" stroke-linecap="round">
+          <line x1="${x - 16}" y1="${AY + 3}" x2="${x - 30}" y2="${AY - 4}"/><line x1="${x - 16}" y1="${AY + 8}" x2="${x - 31}" y2="${AY + 11}"/>
+          <line x1="${x + 16}" y1="${AY + 3}" x2="${x + 30}" y2="${AY - 4}"/><line x1="${x + 16}" y1="${AY + 8}" x2="${x + 31}" y2="${AY + 11}"/></g>`;
+      }
+
+      // ---------- เส้นตัดช่วง ----------
+      const zig = y => { let d = `M0 ${y}`; for (let i = 1; i <= 24; i++) d += ` L${i * 15} ${y + (i % 2 ? -4 : 4)}`; return d; };
+      g += `<rect y="${RG.brk}" width="360" height="${RG.win - RG.brk}" fill="#fff"/>`;
+      g += `<rect x="${x - 3}" y="${RG.brk}" width="6" height="${RG.win - RG.brk}" fill="url(#rg-steel)" opacity=".6"/>`;
+      g += `<path d="${zig(RG.brk)}" stroke="#334155" fill="none" stroke-width="1.5"/><path d="${zig(RG.win)}" stroke="#334155" fill="none" stroke-width="1.5"/>`;
+      g += `<text x="8" y="${RG.brk + 18}" font-size="9" fill="#64748B">ตัดช่วง (ไม่ตามสเกล)</text><text x="352" y="${RG.brk + 18}" font-size="9" text-anchor="end" fill="#64748B">ขยายก้นหลุม ↓</text>`;
+
+      // ---------- ส่วนล่าง: ขยายก้นหลุม ----------
+      let w = "";
+      if (d0 < 0) w += `<rect y="${RG.win}" width="360" height="${yw(0) - RG.win}" fill="url(#rg-sky)"/>`;
+      S.prof.layers.forEach(l => {
+        const a = Math.max(l.from, d0, 0), b = Math.min(l.to, d1);
+        if (b <= a) return;
+        w += `<rect y="${yw(a)}" width="360" height="${(b - a) * K}" fill="${LAYER[l.key].color}"/><rect y="${yw(a)}" width="360" height="${(b - a) * K}" fill="${fillOf(l.key)}"/>`;
+        if (l.from > d0 && l.from > 0 && l.from <= D + 0.5) {
+          w += `<line x1="0" x2="360" y1="${yw(l.from)}" y2="${yw(l.from)}" stroke="#1E293B" stroke-dasharray="6 4" stroke-width="1.2"/>`;
+          w += `<text x="352" y="${yw(l.from) + 13}" font-size="9.5" text-anchor="end" fill="#1E293B" font-weight="700" ${TXT}>${LAYER[l.key].short}</text>`;
+        }
+      });
+      if (S.prof.gwl > d0 && S.prof.gwl < d1 && S.prof.gwl <= D) {
+        w += `<line x1="0" x2="360" y1="${yw(S.prof.gwl)}" y2="${yw(S.prof.gwl)}" stroke="#2563EB" stroke-dasharray="4 3" stroke-width="1.5"/><text x="352" y="${yw(S.prof.gwl) - 4}" font-size="9" text-anchor="end" fill="#1D4ED8" font-weight="700" ${TXT}>▽ GWL</text>`;
+      }
+      // ดินที่ยังไม่ได้สำรวจ (จางลง)
+      w += `<rect y="${yw(D + 0.5)}" width="360" height="${Math.max(0, RG.H - yw(D + 0.5))}" fill="#fff" opacity=".45"/>`;
+      // หลุมเจาะ (มีน้ำโคลน)
+      w += `<rect x="${x - 16}" y="${RG.win}" width="32" height="${Math.max(0, Z0 - RG.win)}" fill="#475569" opacity=".6"/>`;
+      // สเกลความลึก
+      for (let m = Math.ceil(Math.max(d0, 0) * 2) / 2; m <= d1; m += 0.5) {
+        w += `<line x1="0" x2="9" y1="${yw(m)}" y2="${yw(m)}" stroke="#1E293B"/><text x="12" y="${yw(m) + 3.5}" font-size="9" fill="#1E293B" ${TXT}>${m.toFixed(1)} ม.</text>`;
+      }
+      // เครื่องมือที่ก้นหลุม
+      const penPx = (t.pen || 0) / 1000 * K;
+      const core = (y1, y2, x1, x2) => y2 > y1 ? `<rect x="${x1}" y="${y1}" width="${x2 - x1}" height="${y2 - y1}" fill="${LAYER[t.layer].color}"/><rect x="${x1}" y="${y1}" width="${x2 - x1}" height="${y2 - y1}" fill="${fillOf(t.layer)}"/><rect x="${x1}" y="${y1}" width="${x2 - x1}" height="${y2 - y1}" fill="none" stroke="#FDE68A" stroke-width="1.2"/>` : "";
+      if (t.type === "bit") {
+        w += `<rect x="${x - 3}" y="${RG.win}" width="6" height="${Z0 - 14 - RG.win}" fill="url(#rg-steel)"/>`;
+        w += `<path d="M${x - 12} ${Z0 - 14} h24 v6 l-12 8 l-12 -8 z" fill="#334155"/>`;
+        if (S.phase === "drill" || S.phase === "choose") {
+          w += `<g stroke="#93C5FD" stroke-width="1.6" fill="none">${[-11, 11].map(o => `<path d="M${x + o} ${Z0 - 6} V${Z0 - 34} m-3 5 l3 -5 l3 5"/>`).join("")}</g>`;
+          w += `<text x="${x + 22}" y="${Z0 - 14}" font-size="8.5" fill="#fff" ${'paint-order="stroke" stroke="#1E293B" stroke-width="2.5"'}>หัวเจาะ + น้ำล้างดิน</text>`;
+        }
+      } else if (t.type === "SS") {
+        const tipY = Z0 + penPx, bt = tipY - 0.6 * K;
+        w += `<rect x="${x - 3}" y="${RG.win}" width="6" height="${Math.max(0, bt - 10 - RG.win)}" fill="url(#rg-steel)"/>`;
+        w += `<rect x="${x - 9}" y="${bt - 10}" width="18" height="10" rx="2" fill="#334155"/>`;
+        w += `<rect x="${x - 11}" y="${bt}" width="22" height="${tipY - 6 - bt}" fill="url(#rg-steel)" opacity=".55" stroke="#334155"/>`;
+        w += core(Math.max(bt + 2, tipY - penPx), tipY - 1, x - 8, x + 8);
+        w += `<line x1="${x}" x2="${x}" y1="${bt + 3}" y2="${tipY - 8}" stroke="#334155" stroke-dasharray="3 3" opacity=".6"/>`;
+        w += `<path d="M${x - 11} ${tipY - 6} h22 l-4 6 h-14 z" fill="#1E293B"/>`;
+        w += `<text x="${x - 16}" y="${bt + 14}" font-size="8.5" text-anchor="end" fill="#fff" ${'paint-order="stroke" stroke="#1E293B" stroke-width="2.5"'}>Split Spoon</text>`;
+        // ขีดบอกระยะจม 0 / 15 / 30 / 45 ซม.
+        const sx = x + 24, st = 0.15 * K;
+        if (!t.done && t.inc < 3) w += `<rect x="${sx}" y="${Z0 + t.inc * st}" width="10" height="${st}" fill="#C2410C" opacity=".45"/>`;
+        for (let c = 0; c <= 3; c++) {
+          w += `<line x1="${sx}" x2="${sx + 10}" y1="${Z0 + c * st}" y2="${Z0 + c * st}" stroke="#0F172A" stroke-width="1.5"/>`;
+          w += `<text x="${sx + 14}" y="${Z0 + c * st + 3.5}" font-size="9" fill="#0F172A" font-weight="600" ${TXT}>${c * 15}${c === 3 ? " ซม." : ""}</text>`;
+        }
+        w += `<line x1="${sx}" x2="${sx}" y1="${Z0}" y2="${Z0 + 3 * st}" stroke="#0F172A" stroke-width="1.5"/>`;
+        w += `<text x="${sx + 38}" y="${Z0 + st / 2 + 3}" font-size="8" fill="#475569" ${TXT}>(seating)</text>`;
+      } else if (t.type === "ST") {
+        const tipY = Z0 + penPx, tt = tipY - 0.8 * K;
+        w += `<rect x="${x - 3}" y="${RG.win}" width="6" height="${Math.max(0, tt - 9 - RG.win)}" fill="url(#rg-steel)"/>`;
+        w += `<rect x="${x - 10}" y="${tt - 9}" width="20" height="9" rx="2" fill="#334155"/>`;
+        w += `<rect x="${x - 12}" y="${tt}" width="24" height="${tipY - tt}" fill="#E2E8F0" opacity=".35"/>`;
+        w += core(Math.max(tt + 1, tipY - penPx), tipY, x - 10.5, x + 10.5);
+        w += `<rect x="${x - 12}" y="${tt}" width="24" height="${tipY - tt}" fill="none" stroke="#2563EB" stroke-width="2"/>`;
+        w += `<text x="${x - 17}" y="${tt + 14}" font-size="8.5" text-anchor="end" fill="#fff" ${'paint-order="stroke" stroke="#1E293B" stroke-width="2.5"'}>Shelby Tube</text>`;
+        if (!t.done) w += `<path d="M${x} ${tt - 30} v16 m-5 -6 l5 6 l5 -6" stroke="#2563EB" stroke-width="2" fill="none"/><text x="${x + 10}" y="${tt - 18}" font-size="8.5" fill="#1D4ED8" font-weight="700" ${TXT}>กดด้วยแรงสม่ำเสมอ</text>`;
+      }
+      // ป้ายบอกความลึกและจำนวนครั้ง
+      w += `<rect x="6" y="${RG.win + 8}" width="150" height="19" rx="4" fill="#0F172A" opacity=".82"/><text x="12" y="${RG.win + 21.5}" font-size="10" fill="#fff" font-weight="700">ก้นหลุม ลึก ${D.toFixed(1)} ม. (ขยาย)</text>`;
+      if (t.type === "SS" && !t.done) {
+        w += `<rect x="226" y="${RG.win + 8}" width="128" height="19" rx="4" fill="#C2410C"/><text x="290" y="${RG.win + 21.5}" font-size="10" text-anchor="middle" fill="#fff" font-weight="700">ช่วง ${Math.min(t.inc + 1, 3)}/3 • ${t.n} ครั้ง</text>`;
+      }
+      g += `<g clip-path="url(#rg-win)">${w}</g>`;
+      $("#rig").innerHTML = g;
     }
     const sleep = ms => new Promise(r => setTimeout(r, ms));
     function tween(ms, fn) {
@@ -655,6 +789,8 @@
     function finishPoint() {
       const p = curPoint();
       p.done = true;
+      S.lastTool = { z: p.z, sampler: p.sampler, layer: p.layer, pen: p.sampler === "ST" ? 600 : p.mm.reduce((a, b) => a + b, 0) };
+      rig.push = 0;
       S.cur++; S.blowInc = 0; S.blowN = 0; S.pen = [0, 0, 0];
       if (S.cur >= N_POINTS) { S.phase = "finished"; S.drilledTo = TARGET; }
       else S.phase = "drill";
@@ -664,7 +800,7 @@
     async function doPush(fast) {
       if (!fast) {
         busy = true; renderDrill();
-        await tween(600, k => { rig.label = `กดท่อ Shelby … ${Math.round(k * 100)}%`; drawRig(); });
+        await tween(1000, k => { rig.push = k; drawRig(); });
         busy = false;
       }
       const p = curPoint();
@@ -681,6 +817,7 @@
         await tween(110, k => { rig.lift = k; drawRig(); });
         await tween(70, k => { rig.lift = 1 - k; drawRig(); });
         thud();
+        rig.impact = 1; tween(160, k => { rig.impact = 1 - k; drawRig(); });
       }
       S.blowN++;
       S.pen[i] = Math.min(150, mmInc * S.blowN / nInc);
