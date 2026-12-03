@@ -195,17 +195,17 @@
           <span class="w-7 h-7 rounded-lg bg-orange-500 text-white font-bold flex items-center justify-center text-sm">1</span>
           <div>
             <h2 class="text-base sm:text-lg font-bold">ส่วนที่ 1: จำลองอุปกรณ์และขั้นตอนการทดสอบ Sand Cone (ASTM D1556)</h2>
-            <p class="text-xs text-slate-300">ครบทั้งขั้นตอนสอบเทียบ (Calibration: หา ρ_sand และ W_cone) และขั้นตอนทดสอบในสนาม (ขุดหลุม + ปล่อยทราย)</p>
+            <p class="text-xs text-slate-300">ครบทั้งขั้นตอนสอบเทียบ (ก.1 W_cone ตาม Annex A1 → ก.2 ρ_sand ตาม Annex A2 Method A) และขั้นตอนทดสอบในสนาม (ขุดหลุม + ปล่อยทราย)</p>
           </div>
         </div>
 
         <!-- 3-Stage Toggle Pills -->
         <div class="inline-flex flex-wrap rounded-xl bg-slate-800 p-1 border border-slate-700 self-start lg:self-center gap-1">
-          <button type="button" id="stageCalibSandBtn" class="stage-pill px-3 py-1.5 rounded-lg text-xs font-bold text-slate-300 hover:text-white transition">
-            🧪 ก.1 สอบเทียบความหนาแน่นทราย (ρ_sand)
-          </button>
           <button type="button" id="stageCalibConeBtn" class="stage-pill px-3 py-1.5 rounded-lg text-xs font-bold text-slate-300 hover:text-white transition">
-            🔻 ก.2 สอบเทียบทรายในกรวย (W_cone)
+            🔻 ก.1 สอบเทียบทรายในกรวย (W_cone)
+          </button>
+          <button type="button" id="stageCalibSandBtn" class="stage-pill px-3 py-1.5 rounded-lg text-xs font-bold text-slate-300 hover:text-white transition">
+            🧪 ก.2 สอบเทียบความหนาแน่นทราย (ρ_sand)
           </button>
           <button type="button" id="stageFieldBtn" class="stage-pill active px-3 py-1.5 rounded-lg text-xs font-bold transition">
             ⛏️ ข. ทดสอบความแน่นในสนาม (Field Test)
@@ -260,21 +260,64 @@
           <!-- Right 5 Cols: Stage-Specific Interactive Controls -->
           <div class="lg:col-span-5 bg-slate-50 rounded-xl border border-slate-200 p-4 flex flex-col justify-between space-y-3.5">
             
-            <!-- ===== PANEL A1: CALIBRATION OF SAND BULK DENSITY (rho_sand) ===== -->
+            <!-- ===== PANEL A1: CALIBRATION OF CONE & BASE PLATE SAND (W_cone) — ASTM D1556 Annex A1 Method A ===== -->
+            <div id="panelCalibCone" class="hidden space-y-3">
+              <div class="bg-white p-3.5 rounded-xl border border-slate-200 space-y-2">
+                <div class="flex items-center justify-between">
+                  <h3 class="font-bold text-sm text-slate-900">ก.1 สอบเทียบมวลทรายในกรวยและแผ่นฐาน (W_cone)</h3>
+                  <span class="px-2 py-0.5 rounded bg-indigo-100 text-indigo-800 font-mono text-xs font-bold">Annex A1</span>
+                </div>
+                <p class="text-xs text-slate-600 leading-relaxed">
+                  ชั่งขวด + กรวย + ทรายเต็ม (<strong>W_i</strong>) → วางแผ่นฐานบนพื้นเรียบสะอาด คว่ำขวดลงบนแผ่นฐาน เปิดวาล์วจนทรายหยุดไหล → ปิดวาล์ว <strong>ยกขวดกลับไปชั่งพร้อมทรายที่เหลือ (W_f)</strong> → W_cone = W_i − W_f (A1.2.3)
+                </p>
+              </div>
+
+              <div class="space-y-2">
+                <button type="button" id="btnCalibConeWeighInit" class="w-full py-2.5 px-3.5 rounded-xl bg-slate-800 hover:bg-slate-900 text-white font-bold text-sm shadow-sm transition">
+                  1. วางขวดทรายบนเครื่องชั่ง → ชั่ง W_i
+                </button>
+                <button type="button" id="btnCalibConeOpenValve" class="w-full py-2.5 px-3.5 rounded-xl bg-orange-600 hover:bg-orange-700 text-white font-bold text-sm shadow-sm transition">
+                  2. คว่ำขวดบนแผ่นฐาน → เปิดวาล์วจนทรายหยุดไหล
+                </button>
+                <button type="button" id="btnCalibConeCloseWeigh" class="w-full py-2.5 px-3.5 rounded-xl bg-emerald-600 hover:bg-emerald-700 text-white font-bold text-sm shadow-sm transition">
+                  3. ปิดวาล์ว → ยกขวดไปชั่งทรายที่เหลือ (W_f)
+                </button>
+                <button type="button" id="btnCalibConeReset" class="w-full py-2 px-3 rounded-xl bg-slate-200 hover:bg-slate-300 text-slate-800 font-semibold text-xs transition">
+                  🔄 รีเซ็ตการสอบเทียบมวลทรายในกรวย
+                </button>
+              </div>
+
+              <div class="bg-white p-3 rounded-xl border border-slate-200 text-xs space-y-1">
+                <div class="flex justify-between">
+                  <span class="text-slate-600">มวลขวด + กรวย + ทรายก่อนปล่อย (W_i):</span>
+                  <span class="font-mono font-bold text-slate-900" id="calibConeWiDisplay">—</span>
+                </div>
+                <div class="flex justify-between">
+                  <span class="text-slate-600">มวลขวด + กรวย + ทรายที่เหลือ (W_f):</span>
+                  <span class="font-mono font-bold text-slate-900" id="calibConeWfDisplay">—</span>
+                </div>
+                <div class="pt-1.5 border-t border-slate-200 flex justify-between items-center text-sm">
+                  <span class="font-bold text-slate-900">มวลทรายในกรวยและแผ่นฐาน (W_cone):</span>
+                  <span class="font-mono font-extrabold text-orange-600" id="calibWconeDisplay">—</span>
+                </div>
+              </div>
+            </div>
+
+            <!-- ===== PANEL A2: CALIBRATION OF SAND BULK DENSITY (rho_sand) — ASTM D1556 Annex A2 Method A (Preferred) ===== -->
             <div id="panelCalibSand" class="hidden space-y-3">
               <div class="bg-white p-3.5 rounded-xl border border-slate-200 space-y-2">
                 <div class="flex items-center justify-between">
-                  <h3 class="font-bold text-sm text-slate-900">ก.1 สอบเทียบความหนาแน่นรวมของทรายมาตรฐาน (ρ_sand)</h3>
-                  <span class="px-2 py-0.5 rounded bg-sky-100 text-sky-800 font-mono text-xs font-bold">Calibration 1</span>
+                  <h3 class="font-bold text-sm text-slate-900">ก.2 สอบเทียบความหนาแน่นรวมของทราย (ρ_sand)</h3>
+                  <span class="px-2 py-0.5 rounded bg-sky-100 text-sky-800 font-mono text-xs font-bold">Annex A2 · Method A</span>
                 </div>
                 <p class="text-xs text-slate-600 leading-relaxed">
-                  ปล่อยทรายทดสอบ (สะอาด แห้ง สม่ำเสมอ Cu &lt; 2.0 เช่น Ottawa Sand 20–30) ลงในภาชนะสอบเทียบที่ทราบปริมาตร (<strong>V_c = 2,124 cm³</strong>) ปาดเรียบและชั่งหามวลทราย
+                  ชั่งขวด + กรวย + ทรายเต็ม (<strong>W_i</strong>) → วางแผ่นฐานบนภาชนะสอบเทียบที่ทราบปริมาตร (Ø เท่ารูแผ่นฐาน 165.1 mm) คว่ำขวด เปิดวาล์วจนทรายหยุดไหล → ปิดวาล์ว <strong>ยกขวดไปชั่งพร้อมทรายที่เหลือ (W_f)</strong> → ทรายในภาชนะ = W_i − W_f − W_cone (A2.3.3)
                 </p>
 
                 <div class="grid grid-cols-2 gap-2 pt-1 text-xs">
                   <div class="p-2 rounded-lg bg-slate-50 border border-slate-200">
-                    <span class="text-slate-500 block">มวลภาชนะเปล่า (W_c):</span>
-                    <span class="font-mono font-bold text-slate-900" id="calibWcDisplay">3,820.0 g</span>
+                    <span class="text-slate-500 block">W_cone (จากขั้น ก.1):</span>
+                    <span class="font-mono font-bold text-slate-900" id="calibSandWconeRef">1,620 g</span>
                   </div>
                   <div class="p-2 rounded-lg bg-slate-50 border border-slate-200">
                     <span class="text-slate-500 block">ปริมาตรภาชนะ (V_c):</span>
@@ -284,11 +327,14 @@
               </div>
 
               <div class="space-y-2">
+                <button type="button" id="btnCalibSandWeighInit" class="w-full py-2.5 px-3.5 rounded-xl bg-slate-800 hover:bg-slate-900 text-white font-bold text-sm shadow-sm transition">
+                  1. วางขวดทรายบนเครื่องชั่ง → ชั่ง W_i
+                </button>
                 <button type="button" id="btnCalibSandOpenValve" class="w-full py-2.5 px-3.5 rounded-xl bg-orange-600 hover:bg-orange-700 text-white font-bold text-sm shadow-sm transition">
-                  1. เปิดวาล์วปล่อยทรายลงภาชนะสอบเทียบ
+                  2. คว่ำขวดบนแผ่นฐาน+ภาชนะ → เปิดวาล์วจนทรายหยุดไหล
                 </button>
                 <button type="button" id="btnCalibSandTrimWeigh" class="w-full py-2.5 px-3.5 rounded-xl bg-emerald-600 hover:bg-emerald-700 text-white font-bold text-sm shadow-sm transition">
-                  2. ปิดวาล์ว ปาดเรียบ และชั่งภาชนะ + ทราย (W_cs)
+                  3. ปิดวาล์ว → ยกขวดไปชั่งทรายที่เหลือ (W_f)
                 </button>
                 <button type="button" id="btnCalibSandReset" class="w-full py-2 px-3 rounded-xl bg-slate-200 hover:bg-slate-300 text-slate-800 font-semibold text-xs transition">
                   🔄 รีเซ็ตการสอบเทียบความหนาแน่นทราย
@@ -297,56 +343,20 @@
 
               <div class="bg-white p-3 rounded-xl border border-slate-200 text-xs space-y-1">
                 <div class="flex justify-between">
-                  <span class="text-slate-600">มวลภาชนะ + ทราย (W_cs):</span>
-                  <span class="font-mono font-bold text-slate-900" id="calibWcsDisplay">6,889.2 g</span>
+                  <span class="text-slate-600">มวลขวด + กรวย + ทรายก่อนปล่อย (W_i):</span>
+                  <span class="font-mono font-bold text-slate-900" id="calibSandWiDisplay">—</span>
                 </div>
                 <div class="flex justify-between">
-                  <span class="text-slate-600">มวลทรายสุทธิ (W_cs - W_c):</span>
-                  <span class="font-mono font-bold text-slate-900" id="calibNetSandDisplay">3,069.2 g</span>
+                  <span class="text-slate-600">มวลขวด + กรวย + ทรายที่เหลือ (W_f):</span>
+                  <span class="font-mono font-bold text-slate-900" id="calibSandWfDisplay">—</span>
+                </div>
+                <div class="flex justify-between">
+                  <span class="text-slate-600">ทรายในภาชนะ (W_i − W_f − W_cone):</span>
+                  <span class="font-mono font-bold text-slate-900" id="calibNetSandDisplay">—</span>
                 </div>
                 <div class="pt-1.5 border-t border-slate-200 flex justify-between items-center text-sm">
                   <span class="font-bold text-slate-900">ความหนาแน่นทราย (ρ_sand):</span>
-                  <span class="font-mono font-extrabold text-orange-600" id="calibRhoSandDisplay">1.445 g/cm³ (14.18 kN/m³)</span>
-                </div>
-              </div>
-            </div>
-
-            <!-- ===== PANEL A2: CALIBRATION OF CONE & BASE PLATE SAND (W_cone) ===== -->
-            <div id="panelCalibCone" class="hidden space-y-3">
-              <div class="bg-white p-3.5 rounded-xl border border-slate-200 space-y-2">
-                <div class="flex items-center justify-between">
-                  <h3 class="font-bold text-sm text-slate-900">ก.2 สอบเทียบมวลทรายในกรวยและแผ่นฐาน (W_cone)</h3>
-                  <span class="px-2 py-0.5 rounded bg-indigo-100 text-indigo-800 font-mono text-xs font-bold">Calibration 2</span>
-                </div>
-                <p class="text-xs text-slate-600 leading-relaxed">
-                  วางแผ่นฐาน (Base Plate) บนพื้นเรียบสนิท คว่ำขวดทรายที่ชั่งมวลเริ่มต้น (<strong>W_i</strong>) ลงบนแผ่นฐาน เปิดวาล์วให้ทรายไหลเต็มกรวยและช่องแผ่นฐาน ปิดวาล์ว แล้วชั่งมวลที่เหลือ (<strong>W_f</strong>)
-                </p>
-              </div>
-
-              <div class="space-y-2">
-                <button type="button" id="btnCalibConeOpenValve" class="w-full py-2.5 px-3.5 rounded-xl bg-orange-600 hover:bg-orange-700 text-white font-bold text-sm shadow-sm transition">
-                  1. เปิดวาล์วปล่อยทรายเต็มกรวยและแผ่นฐาน
-                </button>
-                <button type="button" id="btnCalibConeCloseWeigh" class="w-full py-2.5 px-3.5 rounded-xl bg-emerald-600 hover:bg-emerald-700 text-white font-bold text-sm shadow-sm transition">
-                  2. ปิดวาล์วและชั่งมวลชุดกรวยทรายที่เหลือ (W_f)
-                </button>
-                <button type="button" id="btnCalibConeReset" class="w-full py-2 px-3 rounded-xl bg-slate-200 hover:bg-slate-300 text-slate-800 font-semibold text-xs transition">
-                  🔄 รีเซ็ตการสอบเทียบมวลทรายในกรวย
-                </button>
-              </div>
-
-              <div class="bg-white p-3 rounded-xl border border-slate-200 text-xs space-y-1">
-                <div class="flex justify-between">
-                  <span class="text-slate-600">มวลขวด + กรวย + ทรายเริ่มต้น (W_i):</span>
-                  <span class="font-mono font-bold text-slate-900" id="calibConeWiDisplay">7,850.0 g</span>
-                </div>
-                <div class="flex justify-between">
-                  <span class="text-slate-600">มวลขวด + กรวย + ทรายหลังปล่อย (W_f):</span>
-                  <span class="font-mono font-bold text-slate-900" id="calibConeWfDisplay">6,230.0 g</span>
-                </div>
-                <div class="pt-1.5 border-t border-slate-200 flex justify-between items-center text-sm">
-                  <span class="font-bold text-slate-900">มวลทรายค้างกรวยและแผ่นฐาน (W_cone):</span>
-                  <span class="font-mono font-extrabold text-orange-600" id="calibWconeDisplay">1,620.0 g</span>
+                  <span class="font-mono font-extrabold text-orange-600" id="calibRhoSandDisplay">—</span>
                 </div>
               </div>
             </div>
@@ -688,7 +698,7 @@
         <div class="p-3 rounded-xl bg-slate-50 border border-slate-200 space-y-1.5">
           <div class="font-bold text-slate-900">1. การสอบเทียบชุดกรวยทราย (Sand-Cone Calibration)</div>
           <p class="font-mono bg-white p-2 rounded border border-slate-200">
-            ρ_sand = (W_cs - W_c) / V_c &nbsp;[g/cm³] &nbsp;&nbsp;|&nbsp;&nbsp; W_cone = W_i - W_f &nbsp;[g]
+            ก.1 (A1.2.3): W_cone = W_i − W_f &nbsp;[g] &nbsp;&nbsp;|&nbsp;&nbsp; ก.2 (A2.3.3 Method A): ρ_sand = (W_i − W_f − W_cone) / V_c &nbsp;[g/cm³]
           </p>
         </div>
         <div class="p-3 rounded-xl bg-slate-50 border border-slate-200 space-y-1.5">
@@ -813,7 +823,7 @@
         mode: 'instructor',    // 'instructor' | 'student'
         soundEnabled: true,
         calib: {
-          containerMassWc: 3820,
+          sandJarWi: 7860,     // ก.2: ขวด + กรวย + ทรายเต็ม ก่อนปล่อยลงภาชนะสอบเทียบ (g)
           containerVolVc: 2124,
           rhoSand: 1.45,       // g/cm³ (§9.3.2: 3 significant digits)
           coneInitialWi: 7850,
@@ -834,10 +844,10 @@
         sim: {
           stationIdx: 0,
           // Calibration 1 (Sand Density) animation state
-          calibSandStep: 0,    // 0 = empty container, 1 = valve open filling, 2 = trimmed & weighed
+          calibSandStep: 0,    // 0 = jar not weighed, 1 = W_i weighed, 2 = inverted on plate+container (pouring), 3 = W_f weighed
           calibSandFill: 0,    // 0..1
           // Calibration 2 (Cone Weight) animation state
-          calibConeStep: 0,    // 0 = valve closed on plate, 1 = valve open filling cone, 2 = valve closed & weighed
+          calibConeStep: 0,    // 0 = jar not weighed, 1 = W_i weighed, 2 = inverted on base plate (pouring), 3 = W_f weighed
           calibConeFill: 0,    // 0..1
           // 6-Step Interactive Field Test State:
           // 0 = bare ground (drag Base Plate)
@@ -1050,23 +1060,49 @@
         recalculateAll();
       }
 
+      // ก.2 Method A: mass of jar + cone + remaining sand after filling the calibration container
+      function sandJarWf() {
+        const c = state.calib;
+        return r5(c.sandJarWi - c.wCone - c.rhoSand * c.containerVolVc);
+      }
+
+      // Calibration result boxes are revealed step by step (W_i after weighing, W_f/results after re-weighing)
+      function updateCalibDisplays() {
+        const c = state.calib;
+        const sim = state.sim;
+        const set = (id, txt) => { const el = document.getElementById(id); if (el) el.textContent = txt; };
+        const g = (m) => `${m.toLocaleString()} g`;
+        const dash = '—';
+        set('calibConeWiDisplay', sim.calibConeStep >= 1 ? g(c.coneInitialWi) : dash);
+        set('calibConeWfDisplay', sim.calibConeStep >= 3 ? g(c.coneInitialWi - c.wCone) : dash);
+        set('calibWconeDisplay', sim.calibConeStep >= 3 ? g(c.wCone) : dash);
+
+        const wf = sandJarWf();
+        const net = c.sandJarWi - wf - c.wCone;
+        const rho = net / c.containerVolVc;
+        set('calibSandWconeRef', g(c.wCone));
+        set('calibVcDisplay', `${c.containerVolVc.toLocaleString()} cm³`);
+        set('calibSandWiDisplay', sim.calibSandStep >= 1 ? g(c.sandJarWi) : dash);
+        set('calibSandWfDisplay', sim.calibSandStep >= 3 ? g(wf) : dash);
+        set('calibNetSandDisplay', sim.calibSandStep >= 3 ? g(net) : dash);
+        set('calibRhoSandDisplay', sim.calibSandStep >= 3 ? `${fmt3(rho)} g/cm³ (${fmt3(rho * G_CONV)} kN/m³)` : dash);
+      }
+
+      // Scale reading during calibration: W_i when the jar is first weighed, W_f after re-weighing, else 0
+      function calibScaleMass(kind) {
+        const sim = state.sim;
+        const c = state.calib;
+        const step = kind === 'cone' ? sim.calibConeStep : sim.calibSandStep;
+        const wi = kind === 'cone' ? c.coneInitialWi : c.sandJarWi;
+        const wf = kind === 'cone' ? c.coneInitialWi - c.wCone : sandJarWf();
+        return step === 1 ? wi : step === 3 ? wf : 0;
+      }
+
       function recalculateAll() {
         const derivedList = state.stations.map(computeStationDerived);
 
         // Update Calibration displays
-        const wcsCalib = r5(state.calib.containerMassWc + state.calib.rhoSand * state.calib.containerVolVc);
-        const netSandCalib = wcsCalib - state.calib.containerMassWc;
-        document.getElementById('calibWcDisplay').textContent = `${state.calib.containerMassWc.toLocaleString()} g`;
-        document.getElementById('calibVcDisplay').textContent = `${state.calib.containerVolVc.toLocaleString()} cm³`;
-        document.getElementById('calibWcsDisplay').textContent = `${wcsCalib.toLocaleString()} g`;
-        document.getElementById('calibNetSandDisplay').textContent = `${netSandCalib.toLocaleString()} g`;
-        document.getElementById('calibRhoSandDisplay').textContent =
-          `${fmt3(netSandCalib / state.calib.containerVolVc)} g/cm³ (${fmt3(state.calib.rhoSand * G_CONV)} kN/m³)`;
-
-        const wfCone = state.calib.coneInitialWi - state.calib.wCone;
-        document.getElementById('calibConeWiDisplay').textContent = `${state.calib.coneInitialWi.toLocaleString()} g`;
-        document.getElementById('calibConeWfDisplay').textContent = `${wfCone.toLocaleString()} g`;
-        document.getElementById('calibWconeDisplay').textContent = `${state.calib.wCone.toLocaleString()} g`;
+        updateCalibDisplays();
 
         // Update Lab & Field Spec displays in Part 3
         const rhodMax = state.labRef.gammadMaxKn / G_CONV;
@@ -1284,21 +1320,21 @@
         const sim = state.sim;
         const st = state.stations[sim.stationIdx];
 
-        if (state.stage === 'calib_sand') {
-          const netSand = state.calib.rhoSand * state.calib.containerVolVc * sim.calibSandFill;
-          const totalMass = state.calib.containerMassWc + netSand;
-          document.getElementById('hudTopLabel').textContent = 'Calibration 1: ภาชนะสอบเทียบ (V_c)';
-          document.getElementById('hudMassLabel').textContent = 'มวลภาชนะ + ทราย:';
-          document.getElementById('hudMassVal').textContent = `${r5(totalMass).toLocaleString()} g`;
+        if (state.stage === 'calib_sand' || state.stage === 'calib_cone') {
+          const kind = state.stage === 'calib_cone' ? 'cone' : 'sand';
+          const step = kind === 'cone' ? sim.calibConeStep : sim.calibSandStep;
+          const m = calibScaleMass(kind);
+          document.getElementById('hudTopLabel').textContent = kind === 'cone'
+            ? 'ก.1 สอบเทียบทรายในกรวย (W_cone)'
+            : 'ก.2 สอบเทียบความหนาแน่นทราย (ρ_sand)';
+          document.getElementById('hudMassLabel').textContent = 'เครื่องชั่ง:';
+          document.getElementById('hudMassVal').textContent = m > 0
+            ? `${m.toLocaleString()} g (${step === 1 ? 'W_i' : 'W_f'})`
+            : '0 g';
           document.getElementById('hudSubLabel').textContent = 'สถานะวาล์ว:';
-          document.getElementById('hudSubVal').textContent = sim.valveOpen ? 'เปิด (ทรายกำลังไหล)' : 'ปิด (Closed)';
-        } else if (state.stage === 'calib_cone') {
-          const currMass = state.calib.coneInitialWi - state.calib.wCone * sim.calibConeFill;
-          document.getElementById('hudTopLabel').textContent = 'Calibration 2: ทรายในกรวยและแผ่นฐาน';
-          document.getElementById('hudMassLabel').textContent = 'มวลชุดกรวยทราย:';
-          document.getElementById('hudMassVal').textContent = `${r5(currMass).toLocaleString()} g`;
-          document.getElementById('hudSubLabel').textContent = 'มวลทรายค้างกรวย:';
-          document.getElementById('hudSubVal').textContent = `${r5(state.calib.wCone * sim.calibConeFill).toLocaleString()} g`;
+          document.getElementById('hudSubVal').textContent = sim.valveOpen
+            ? 'เปิด (ทรายกำลังไหล)'
+            : (step === 2 ? 'ทรายหยุดไหลแล้ว' : 'ปิด (Closed)');
         } else {
           if (!st) return;
           const sandOut = (st.w1 - st.w2) * sim.sandFillRatio;
@@ -1505,12 +1541,12 @@
         // Smoothly animate sand flow when valve is open
         if (sim.valveOpen) {
           if (state.stage === 'calib_sand' && sim.calibSandFill < 1) {
-            sim.calibSandFill = Math.min(1, sim.calibSandFill + 0.025);
+            sim.calibSandFill = Math.min(1, sim.calibSandFill + 0.02);
             updateHudAndProgress();
             if (sim.calibSandFill >= 1) {
               sim.valveOpen = false;
               updateHudAndProgress();
-              setSimFeedback('success', 'ทรายไหลเต็มภาชนะสอบเทียบแล้ว กด <strong>"2. ปิดวาล์ว ปาดเรียบ และชั่งภาชนะ + ทราย (W_cs)"</strong>');
+              setSimFeedback('success', 'ทรายหยุดไหลแล้ว (เต็มภาชนะ กรวย และช่องแผ่นฐาน) — กด <strong>"3. ปิดวาล์ว → ยกขวดไปชั่งทรายที่เหลือ (W_f)"</strong>');
             }
           } else if (state.stage === 'calib_cone' && sim.calibConeFill < 1) {
             sim.calibConeFill = Math.min(1, sim.calibConeFill + 0.03);
@@ -1518,7 +1554,7 @@
             if (sim.calibConeFill >= 1) {
               sim.valveOpen = false;
               updateHudAndProgress();
-              setSimFeedback('success', 'ทรายไหลเต็มกรวยและช่องแผ่นฐานแล้ว กด <strong>"2. ปิดวาล์วและชั่งมวลชุดกรวยทรายที่เหลือ (W_f)"</strong>');
+              setSimFeedback('success', 'ทรายหยุดไหลแล้ว (เต็มกรวยและช่องแผ่นฐาน) — กด <strong>"3. ปิดวาล์ว → ยกขวดไปชั่งทรายที่เหลือ (W_f)"</strong>');
             }
           } else if (state.stage === 'field' && sim.sandFillRatio < 1) {
             sim.sandFillRatio = Math.min(1, sim.sandFillRatio + 0.024);
@@ -1626,68 +1662,133 @@
           };
         };
 
-        if (state.stage === 'calib_sand') {
+        if (state.stage === 'calib_sand' || state.stage === 'calib_cone') {
           // =========================================================================
-          // STAGE A1: CALIBRATION CONTAINER (V_c = 2,124 cm³)
+          // STAGES A1/A2: CALIBRATION — weigh jar (W_i) → pour → re-weigh jar with remaining sand (W_f)
           // =========================================================================
-          const benchY = H - 28;
+          const isCone = state.stage === 'calib_cone';
+          const step = isCone ? sim.calibConeStep : sim.calibSandStep;
+          const fill = isCone ? sim.calibConeFill : sim.calibSandFill;
+          const benchY = H - 40;
+          const plateCx = W * 0.38;
+          const scaleX = W * 0.8;
+
+          // Lab bench
           ctx.fillStyle = '#cbd5e1';
           ctx.fillRect(16, benchY, W - 32, 6);
 
-          const contW = 112;
-          const contH = 112;
-          const contTopY = benchY - contH;
-
-          // Sand inside Calibration Container
-          if (sim.calibSandFill > 0) {
-            const sh = (contH - 4) * sim.calibSandFill;
-            ctx.fillStyle = '#eab308';
-            ctx.fillRect(cx - contW / 2 + 4, benchY - sh - 2, contW - 8, sh);
-          }
-
-          // Steel Calibration Mold Container
-          ctx.strokeStyle = '#1e293b';
-          ctx.lineWidth = 3;
-          ctx.strokeRect(cx - contW / 2, contTopY, contW, contH);
-
-          // Sand-Cone positioned right over Calibration Container
-          drawSandConeAssembly(cx, contTopY, 1 - sim.calibSandFill * 0.45, 0, 1.0);
-
-          ctx.fillStyle = '#0f172a';
-          ctx.font = 'bold 11.5px Prompt, Sarabun, sans-serif';
-          ctx.fillText('ภาชนะสอบเทียบ (Calibration Container)', cx + contW / 2 + 12, contTopY + 46);
-          ctx.font = '500 11px JetBrains Mono, monospace';
-          ctx.fillStyle = '#0369a1';
-          ctx.fillText(`V_c = ${state.calib.containerVolVc} cm³`, cx + contW / 2 + 12, contTopY + 64);
-
-        } else if (state.stage === 'calib_cone') {
-          // =========================================================================
-          // STAGE A2: BASE PLATE ON FLAT SURFACE (W_cone CALIBRATION)
-          // =========================================================================
-          const flatPlateY = H - 56;
-          ctx.fillStyle = '#94a3b8';
-          ctx.fillRect(30, flatPlateY, W - 60, 14);
-          ctx.fillStyle = '#334155';
-          ctx.font = 'bold 11px Prompt, Sarabun, sans-serif';
-          ctx.fillText('แผ่นฐานเรียบสนิท (Flat Calibration Plate)', 42, flatPlateY + 28);
-
-          // Metal Base Plate (12 in. x 12 in. with 6 in. center hole)
+          // Base plate (12 in. square, 6.5 in. hole) — on a flat surface (A1) or on the calibration container (A2)
           const plateW = 160;
           const holeHalfW = 42;
           const plateH = 10;
-          const plateTopY = flatPlateY - plateH;
-
+          let plateTopY;
+          let coneFillFrac;
+          if (isCone) {
+            plateTopY = benchY - plateH;
+            coneFillFrac = fill;
+            if (fill > 0) {
+              ctx.fillStyle = '#eab308';
+              ctx.fillRect(plateCx - holeHalfW, plateTopY + plateH * (1 - Math.min(1, fill * 3)), holeHalfW * 2, plateH * Math.min(1, fill * 3));
+            }
+            ctx.fillStyle = '#334155';
+            ctx.font = 'bold 10.5px Prompt, Sarabun, sans-serif';
+            ctx.textAlign = 'center';
+            ctx.fillText('แผ่นฐานบนพื้นเรียบสะอาด', plateCx, benchY + 18);
+            ctx.textAlign = 'left';
+          } else {
+            // Calibration container: same diameter as the base-plate hole (A2.3.3.1)
+            const contW = holeHalfW * 2;
+            const contH = 96;
+            const contTopY = benchY - contH;
+            plateTopY = contTopY - plateH;
+            const contFrac = Math.min(1, fill / 0.8);
+            coneFillFrac = Math.max(0, (fill - 0.8) / 0.2);
+            if (contFrac > 0) {
+              const sh = (contH - 3) * contFrac;
+              ctx.fillStyle = '#eab308';
+              ctx.fillRect(plateCx - contW / 2, benchY - sh - 1, contW, sh);
+            }
+            if (coneFillFrac > 0) {
+              ctx.fillStyle = '#eab308';
+              ctx.fillRect(plateCx - holeHalfW, plateTopY, holeHalfW * 2, plateH);
+            }
+            ctx.strokeStyle = '#1e293b';
+            ctx.lineWidth = 3;
+            ctx.beginPath();
+            ctx.moveTo(plateCx - contW / 2 - 2, contTopY);
+            ctx.lineTo(plateCx - contW / 2 - 2, benchY);
+            ctx.lineTo(plateCx + contW / 2 + 2, benchY);
+            ctx.lineTo(plateCx + contW / 2 + 2, contTopY);
+            ctx.stroke();
+            ctx.fillStyle = '#334155';
+            ctx.font = 'bold 10.5px Prompt, Sarabun, sans-serif';
+            ctx.textAlign = 'center';
+            ctx.fillText(`ภาชนะสอบเทียบ V_c = ${state.calib.containerVolVc.toLocaleString()} cm³`, plateCx, benchY + 18);
+            ctx.textAlign = 'left';
+          }
           ctx.fillStyle = '#475569';
-          ctx.fillRect(cx - plateW / 2, plateTopY, plateW / 2 - holeHalfW, plateH);
-          ctx.fillRect(cx + holeHalfW, plateTopY, plateW / 2 - holeHalfW, plateH);
+          ctx.fillRect(plateCx - plateW / 2, plateTopY, plateW / 2 - holeHalfW, plateH);
+          ctx.fillRect(plateCx + holeHalfW, plateTopY, plateW / 2 - holeHalfW, plateH);
 
-          // Sand inside Base Plate Central Recess
-          if (sim.calibConeFill > 0) {
+          // Sand left on the plate after the jar is lifted away (the sand that filled the cone)
+          if (step >= 3) {
             ctx.fillStyle = '#eab308';
-            ctx.fillRect(cx - holeHalfW, plateTopY + plateH * (1 - sim.calibConeFill), holeHalfW * 2, plateH * sim.calibConeFill);
+            ctx.beginPath();
+            ctx.moveTo(plateCx - holeHalfW - 4, plateTopY);
+            ctx.lineTo(plateCx, plateTopY - 40);
+            ctx.lineTo(plateCx + holeHalfW + 4, plateTopY);
+            ctx.closePath();
+            ctx.fill();
           }
 
-          drawSandConeAssembly(cx, plateTopY, 1 - sim.calibConeFill * 0.25, sim.calibConeFill, 1.0);
+          // Digital scale (5 g readability)
+          const scaleW = 106;
+          const scaleH = 22;
+          const scaleTopY = benchY - scaleH;
+          const mass = calibScaleMass(isCone ? 'cone' : 'sand');
+          ctx.fillStyle = '#1e293b';
+          ctx.beginPath();
+          ctx.roundRect(scaleX - scaleW / 2 + 6, scaleTopY + 5, scaleW - 12, scaleH - 5, 4);
+          ctx.fill();
+          ctx.fillStyle = '#cbd5e1';
+          ctx.strokeStyle = '#475569';
+          ctx.lineWidth = 1.4;
+          ctx.beginPath();
+          ctx.roundRect(scaleX - scaleW / 2, scaleTopY, scaleW, 5, 2);
+          ctx.fill();
+          ctx.stroke();
+          ctx.fillStyle = '#0f172a';
+          ctx.fillRect(scaleX - 36, scaleTopY + 8, 72, 11);
+          ctx.fillStyle = '#10b981';
+          ctx.font = 'bold 8.5px JetBrains Mono, monospace';
+          ctx.textAlign = 'center';
+          ctx.fillText(`${mass.toLocaleString()} g`, scaleX, scaleTopY + 16.5);
+          ctx.fillStyle = '#334155';
+          ctx.font = 'bold 10.5px Prompt, Sarabun, sans-serif';
+          ctx.fillText('เครื่องชั่ง (5 g)', scaleX, benchY + 18);
+          ctx.textAlign = 'left';
+
+          // Sand-cone jar position by step
+          const remAfter = isCone ? 0.75 : 0.4;
+          if (step === 0) {
+            // jar held above the scale, waiting to be weighed
+            drawSandConeAssembly(scaleX, scaleTopY - 34, 1, 0, 0.68);
+            ctx.save();
+            ctx.strokeStyle = '#f97316';
+            ctx.setLineDash([4, 3]);
+            ctx.lineWidth = 1.5;
+            ctx.beginPath();
+            ctx.moveTo(scaleX, scaleTopY - 30);
+            ctx.lineTo(scaleX, scaleTopY - 4);
+            ctx.stroke();
+            ctx.restore();
+          } else if (step === 1) {
+            drawSandConeAssembly(scaleX, scaleTopY, 1, 0, 0.68);
+          } else if (step === 2) {
+            drawSandConeAssembly(plateCx, plateTopY, 1 - fill * (1 - remAfter), coneFillFrac, 1.0);
+          } else {
+            drawSandConeAssembly(scaleX, scaleTopY, remAfter, 0, 0.68);
+          }
 
         } else {
           // =========================================================================
@@ -2281,11 +2382,11 @@
 
         const badge = document.getElementById('activeStageBadge');
         if (stageName === 'calib_sand') {
-          badge.textContent = 'ขั้นตอน ก.1: สอบเทียบความหนาแน่นทราย (ρ_sand)';
-          setSimFeedback('info', '<strong>การสอบเทียบความหนาแน่นทราย:</strong> กดปุ่ม <strong>"1. เปิดวาล์วปล่อยทรายลงภาชนะสอบเทียบ"</strong> หรือคลิกที่วาล์วบนภาพ');
+          badge.textContent = 'ขั้นตอน ก.2: สอบเทียบความหนาแน่นทราย (ρ_sand) — Annex A2 Method A';
+          setSimFeedback('info', '<strong>สอบเทียบความหนาแน่นทราย (ใช้ W_cone จาก ก.1):</strong> เริ่มจากกด <strong>"1. วางขวดทรายบนเครื่องชั่ง → ชั่ง W_i"</strong>');
         } else if (stageName === 'calib_cone') {
-          badge.textContent = 'ขั้นตอน ก.2: สอบเทียบมวลทรายในกรวย (W_cone)';
-          setSimFeedback('info', '<strong>การสอบเทียบมวลทรายในกรวย:</strong> กดปุ่ม <strong>"1. เปิดวาล์วปล่อยทรายเต็มกรวยและแผ่นฐาน"</strong> เพื่อหาค่า W_cone');
+          badge.textContent = 'ขั้นตอน ก.1: สอบเทียบมวลทรายในกรวย (W_cone) — Annex A1';
+          setSimFeedback('info', '<strong>สอบเทียบมวลทรายในกรวยและแผ่นฐาน:</strong> เริ่มจากกด <strong>"1. วางขวดทรายบนเครื่องชั่ง → ชั่ง W_i"</strong>');
         } else {
           badge.textContent = `ขั้นตอน ข: ทดสอบในสนาม (จุดที่ #${state.sim.stationIdx + 1})`;
           setSimFeedback('info', '<strong>พร้อมทดสอบในสนาม (6 ขั้นตอน):</strong> ลาก <strong>แผ่นฐาน (Base Plate)</strong> มุมซ้ายบนมาวางบนผิวดิน (หรือกดปุ่มลัดด้านขวา)');
@@ -2297,81 +2398,77 @@
       stageBtns.calib_cone.addEventListener('click', () => setSimulationStage('calib_cone'));
       stageBtns.field.addEventListener('click', () => setSimulationStage('field'));
 
-      // Calibration 1 Controls (Sand Bulk Density: rho_sand)
-      document.getElementById('btnCalibSandOpenValve').addEventListener('click', () => {
+      // Calibration controls (ก.1 W_cone — Annex A1 | ก.2 ρ_sand — Annex A2 Method A)
+      // Each: 1) weigh jar W_i → 2) invert & open valve until the sand stops → 3) close valve, re-weigh jar W_f
+      const CALIB_KIND = {
+        cone: { stepKey: 'calibConeStep', fillKey: 'calibConeFill', where: 'แผ่นฐานบนพื้นเรียบ', label: 'ก.1' },
+        sand: { stepKey: 'calibSandStep', fillKey: 'calibSandFill', where: 'แผ่นฐานที่วางบนภาชนะสอบเทียบ', label: 'ก.2' }
+      };
+      function calibAction(kind, action) {
         const sim = state.sim;
-        if (sim.calibSandFill >= 1) {
-          setSimFeedback('info', 'ทรายเต็มภาชนะสอบเทียบแล้ว กด <strong>"2. ปิดวาล์ว ปาดเรียบ และชั่งภาชนะ + ทราย (W_cs)"</strong>');
-          return;
+        const k = CALIB_KIND[kind];
+        const c = state.calib;
+        const step = sim[k.stepKey];
+        const wi = kind === 'cone' ? c.coneInitialWi : c.sandJarWi;
+        if (action === 'init') {
+          if (step >= 1) {
+            setSimFeedback('info', `ชั่ง W_i = <strong>${wi.toLocaleString()} g</strong> แล้ว — ขั้นต่อไปกด <strong>"2. คว่ำขวด → เปิดวาล์ว"</strong>`);
+            return;
+          }
+          sim[k.stepKey] = 1;
+          playLabSound('chime');
+          setSimFeedback('success', `วางขวด + กรวย + ทรายเต็มบนเครื่องชั่ง ได้ <strong>W_i = ${wi.toLocaleString()} g</strong> — ขั้นต่อไปคว่ำขวดลงบน${k.where}แล้วเปิดวาล์ว`);
+        } else if (action === 'pour') {
+          if (step < 1) {
+            setSimFeedback('warn', 'ต้องชั่งขวดทรายก่อนปล่อย (ขั้นที่ 1: ชั่ง W_i) — ถ้าไม่ชั่งก่อนจะไม่รู้ว่าใช้ทรายไปเท่าไร');
+            return;
+          }
+          if (step >= 3) {
+            setSimFeedback('info', 'ขั้นตอนนี้เสร็จแล้ว กด 🔄 รีเซ็ต หากต้องการทำซ้ำ');
+            return;
+          }
+          if (sim[k.fillKey] >= 1) {
+            setSimFeedback('info', 'ทรายหยุดไหลแล้ว กด <strong>"3. ปิดวาล์ว → ยกขวดไปชั่งทรายที่เหลือ (W_f)"</strong>');
+            return;
+          }
+          sim[k.stepKey] = 2;
+          sim.valveOpen = true;
+          playLabSound('sand');
+          setSimFeedback('info', `คว่ำขวดลงบน${k.where} เปิดวาล์วแล้ว ทรายกำลังไหล... ห้ามกระแทกหรือสั่นอุปกรณ์จนกว่าทรายจะหยุดไหล`);
+        } else if (action === 'weigh') {
+          if (step < 2 || sim[k.fillKey] < 0.95) {
+            setSimFeedback('warn', 'ต้องเปิดวาล์วปล่อยทรายจนหยุดไหลก่อน จึงปิดวาล์วและยกขวดไปชั่ง');
+            return;
+          }
+          sim.valveOpen = false;
+          sim[k.fillKey] = 1;
+          sim[k.stepKey] = 3;
+          playLabSound('chime');
+          if (kind === 'cone') {
+            const wf = c.coneInitialWi - c.wCone;
+            setSimFeedback('success', `ยกขวดไปชั่งได้ <strong>W_f = ${wf.toLocaleString()} g</strong> → <strong>W_cone = ${c.coneInitialWi.toLocaleString()} − ${wf.toLocaleString()} = ${c.wCone.toLocaleString()} g</strong> (A1.2.3 ให้ทำซ้ำ ≥ 3 ครั้ง ต่างจากค่าเฉลี่ยไม่เกิน 1%) — ต่อไปขั้น ก.2`);
+          } else {
+            const wf = sandJarWf();
+            const net = c.sandJarWi - wf - c.wCone;
+            setSimFeedback('success', `ยกขวดไปชั่งได้ <strong>W_f = ${wf.toLocaleString()} g</strong> → ทรายในภาชนะ = ${c.sandJarWi.toLocaleString()} − ${wf.toLocaleString()} − ${c.wCone.toLocaleString()} = ${net.toLocaleString()} g → <strong>ρ_sand = ${net.toLocaleString()} / ${c.containerVolVc.toLocaleString()} = ${fmt3(net / c.containerVolVc)} g/cm³</strong>`);
+          }
+        } else if (action === 'reset') {
+          sim[k.stepKey] = 0;
+          sim[k.fillKey] = 0;
+          sim.valveOpen = false;
+          setSimFeedback('info', `รีเซ็ตขั้น ${k.label} เรียบร้อย เริ่มจากกด <strong>"1. วางขวดทรายบนเครื่องชั่ง → ชั่ง W_i"</strong>`);
         }
-        sim.calibSandStep = 1;
-        sim.valveOpen = true;
-        playLabSound('sand');
+        updateCalibDisplays();
         updateHudAndProgress();
-        setSimFeedback('info', 'เปิดวาล์วแล้ว ทรายมาตรฐานกำลังไหลลงในภาชนะสอบเทียบ (V_c = 2,124 cm³)...');
-      });
-
-      document.getElementById('btnCalibSandTrimWeigh').addEventListener('click', () => {
-        const sim = state.sim;
-        if (sim.calibSandFill < 0.95 && sim.calibSandStep === 0) {
-          setSimFeedback('warn', 'กรุณาเปิดวาล์วปล่อยทรายมาตรฐานลงภาชนะสอบเทียบให้เต็มก่อนปาดเรียบและชั่งน้ำหนัก');
-          return;
-        }
-        sim.valveOpen = false;
-        sim.calibSandFill = 1;
-        sim.calibSandStep = 2;
-        playLabSound('chime');
-        recalculateAll();
-        updateHudAndProgress();
-        setSimFeedback('success', `ปาดเรียบและชั่งน้ำหนักเรียบร้อย! ได้ค่าความหนาแน่นรวมของทราย <strong>ρ_sand = ${state.calib.rhoSand.toFixed(3)} g/cm³</strong>`);
-      });
-
-      document.getElementById('btnCalibSandReset').addEventListener('click', () => {
-        const sim = state.sim;
-        sim.calibSandStep = 0;
-        sim.calibSandFill = 0;
-        sim.valveOpen = false;
-        updateHudAndProgress();
-        setSimFeedback('info', 'รีเซ็ตภาชนะสอบเทียบเรียบร้อย กด <strong>"1. เปิดวาล์วปล่อยทรายลงภาชนะสอบเทียบ"</strong>');
-      });
-
-      // Calibration 2 Controls (Cone & Base Plate Sand Mass: W_cone)
-      document.getElementById('btnCalibConeOpenValve').addEventListener('click', () => {
-        const sim = state.sim;
-        if (sim.calibConeFill >= 1) {
-          setSimFeedback('info', 'ทรายเต็มกรวยและช่องแผ่นฐานแล้ว กด <strong>"2. ปิดวาล์วและชั่งมวลชุดกรวยทรายที่เหลือ (W_f)"</strong>');
-          return;
-        }
-        sim.calibConeStep = 1;
-        sim.valveOpen = true;
-        playLabSound('sand');
-        updateHudAndProgress();
-        setSimFeedback('info', 'เปิดวาล์วแล้ว ทรายกำลังไหลเติมเต็มกรวยและช่องแผ่นฐานบนพื้นเรียบ...');
-      });
-
-      document.getElementById('btnCalibConeCloseWeigh').addEventListener('click', () => {
-        const sim = state.sim;
-        if (sim.calibConeFill < 0.95 && sim.calibConeStep === 0) {
-          setSimFeedback('warn', 'กรุณาเปิดวาล์วปล่อยทรายให้เต็มกรวยและช่องแผ่นฐานก่อนปิดวาล์วและชั่งน้ำหนัก');
-          return;
-        }
-        sim.valveOpen = false;
-        sim.calibConeFill = 1;
-        sim.calibConeStep = 2;
-        playLabSound('chime');
-        recalculateAll();
-        updateHudAndProgress();
-        setSimFeedback('success', `ปิดวาล์วและชั่งน้ำหนักเรียบร้อย! ได้มวลทรายค้างกรวยและแผ่นฐาน <strong>W_cone = ${state.calib.wCone.toLocaleString()} g</strong>`);
-      });
-
-      document.getElementById('btnCalibConeReset').addEventListener('click', () => {
-        const sim = state.sim;
-        sim.calibConeStep = 0;
-        sim.calibConeFill = 0;
-        sim.valveOpen = false;
-        updateHudAndProgress();
-        setSimFeedback('info', 'รีเซ็ตการสอบเทียบมวลทรายในกรวยเรียบร้อย กด <strong>"1. เปิดวาล์วปล่อยทรายเต็มกรวยและแผ่นฐาน"</strong>');
-      });
+      }
+      document.getElementById('btnCalibConeWeighInit').addEventListener('click', () => calibAction('cone', 'init'));
+      document.getElementById('btnCalibConeOpenValve').addEventListener('click', () => calibAction('cone', 'pour'));
+      document.getElementById('btnCalibConeCloseWeigh').addEventListener('click', () => calibAction('cone', 'weigh'));
+      document.getElementById('btnCalibConeReset').addEventListener('click', () => calibAction('cone', 'reset'));
+      document.getElementById('btnCalibSandWeighInit').addEventListener('click', () => calibAction('sand', 'init'));
+      document.getElementById('btnCalibSandOpenValve').addEventListener('click', () => calibAction('sand', 'pour'));
+      document.getElementById('btnCalibSandTrimWeigh').addEventListener('click', () => calibAction('sand', 'weigh'));
+      document.getElementById('btnCalibSandReset').addEventListener('click', () => calibAction('sand', 'reset'));
 
       // Field Test Controls (6 Shortcut Buttons + Direct Canvas Drag & Click)
       document.getElementById('simPointSelect').addEventListener('change', (e) => {
