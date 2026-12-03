@@ -193,7 +193,7 @@ const MATERIALS_DATA = [
     description: "การเจาะสำรวจชั้นดิน การเก็บตัวอย่างดิน และการอ่านผล Boring Log",
     tag: "HTML5 Simulation",
     url: "labs/soil_investigation.html",
-    image: "images/labs/soil_investigation.jpg" // ภาพตัวอย่างบนการ์ด (ไม่ใส่ก็ได้)
+    image: "images/labs/soil_investigation.jpg?v=2" // ภาพตัวอย่างบนการ์ด (ไม่ใส่ก็ได้)
   },  {
     courseId: "soil-mechanics-lab",
     type: "Virtual Lab",
@@ -203,7 +203,7 @@ const MATERIALS_DATA = [
     description: "ห้องปฏิบัติการเสมือนจริงการหาค่า Liquid Limit (Casagrande Cup) และ Plastic Limit พร้อมกราฟ Flow Curve",
     tag: "HTML5 Simulation",
     url: "labs/atterberg_limits_virtual_lab.html",
-    image: "images/labs/atterberg.jpg", // ภาพตัวอย่างบนการ์ด (ไม่ใส่ก็ได้)
+    image: "images/labs/atterberg.jpg?v=2", // ภาพตัวอย่างบนการ์ด (ไม่ใส่ก็ได้)
     objectives: [ // วัตถุประสงค์การเรียนรู้ (ร่าง — อาจารย์ปรับได้)
       "หาค่า Liquid Limit จาก Flow Curve ที่จำนวนครั้งเคาะ 25 ครั้ง",
       "หาค่า Plastic Limit และคำนวณ Plasticity Index (PI)",
@@ -218,7 +218,7 @@ const MATERIALS_DATA = [
     description: "การหาค่าความถ่วงจำเพาะของเม็ดดินด้วยขวด Pycnometer",
     tag: "HTML5 Simulation",
     url: "labs/specific_gravity.html",
-    image: "images/labs/specific_gravity.jpg" // ภาพตัวอย่างบนการ์ด (ไม่ใส่ก็ได้)
+    image: "images/labs/specific_gravity.jpg?v=2" // ภาพตัวอย่างบนการ์ด (ไม่ใส่ก็ได้)
   },
   {
     courseId: "soil-mechanics-lab",
@@ -229,7 +229,7 @@ const MATERIALS_DATA = [
     description: "จำลองการร่อนตะแกรงวิเคราะห์ขนาดเม็ดดิน พล็อตกราฟ Grain Size Distribution แบบโต้ตอบ",
     tag: "HTML5 Simulation",
     url: "labs/sieve_analysis.html",
-    image: "images/labs/sieve.jpg", // ภาพตัวอย่างบนการ์ด (ไม่ใส่ก็ได้)
+    image: "images/labs/sieve.jpg?v=2", // ภาพตัวอย่างบนการ์ด (ไม่ใส่ก็ได้)
     objectives: [ // วัตถุประสงค์การเรียนรู้ (ร่าง — อาจารย์ปรับได้)
       "คำนวณร้อยละค้างและร้อยละผ่านตะแกรงแต่ละขนาด",
       "เขียนกราฟการกระจายขนาดเม็ดดิน (Grain Size Distribution)",
@@ -244,7 +244,7 @@ const MATERIALS_DATA = [
     description: "การวิเคราะห์ขนาดเม็ดดินละเอียดด้วยไฮโดรมิเตอร์",
     tag: "HTML5 Simulation",
     url: "labs/hydrometer.html",
-    image: "images/labs/hydrometer.jpg" // ภาพตัวอย่างบนการ์ด (ไม่ใส่ก็ได้)
+    image: "images/labs/hydrometer.jpg?v=2" // ภาพตัวอย่างบนการ์ด (ไม่ใส่ก็ได้)
   },
   {
     courseId: "soil-mechanics-lab",
@@ -255,7 +255,7 @@ const MATERIALS_DATA = [
     description: "การทดสอบหาความสัมพันธ์ระหว่างความชื้นและหน่วยน้ำหนักแห้งสูงสุด (OMC & MDD)",
     tag: "HTML5 Simulation",
     url: "labs/compaction_test.html",
-    image: "images/labs/compaction.jpg", // ภาพตัวอย่างบนการ์ด (ไม่ใส่ก็ได้)
+    image: "images/labs/compaction.jpg?v=2", // ภาพตัวอย่างบนการ์ด (ไม่ใส่ก็ได้)
     objectives: [ // วัตถุประสงค์การเรียนรู้ (ร่าง — อาจารย์ปรับได้)
       "คำนวณปริมาณความชื้นและหน่วยน้ำหนักแห้งของตัวอย่างแต่ละจุด",
       "เขียนกราฟความสัมพันธ์ความชื้น–หน่วยน้ำหนักแห้ง พร้อมเส้น Zero Air Voids",
@@ -270,7 +270,7 @@ const MATERIALS_DATA = [
     description: "การทดสอบหาค่า CBR ของดินบดอัดในห้องปฏิบัติการ",
     tag: "HTML5 Simulation",
     url: "labs/cbr.html",
-    image: "images/labs/cbr.jpg" // ภาพตัวอย่างบนการ์ด (ไม่ใส่ก็ได้)
+    image: "images/labs/cbr.jpg?v=2" // ภาพตัวอย่างบนการ์ด (ไม่ใส่ก็ได้)
   },
   {
     courseId: "soil-mechanics-lab",
@@ -281,7 +281,7 @@ const MATERIALS_DATA = [
     description: "การทดสอบความหนาแน่นในสนามด้วยวิธีกรวยทราย",
     tag: "HTML5 Simulation",
     url: "labs/sand_cone.html",
-    image: "images/labs/sand_cone.jpg" // ภาพตัวอย่างบนการ์ด (ไม่ใส่ก็ได้)
+    image: "images/labs/sand_cone.jpg?v=2" // ภาพตัวอย่างบนการ์ด (ไม่ใส่ก็ได้)
   },
   {
     courseId: "soil-mechanics-lab",

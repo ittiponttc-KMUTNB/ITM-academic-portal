@@ -35,7 +35,10 @@
   01 Soil Investigation, 02 Water Content & Atterberg, 03 Specific Gravity, 04 Sieve, 05 Hydrometer,
   06 Compaction, 07 CBR, 08 Sand Cone, 09 Permeability, 10 UC, 11 Direct Shear, 12 Triaxial, 13 Consolidation
 - เว็บมีแล้ว: LAB 01–08 พร้อมใช้ (มีภาพการ์ดครบใน `images/labs/`), LAB 09–13 รอเนื้อหา (`url: "#"`)
-- เพิ่ม lab ใหม่: ถ่ายภาพหน้าแรกของ lab ที่ viewport 800×500 บันทึกเป็น `images/labs/<ชื่อไฟล์>.jpg` แล้วใส่ฟิลด์ `image`
+- ภาพการ์ด lab = **ส่วนเครื่องมือจำลองขณะกำลังทดลอง** (ไม่ใช่หัวหน้าเว็บ) — ตั้ง viewport 1280×800,
+  เล่น lab ให้ภาพมีดิน/อุปกรณ์ทำงาน (เลือกคำตอบที่ถูก ไม่ให้มีกล่องแจ้งเตือนสีแดง), ซ่อนแถบหัว sticky ชั่วคราว,
+  เลื่อนให้กล่องอุปกรณ์อยู่บนสุด แล้วถ่าย (ได้ไฟล์ 800×500) บันทึกเป็น `images/labs/<ชื่อ>.jpg`
+- เปลี่ยนภาพเดิม → เพิ่มเลข `?v=N` ท้าย path ในฟิลด์ `image` (เช่น `cbr.jpg?v=2`) กันเบราว์เซอร์ใช้ภาพเก่า
 - Pavement Design: TOOL 01–05 ลิงก์ไป GitHub Pages ของ repo แยก (ESALs-Pave.HTML, Flexible_pavement.html,
   Rigid-pavement-HTML, K-optimum-rigid-pave, Asphalt-Mix-design)
 
