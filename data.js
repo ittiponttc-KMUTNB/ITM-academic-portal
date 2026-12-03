@@ -553,7 +553,7 @@ const MATERIALS_DATA = [
     title: "กระดานส่งงานการออกแบบผิวทาง (Pavement Design Assignment)",
     description: "สำหรับส่งงาน มอบหมายงาน และติดตามความคืบหน้างานของนักศึกษาวิชา Pavement Design",
     note: "",
-    url: "#"
+    url: "https://padlet.com/ittiponm/pavement-design-s0261kuhlvrq8jj5wa9v"
   },
   {
     courseId: "ground-improvement",
