@@ -525,7 +525,7 @@ const MATERIALS_DATA = [
     role: "media",
     title: "คลังสื่อปฏิบัติการปฐพีกลศาสตร์ (Soil Mechanics LAB Media)",
     description: "รวมสื่อประกอบการเรียน ภาพตัวอย่าง และแหล่งเรียนรู้เพิ่มเติมของรายวิชา Soil Mechanics LAB",
-    url: "#"
+    url: "https://padlet.com/ittiponm/lab-soil-mechanics-bvx56la41cej8ol7"
   },
   {
     courseId: "soil-mechanics-lab",
@@ -535,7 +535,7 @@ const MATERIALS_DATA = [
     title: "กระดานส่งงานปฏิบัติการปฐพีกลศาสตร์ (Soil Mechanics LAB Assignment)",
     description: "สำหรับส่งงาน มอบหมายงาน และติดตามความคืบหน้างานของนักศึกษาวิชา Soil Mechanics LAB",
     note: "",
-    url: "#"
+    url: "https://padlet.com/ittiponm/report-lab-soil-s0261kpbcspc6kuph6z4"
   },
   {
     courseId: "pavement-design",
@@ -561,7 +561,7 @@ const MATERIALS_DATA = [
     role: "media",
     title: "คลังสื่อเทคนิคการปรับปรุงคุณภาพดิน (Ground Improvement Media)",
     description: "รวมสื่อประกอบการเรียน ภาพตัวอย่าง และแหล่งเรียนรู้เพิ่มเติมของรายวิชา Ground Improvement",
-    url: "#"
+    url: "https://padlet.com/ittiponm/ground-improvement-techniques-bbgalp4vz1mwy6jy"
   },
   {
     courseId: "ground-improvement",
@@ -571,7 +571,7 @@ const MATERIALS_DATA = [
     title: "กระดานส่งงานเทคนิคการปรับปรุงคุณภาพดิน (Ground Improvement Assignment)",
     description: "สำหรับส่งงาน มอบหมายงาน และติดตามความคืบหน้างานของนักศึกษาวิชา Ground Improvement",
     note: "",
-    url: "#"
+    url: "https://padlet.com/ittiponm/ground-improvement-vqy2f40866hd4j59"
   },
   {
     courseId: "material-testing",
