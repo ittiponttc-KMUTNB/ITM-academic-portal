@@ -68,6 +68,7 @@
       border-radius: 4px;
     }
   </style>
+  <link rel="stylesheet" href="shared/lab-shell.css?v=1" /> <!-- แถบกลับหน้ารายวิชา (Lab Shell) -->
 </head>
 <body class="min-h-screen flex flex-col selection:bg-orange-200 selection:text-slate-900">
 
@@ -267,7 +268,7 @@
                   <span class="px-2 py-0.5 rounded bg-sky-100 text-sky-800 font-mono text-xs font-bold">Calibration 1</span>
                 </div>
                 <p class="text-xs text-slate-600 leading-relaxed">
-                  ปล่อยทรายมาตรฐาน (Ottawa Sand ผ่านตะแกรง No.20 ค้าง No.30) ลงในภาชนะสอบเทียบที่ทราบปริมาตร (<strong>V_c = 2,124 cm³</strong>) ปาดเรียบและชั่งหามวลทราย
+                  ปล่อยทรายทดสอบ (สะอาด แห้ง สม่ำเสมอ Cu &lt; 2.0 เช่น Ottawa Sand 20–30) ลงในภาชนะสอบเทียบที่ทราบปริมาตร (<strong>V_c = 2,124 cm³</strong>) ปาดเรียบและชั่งหามวลทราย
                 </p>
 
                 <div class="grid grid-cols-2 gap-2 pt-1 text-xs">
@@ -418,7 +419,7 @@
 
             <!-- Concise Factual ASTM D1556 Standard Note -->
             <div class="p-2.5 rounded-xl bg-slate-100 border border-slate-300 text-[11px] sm:text-xs text-slate-700 leading-relaxed">
-              <strong>ข้อกำหนดมาตรฐาน ASTM D1556:</strong> ใช้ทรายมาตรฐานสะอาด แห้ง เม็ดกลมสม่ำเสมอ (ผ่านตะแกรง No. 20 ค้าง No. 30) หลุมทดสอบขนาด Ø 152.4 mm (6 in.) ปริมาตรขั้นต่ำ 1,415 cm³ (สำหรับเม็ดดินโตสุดไม่เกิน 19 mm) และต้องระวังไม่ให้เกิดแรงสั่นสะเทือนขณะปล่อยทรายลงหลุม
+              <strong>ข้อกำหนดตาม ASTM D1556/D1556M:</strong> ทรายต้องสะอาด แห้ง ไหลได้อิสระ ไม่จับตัว และขนาดสม่ำเสมอ (Cu = D60/D10 &lt; 2.0, เม็ดโตสุดไม่เกิน 2.0 mm และผ่านตะแกรง No. 60 ไม่เกิน 3%) — ทรายออตตาวา 20–30 เป็นทรายที่นิยมใช้ แต่ ASTM ไม่ได้บังคับขนาดนี้ • ปริมาตรหลุมขั้นต่ำขึ้นกับขนาดเม็ดดินโตสุด: 1,415 cm³ (12.5 mm), 2,125 cm³ (25 mm), 2,830 cm³ (50 mm) • หลีกเลี่ยงแรงสั่นสะเทือนขณะปล่อยทรายลงหลุม • สอบเทียบความหนาแน่นทรายใหม่เมื่อเปลี่ยนล็อตทรายหรือความชื้นอากาศเปลี่ยนมาก
             </div>
 
           </div>
@@ -619,6 +620,7 @@
               <h3 class="font-bold text-sm text-emerald-950">📋 เกณฑ์ตรวจรับงานบดอัดสนาม (Field Spec)</h3>
               <span class="px-2 py-0.5 rounded bg-emerald-600 text-white text-[11px] font-bold">QC</span>
             </div>
+            <p class="text-[11px] leading-relaxed text-emerald-900">เกณฑ์ % บดอัดและช่วงความชื้นเป็น <strong>ข้อกำหนดของงาน/สัญญา</strong> (เช่น TOR หรือข้อกำหนดกรมทางหลวง) ไม่ใช่ข้อกำหนดของ ASTM D1556 ซึ่งกำหนดเฉพาะวิธีหาความหนาแน่นในสนาม ค่าตั้งต้น ≥ 95% และ OMC ± 2% เป็นเพียงตัวอย่างที่ใช้กันทั่วไป</p>
 
             <div>
               <div class="flex justify-between text-xs font-bold text-slate-800 mb-1">
@@ -1232,6 +1234,7 @@
       const sandCtx = sandCanvas.getContext('2d');
 
       function setSimFeedback(type, html) {
+        try { requestSandRender(300); } catch (e) { /* ยังไม่พร้อม (ช่วงเริ่มต้น) */ }
         const banner = document.getElementById('simFeedbackBanner');
         const styles = {
           info: 'mt-3 p-3 rounded-xl bg-blue-50 border border-blue-200 text-blue-900 text-xs sm:text-sm flex items-start gap-2.5',
@@ -1243,6 +1246,7 @@
       }
 
       function updateHudAndProgress() {
+        try { requestSandRender(300); } catch (e) { /* ยังไม่พร้อม (ช่วงเริ่มต้น) */ }
         const sim = state.sim;
         const st = state.stations[sim.stationIdx];
 
@@ -1409,6 +1413,21 @@
           `<strong>ขั้นที่ 6 สำเร็จครบวงจร!</strong> ย้ายชุดกรวยทรายชั่งได้ <strong>W₂ = ${st.w2.toFixed(1)} g</strong> → ปริมาตรหลุม <strong>V_hole = ${d.vHole.toFixed(1)} cm³</strong> | <strong>γ_d,field = ${d.gammaDryKn.toFixed(2)} kN/m³ (%R = ${d.relCompaction.toFixed(1)}%)</strong>`
         );
       }
+
+      // ---- วาด canvas เฉพาะเมื่อจำเป็น (ไม่วนตลอดเวลา เพื่อประหยัด CPU/แบตเตอรี่) ----
+      let sandRafPending = false;
+      let sandWakeUntil = 0;
+      function requestSandRender(wakeMs = 0) {
+        sandWakeUntil = Math.max(sandWakeUntil, performance.now() + wakeMs);
+        if (sandRafPending) return;
+        sandRafPending = true;
+        requestAnimationFrame(renderSandApparatusCanvas);
+      }
+      ['pointerdown', 'pointermove', 'pointerup', 'click', 'input', 'change', 'keydown', 'touchstart', 'touchmove', 'wheel']
+        .forEach(ev => document.addEventListener(ev, () => requestSandRender(700), { capture: true, passive: true }));
+      window.addEventListener('resize', () => requestSandRender(300));
+      document.addEventListener('visibilitychange', () => { if (!document.hidden) requestSandRender(300); });
+      if (document.fonts && document.fonts.ready) document.fonts.ready.then(() => requestSandRender(100));
 
       function renderSandApparatusCanvas() {
         try {
@@ -1964,7 +1983,10 @@
         } catch (err) {
           console.error('Apparatus render error:', err);
         }
-        requestAnimationFrame(renderSandApparatusCanvas);
+        // วาดต่อเฉพาะเมื่อมีการเปลี่ยนแปลง (ทรายกำลังไหล, ลากอุปกรณ์, demo, หรือเพิ่งมีการโต้ตอบ)
+        sandRafPending = false;
+        const busy = state.sim.valveOpen || state.sim.drag.item || state.sim.demoRunning || performance.now() < sandWakeUntil;
+        if (busy && !document.hidden) requestSandRender();
       }
 
       // =========================================================================
@@ -2653,8 +2675,9 @@
       // =========================================================================
       loadPresetDataset('SUBBASE', false);
       setSimulationStage('field');
-      requestAnimationFrame(renderSandApparatusCanvas);
+      requestSandRender(500);
     });
   </script>
+  <script src="shared/lab-shell.js?v=1" data-course="soil-mechanics-lab"></script> <!-- แถบกลับหน้ารายวิชา (Lab Shell) -->
 </body>
 </html>
