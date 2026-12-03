@@ -192,7 +192,8 @@ const MATERIALS_DATA = [
     title: "Soil Investigation (การสำรวจชั้นดิน)",
     description: "การเจาะสำรวจชั้นดิน การเก็บตัวอย่างดิน และการอ่านผล Boring Log",
     tag: "HTML5 Simulation",
-    url: "labs/soil_investigation.html"
+    url: "labs/soil_investigation.html",
+    image: "images/labs/soil_investigation.jpg" // ภาพตัวอย่างบนการ์ด (ไม่ใส่ก็ได้)
   },  {
     courseId: "soil-mechanics-lab",
     type: "Virtual Lab",
@@ -216,7 +217,8 @@ const MATERIALS_DATA = [
     title: "Specific Gravity of Soil Solids – Gs (ความถ่วงจำเพาะของเม็ดดิน)",
     description: "การหาค่าความถ่วงจำเพาะของเม็ดดินด้วยขวด Pycnometer",
     tag: "HTML5 Simulation",
-    url: "labs/specific_gravity.html"
+    url: "labs/specific_gravity.html",
+    image: "images/labs/specific_gravity.jpg" // ภาพตัวอย่างบนการ์ด (ไม่ใส่ก็ได้)
   },
   {
     courseId: "soil-mechanics-lab",
@@ -241,7 +243,8 @@ const MATERIALS_DATA = [
     title: "Hydrometer Analysis – Fine-Grained Soil (การวิเคราะห์ขนาดเม็ดดินละเอียด)",
     description: "การวิเคราะห์ขนาดเม็ดดินละเอียดด้วยไฮโดรมิเตอร์",
     tag: "HTML5 Simulation",
-    url: "labs/hydrometer.html"
+    url: "labs/hydrometer.html",
+    image: "images/labs/hydrometer.jpg" // ภาพตัวอย่างบนการ์ด (ไม่ใส่ก็ได้)
   },
   {
     courseId: "soil-mechanics-lab",
@@ -266,7 +269,8 @@ const MATERIALS_DATA = [
     title: "California Bearing Ratio – CBR (อัตราส่วนรับน้ำหนักแคลิฟอร์เนีย)",
     description: "การทดสอบหาค่า CBR ของดินบดอัดในห้องปฏิบัติการ",
     tag: "HTML5 Simulation",
-    url: "labs/cbr.html"
+    url: "labs/cbr.html",
+    image: "images/labs/cbr.jpg" // ภาพตัวอย่างบนการ์ด (ไม่ใส่ก็ได้)
   },
   {
     courseId: "soil-mechanics-lab",
@@ -276,7 +280,8 @@ const MATERIALS_DATA = [
     title: "Field Density Test – Sand Cone Method (ความหนาแน่นในสนาม)",
     description: "การทดสอบความหนาแน่นในสนามด้วยวิธีกรวยทราย",
     tag: "HTML5 Simulation",
-    url: "labs/sand_cone.html"
+    url: "labs/sand_cone.html",
+    image: "images/labs/sand_cone.jpg" // ภาพตัวอย่างบนการ์ด (ไม่ใส่ก็ได้)
   },
   {
     courseId: "soil-mechanics-lab",

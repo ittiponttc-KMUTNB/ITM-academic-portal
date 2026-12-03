@@ -34,7 +34,8 @@
 - Soil Mechanics LAB: **เลข LAB ยึดตามแอปแบบทดสอบ 13 LAB** —
   01 Soil Investigation, 02 Water Content & Atterberg, 03 Specific Gravity, 04 Sieve, 05 Hydrometer,
   06 Compaction, 07 CBR, 08 Sand Cone, 09 Permeability, 10 UC, 11 Direct Shear, 12 Triaxial, 13 Consolidation
-- เว็บมีแล้ว: LAB 02 / 04 / 06 (พร้อมใช้), LAB 01 / 08 (รอเนื้อหา `url: "#"`)
+- เว็บมีแล้ว: LAB 01–08 พร้อมใช้ (มีภาพการ์ดครบใน `images/labs/`), LAB 09–13 รอเนื้อหา (`url: "#"`)
+- เพิ่ม lab ใหม่: ถ่ายภาพหน้าแรกของ lab ที่ viewport 800×500 บันทึกเป็น `images/labs/<ชื่อไฟล์>.jpg` แล้วใส่ฟิลด์ `image`
 - Pavement Design: TOOL 01–05 ลิงก์ไป GitHub Pages ของ repo แยก (ESALs-Pave.HTML, Flexible_pavement.html,
   Rigid-pavement-HTML, K-optimum-rigid-pave, Asphalt-Mix-design)
 
