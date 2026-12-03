@@ -15,7 +15,7 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+Thai:wght@400;500;600;700&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="assets/site.css?v=15" />
+  <link rel="stylesheet" href="assets/site.css?v=16" />
   <style>
     /* ---------- Hero ---------- */
     .hero {
@@ -108,6 +108,31 @@
     .lab-body .s { font-size: .82rem; color: var(--muted); }
     .lab-body .go { margin-left: auto; width: 34px; height: 34px; border-radius: 50%; display: grid; place-items: center; background: var(--course-light); color: var(--course-color); transition: all .2s; }
     .lab-tile:hover .lab-body .go { background: var(--course-color); color: #fff; }
+
+    /* ---------- ห้องเรียนออนไลน์ ---------- */
+    .class-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(300px, 1fr)); gap: 1rem; }
+    .class-card {
+      display: flex; flex-direction: column; gap: .9rem; background: var(--card); border: 1px solid var(--border);
+      border-top: 5px solid var(--course-color); border-radius: var(--radius); padding: 1rem 1.1rem 1.1rem;
+      box-shadow: var(--shadow-sm); transition: transform .2s, box-shadow .2s;
+    }
+    .class-card:hover { transform: translateY(-3px); box-shadow: var(--shadow-md); }
+    .class-head { display: flex; align-items: center; gap: .7rem; text-decoration: none; color: inherit; }
+    .class-head:hover .t { color: var(--course-color); }
+    .class-ico { width: 40px; height: 40px; border-radius: 11px; display: grid; place-items: center; flex-shrink: 0; background: var(--course-light); color: var(--course-color); }
+    .class-head .t { font-weight: 700; font-size: .98rem; line-height: 1.3; transition: color .15s; }
+    .class-head .s { font-size: .8rem; color: var(--muted); }
+    .class-btns { display: flex; gap: .5rem; margin-top: auto; }
+    .class-btn {
+      flex: 1; display: inline-flex; align-items: center; justify-content: center; gap: .4rem; min-height: 40px;
+      font-weight: 700; font-size: .88rem; text-decoration: none; border-radius: 11px; padding: .45rem .7rem;
+      transition: background-color .15s, color .15s; white-space: nowrap;
+    }
+    .class-btn small { font-weight: 700; font-size: .72rem; background: rgba(255,255,255,.22); padding: .05rem .4rem; border-radius: 999px; }
+    .class-btn.media { color: var(--course-color); border: 1.5px solid var(--course-color); background: #fff; }
+    .class-btn.media:hover { background: var(--course-color); color: #fff; }
+    .class-btn.assignment { background: var(--orange); color: #fff; border: 1.5px solid var(--orange); }
+    .class-btn.assignment:hover { background: var(--orange-hover); border-color: var(--orange-hover); }
 
     /* ---------- Course cards ---------- */
     .courses-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(330px, 1fr)); gap: 1.4rem; }
@@ -232,6 +257,7 @@
       </a>
       <div class="nav-links" id="nav-links">
         <a href="#labs">Virtual Labs</a>
+        <a href="#classroom">ห้องเรียนออนไลน์</a>
         <a href="#courses">รายวิชา</a>
         <a href="#research">ผลงานวิจัย</a>
         <a href="#contact">ติดต่อ</a>
@@ -252,6 +278,15 @@
         <p class="section-sub">เข้าใช้งานได้ทันทีผ่านเบราว์เซอร์ ทั้งบนคอมพิวเตอร์และมือถือ</p>
       </div>
       <div class="labs-strip" id="labs-strip"></div>
+    </section>
+
+    <section class="section" id="classroom">
+      <div class="section-head">
+        <div class="eyebrow"><i data-lucide="presentation" style="width:14px;height:14px;"></i> Padlet</div>
+        <h2 class="section-title">ห้องเรียนออนไลน์</h2>
+        <p class="section-sub">คลังสื่อและกระดานส่งงานของแต่ละรายวิชา กดเข้ากระดาน Padlet ได้ทันที</p>
+      </div>
+      <div class="class-grid" id="class-grid"></div>
     </section>
 
     <section class="section" id="courses">
@@ -300,8 +335,8 @@
   </button>
 
   <script src="https://unpkg.com/lucide@1.86.0/dist/umd/lucide.min.js"></script>
-  <script src="data.js?v=15"></script>
-  <script src="assets/site.js?v=15"></script>
+  <script src="data.js?v=16"></script>
+  <script src="assets/site.js?v=16"></script>
   <script>
     const P = PROFILE_DATA;
 
@@ -337,7 +372,7 @@
       const stats = [
         { n: COURSES_DATA.length, label: "รายวิชาที่สอน", ic: "book-open" },
         { n: labs.filter(m => isReady(m.url)).length, label: "Virtual Labs พร้อมใช้", ic: "flask-conical" },
-        { n: MATERIALS_DATA.length, label: "สื่อการสอนทั้งหมด", ic: "layout-grid" },
+        { n: MATERIALS_DATA.filter(isVisibleMaterial).length, label: "สื่อการสอนทั้งหมด", ic: "layout-grid" },
         { n: RESEARCH_DATA.length, label: "ผลงานวิจัย", ic: "library" }
       ];
       document.getElementById("stats").innerHTML = stats.map((s, i) => `
@@ -372,10 +407,28 @@
       }).join("");
     }
 
+    // ---------- ห้องเรียนออนไลน์ (Padlet ของทุกวิชา) — ซ่อนทั้งหัวข้อถ้ายังไม่มีลิงก์ ----------
+    function renderClassroom() {
+      const list = COURSES_DATA.map(c => ({ c, pads: coursePadlets(c.id) })).filter(x => x.pads.length);
+      const section = document.getElementById("classroom");
+      if (!list.length) { section.remove(); document.querySelector('a[href="#classroom"]')?.remove(); return; }
+      document.getElementById("class-grid").innerHTML = list.map(({ c, pads }, i) => `
+        <article class="class-card rise" style="--course-color:${esc(c.color)};--course-light:${esc(c.lightBg)};animation-delay:${i * 50}ms">
+          <a href="course.html?id=${encodeURIComponent(c.id)}#classroom" class="class-head">
+            <span class="class-ico">${courseSvg(c.iconKey, 22)}</span>
+            <span><span class="t">${esc(c.number)}. ${esc(c.titleEn)}</span><br><span class="s">${esc(c.titleTh)}</span></span>
+          </a>
+          <div class="class-btns">${pads.map(m => {
+            const role = padletRole(m), r = PADLET_ROLES[role];
+            return `<a ${linkAttrs(m.url)} class="class-btn ${role}" title="${esc(m.title)}">${icon(r.icon, 16)} ${r.short}${m.badge ? ` <small>${esc(m.badge)}</small>` : ""}</a>`;
+          }).join("")}</div>
+        </article>`).join("");
+    }
+
     // ---------- Course cards ----------
     function renderCourses() {
       document.getElementById("courses-grid").innerHTML = COURSES_DATA.map((course, i) => {
-        const items = MATERIALS_DATA.filter(m => m.courseId === course.id);
+        const items = MATERIALS_DATA.filter(m => m.courseId === course.id && isVisibleMaterial(m));
         const count = t => items.filter(m => m.type === t).length;
         const quizN = courseQuizzes(course).length;
         const hasApp = !!courseQuizApp(course);
@@ -384,11 +437,11 @@
           [quizN, "แบบทดสอบ", "clipboard-check", true],
           [count("Virtual Lab"), "Virtual Labs", "flask-conical", true],
           [count("Tool"), "เครื่องมือคำนวณ", "calculator", true],
-          [count("Padlet"), "Padlet", "layout-grid", true],
+          [count("Padlet") ? "" : 0, "ห้องเรียนออนไลน์", "presentation", true],
           [count("Lecture Notes"), "เอกสาร", "file-text", false],
           [count("Video"), "วิดีโอ", "circle-play", false]
-        ].filter(p => p[0] > 0)
-         .map(([n, label, ic, hl]) => `<span class="res-pill ${hl ? "hl" : ""}">${icon(ic, 13)} ${n} ${label}</span>`).join("");
+        ].filter(p => p[0] === "" || p[0] > 0)
+         .map(([n, label, ic, hl]) => `<span class="res-pill ${hl ? "hl" : ""}">${icon(ic, 13)} ${n === "" ? "" : n + " "}${label}</span>`).join("");
 
         return `
           <a href="course.html?id=${encodeURIComponent(course.id)}" class="course-card rise"
@@ -554,6 +607,7 @@
 
     renderHero();
     renderFeaturedLabs();
+    renderClassroom();
     renderCourses();
     initResearch();
     renderFooter();

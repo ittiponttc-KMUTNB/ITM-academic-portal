@@ -115,6 +115,26 @@ function materialIcon(item, size = 20) {
   return icon(MATERIAL_TYPE_ICONS[item.type] || "file-text", size);
 }
 
+/** สื่อที่แสดงบนเว็บ — Padlet ที่ยังไม่มีลิงก์ ("#") จะถูกซ่อนทั้งหมด (สื่ออื่นขึ้นป้าย "เร็ว ๆ นี้") */
+function isVisibleMaterial(m) {
+  return !(m.type === "Padlet" && !isReady(m.url));
+}
+
+/** ห้องเรียนออนไลน์ (Padlet): role "media" = คลังสื่อ, "assignment" = กระดานส่งงาน */
+const PADLET_ROLES = {
+  media: { kind: "คลังสื่อและกรณีศึกษา", short: "คลังสื่อ", verbs: "อ่าน • ดู • ค้นคว้า", icon: "book-open", btn: "เข้าดูคลังสื่อ" },
+  assignment: { kind: "กระดานส่งงาน", short: "ส่งงาน", verbs: "โพสต์งาน • แนบไฟล์ • ติดตามผล", icon: "upload", btn: "ไปส่งงาน" }
+};
+function padletRole(m) {
+  return m.role === "assignment" ? "assignment" : "media";
+}
+/** Padlet ที่พร้อมใช้ของรายวิชา เรียงคลังสื่อก่อนกระดานส่งงาน */
+function coursePadlets(courseId) {
+  return MATERIALS_DATA
+    .filter(m => m.courseId === courseId && m.type === "Padlet" && isReady(m.url))
+    .sort((a, b) => (padletRole(a) === "assignment") - (padletRole(b) === "assignment"));
+}
+
 /** แบบทดสอบก่อน/หลังเรียนของรายวิชา — คืนเฉพาะรายการที่มีลิงก์จริง */
 function courseQuizzes(course) {
   return [

@@ -495,6 +495,101 @@ const MATERIALS_DATA = [
     description: "กรณีศึกษาการทดสอบแผ่นชิ้นไม้อัดจากวัสดุเหลือใช้ทางการเกษตรและเปลือกหอยแครงเผา",
     tag: "PDF / Slides",
     url: "#"
+  },
+
+  // --- ห้องเรียนออนไลน์ (Padlet) ของวิชาอื่น ๆ ---
+  // ใส่ลิงก์ Padlet แทน "#" แล้วการ์ด/ปุ่มจะขึ้นเองทั้งหน้าแรกและหน้ารายวิชา
+  // (Padlet ที่ยังเป็น "#" จะถูกซ่อน ไม่ขึ้นป้าย "เร็ว ๆ นี้")
+  // role: "media" = คลังสื่อ | "assignment" = กระดานส่งงาน ; badge: เช่น "รุ่น 69" ; note: คำแนะนำการส่งงาน
+  {
+    courseId: "soil-mechanics",
+    type: "Padlet",
+    role: "media",
+    title: "คลังสื่อปฐพีกลศาสตร์ (Soil Mechanics Media)",
+    description: "รวมสื่อประกอบการเรียน ภาพตัวอย่าง และแหล่งเรียนรู้เพิ่มเติมของรายวิชา Soil Mechanics",
+    url: "#"
+  },
+  {
+    courseId: "soil-mechanics",
+    type: "Padlet",
+    role: "assignment",
+    badge: "",
+    title: "กระดานส่งงานปฐพีกลศาสตร์ (Assignment Soil Mechanics)",
+    description: "สำหรับส่งงาน มอบหมายงาน และติดตามความคืบหน้างานของนักศึกษาวิชา Soil Mechanics",
+    note: "",
+    url: "#"
+  },
+  {
+    courseId: "soil-mechanics-lab",
+    type: "Padlet",
+    role: "media",
+    title: "คลังสื่อปฏิบัติการปฐพีกลศาสตร์ (Soil Mechanics LAB Media)",
+    description: "รวมสื่อประกอบการเรียน ภาพตัวอย่าง และแหล่งเรียนรู้เพิ่มเติมของรายวิชา Soil Mechanics LAB",
+    url: "#"
+  },
+  {
+    courseId: "soil-mechanics-lab",
+    type: "Padlet",
+    role: "assignment",
+    badge: "",
+    title: "กระดานส่งงานปฏิบัติการปฐพีกลศาสตร์ (Assignment Soil Mechanics LAB)",
+    description: "สำหรับส่งงาน มอบหมายงาน และติดตามความคืบหน้างานของนักศึกษาวิชา Soil Mechanics LAB",
+    note: "",
+    url: "#"
+  },
+  {
+    courseId: "pavement-design",
+    type: "Padlet",
+    role: "media",
+    title: "คลังสื่อการออกแบบผิวทาง (Pavement Design Media)",
+    description: "รวมสื่อประกอบการเรียน ภาพตัวอย่าง และแหล่งเรียนรู้เพิ่มเติมของรายวิชา Pavement Design",
+    url: "#"
+  },
+  {
+    courseId: "pavement-design",
+    type: "Padlet",
+    role: "assignment",
+    badge: "",
+    title: "กระดานส่งงานการออกแบบผิวทาง (Assignment Pavement Design)",
+    description: "สำหรับส่งงาน มอบหมายงาน และติดตามความคืบหน้างานของนักศึกษาวิชา Pavement Design",
+    note: "",
+    url: "#"
+  },
+  {
+    courseId: "ground-improvement",
+    type: "Padlet",
+    role: "media",
+    title: "คลังสื่อเทคนิคการปรับปรุงคุณภาพดิน (Ground Improvement Media)",
+    description: "รวมสื่อประกอบการเรียน ภาพตัวอย่าง และแหล่งเรียนรู้เพิ่มเติมของรายวิชา Ground Improvement",
+    url: "#"
+  },
+  {
+    courseId: "ground-improvement",
+    type: "Padlet",
+    role: "assignment",
+    badge: "",
+    title: "กระดานส่งงานเทคนิคการปรับปรุงคุณภาพดิน (Assignment Ground Improvement)",
+    description: "สำหรับส่งงาน มอบหมายงาน และติดตามความคืบหน้างานของนักศึกษาวิชา Ground Improvement",
+    note: "",
+    url: "#"
+  },
+  {
+    courseId: "material-testing",
+    type: "Padlet",
+    role: "media",
+    title: "คลังสื่อปฏิบัติการทดสอบวัสดุวิศวกรรม (Material Testing Media)",
+    description: "รวมสื่อประกอบการเรียน ภาพตัวอย่าง และแหล่งเรียนรู้เพิ่มเติมของรายวิชา Material Testing",
+    url: "#"
+  },
+  {
+    courseId: "material-testing",
+    type: "Padlet",
+    role: "assignment",
+    badge: "",
+    title: "กระดานส่งงานปฏิบัติการทดสอบวัสดุวิศวกรรม (Assignment Material Testing)",
+    description: "สำหรับส่งงาน มอบหมายงาน และติดตามความคืบหน้างานของนักศึกษาวิชา Material Testing",
+    note: "",
+    url: "#"
   }
 ];
 
