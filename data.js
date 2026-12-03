@@ -190,9 +190,9 @@ const MATERIALS_DATA = [
     labCode: "LAB 01",
     astmCode: "ASTM D1586 / D1587",
     title: "Soil Investigation (การสำรวจชั้นดิน)",
-    description: "การเจาะสำรวจชั้นดิน การเก็บตัวอย่างดิน และการอ่านผล Boring Log (กำลังจัดเตรียมเนื้อหา)",
+    description: "การเจาะสำรวจชั้นดิน การเก็บตัวอย่างดิน และการอ่านผล Boring Log",
     tag: "HTML5 Simulation",
-    url: "#"   // ← ใส่ลิงก์เมื่อพร้อม เช่น "labs/soil_investigation.html"
+    url: "labs/soil_investigation.html"
   },  {
     courseId: "soil-mechanics-lab",
     type: "Virtual Lab",
@@ -216,7 +216,7 @@ const MATERIALS_DATA = [
     title: "Specific Gravity of Soil Solids – Gs (ความถ่วงจำเพาะของเม็ดดิน)",
     description: "การหาค่าความถ่วงจำเพาะของเม็ดดินด้วยขวด Pycnometer",
     tag: "HTML5 Simulation",
-    url: "#"
+    url: "labs/specific_gravity.html"
   },
   {
     courseId: "soil-mechanics-lab",
@@ -241,7 +241,7 @@ const MATERIALS_DATA = [
     title: "Hydrometer Analysis – Fine-Grained Soil (การวิเคราะห์ขนาดเม็ดดินละเอียด)",
     description: "การวิเคราะห์ขนาดเม็ดดินละเอียดด้วยไฮโดรมิเตอร์",
     tag: "HTML5 Simulation",
-    url: "#"
+    url: "labs/hydrometer.html"
   },
   {
     courseId: "soil-mechanics-lab",
@@ -266,7 +266,7 @@ const MATERIALS_DATA = [
     title: "California Bearing Ratio – CBR (อัตราส่วนรับน้ำหนักแคลิฟอร์เนีย)",
     description: "การทดสอบหาค่า CBR ของดินบดอัดในห้องปฏิบัติการ",
     tag: "HTML5 Simulation",
-    url: "#"
+    url: "labs/cbr.html"
   },
   {
     courseId: "soil-mechanics-lab",
@@ -276,7 +276,7 @@ const MATERIALS_DATA = [
     title: "Field Density Test – Sand Cone Method (ความหนาแน่นในสนาม)",
     description: "การทดสอบความหนาแน่นในสนามด้วยวิธีกรวยทราย",
     tag: "HTML5 Simulation",
-    url: "#"
+    url: "labs/sand_cone.html"
   },
   {
     courseId: "soil-mechanics-lab",
