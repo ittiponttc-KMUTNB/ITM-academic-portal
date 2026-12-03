@@ -517,7 +517,7 @@ const MATERIALS_DATA = [
     title: "กระดานส่งงานปฐพีกลศาสตร์ (Soil Mechanics Assignment)",
     description: "สำหรับส่งงาน มอบหมายงาน และติดตามความคืบหน้างานของนักศึกษาวิชา Soil Mechanics",
     note: "",
-    url: "https://padlet.com/ittiponm/remake-of-soil-mechanics-s0261jl8c6ljzoogkkij"
+    url: "https://padlet.com/ittiponm/soil-mechanics-s0261jl8c6ljzoogkkij"
   },
   {
     courseId: "soil-mechanics-lab",
