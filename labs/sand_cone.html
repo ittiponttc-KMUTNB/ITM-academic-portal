@@ -179,7 +179,7 @@
           </button>
         </div>
         <div class="text-xs text-slate-600 font-medium hidden md:block">
-          หน่วยมาตรฐานคู่ขนาน: <span class="font-bold text-slate-900">kN/m³</span> และ <span class="font-bold text-slate-900">g/cm³</span> (<span class="font-mono">1 g/cm³ = 9.81 kN/m³</span>)
+          หน่วยมาตรฐานคู่ขนาน: <span class="font-bold text-slate-900">kN/m³</span> และ <span class="font-bold text-slate-900">g/cm³</span> (<span class="font-mono">1 g/cm³ = 9.8066 kN/m³</span>)
         </div>
       </div>
     </div>
@@ -223,7 +223,7 @@
               <div class="flex items-center gap-2">
                 <span class="inline-block w-2.5 h-2.5 rounded-full bg-emerald-500"></span>
                 <span class="text-xs sm:text-sm font-bold text-slate-800" id="apparatusSpecHeader">
-                  ASTM D1556 | กรวยทรายมาตรฐาน Ø 165.1 mm (6.5 in.) | แผ่นฐานรู Ø 152.4 mm (6 in.)
+                  ASTM D1556 Fig. 1 | กรวย Ø 165.1/171.5 mm สูง 136.5 mm | แผ่นฐาน 304.8 mm รู Ø 165.1 mm | วาล์ว Ø 12.7 mm
                 </span>
               </div>
               <span class="text-xs font-mono font-semibold px-2.5 py-0.5 rounded bg-orange-100 text-orange-800 border border-orange-300" id="activeStageBadge">
@@ -383,7 +383,7 @@
               <div class="space-y-1.5">
                 <button type="button" id="btnFieldPlacePlate" class="w-full py-1.5 px-3 rounded-xl bg-slate-800 hover:bg-slate-900 text-white font-semibold text-xs shadow-sm transition flex items-center justify-between">
                   <span>1. วางแผ่นฐาน (Base Plate) แนบผิวดิน</span>
-                  <span class="text-[10px] bg-slate-700 px-2 py-0.5 rounded font-mono">Ø 152.4 mm</span>
+                  <span class="text-[10px] bg-slate-700 px-2 py-0.5 rounded font-mono">รู Ø 165.1 mm</span>
                 </button>
 
                 <button type="button" id="btnFieldDigHole" class="w-full py-1.5 px-3 rounded-xl bg-amber-600 hover:bg-amber-700 text-white font-semibold text-xs shadow-sm transition flex items-center justify-between">
@@ -419,7 +419,7 @@
 
             <!-- Concise Factual ASTM D1556 Standard Note -->
             <div class="p-2.5 rounded-xl bg-slate-100 border border-slate-300 text-[11px] sm:text-xs text-slate-700 leading-relaxed">
-              <strong>ข้อกำหนดตาม ASTM D1556/D1556M:</strong> ทรายต้องสะอาด แห้ง ไหลได้อิสระ ไม่จับตัว และขนาดสม่ำเสมอ (Cu = D60/D10 &lt; 2.0, เม็ดโตสุดไม่เกิน 2.0 mm และผ่านตะแกรง No. 60 ไม่เกิน 3%) — ทรายออตตาวา 20–30 เป็นทรายที่นิยมใช้ แต่ ASTM ไม่ได้บังคับขนาดนี้ • ปริมาตรหลุมขั้นต่ำขึ้นกับขนาดเม็ดดินโตสุด: 1,415 cm³ (12.5 mm), 2,125 cm³ (25 mm), 2,830 cm³ (50 mm) • หลีกเลี่ยงแรงสั่นสะเทือนขณะปล่อยทรายลงหลุม • สอบเทียบความหนาแน่นทรายใหม่เมื่อเปลี่ยนล็อตทรายหรือความชื้นอากาศเปลี่ยนมาก
+              <strong>ข้อกำหนดตาม ASTM D1556/D1556M:</strong> ทรายต้องสะอาด แห้ง ไหลได้อิสระ ไม่จับตัว และขนาดสม่ำเสมอ (Cu = D60/D10 &lt; 2.0, เม็ดโตสุดไม่เกิน 2.0 mm และผ่านตะแกรง No. 60 ไม่เกิน 3%) — ทรายออตตาวา 20–30 เป็นทรายที่นิยมใช้ แต่ ASTM ไม่ได้บังคับขนาดนี้ • ใช้กับดินที่มีเม็ดโตสุดไม่เกิน 38 mm (1½ in.) (§1.2) • ปริมาตรหลุมขั้นต่ำตามตาราง 1: 1,415 cm³ (เม็ดโตสุด 12.7 mm), 2,125 cm³ (25.4 mm), 2,830 cm³ (38 mm) • ตาชั่งภาคสนามอ่านละเอียด 5 g (§6.3) • หลีกเลี่ยงแรงสั่นสะเทือนขณะปล่อยทรายลงหลุม • สอบเทียบความหนาแน่นทรายใหม่ทุก ≤ 14 วัน หลังความชื้นอากาศเปลี่ยนมาก ก่อนนำทรายกลับมาใช้ซ้ำ และเมื่อเปลี่ยนล็อตทราย (§6.2.3)
             </div>
 
           </div>
@@ -461,16 +461,17 @@
                 <option value="EMBANKMENT_DRY">2. ดินถมคันทาง CL (มีจุดที่ความชื้นแห้งเกินไป & ความแน่นต่ำ)</option>
                 <option value="CLAY_WET">3. ชั้นดินเหนียวบดอัด (มีจุดที่เปียกเกินช่วง OMC ± 2%)</option>
               </select>
+              <div class="mt-1 text-[11px] font-semibold text-slate-600" id="presetSizeInfo">เม็ดโตสุด 19 mm → หลุม ≥ 2,125 cm³ (ASTM D1556 ตาราง 1)</div>
             </div>
 
             <div>
               <label for="rhoSandInput" class="block text-[11px] font-bold text-slate-500 uppercase">ρ_sand (g/cm³)</label>
-              <input type="number" id="rhoSandInput" step="0.001" min="1.25" max="1.65" value="1.445" class="mt-0.5 w-24 rounded-lg border border-slate-300 bg-white px-2.5 py-1.5 font-mono text-xs sm:text-sm font-bold text-slate-900 focus:border-orange-500 focus:outline-none" />
+              <input type="number" id="rhoSandInput" step="0.01" min="1.25" max="1.65" value="1.45" class="mt-0.5 w-24 rounded-lg border border-slate-300 bg-white px-2.5 py-1.5 font-mono text-xs sm:text-sm font-bold text-slate-900 focus:border-orange-500 focus:outline-none" />
             </div>
 
             <div>
               <label for="wConeInput" class="block text-[11px] font-bold text-slate-500 uppercase">W_cone (g)</label>
-              <input type="number" id="wConeInput" step="0.5" min="800" max="2500" value="1620.0" class="mt-0.5 w-24 rounded-lg border border-slate-300 bg-white px-2.5 py-1.5 font-mono text-xs sm:text-sm font-bold text-slate-900 focus:border-orange-500 focus:outline-none" />
+              <input type="number" id="wConeInput" step="5" min="800" max="2500" value="1620" class="mt-0.5 w-24 rounded-lg border border-slate-300 bg-white px-2.5 py-1.5 font-mono text-xs sm:text-sm font-bold text-slate-900 focus:border-orange-500 focus:outline-none" />
             </div>
           </div>
 
@@ -497,7 +498,7 @@
         <!-- Student Practice Banner -->
         <div id="studentBanner" class="hidden p-3.5 rounded-xl bg-amber-50 border border-amber-300 text-amber-950 text-xs sm:text-sm flex flex-col sm:flex-row sm:items-center sm:justify-between gap-2">
           <div>
-            <strong>โหมดฝึกหัดนักศึกษา:</strong> คำนวณค่าในช่องสีเหลืองโดยใช้ <span class="font-mono font-bold">ρ_sand</span> และ <span class="font-mono font-bold">W_cone</span> ด้านบน (เกณฑ์ยอมรับความคลาดเคลื่อน <span class="font-mono font-bold">±1.5%</span>)
+            <strong>โหมดฝึกหัดนักศึกษา:</strong> คำนวณค่าในช่องสีเหลืองโดยใช้ <span class="font-mono font-bold">ρ_sand</span> และ <span class="font-mono font-bold">W_cone</span> ด้านบน — ตอบตามความละเอียดที่ ASTM D1556 §9 กำหนด (V 4 หลัก, ρ/γ 3 หลัก, w จำนวนเต็ม %) เกณฑ์ตรวจ: W_sand ±1 g, V ±0.3%, ρ ±0.01, γ ±0.1, w ±0.6, %R ±0.6
           </div>
           <div id="studentScoreBadge" class="shrink-0 px-3 py-1 rounded-lg bg-white border border-amber-300 font-bold text-slate-800">
             คะแนน: รอตรวจคำตอบ
@@ -699,7 +700,7 @@
         <div class="p-3 rounded-xl bg-slate-50 border border-slate-200 space-y-1.5">
           <div class="font-bold text-slate-900">3. ความหนาแน่นและหน่วยน้ำหนักในสนาม (In-Place Density & Unit Weight)</div>
           <p class="font-mono bg-white p-2 rounded border border-slate-200">
-            ρ_wet = W_wet / V_hole &nbsp;[g/cm³] &nbsp;&nbsp;|&nbsp;&nbsp; γ_wet = ρ_wet × 9.81 &nbsp;[kN/m³]<br/>
+            ρ_wet = W_wet / V_hole &nbsp;[g/cm³] &nbsp;&nbsp;|&nbsp;&nbsp; γ_wet = ρ_wet × 9.8066 &nbsp;[kN/m³]<br/>
             ρ_d,field = ρ_wet / (1 + w_field/100) &nbsp;[g/cm³] &nbsp;&nbsp;|&nbsp;&nbsp; γ_d,field = γ_wet / (1 + w_field/100) &nbsp;[kN/m³]
           </p>
         </div>
@@ -707,6 +708,13 @@
           <div class="font-bold text-orange-900">4. ร้อยละการบดอัดสัมพัทธ์ (% Relative Compaction)</div>
           <p class="font-mono bg-white p-2 rounded border border-orange-200">
             % Relative Compaction = (γ_d,field / γ_d,max) × 100 = (ρ_d,field / ρ_d,max) × 100
+          </p>
+          <p class="text-xs text-slate-700">เปรียบเทียบกับเกณฑ์โดยปัดค่าให้มีตำแหน่งเท่ากับเกณฑ์ (§1.7.1) เช่น เกณฑ์ 95% ใช้ %R ปัดเป็นจำนวนเต็ม</p>
+        </div>
+        <div class="p-3 rounded-xl bg-slate-50 border border-slate-200 space-y-1">
+          <div class="font-bold text-slate-900">5. ความละเอียดของข้อมูลและการรายงาน (§5.1.1, §6.3, §9)</div>
+          <p class="text-xs text-slate-700 leading-relaxed">
+            ชั่งมวลทรายและดินในสนามละเอียด <strong>5 g</strong> • ρ_sand 3 หลักนัยสำคัญ • ปริมาตรหลุม 4 หลัก • ρ_wet, ρ_d, γ_d 3 หลัก • ความชื้นรายงานละเอียด <strong>1%</strong> (เพราะชั่งมวลละเอียดเพียง 5 g) — ตาราง 1 ปริมาตรหลุมขั้นต่ำ: 1,415 / 2,125 / 2,830 cm³ สำหรับเม็ดโตสุด 12.7 / 25.4 / 38 mm
           </p>
         </div>
       </div>
@@ -735,7 +743,12 @@
       // =========================================================================
       // 1. CONSTANTS & ASTM D1556 SPECIFICATIONS
       // =========================================================================
-      const G_CONV = 9.81; // 1 g/cm³ = 9.81 kN/m³
+      const G_CONV = 9.8066; // 1 g/cm³ = 9.8066 kN/m³ (same factor as LAB 07 / ASTM D1883)
+      const r5 = (m) => Math.round(m / 5) * 5; // ASTM D1556 §6.3 / A1.2.2: field masses read to 5 g
+      const sig3 = (v) => (Number.isFinite(v) && v !== 0 ? Number(v.toPrecision(3)) : 0); // §9.4: densities & unit weights to 3 significant digits
+      const fmt3 = (v) => (Number.isFinite(v) && v !== 0 ? v.toPrecision(3) : '0');
+      // ASTM D1556 Table 1: minimum test-hole volume by maximum particle size
+      const minHoleVolCm3 = (dmax) => (dmax <= 12.7 ? 1415 : dmax <= 25.4 ? 2125 : 2830);
 
       const FIELD_PRESETS = {
         SUBBASE: {
@@ -744,14 +757,15 @@
           labGammadMaxKn: 19.60,
           labOmc: 11.5,
           gs: 2.68,
+          maxParticleMm: 19,   // ลูกรัง: เม็ดโตสุด 19 mm → ตาราง 1 ต้องใช้หลุม ≥ 2,125 cm³
           curvature: 0.055,
           specRc: 95,
           specTol: 2.0,
           soilHue: '#9a6b3e',
           stations: [
-            { name: 'Sta. 0+100', holeVolCm3: 1840, rcTarget: 97.2, waterField: 11.2 },
-            { name: 'Sta. 0+200', holeVolCm3: 1920, rcTarget: 95.8, waterField: 12.4 },
-            { name: 'Sta. 0+300', holeVolCm3: 1790, rcTarget: 98.1, waterField: 10.6 }
+            { name: 'Sta. 0+100', holeVolCm3: 2210, rcTarget: 97.2, waterField: 11.2 },
+            { name: 'Sta. 0+200', holeVolCm3: 2280, rcTarget: 95.8, waterField: 12.4 },
+            { name: 'Sta. 0+300', holeVolCm3: 2190, rcTarget: 98.1, waterField: 10.6 }
           ]
         },
         EMBANKMENT_DRY: {
@@ -760,6 +774,7 @@
           labGammadMaxKn: 18.20,
           labOmc: 14.5,
           gs: 2.68,
+          maxParticleMm: 4.75, // ดินเม็ดละเอียด CL → หลุม ≥ 1,415 cm³
           curvature: 0.052,
           specRc: 95,
           specTol: 2.0,
@@ -776,6 +791,7 @@
           labGammadMaxKn: 16.50,
           labOmc: 19.5,
           gs: 2.71,
+          maxParticleMm: 4.75, // ดินเหนียว → หลุม ≥ 1,415 cm³
           curvature: 0.042,
           specRc: 95,
           specTol: 2.0,
@@ -797,11 +813,11 @@
         mode: 'instructor',    // 'instructor' | 'student'
         soundEnabled: true,
         calib: {
-          containerMassWc: 3820.0,
+          containerMassWc: 3820,
           containerVolVc: 2124,
-          rhoSand: 1.445,      // g/cm³
-          coneInitialWi: 7850.0,
-          wCone: 1620.0        // g
+          rhoSand: 1.45,       // g/cm³ (§9.3.2: 3 significant digits)
+          coneInitialWi: 7850,
+          wCone: 1620          // g (5 g readability)
         },
         labRef: {
           gammadMaxKn: 19.60,
@@ -937,12 +953,12 @@
         const rhowetField = rhodField * (1 + waterField / 100);
 
         const holeVol = Math.round(stSpec.holeVolCm3 + (jitter > 0 ? (Math.random() - 0.5) * 90 : 0));
-        const wWet = Math.round(rhowetField * holeVol * 10) / 10;
+        const wWet = r5(rhowetField * holeVol);
 
         // Sand-cone masses: W1 (initial), W2 (final)
-        const w1 = Math.round((7820 + Math.random() * 140) * 10) / 10;
+        const w1 = r5(7820 + Math.random() * 140);
         const wSandInHole = holeVol * state.calib.rhoSand;
-        const w2 = Math.round((w1 - wSandInHole - state.calib.wCone) * 10) / 10;
+        const w2 = r5(w1 - wSandInHole - state.calib.wCone);
 
         // Moisture content tin masses
         const wc = Math.round((25.0 + Math.random() * 5.0) * 100) / 100;
@@ -979,9 +995,15 @@
 
         const wMin = state.labRef.omc - state.spec.moistureTol;
         const wMax = state.labRef.omc + state.spec.moistureTol;
-        const passRc = relCompaction >= state.spec.rcPercent - 0.05;
-        const passWater = wField >= wMin - 0.05 && wField <= wMax + 0.05;
-        const passedAll = passRc && passWater;
+        // §1.7.1: round to the significant digits of the limit before comparing
+        //   %R vs integer spec (e.g. 95) → whole %; w is reported to the nearest 1 % (§5.1.1, §9.4.5)
+        const wReported = Math.round(wField);
+        const passRc = Math.round(relCompaction) >= state.spec.rcPercent;
+        const passWater = wReported >= wMin && wReported <= wMax;
+        // ASTM D1556 Table 1: hole volume must not be less than the minimum for the max particle size
+        const minVol = minHoleVolCm3(state.labRef.maxParticleMm || 4.75);
+        const passVol = vHole >= minVol;
+        const passedAll = passRc && passWater && passVol;
 
         return {
           wSand,
@@ -992,6 +1014,9 @@
           rhoDry,
           gammaDryKn,
           relCompaction,
+          wReported,
+          minVol,
+          passVol,
           passRc,
           passWater,
           passedAll
@@ -1009,6 +1034,9 @@
         state.labRef.omc = preset.labOmc;
         state.labRef.gs = preset.gs;
         state.labRef.curvature = preset.curvature;
+        state.labRef.maxParticleMm = preset.maxParticleMm;
+        document.getElementById('presetSizeInfo').textContent =
+          `เม็ดโตสุด ${preset.maxParticleMm} mm → หลุม ≥ ${minHoleVolCm3(preset.maxParticleMm).toLocaleString()} cm³ (ASTM D1556 ตาราง 1)`;
 
         document.getElementById('labGammadMaxInput').value = preset.labGammadMaxKn.toFixed(2);
         document.getElementById('labOmcInput').value = preset.labOmc.toFixed(1);
@@ -1026,19 +1054,19 @@
         const derivedList = state.stations.map(computeStationDerived);
 
         // Update Calibration displays
-        const netSandCalib = state.calib.rhoSand * state.calib.containerVolVc;
-        const wcsCalib = state.calib.containerMassWc + netSandCalib;
-        document.getElementById('calibWcDisplay').textContent = `${state.calib.containerMassWc.toFixed(1)} g`;
+        const wcsCalib = r5(state.calib.containerMassWc + state.calib.rhoSand * state.calib.containerVolVc);
+        const netSandCalib = wcsCalib - state.calib.containerMassWc;
+        document.getElementById('calibWcDisplay').textContent = `${state.calib.containerMassWc.toLocaleString()} g`;
         document.getElementById('calibVcDisplay').textContent = `${state.calib.containerVolVc.toLocaleString()} cm³`;
-        document.getElementById('calibWcsDisplay').textContent = `${wcsCalib.toFixed(1)} g`;
-        document.getElementById('calibNetSandDisplay').textContent = `${netSandCalib.toFixed(1)} g`;
+        document.getElementById('calibWcsDisplay').textContent = `${wcsCalib.toLocaleString()} g`;
+        document.getElementById('calibNetSandDisplay').textContent = `${netSandCalib.toLocaleString()} g`;
         document.getElementById('calibRhoSandDisplay').textContent =
-          `${state.calib.rhoSand.toFixed(3)} g/cm³ (${(state.calib.rhoSand * G_CONV).toFixed(2)} kN/m³)`;
+          `${fmt3(netSandCalib / state.calib.containerVolVc)} g/cm³ (${fmt3(state.calib.rhoSand * G_CONV)} kN/m³)`;
 
         const wfCone = state.calib.coneInitialWi - state.calib.wCone;
-        document.getElementById('calibConeWiDisplay').textContent = `${state.calib.coneInitialWi.toFixed(1)} g`;
-        document.getElementById('calibConeWfDisplay').textContent = `${wfCone.toFixed(1)} g`;
-        document.getElementById('calibWconeDisplay').textContent = `${state.calib.wCone.toFixed(1)} g`;
+        document.getElementById('calibConeWiDisplay').textContent = `${state.calib.coneInitialWi.toLocaleString()} g`;
+        document.getElementById('calibConeWfDisplay').textContent = `${wfCone.toLocaleString()} g`;
+        document.getElementById('calibWconeDisplay').textContent = `${state.calib.wCone.toLocaleString()} g`;
 
         // Update Lab & Field Spec displays in Part 3
         const rhodMax = state.labRef.gammadMaxKn / G_CONV;
@@ -1052,7 +1080,7 @@
         document.getElementById('specRcLabel').textContent = `≥ ${state.spec.rcPercent}%`;
         document.getElementById('specTolLabel').textContent = `OMC ± ${state.spec.moistureTol.toFixed(1)}%`;
         document.getElementById('specMinGammadDisplay').textContent =
-          `≥ ${minReqKn.toFixed(2)} kN/m³ (${minReqGcm.toFixed(3)} g/cm³)`;
+          `≥ ${fmt3(minReqKn)} kN/m³ (${fmt3(minReqGcm)} g/cm³)`;
         document.getElementById('specWaterRangeDisplay').textContent =
           `${wMin.toFixed(1)}% – ${wMax.toFixed(1)}%`;
 
@@ -1069,8 +1097,9 @@
           let reason = 'ความแน่นและความชื้นอยู่ในเกณฑ์ที่กำหนด';
           if (!d.passedAll) {
             const issues = [];
-            if (!d.passRc) issues.push(`%R = ${d.relCompaction.toFixed(1)}% < ${state.spec.rcPercent}%`);
-            if (!d.passWater) issues.push(`w = ${d.wField.toFixed(1)}% นอกช่วง [${wMin.toFixed(1)}–${wMax.toFixed(1)}%]`);
+            if (!d.passVol) issues.push(`V = ${Math.round(d.vHole).toLocaleString()} cm³ < ขั้นต่ำ ${d.minVol.toLocaleString()} cm³ ตามตาราง 1 (ต้องขุดหลุมใหม่ให้ใหญ่ขึ้น)`);
+            if (!d.passRc) issues.push(`%R = ${d.relCompaction.toFixed(1)}% (ปัด ${Math.round(d.relCompaction)}%) < ${state.spec.rcPercent}%`);
+            if (!d.passWater) issues.push(`w = ${d.wReported}% นอกช่วง [${wMin.toFixed(1)}–${wMax.toFixed(1)}%]`);
             reason = issues.join(' และ ');
           }
 
@@ -1082,7 +1111,7 @@
               </span>
             </div>
             <div class="mt-1 text-slate-700 font-mono text-[11px]">
-              γd = ${d.gammaDryKn.toFixed(2)} kN/m³ (${d.rhoDry.toFixed(3)} g/cm³) | %R = ${d.relCompaction.toFixed(1)}%
+              γd = ${fmt3(d.gammaDryKn)} kN/m³ (${fmt3(d.rhoDry)} g/cm³) | w = ${d.wReported}% | %R = ${d.relCompaction.toFixed(1)}%
             </div>
             <div class="mt-0.5 text-slate-600">${reason}</div>
           `;
@@ -1107,15 +1136,17 @@
           const d = derivedList[idx];
           const isCurrent = idx === state.sim.stationIdx;
 
-          const renderCalcCell = (key, val, decimals, step) => {
+          // fmtOut: reported value text (§9 precision); tolAbs/tolRel: grading tolerance
+          const renderCalcCell = (key, val, fmtOut, step, tolAbs, tolRel = 0) => {
+            const shown = fmtOut(val);
             if (!isStu) {
-              return `<td class="p-2 border border-slate-200 text-right font-mono font-bold text-slate-900 bg-slate-50/70">${val.toFixed(decimals)}</td>`;
+              return `<td class="p-2 border border-slate-200 text-right font-mono font-bold text-slate-900 bg-slate-50/70">${shown}</td>`;
             }
             const k = `${idx}_${key}`;
             const saved = state.studentInputs[k] ?? '';
             return `
               <td class="p-1.5 border border-slate-200 bg-amber-50/60">
-                <input type="number" step="${step}" data-stu-key="${k}" data-target-val="${val.toFixed(decimals)}" value="${saved}" placeholder="?" class="stu-input w-20 text-right font-mono text-xs font-bold rounded border border-amber-300 bg-white px-1.5 py-1 focus:border-orange-500 focus:outline-none" />
+                <input type="number" step="${step}" data-stu-key="${k}" data-target-val="${shown.replace(/,/g, '')}" data-tol-abs="${tolAbs}" data-tol-rel="${tolRel}" value="${saved}" placeholder="?" class="stu-input w-20 text-right font-mono text-xs font-bold rounded border border-amber-300 bg-white px-1.5 py-1 focus:border-orange-500 focus:outline-none" />
               </td>
             `;
           };
@@ -1126,18 +1157,18 @@
           trA.innerHTML = `
             <td class="p-2 border border-slate-200 font-bold text-slate-900 text-center">#${idx + 1} ${st.name}</td>
             <td class="p-1.5 border border-slate-200">
-              <input type="number" step="0.1" data-st="${idx}" data-field="w1" value="${st.w1.toFixed(1)}" class="raw-input w-22 text-right font-mono text-xs font-semibold rounded border border-slate-300 px-1.5 py-1 focus:border-orange-500 focus:outline-none" />
+              <input type="number" step="5" data-st="${idx}" data-field="w1" value="${st.w1.toFixed(0)}" class="raw-input w-22 text-right font-mono text-xs font-semibold rounded border border-slate-300 px-1.5 py-1 focus:border-orange-500 focus:outline-none" />
             </td>
             <td class="p-1.5 border border-slate-200">
-              <input type="number" step="0.1" data-st="${idx}" data-field="w2" value="${st.w2.toFixed(1)}" class="raw-input w-22 text-right font-mono text-xs font-semibold rounded border border-slate-300 px-1.5 py-1 focus:border-orange-500 focus:outline-none" />
+              <input type="number" step="5" data-st="${idx}" data-field="w2" value="${st.w2.toFixed(0)}" class="raw-input w-22 text-right font-mono text-xs font-semibold rounded border border-slate-300 px-1.5 py-1 focus:border-orange-500 focus:outline-none" />
             </td>
-            ${renderCalcCell('wSand', d.wSand, 1, '0.1')}
-            ${renderCalcCell('vHole', d.vHole, 1, '0.1')}
+            ${renderCalcCell('wSand', d.wSand, (v) => v.toFixed(0), '5', 1)}
+            ${renderCalcCell('vHole', d.vHole, (v) => Math.round(v).toString(), '1', 2, 0.003)}
             <td class="p-1.5 border border-slate-200">
-              <input type="number" step="0.1" data-st="${idx}" data-field="wWet" value="${st.wWet.toFixed(1)}" class="raw-input w-22 text-right font-mono text-xs font-semibold rounded border border-slate-300 px-1.5 py-1 focus:border-orange-500 focus:outline-none" />
+              <input type="number" step="5" data-st="${idx}" data-field="wWet" value="${st.wWet.toFixed(0)}" class="raw-input w-22 text-right font-mono text-xs font-semibold rounded border border-slate-300 px-1.5 py-1 focus:border-orange-500 focus:outline-none" />
             </td>
-            ${renderCalcCell('rhoWet', d.rhoWet, 3, '0.001')}
-            ${renderCalcCell('gammaWet', d.gammaWet, 2, '0.01')}
+            ${renderCalcCell('rhoWet', d.rhoWet, fmt3, '0.01', 0.01)}
+            ${renderCalcCell('gammaWet', d.gammaWet, fmt3, '0.1', 0.1)}
           `;
           tbody2a.appendChild(trA);
 
@@ -1155,10 +1186,10 @@
             <td class="p-1.5 border border-slate-200">
               <input type="number" step="0.01" data-st="${idx}" data-field="wc" value="${st.wc.toFixed(2)}" class="raw-input w-20 text-right font-mono text-xs font-semibold rounded border border-slate-300 px-1.5 py-1 focus:border-orange-500 focus:outline-none" />
             </td>
-            ${renderCalcCell('wField', d.wField, 2, '0.01')}
-            ${renderCalcCell('rhoDry', d.rhoDry, 3, '0.001')}
-            ${renderCalcCell('gammaDryKn', d.gammaDryKn, 2, '0.01')}
-            ${renderCalcCell('relCompaction', d.relCompaction, 1, '0.1')}
+            ${renderCalcCell('wField', d.wField, (v) => Math.round(v).toString(), '1', 0.6)}
+            ${renderCalcCell('rhoDry', d.rhoDry, fmt3, '0.01', 0.01)}
+            ${renderCalcCell('gammaDryKn', d.gammaDryKn, fmt3, '0.1', 0.1)}
+            ${renderCalcCell('relCompaction', d.relCompaction, (v) => v.toFixed(1), '0.1', 0.6)}
             <td class="p-2 border border-slate-200 text-center font-bold">
               ${isStu ? '<span class="text-slate-400">—</span>' : (
                 d.passedAll
@@ -1200,7 +1231,10 @@
           total += 1;
           const userVal = parseFloat(inp.value);
           const targetVal = parseFloat(inp.dataset.targetVal);
-          const tol = Math.max(0.03, Math.abs(targetVal) * 0.015); // ±1.5% tolerance
+          // Per-field tolerance matched to the reporting precision of ASTM D1556 §9
+          const tolAbs = parseFloat(inp.dataset.tolAbs ?? '0.03');
+          const tolRel = parseFloat(inp.dataset.tolRel ?? '0.015');
+          const tol = Math.max(tolAbs, Math.abs(targetVal) * tolRel) + 1e-9;
 
           if (!Number.isNaN(userVal) && Math.abs(userVal - targetVal) <= tol) {
             correct += 1;
@@ -1255,16 +1289,16 @@
           const totalMass = state.calib.containerMassWc + netSand;
           document.getElementById('hudTopLabel').textContent = 'Calibration 1: ภาชนะสอบเทียบ (V_c)';
           document.getElementById('hudMassLabel').textContent = 'มวลภาชนะ + ทราย:';
-          document.getElementById('hudMassVal').textContent = `${totalMass.toFixed(1)} g`;
+          document.getElementById('hudMassVal').textContent = `${r5(totalMass).toLocaleString()} g`;
           document.getElementById('hudSubLabel').textContent = 'สถานะวาล์ว:';
           document.getElementById('hudSubVal').textContent = sim.valveOpen ? 'เปิด (ทรายกำลังไหล)' : 'ปิด (Closed)';
         } else if (state.stage === 'calib_cone') {
           const currMass = state.calib.coneInitialWi - state.calib.wCone * sim.calibConeFill;
           document.getElementById('hudTopLabel').textContent = 'Calibration 2: ทรายในกรวยและแผ่นฐาน';
           document.getElementById('hudMassLabel').textContent = 'มวลชุดกรวยทราย:';
-          document.getElementById('hudMassVal').textContent = `${currMass.toFixed(1)} g`;
+          document.getElementById('hudMassVal').textContent = `${r5(currMass).toLocaleString()} g`;
           document.getElementById('hudSubLabel').textContent = 'มวลทรายค้างกรวย:';
-          document.getElementById('hudSubVal').textContent = `${(state.calib.wCone * sim.calibConeFill).toFixed(1)} g`;
+          document.getElementById('hudSubVal').textContent = `${r5(state.calib.wCone * sim.calibConeFill).toLocaleString()} g`;
         } else {
           if (!st) return;
           const sandOut = (st.w1 - st.w2) * sim.sandFillRatio;
@@ -1272,10 +1306,10 @@
           document.getElementById('hudTopLabel').textContent = `Field Test: ${st.name}`;
           if (sim.fieldStep === 2 || sim.fieldStep === 3) {
             document.getElementById('hudMassLabel').textContent = 'เครื่องชั่งสนาม:';
-            document.getElementById('hudMassVal').textContent = `${sim.scaleTargetMass.toFixed(1)} g`;
+            document.getElementById('hudMassVal').textContent = `${r5(sim.scaleTargetMass).toLocaleString()} g`;
           } else {
             document.getElementById('hudMassLabel').textContent = 'มวลชุดกรวยทราย:';
-            document.getElementById('hudMassVal').textContent = `${currJarMass.toFixed(1)} g`;
+            document.getElementById('hudMassVal').textContent = `${r5(currJarMass).toLocaleString()} g`;
           }
           document.getElementById('hudSubLabel').textContent = 'สถานะวาล์ว:';
           document.getElementById('hudSubVal').textContent = sim.valveOpen ? 'เปิด (ทรายไหลลงหลุม)' : 'ปิดสนิท (Closed)';
@@ -1313,7 +1347,7 @@
         sim.fieldStep = 1;
         playLabSound('dig');
         updateHudAndProgress();
-        setSimFeedback('info', '<strong>ขั้นที่ 1 สำเร็จ:</strong> วางแผ่นฐาน (Ø 152.4 mm) แนบผิวดินแล้ว ขั้นที่ 2: <strong>ลาก/คลิกสกัดขุดหลุม</strong> เพื่อเก็บดินชื้นทั้งหมดใส่กะละมัง');
+        setSimFeedback('info', '<strong>ขั้นที่ 1 สำเร็จ:</strong> วางแผ่นฐาน (304.8 mm, รู Ø 165.1 mm) แนบผิวดินแล้ว ขั้นที่ 2: <strong>ลาก/คลิกสกัดขุดหลุม</strong> เพื่อเก็บดินชื้นทั้งหมดใส่กะละมัง');
       }
 
       function execFieldStep2DigHole() {
@@ -1350,7 +1384,7 @@
         playLabSound('chime');
         updateHudAndProgress();
         const d = computeStationDerived(st);
-        setSimFeedback('info', `<strong>ขั้นที่ 3 สำเร็จ:</strong> ชั่งมวลดินชื้นได้ <strong>W_wet = ${st.wWet.toFixed(1)} g</strong> และเก็บตัวอย่างหาความชื้นได้ <strong>w = ${d.wField.toFixed(2)}%</strong> | ขั้นที่ 4: <strong>ลากชุดกรวยทรายไปวางบนแท่นเครื่องชั่ง</strong> เพื่อชั่ง W₁`);
+        setSimFeedback('info', `<strong>ขั้นที่ 3 สำเร็จ:</strong> ชั่งมวลดินชื้นได้ <strong>W_wet = ${st.wWet.toLocaleString()} g</strong> และเก็บตัวอย่างหาความชื้นได้ <strong>w = ${d.wReported}%</strong> | ขั้นที่ 4: <strong>ลากชุดกรวยทรายไปวางบนแท่นเครื่องชั่ง</strong> เพื่อชั่ง W₁`);
       }
 
       function execFieldStep4WeighW1() {
@@ -1370,7 +1404,7 @@
         sim.scaleLabel = 'W₁ (ก่อนปล่อย)';
         playLabSound('chime');
         updateHudAndProgress();
-        setSimFeedback('info', `<strong>ขั้นที่ 4 สำเร็จ:</strong> ชั่งน้ำหนักเริ่มต้นชุดกรวยทรายได้ <strong>W₁ = ${st.w1.toFixed(1)} g</strong> | ขั้นที่ 5: <strong>ลากชุดกรวยทรายมาวางคว่ำบนแผ่นฐาน</strong> แล้วเปิดวาล์วปล่อยทรายลงหลุม`);
+        setSimFeedback('info', `<strong>ขั้นที่ 4 สำเร็จ:</strong> ชั่งน้ำหนักเริ่มต้นชุดกรวยทรายได้ <strong>W₁ = ${st.w1.toLocaleString()} g</strong> | ขั้นที่ 5: <strong>ลากชุดกรวยทรายมาวางคว่ำบนแผ่นฐาน</strong> แล้วเปิดวาล์วปล่อยทรายลงหลุม`);
       }
 
       function execFieldStep5InvertAndPour() {
@@ -1410,7 +1444,7 @@
         const d = computeStationDerived(st);
         setSimFeedback(
           'success',
-          `<strong>ขั้นที่ 6 สำเร็จครบวงจร!</strong> ย้ายชุดกรวยทรายชั่งได้ <strong>W₂ = ${st.w2.toFixed(1)} g</strong> → ปริมาตรหลุม <strong>V_hole = ${d.vHole.toFixed(1)} cm³</strong> | <strong>γ_d,field = ${d.gammaDryKn.toFixed(2)} kN/m³ (%R = ${d.relCompaction.toFixed(1)}%)</strong>`
+          `<strong>ขั้นที่ 6 สำเร็จครบวงจร!</strong> ย้ายชุดกรวยทรายชั่งได้ <strong>W₂ = ${st.w2.toLocaleString()} g</strong> → ปริมาตรหลุม <strong>V_hole = ${Math.round(d.vHole).toLocaleString()} cm³</strong> | <strong>γ_d,field = ${fmt3(d.gammaDryKn)} kN/m³ (%R = ${d.relCompaction.toFixed(1)}%)</strong>`
         );
       }
 
@@ -1731,7 +1765,7 @@
           ctx.fillStyle = '#10b981';
           ctx.font = 'bold 8.5px JetBrains Mono, monospace';
           ctx.textAlign = 'center';
-          ctx.fillText(`${sim.scaleDisplayMass.toFixed(1)}g`, rightX, scaleTopY + 16.5);
+          ctx.fillText(`${r5(sim.scaleDisplayMass)}g`, rightX, scaleTopY + 16.5);
           ctx.fillStyle = '#334155';
           ctx.font = 'bold 10px Prompt, Sarabun, sans-serif';
           ctx.fillText(`เครื่องชั่ง (${sim.scaleLabel})`, rightX, groundY + 14);
@@ -1839,7 +1873,7 @@
             ctx.fillStyle = '#ffffff';
             ctx.font = 'bold 10px Prompt, Sarabun, sans-serif';
             ctx.textAlign = 'center';
-            ctx.fillText('หลุมทดสอบ Ø 152.4 mm', cx, groundY + holeDepth + 15);
+            ctx.fillText('หลุมทดสอบ (ขุดผ่านรูแผ่นฐาน Ø 165.1 mm)', cx, groundY + holeDepth + 15);
             ctx.textAlign = 'left';
           }
 
@@ -2327,7 +2361,7 @@
         playLabSound('chime');
         recalculateAll();
         updateHudAndProgress();
-        setSimFeedback('success', `ปิดวาล์วและชั่งน้ำหนักเรียบร้อย! ได้มวลทรายค้างกรวยและแผ่นฐาน <strong>W_cone = ${state.calib.wCone.toFixed(1)} g</strong>`);
+        setSimFeedback('success', `ปิดวาล์วและชั่งน้ำหนักเรียบร้อย! ได้มวลทรายค้างกรวยและแผ่นฐาน <strong>W_cone = ${state.calib.wCone.toLocaleString()} g</strong>`);
       });
 
       document.getElementById('btnCalibConeReset').addEventListener('click', () => {
