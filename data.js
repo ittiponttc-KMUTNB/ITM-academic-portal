@@ -507,17 +507,17 @@ const MATERIALS_DATA = [
     role: "media",
     title: "คลังสื่อปฐพีกลศาสตร์ (Soil Mechanics Media)",
     description: "รวมสื่อประกอบการเรียน ภาพตัวอย่าง และแหล่งเรียนรู้เพิ่มเติมของรายวิชา Soil Mechanics",
-    url: "#"
+    url: "https://padlet.com/ittiponm/soil-mechanics-1-2569-qjlrlgcvltr6aevo"
   },
   {
     courseId: "soil-mechanics",
     type: "Padlet",
     role: "assignment",
     badge: "",
-    title: "กระดานส่งงานปฐพีกลศาสตร์ (Assignment Soil Mechanics)",
+    title: "กระดานส่งงานปฐพีกลศาสตร์ (Soil Mechanics Assignment)",
     description: "สำหรับส่งงาน มอบหมายงาน และติดตามความคืบหน้างานของนักศึกษาวิชา Soil Mechanics",
     note: "",
-    url: "#"
+    url: "https://padlet.com/ittiponm/remake-of-soil-mechanics-s0261jl8c6ljzoogkkij"
   },
   {
     courseId: "soil-mechanics-lab",
@@ -532,7 +532,7 @@ const MATERIALS_DATA = [
     type: "Padlet",
     role: "assignment",
     badge: "",
-    title: "กระดานส่งงานปฏิบัติการปฐพีกลศาสตร์ (Assignment Soil Mechanics LAB)",
+    title: "กระดานส่งงานปฏิบัติการปฐพีกลศาสตร์ (Soil Mechanics LAB Assignment)",
     description: "สำหรับส่งงาน มอบหมายงาน และติดตามความคืบหน้างานของนักศึกษาวิชา Soil Mechanics LAB",
     note: "",
     url: "#"
@@ -543,14 +543,14 @@ const MATERIALS_DATA = [
     role: "media",
     title: "คลังสื่อการออกแบบผิวทาง (Pavement Design Media)",
     description: "รวมสื่อประกอบการเรียน ภาพตัวอย่าง และแหล่งเรียนรู้เพิ่มเติมของรายวิชา Pavement Design",
-    url: "#"
+    url: "https://padlet.com/ittiponm/pavement-design-lsrmm4cg64isx32s"
   },
   {
     courseId: "pavement-design",
     type: "Padlet",
     role: "assignment",
     badge: "",
-    title: "กระดานส่งงานการออกแบบผิวทาง (Assignment Pavement Design)",
+    title: "กระดานส่งงานการออกแบบผิวทาง (Pavement Design Assignment)",
     description: "สำหรับส่งงาน มอบหมายงาน และติดตามความคืบหน้างานของนักศึกษาวิชา Pavement Design",
     note: "",
     url: "#"
@@ -568,7 +568,7 @@ const MATERIALS_DATA = [
     type: "Padlet",
     role: "assignment",
     badge: "",
-    title: "กระดานส่งงานเทคนิคการปรับปรุงคุณภาพดิน (Assignment Ground Improvement)",
+    title: "กระดานส่งงานเทคนิคการปรับปรุงคุณภาพดิน (Ground Improvement Assignment)",
     description: "สำหรับส่งงาน มอบหมายงาน และติดตามความคืบหน้างานของนักศึกษาวิชา Ground Improvement",
     note: "",
     url: "#"
@@ -579,17 +579,17 @@ const MATERIALS_DATA = [
     role: "media",
     title: "คลังสื่อปฏิบัติการทดสอบวัสดุวิศวกรรม (Material Testing Media)",
     description: "รวมสื่อประกอบการเรียน ภาพตัวอย่าง และแหล่งเรียนรู้เพิ่มเติมของรายวิชา Material Testing",
-    url: "#"
+    url: "https://padlet.com/ittiponm/material-testing-7o6mqfpy0ps7ndwp"
   },
   {
     courseId: "material-testing",
     type: "Padlet",
     role: "assignment",
     badge: "",
-    title: "กระดานส่งงานปฏิบัติการทดสอบวัสดุวิศวกรรม (Assignment Material Testing)",
+    title: "กระดานส่งงานปฏิบัติการทดสอบวัสดุวิศวกรรม (Material Testing Assignment)",
     description: "สำหรับส่งงาน มอบหมายงาน และติดตามความคืบหน้างานของนักศึกษาวิชา Material Testing",
     note: "",
-    url: "#"
+    url: "https://padlet.com/ittiponm/material-testing-s0261jo21rvzta28su4o"
   }
 ];
 
