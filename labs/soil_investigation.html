@@ -1,0 +1,1022 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>LAB 01: Soil Investigation & SPT (ASTM D1586) - Virtual Lab | KMUTNB</title>
+  <meta name="description" content="ห้องปฏิบัติการเสมือนจริง การเจาะสำรวจชั้นดิน การทดสอบ SPT การปรับแก้ค่า N และการแปลผลตามกฎกระทรวง พ.ศ. 2566" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+Thai:wght@400;500;600;700&family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;600&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="shared/lab-shell.css?v=1" />
+  <style>
+    .lab-page { --lab-color: #C2410C; --lab-light: #FFF3ED; --star: #D97706; --st: #2563EB; }
+    .lab-head .lab-wrap { display: flex; justify-content: space-between; align-items: flex-end; gap: 1rem; flex-wrap: wrap; }
+    .head-actions { display: flex; gap: .5rem; flex-wrap: wrap; }
+
+    /* ---------- Step tabs ---------- */
+    .tabs { display: flex; gap: .4rem; overflow-x: auto; padding: .25rem 0 .1rem; margin-top: 1rem; scrollbar-width: thin; }
+    .tab {
+      flex-shrink: 0; display: inline-flex; align-items: center; gap: .45rem; font: inherit; font-size: .88rem; font-weight: 600;
+      border: 1px solid var(--border); background: #fff; color: var(--text); border-radius: 999px; padding: .4rem .9rem; cursor: pointer;
+    }
+    .tab .no { width: 1.45rem; height: 1.45rem; border-radius: 50%; display: grid; place-items: center; font-size: .78rem; background: #F1F5F9; }
+    .tab[aria-selected="true"] { background: var(--lab-color); border-color: var(--lab-color); color: #fff; }
+    .tab[aria-selected="true"] .no { background: rgba(255,255,255,.25); }
+    .tab.done .no { background: #16A34A; color: #fff; }
+    .tab:disabled { opacity: .45; cursor: not-allowed; }
+    .tab:focus-visible { outline: 3px solid #F59E0B; outline-offset: 2px; }
+
+    /* ---------- Common ---------- */
+    .fb { margin-top: .8rem; padding: .7rem .9rem; border-radius: 10px; font-size: .9rem; border: 1px solid; }
+    .fb.ok { background: #DCFCE7; border-color: #86EFAC; color: #14532D; }
+    .fb.bad { background: #FEE2E2; border-color: #FCA5A5; color: #7F1D1D; }
+    .fb.info { background: #EFF6FF; border-color: #BFDBFE; color: #1E3A8A; }
+    .fb.warn { background: #FEF3C7; border-color: #FCD34D; color: #78350F; }
+    .opts { display: grid; gap: .5rem; margin-top: .6rem; }
+    .opt {
+      text-align: left; font: inherit; font-size: .92rem; border: 1.5px solid var(--border); background: #fff; border-radius: 10px;
+      padding: .6rem .85rem; cursor: pointer;
+    }
+    .opt:hover { border-color: var(--lab-color); }
+    .opt.right { border-color: #16A34A; background: #DCFCE7; }
+    .opt.wrong { border-color: #DC2626; background: #FEE2E2; }
+    .opt.partial { border-color: #D97706; background: #FEF3C7; }
+    .opt:disabled { cursor: default; color: inherit; opacity: 1; }
+    .kv { display: grid; grid-template-columns: max-content 1fr; gap: .25rem .9rem; font-size: .9rem; }
+    .kv dt { color: var(--muted); }
+    .kv dd { margin: 0; font-weight: 600; }
+    .mono { font-family: 'JetBrains Mono', ui-monospace, monospace; }
+    .star { color: var(--star); }
+    select.lab-sel { font: inherit; font-size: .9rem; padding: .35rem .5rem; border: 1.5px solid var(--border); border-radius: 8px; background: #fff; max-width: 100%; }
+    select.lab-sel.ask { border-color: #F59E0B; background: var(--ask); }
+    select.lab-sel.is-correct { border-color: var(--ok); background: var(--ok-bg); }
+    select.lab-sel.is-wrong { border-color: var(--bad); background: var(--bad-bg); }
+    details.more { margin-top: .8rem; border: 1px dashed var(--border); border-radius: 10px; padding: .55rem .8rem; }
+    details.more summary { cursor: pointer; font-weight: 600; color: var(--lab-color); }
+    .settings { display: grid; gap: .7rem; margin-top: .7rem; }
+    .settings label { display: grid; gap: .2rem; font-size: .85rem; color: var(--muted); }
+
+    /* ---------- Drilling ---------- */
+    .drill-grid { display: grid; grid-template-columns: minmax(0, 1fr) 240px; gap: 1rem; align-items: start; }
+    .rig-wrap { position: relative; border-radius: 12px; overflow: hidden; border: 1px solid var(--border); }
+    #rig { display: block; width: 100%; height: 300px; }
+    .rig-tag { position: absolute; left: .6rem; top: .6rem; background: rgba(15,23,42,.78); color: #fff; font-size: .78rem; padding: .25rem .55rem; border-radius: 6px; }
+    .column-wrap { border: 1px solid var(--border); border-radius: 12px; background: #fff; padding: .4rem; }
+    .column-wrap h3 { font-size: .85rem; margin: .1rem .3rem .3rem; }
+    #column { display: block; width: 100%; height: auto; }
+    .status-row { display: flex; flex-wrap: wrap; gap: .5rem; align-items: center; margin: .9rem 0 .4rem; }
+    .chip { display: inline-flex; align-items: center; gap: .3rem; font-size: .82rem; font-weight: 600; padding: .2rem .65rem; border-radius: 999px; background: #F1F5F9; }
+    .chip.star-chip { background: #FEF3C7; color: #92400E; }
+    .gauge { margin-top: .6rem; }
+    .gauge-bar { display: grid; grid-template-columns: repeat(3, 1fr); gap: 4px; }
+    .seg { position: relative; height: 30px; background: #F1F5F9; border-radius: 6px; overflow: hidden; border: 1px solid var(--border); }
+    .seg .fill { position: absolute; inset: 0 auto 0 0; width: 0; background: color-mix(in srgb, var(--lab-color) 70%, #fff); transition: width .12s; }
+    .seg.seat .fill { background: #CBD5E1; }
+    .seg .lbl { position: relative; z-index: 1; display: flex; height: 100%; align-items: center; justify-content: center; font-size: .78rem; font-weight: 700; }
+    .gauge-caption { display: grid; grid-template-columns: repeat(3, 1fr); gap: 4px; font-size: .72rem; color: var(--muted); text-align: center; margin-top: .2rem; }
+    .blow-count { font-size: 2rem; font-weight: 700; line-height: 1; font-family: 'JetBrains Mono', ui-monospace, monospace; }
+    .choice-row { display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: .6rem; margin-top: .6rem; }
+    .choice { text-align: left; font: inherit; border: 1.5px solid var(--border); border-radius: 12px; background: #fff; padding: .7rem .85rem; cursor: pointer; }
+    .choice:hover { border-color: var(--lab-color); }
+    .choice b { display: block; font-size: .95rem; }
+    .choice span { font-size: .8rem; color: var(--muted); }
+
+    /* ---------- Boring log ---------- */
+    .log-head { display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: .3rem 1rem; font-size: .85rem; border: 1.5px solid #334155; border-radius: 8px; padding: .6rem .8rem; }
+    .log-head b { font-family: 'JetBrains Mono', ui-monospace, monospace; }
+    .log-grid { display: grid; grid-template-columns: minmax(0, 1fr) 300px; gap: 1rem; margin-top: .8rem; align-items: start; }
+    .log-table td.sw { width: 18px; padding: 0; }
+    .log-table td.desc { text-align: left; font-size: .82rem; }
+    .log-table tr.is-star td { background: #FFFBEB; }
+    #log-chart { width: 100%; height: auto; display: block; border: 1px solid var(--border); border-radius: 8px; background: #fff; }
+
+    /* ---------- Calculation ---------- */
+    .sys-row { display: flex; flex-wrap: wrap; gap: .6rem 1rem; align-items: center; }
+    .star-cards { display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 1rem; margin-top: 1rem; }
+    .star-card { border: 1.5px solid #FCD34D; border-radius: 14px; padding: .9rem 1rem; background: #fff; }
+    .star-card h3 { font-size: 1rem; margin: 0 0 .5rem; }
+    .calc-table { width: 100%; border-collapse: collapse; font-size: .88rem; margin-top: .6rem; }
+    .calc-table th { text-align: left; font-weight: 600; padding: .35rem .4rem; border-bottom: 1px solid var(--border); white-space: nowrap; }
+    .calc-table td { padding: .35rem .4rem; border-bottom: 1px solid var(--border); }
+    .calc-table td.hint { font-size: .74rem; color: var(--muted); }
+    .calc-table .val { font-family: 'JetBrains Mono', ui-monospace, monospace; font-weight: 600; }
+    .lab-answer { width: 6.5rem; }
+
+    @media (max-width: 860px) {
+      .drill-grid, .log-grid { grid-template-columns: 1fr; }
+      .column-wrap { max-width: 340px; }
+    }
+    @media print {
+      .tabs, .head-actions, #drill-actions, .no-print { display: none !important; }
+      .lab-card { border: 0; padding: 0; }
+    }
+  </style>
+</head>
+<body class="lab-page">
+  <header class="lab-head">
+    <div class="lab-wrap">
+      <div>
+        <span class="lab-code">LAB 01 • ASTM D1586 / D1587</span>
+        <h1>การเจาะสำรวจชั้นดินและการทดสอบ SPT (Soil Investigation)</h1>
+        <p>ภารกิจ: เจาะสำรวจหลุม BH-1 เพื่อหาชั้นดินสำหรับวางปลายเสาเข็มของอาคาร 5 ชั้นในกรุงเทพฯ</p>
+      </div>
+      <div class="head-actions">
+        <button type="button" class="lab-btn outline" id="btn-sound" aria-pressed="true">🔊 เสียงค้อน: เปิด</button>
+        <button type="button" class="lab-btn outline" id="btn-new">สุ่มโจทย์ใหม่</button>
+      </div>
+    </div>
+  </header>
+
+  <main class="lab-wrap">
+    <nav class="tabs" role="tablist" aria-label="ขั้นตอนของ lab" id="tabs"></nav>
+
+    <!-- ================= ① ภารกิจ ================= -->
+    <section class="lab-card" id="step-1" data-step="1" role="tabpanel">
+      <h2>① ภารกิจและการวางแผนเจาะสำรวจ</h2>
+      <dl class="kv" id="project-info"></dl>
+      <p style="margin:.9rem 0 .2rem"><b>คำถาม:</b> ตามแนวทางของ วสท. (2551) อาคารปกติสูงไม่เกิน 5 ชั้นในกรุงเทพฯ ต้องเจาะสำรวจลึกอย่างน้อยกี่เมตร</p>
+      <div class="opts" id="depth-opts"></div>
+      <div id="depth-fb"></div>
+      <details class="more">
+        <summary>เปิดดูตารางความลึกหลุมเจาะ (คู่มือ LAB 01 หน้า 7)</summary>
+        <div class="lab-table-wrap" style="margin-top:.6rem">
+          <table class="lab-table">
+            <thead><tr><th>ชนิดโครงสร้างอาคาร (กรุงเทพฯ และปริมณฑล)</th><th>ความลึกหลุมเจาะ (ม.)</th></tr></thead>
+            <tbody>
+              <tr><td style="text-align:left">อาคารปกติสูงไม่เกิน 5 ชั้น หรือโรงงานขนาดเบา</td><td>30</td></tr>
+              <tr><td style="text-align:left">อาคารปกติสูง 5–10 ชั้น หรือโรงงานขนาดหนัก</td><td>35–40</td></tr>
+              <tr><td style="text-align:left">อาคารสูง 10–15 ชั้น</td><td>40–45</td></tr>
+              <tr><td style="text-align:left">อาคารสูง 15–20 ชั้น</td><td>50–60</td></tr>
+              <tr><td style="text-align:left">อาคารสูง 20–24 ชั้น</td><td>60–70</td></tr>
+              <tr><td style="text-align:left">อาคารสูง 24–28 ชั้น</td><td>70–80</td></tr>
+              <tr><td style="text-align:left">อาคารสูง 30 ชั้นขึ้นไป</td><td>80–120</td></tr>
+            </tbody>
+          </table>
+          <p class="lab-note">ที่มา: แนวทางการตรวจสอบชั้นดินเพื่อวางฐานราก, วสท., 2551</p>
+        </div>
+      </details>
+      <details class="more">
+        <summary>ตั้งค่าเครื่องมือ (ขั้นสูง) — ค่าเริ่มต้นตามตัวอย่างในคู่มือ</summary>
+        <div class="settings">
+          <label>ชนิดตุ้มตอกและวิธีปล่อย → E<sub>h</sub>
+            <select class="lab-sel" id="set-eh"></select></label>
+          <label>เส้นผ่านศูนย์กลางหลุมเจาะ → C<sub>b</sub>
+            <select class="lab-sel" id="set-cb"></select></label>
+          <label>กระบอกเก็บตัวอย่าง → C<sub>s</sub>
+            <select class="lab-sel" id="set-cs"></select></label>
+        </div>
+        <p class="lab-note" style="margin-top:.5rem">C<sub>d</sub> (ความยาวก้านเจาะ) คิดจากความลึกของจุดทดสอบโดยอัตโนมัติ • เปลี่ยนค่าเหล่านี้แล้วคำตอบในขั้นที่ ④ จะเปลี่ยนตาม</p>
+      </details>
+    </section>
+
+    <!-- ================= ② เจาะ ================= -->
+    <section class="lab-card" id="step-2" data-step="2" role="tabpanel" hidden>
+      <h2>② เจาะสำรวจ (Wash Boring) และทดสอบ SPT</h2>
+      <p class="lab-note">เจาะลงทีละ 1.5 ม. ถึง 30 ม. • ทุกครั้งที่เจอชั้นดินใหม่ต้องเลือกวิธีเก็บตัวอย่าง • จุด <span class="star">★</span> ให้ตอก SPT เอง ส่วนจุดอื่นกด “ทำอัตโนมัติ” ได้</p>
+      <div class="drill-grid" style="margin-top:.8rem">
+        <div>
+          <div class="rig-wrap">
+            <canvas id="rig" aria-label="ภาพจำลองเครื่องเจาะแบบสามขาและค้อน SPT"></canvas>
+            <span class="rig-tag" id="rig-tag">เครื่องเจาะแบบสามขา (Tripod)</span>
+          </div>
+          <div class="status-row" id="drill-status"></div>
+          <div id="drill-panel"></div>
+          <div class="lab-actions" id="drill-actions"></div>
+          <div id="drill-fb" aria-live="polite"></div>
+        </div>
+        <div class="column-wrap">
+          <h3>หลุมเจาะ BH-1</h3>
+          <svg id="column" viewBox="0 0 230 560" role="img" aria-label="หน้าตัดหลุมเจาะ"></svg>
+        </div>
+      </div>
+    </section>
+
+    <!-- ================= ③ Boring Log ================= -->
+    <section class="lab-card" id="step-3" data-step="3" role="tabpanel" hidden>
+      <h2>③ บันทึกผลการเจาะสำรวจ (Boring Log)</h2>
+      <div class="log-head" id="log-head"></div>
+      <div class="log-grid">
+        <div class="lab-table-wrap">
+          <table class="lab-table log-table">
+            <thead><tr><th>ลึก (ม.)</th><th></th><th>ตัวอย่าง</th><th>ครั้งที่ตอก<br><small>15/15/15 ซม.</small></th><th>N<br><small>ครั้ง/ฟุต</small></th><th>คำบรรยายดิน</th></tr></thead>
+            <tbody id="log-body"></tbody>
+          </table>
+          <p class="lab-note">ST = Shelby Tube (ตัวอย่างคงสภาพ) • SS = Split Spoon (SPT) • R = Refusal (ตอกครบ 50 ครั้งก่อนจมครบช่วง)</p>
+        </div>
+        <svg id="log-chart" viewBox="0 0 300 580" role="img" aria-label="กราฟ SPT-N กับความลึก"></svg>
+      </div>
+      <p style="margin:1rem 0 .2rem"><b>คำถาม:</b> จาก Boring Log ชั้นดินเหนียวอ่อน (Soft Clay) สิ้นสุดอยู่ในช่วงความลึกใด</p>
+      <div class="opts" id="log-opts"></div>
+      <div id="log-fb"></div>
+      <div class="lab-actions no-print"><button type="button" class="lab-btn outline" onclick="window.print()">พิมพ์ / บันทึก Boring Log เป็น PDF</button></div>
+    </section>
+
+    <!-- ================= ④ คำนวณ ================= -->
+    <section class="lab-card" id="step-4" data-step="4" role="tabpanel" hidden>
+      <h2>④ ปรับแก้ค่า SPT และแปลผล (จุด ★)</h2>
+      <div class="sys-row">
+        <div class="lab-mode" role="group" aria-label="โหมด">
+          <button type="button" data-mode="practice" aria-pressed="true">โหมดฝึกหัด</button>
+          <button type="button" data-mode="solution" aria-pressed="false">แสดงเฉลย</button>
+        </div>
+        <label style="font-size:.88rem">เกณฑ์จำแนกดิน:
+          <select class="lab-sel" id="sys">
+            <option value="law">กฎกระทรวง พ.ศ. 2566 (ค่าเริ่มต้น)</option>
+            <option value="clayton">Clayton (1993)</option>
+          </select>
+        </label>
+      </div>
+      <details class="more" open>
+        <summary>สมการที่ใช้ (คู่มือ LAB 01 หน้า 22–25)</summary>
+        <ul style="margin:.5rem 0 0 1.1rem;font-size:.9rem">
+          <li>N<sub>60</sub> = N × (E<sub>h</sub> × C<sub>d</sub> × C<sub>s</sub> × C<sub>b</sub>) / 60 &nbsp;• C<sub>d</sub>: 0–4 ม. = 0.75, 4–6 ม. = 0.85, 6–10 ม. = 0.95, &gt;10 ม. = 1.0</li>
+          <li>σ′<sub>o</sub> = Σγ<sub>i</sub>h<sub>i</sub> − γ<sub>w</sub>(z − z<sub>w</sub>) &nbsp;(γ<sub>w</sub> = 9.81 kN/m³)</li>
+          <li>C<sub>N</sub> = √(100/σ′<sub>o</sub>) สำหรับทราย (Liao &amp; Whitman, 1986) • C<sub>N</sub> = 1 สำหรับดินเหนียว</li>
+          <li>(N<sub>1</sub>)<sub>60</sub> = C<sub>N</sub> × N<sub>60</sub></li>
+          <li>ทรายปนตะกอนใต้ระดับน้ำ และ (N<sub>1</sub>)<sub>60</sub> &gt; 15: (N<sub>1</sub>)<sub>60,cs</sub> = 15 + 0.5[(N<sub>1</sub>)<sub>60</sub> − 15] (Seed et al., 1985)</li>
+        </ul>
+      </details>
+      <div class="lab-table-wrap" style="margin-top:.8rem">
+        <table class="lab-table" id="layer-table"></table>
+      </div>
+      <div class="star-cards" id="star-cards"></div>
+      <div class="lab-actions" id="calc-actions">
+        <button type="button" class="lab-btn" id="btn-check">ตรวจคำตอบ</button>
+        <button type="button" class="lab-btn outline" id="btn-clear">ล้างคำตอบ</button>
+      </div>
+      <span class="lab-score" id="calc-score" hidden></span>
+      <p class="lab-note">ยอมให้คลาดเคลื่อนจากการปัดเศษได้เล็กน้อย • คะแนนใช้ฝึกเท่านั้น ไม่มีการบันทึก</p>
+      <div id="summary-wrap" hidden>
+        <h3 style="margin:1.2rem 0 .4rem;font-size:1rem">ผลทุกจุดที่ทดสอบ SPT (คำนวณอัตโนมัติ)</h3>
+        <div class="lab-table-wrap"><table class="lab-table" id="summary-table"></table></div>
+      </div>
+    </section>
+
+    <!-- ================= ⑤ ตัดสินใจ ================= -->
+    <section class="lab-card" id="step-5" data-step="5" role="tabpanel" hidden>
+      <h2>⑤ ตัดสินใจทางวิศวกรรม</h2>
+      <p><b>คำถาม:</b> จากผลการเจาะสำรวจ BH-1 ควรวางปลายเสาเข็มของอาคาร 5 ชั้นที่ระดับใด</p>
+      <div class="opts" id="pile-opts"></div>
+      <div id="pile-fb"></div>
+      <h3 style="margin:1.4rem 0 .3rem;font-size:1rem">สรุปการทำ lab ของคุณ</h3>
+      <div id="lab-summary" class="lab-note"></div>
+      <h3 style="margin:1.4rem 0 .3rem;font-size:1rem">คำถามชวนคิด</h3>
+      <details class="more"><summary>1) ทำไมจำนวนครั้งที่ตอกในช่วง 15 ซม. แรกจึงไม่นำมานับเป็นค่า N</summary>
+        <p style="margin:.5rem 0 0">ดินที่ก้นหลุมถูกรบกวนจากการเจาะและอาจมีตะกอนตกค้าง ช่วงแรกจึงเป็นช่วงปรับฐาน (seating) ค่า N ใช้เฉพาะ 2 ช่วงสุดท้าย (30 ซม.) ซึ่งเป็นดินที่ยังไม่ถูกรบกวน</p></details>
+      <details class="more"><summary>2) ทำไมทรายต้องปรับแก้ด้วย C<sub>N</sub> แต่ดินเหนียวใช้ C<sub>N</sub> = 1</summary>
+        <p style="margin:.5rem 0 0">ค่า N ของทรายขึ้นกับความเค้นกดทับมาก ทรายความแน่นเท่ากันแต่อยู่ลึกกว่าจะได้ N สูงกว่า จึงต้องปรับให้อยู่ที่ความเค้นอ้างอิง 100 kPa ก่อนเทียบความแน่น ส่วนดินเหนียวตามคู่มือไม่ปรับแก้ส่วนนี้</p></details>
+      <details class="more"><summary>3) ทำไมผลจำแนกตามกฎกระทรวงกับ Clayton (1993) จึงอาจไม่ตรงกัน</summary>
+        <p style="margin:.5rem 0 0">สองระบบใช้ค่า N ต่างชนิดกัน (ค่า N จากสนาม กับค่าที่ปรับแก้แล้ว N<sub>60</sub> หรือ (N<sub>1</sub>)<sub>60</sub>) และแบ่งช่วงต่างกัน รายงานผลจึงต้องระบุเสมอว่าใช้เกณฑ์ใด</p></details>
+    </section>
+  </main>
+
+  <script src="shared/lab-shell.js?v=1" data-course="soil-mechanics-lab"></script>
+  <script>
+  (function () {
+    "use strict";
+    const $ = s => document.querySelector(s);
+    const R = LabShell.round;
+    const GW = 9.81, DZ = 1.5, N_POINTS = 20, TARGET = 30;
+    const STAR_DEPTHS = [1.5, 18.0, 27.0];
+
+    // ---------------- ตารางค่าปรับแก้ (คู่มือหน้า 21–22) ----------------
+    const EH_TABLE = [
+      { id: "us-donut", label: "Donut • Rope and pulley (45%) — ค่าเริ่มต้น", eh: 45 },
+      { id: "us-safety", label: "Safety • Rope and pulley (60%)", eh: 60 },
+      { id: "cn-donut-rope", label: "Donut • Rope and pulley, China (50%)", eh: 50 },
+      { id: "cn-donut-free", label: "Donut • Free fall, China (60%)", eh: 60 },
+      { id: "jp-donut-rope", label: "Donut • Rope and pulley, Japan (67%)", eh: 67 },
+      { id: "jp-donut-free", label: "Donut • Free fall, Japan (78%)", eh: 78 }
+    ];
+    const CB_TABLE = [
+      { id: "60-120", label: "60–120 มม. (Cb = 1.00)", cb: 1.0 },
+      { id: "150", label: "150 มม. (Cb = 1.05) — ค่าเริ่มต้น", cb: 1.05 },
+      { id: "200", label: "200 มม. (Cb = 1.15)", cb: 1.15 }
+    ];
+    const CS_TABLE = [
+      { id: "std", label: "กระบอกมาตรฐาน (Cs = 1.0) — ค่าเริ่มต้น", cs: 1.0 },
+      { id: "liner-dense", label: "มีปลอก (liner) ทรายแน่น/ดินเหนียว (Cs = 0.8)", cs: 0.8 },
+      { id: "liner-loose", label: "มีปลอก (liner) ทรายหลวม (Cs = 0.9)", cs: 0.9 }
+    ];
+    const cdOf = L => (L <= 4 ? 0.75 : L <= 6 ? 0.85 : L <= 10 ? 0.95 : 1.0);
+
+    // ---------------- ชั้นดินกรุงเทพฯ ----------------
+    const LAYER = {
+      crust:  { name: "ดินเหนียวผิวบน/ดินถม (Weathered Crust)", short: "Crust", desc: "ดินเหนียวปนทราย สีน้ำตาล แข็งปานกลาง (CL)", color: "#B08968", soil: "clay", sampler: "SS", gamma: 18.0 },
+      soft:   { name: "ดินเหนียวอ่อนกรุงเทพฯ (Soft Bangkok Clay)", short: "Soft Clay", desc: "ดินเหนียวอ่อนมาก–อ่อน สีเทาเข้ม (CH)", color: "#7C8A96", soil: "clay", sampler: "ST", gamma: 15.5 },
+      medium: { name: "ดินเหนียวแข็งปานกลาง (Medium Stiff Clay)", short: "Medium Clay", desc: "ดินเหนียวแข็งปานกลาง สีเทา (CH)", color: "#9AA9AE", soil: "clay", sampler: "ST", gamma: 17.0 },
+      stiff:  { name: "ดินเหนียวแข็ง–แข็งมาก (Stiff Clay)", short: "Stiff Clay", desc: "ดินเหนียวแข็ง–แข็งมาก สีน้ำตาลปนเทา (CH/CL)", color: "#A47148", soil: "clay", sampler: "SS", gamma: 19.5 },
+      sand:   { name: "ทรายปนตะกอนแน่น (First Sand Layer)", short: "Dense Sand", desc: "ทรายปนตะกอนทรายแน่น สีน้ำตาลอ่อน (SM)", color: "#E0B95B", soil: "sand", sampler: "SS", gamma: 20.0 }
+    };
+
+    // ผลของการเลือกวิธีเก็บตัวอย่างผิด (สอนผ่านผลที่เกิดขึ้น)
+    const WRONG_SAMPLER = {
+      crust:  "ชั้นผิวบนค่อนข้างแข็งและอาจมีเศษวัสดุถม ท่อ Shelby ผนังบางเสี่ยงเสียหาย — ชั้นนี้ใช้ Split Spoon และวัดค่า SPT",
+      soft:   "ตอกครั้งเดียวกระบอกจมเกือบหมด (N ≈ 0–1) และตัวอย่างถูกรบกวนจนใช้ทดสอบกำลังไม่ได้ — ดินเหนียวอ่อนต้องเก็บตัวอย่างคงสภาพด้วย Shelby Tube (ASTM D1587)",
+      medium: "SPT ไม่เหมาะกับดินเหนียวอ่อนถึงแข็งปานกลาง (คู่มือหน้า 17) — ควรใช้ Shelby Tube เพื่อได้ตัวอย่างคงสภาพไปทดสอบ UC / Consolidation",
+      stiff:  "กดท่อ Shelby ผนังบางลงไม่ได้ ปลายท่อบิดเสียรูป — ดินเหนียวแข็งใช้ Split Spoon พร้อมทดสอบ SPT",
+      sand:   "ดึงท่อขึ้นมาแล้วทรายไหลหลุดออกจากท่อ ไม่ได้ตัวอย่าง — ทรายใช้ Split Spoon พร้อมทดสอบ SPT"
+    };
+    const RIGHT_SAMPLER = {
+      ST: "ถูกต้อง! ดินเหนียวอ่อน–แข็งปานกลางใช้ Shelby Tube เก็บตัวอย่างคงสภาพ (กดท่อลงด้วยแรงสม่ำเสมอ ไม่ตอก)",
+      SS: "ถูกต้อง! ใช้ Split Spoon ตอกด้วยค้อน 63.5 กก. ยกสูง 76 ซม. นับจำนวนครั้งทุก 15 ซม. รวม 3 ช่วง"
+    };
+
+    // ---------------- เกณฑ์จำแนก ----------------
+    const CLASS = {
+      law: {
+        label: "กฎกระทรวง พ.ศ. 2566",
+        basis: { clay: "N", sand: "N" },
+        basisText: { clay: "ค่า N จากสนาม", sand: "ค่า N จากสนาม" },
+        clay: [
+          { max: 4, t: "ดินเหนียวอ่อน (N ≤ 4)" },
+          { max: 8, t: "ดินเหนียวแข็งปานกลาง (4 < N ≤ 8)" },
+          { max: 30, t: "ดินเหนียวแข็ง (8 < N ≤ 30)" },
+          { max: Infinity, t: "ดินดาน (N > 30)" }
+        ],
+        sand: [
+          { max: 10, t: "ไม่ถึงเกณฑ์ทรายแน่นปานกลาง (N ≤ 10)" },
+          { max: 30, t: "ทรายแน่นปานกลาง (10 < N ≤ 30)" },
+          { max: Infinity, t: "ทรายแน่น (N > 30)" }
+        ]
+      },
+      clayton: {
+        label: "Clayton (1993)",
+        basis: { clay: "N60", sand: "N160" },
+        basisText: { clay: "N₆₀", sand: "(N₁)₆₀" },
+        clay: [
+          { max: 4, t: "Very soft (0–4)" }, { max: 8, t: "Soft (4–8)" }, { max: 15, t: "Medium stiff (8–15)" },
+          { max: 30, t: "Stiff (15–30)" }, { max: 60, t: "Very stiff (30–60)" }, { max: Infinity, t: "Hard (> 60)" }
+        ],
+        sand: [
+          { max: 3, t: "Very loose (0–3)" }, { max: 8, t: "Loose (3–8)" }, { max: 25, t: "Medium dense (8–25)" },
+          { max: 42, t: "Dense (25–42)" }, { max: Infinity, t: "Very dense (> 42)" }
+        ]
+      }
+    };
+    const classIndex = (list, v) => list.findIndex(c => v <= c.max);
+    function acceptedClasses(list, v, exact) {
+      const set = new Set([classIndex(list, v)]);
+      if (!exact) { set.add(classIndex(list, v - 0.5)); set.add(classIndex(list, v + 0.5)); }
+      return set;
+    }
+
+    // ---------------- สถานะ ----------------
+    let S;
+    const settings = { eh: "us-donut", cb: "150", cs: "std" };
+    let mode = "practice", sys = "law", soundOn = true, busy = false;
+    const eh = () => EH_TABLE.find(x => x.id === settings.eh).eh;
+    const cb = () => CB_TABLE.find(x => x.id === settings.cb).cb;
+    const cs = () => CS_TABLE.find(x => x.id === settings.cs).cs;
+
+    const randInt = (a, b) => Math.floor(a + Math.random() * (b - a + 1));
+    const clamp = (x, a, b) => Math.min(b, Math.max(a, x));
+
+    function genProfile() {
+      const zf = LabShell.rand(1.8, 2.6, 1);
+      let zs = LabShell.rand(11.6, 13.4, 1);
+      if (Math.abs(zs / DZ - Math.round(zs / DZ)) < 1e-6) zs = R(zs + 0.2, 1);
+      const zm = R(zs + LabShell.rand(2.0, 2.5, 1), 1);
+      const zst = LabShell.rand(21.6, 23.4, 1);
+      const layers = [
+        { key: "crust", from: 0, to: zf }, { key: "soft", from: zf, to: zs }, { key: "medium", from: zs, to: zm },
+        { key: "stiff", from: zm, to: zst }, { key: "sand", from: zst, to: 40 }
+      ];
+      const gwl = LabShell.rand(0.8, 1.6, 1);
+      const elev = LabShell.rand(1.0, 2.0, 2);
+
+      const points = [];
+      let st = 0, ss = 0;
+      for (let k = 1; k <= N_POINTS; k++) {
+        const z = R(k * DZ, 1);
+        const L = layers.find(l => z > l.from && z <= l.to);
+        const info = LAYER[L.key];
+        const star = STAR_DEPTHS.some(d => Math.abs(d - z) < 1e-6);
+        const p = { z, layer: L.key, star, sampler: info.sampler, done: false, blows: null, mm: null, N: null, refusal: false };
+        if (info.sampler === "ST") { p.id = "ST-" + (++st); }
+        else {
+          p.id = "SS-" + (++ss);
+          let N;
+          if (L.key === "crust") N = randInt(5, 8);
+          else if (L.key === "stiff") { const t = (z - L.from) / (L.to - L.from); N = clamp(Math.round(10 + 18 * t + randInt(-2, 2)), 9, 30); }
+          else if (star) N = randInt(34, 42);
+          else N = clamp(Math.round(30 + (z - L.from) * 2.5 + randInt(-3, 3)), 28, 48);
+          if (k === N_POINTS && Math.random() < 0.35) {
+            const n1 = randInt(15, 20), n2 = randInt(30, 40);
+            p.blows = [n1, n2, 50]; p.mm = [150, 150, randInt(80, 130)]; p.refusal = true; p.N = null;
+          } else {
+            const n1 = Math.max(1, Math.round(N * LabShell.rand(0.35, 0.55, 2)));
+            let n2 = Math.max(1, Math.round(N * LabShell.rand(0.42, 0.49, 2))), n3 = N - n2;
+            if (n3 < 1) { n3 = 1; n2 = N - 1; }
+            p.blows = [n1, n2, n3]; p.mm = [150, 150, 150]; p.N = N;
+          }
+        }
+        points.push(p);
+      }
+      return { layers, gwl, elev, points, zf, zs, zm, zst };
+    }
+
+    function newState() {
+      S = {
+        prof: genProfile(),
+        cur: 0,               // จุดถัดไปที่ต้องทำ
+        phase: "drill",       // drill | choose | sample | finished
+        drilledTo: 0,
+        chosen: {},           // layer -> sampler ที่เลือกถูกแล้ว
+        wrongChoices: 0,
+        blowInc: 0, blowN: 0, pen: [0, 0, 0],
+        depthOk: false, logAnswered: false, pileAnswer: null, calcChecked: false, calcScore: null,
+        step: 1
+      };
+    }
+
+    // ---------------- คำนวณทางวิศวกรรม ----------------
+    function sigmaV(z) {
+      return S.prof.layers.reduce((s, l) => s + LAYER[l.key].gamma * Math.max(0, Math.min(z, l.to) - l.from), 0);
+    }
+    function sigmaEff(z) { return sigmaV(z) - (z > S.prof.gwl ? GW * (z - S.prof.gwl) : 0); }
+    function calc(p) {
+      const soil = LAYER[p.layer].soil;
+      const Cd = cdOf(p.z);
+      const N60 = p.N * eh() * Cd * cs() * cb() / 60;
+      const sig = sigmaEff(p.z);
+      const CN = soil === "sand" ? Math.sqrt(100 / sig) : 1;
+      const N160 = CN * N60;
+      const dil = soil === "sand" && p.z > S.prof.gwl && N160 > 15;
+      const N160cs = dil ? 15 + 0.5 * (N160 - 15) : N160;
+      return { soil, Cd, N60, sig, CN, N160, dil, N160cs };
+    }
+    function classify(p, c, system) {
+      const C = CLASS[system || sys];
+      const list = C[c.soil];
+      const basis = C.basis[c.soil];
+      const v = basis === "N" ? p.N : basis === "N60" ? c.N60 : c.N160;
+      return { list, v, idx: classIndex(list, v), accepted: acceptedClasses(list, v, basis === "N"), basisText: C.basisText[c.soil] };
+    }
+
+    // ---------------- เสียงค้อน ----------------
+    let actx = null;
+    function thud() {
+      if (!soundOn) return;
+      try {
+        actx = actx || new (window.AudioContext || window.webkitAudioContext)();
+        const o = actx.createOscillator(), g = actx.createGain();
+        o.type = "triangle"; o.frequency.setValueAtTime(140, actx.currentTime);
+        o.frequency.exponentialRampToValueAtTime(45, actx.currentTime + 0.12);
+        g.gain.setValueAtTime(0.35, actx.currentTime); g.gain.exponentialRampToValueAtTime(0.001, actx.currentTime + 0.16);
+        o.connect(g); g.connect(actx.destination); o.start(); o.stop(actx.currentTime + 0.17);
+      } catch (e) { /* ไม่มีเสียงก็ใช้งานได้ */ }
+    }
+
+    // ---------------- ภาพเครื่องเจาะ (canvas) ----------------
+    const rig = { lift: 0, drilling: false, label: "" };
+    function drawRig() {
+      const cv = $("#rig");
+      if (!cv || cv.offsetParent === null) return;
+      const dpr = window.devicePixelRatio || 1, w = cv.clientWidth, h = cv.clientHeight;
+      if (cv.width !== Math.round(w * dpr)) { cv.width = Math.round(w * dpr); cv.height = Math.round(h * dpr); }
+      const c = cv.getContext("2d");
+      c.setTransform(dpr, 0, 0, dpr, 0, 0);
+      const gy = h * 0.72, cx = w * 0.42;
+      const sky = c.createLinearGradient(0, 0, 0, gy); sky.addColorStop(0, "#E0F2FE"); sky.addColorStop(1, "#F8FAFC");
+      c.fillStyle = sky; c.fillRect(0, 0, w, gy);
+      c.fillStyle = "#B08968"; c.fillRect(0, gy, w, h - gy);
+      c.strokeStyle = "rgba(0,0,0,.12)"; c.lineWidth = 1;
+      for (let x = -h; x < w; x += 14) { c.beginPath(); c.moveTo(x, h); c.lineTo(x + (h - gy), gy); c.stroke(); }
+      // หลุมเจาะ + น้ำโคลน
+      c.fillStyle = "#5B4636"; c.fillRect(cx - 9, gy, 18, h - gy);
+      // ขาตั้งสามขา
+      const ax = cx, ay = 18;
+      c.strokeStyle = "#334155"; c.lineWidth = 5; c.lineCap = "round";
+      [[cx - w * 0.3, gy], [cx + w * 0.26, gy]].forEach(([x, y]) => { c.beginPath(); c.moveTo(ax, ay); c.lineTo(x, y); c.stroke(); });
+      c.strokeStyle = "#64748B"; c.lineWidth = 3; c.beginPath(); c.moveTo(ax, ay); c.lineTo(cx + w * 0.05, gy - 4); c.stroke();
+      // รอก
+      c.fillStyle = "#0F172A"; c.beginPath(); c.arc(ax, ay + 4, 7, 0, Math.PI * 2); c.fill();
+      // cathead
+      const kx = cx + w * 0.2, ky = gy - 34;
+      c.fillStyle = "#475569"; c.fillRect(kx - 16, ky - 8, 32, 16);
+      // ก้านเจาะ + anvil + guide
+      const anvilY = gy - 46;
+      c.fillStyle = "#94A3B8"; c.fillRect(cx - 3, anvilY - 110, 6, h - anvilY + 110);
+      c.fillStyle = "#1E293B"; c.fillRect(cx - 12, anvilY, 24, 12);
+      // ค้อน
+      const hy = anvilY - 30 - rig.lift * 62;
+      c.fillStyle = "#DC2626"; c.fillRect(cx - 22, hy, 44, 30);
+      c.fillStyle = "rgba(255,255,255,.35)"; c.fillRect(cx - 18, hy + 4, 8, 22);
+      c.fillStyle = "#fff"; c.font = "600 10px 'IBM Plex Sans Thai', sans-serif"; c.textAlign = "center"; c.fillText("63.5 kg", cx, hy + 19);
+      // เชือก
+      c.strokeStyle = "#A16207"; c.lineWidth = 2;
+      c.beginPath(); c.moveTo(ax, ay + 4); c.lineTo(cx, hy); c.stroke();
+      c.beginPath(); c.moveTo(ax + 5, ay + 6); c.lineTo(kx, ky - 8); c.stroke();
+      // ป้ายความลึก
+      c.textAlign = "left"; c.fillStyle = "#fff"; c.font = "700 13px 'IBM Plex Sans Thai', sans-serif";
+      c.fillText(`ปลายหลุม ↓ ${S.drilledTo.toFixed(1)} ม.`, cx + 16, h - 12);
+      if (rig.label) { c.fillStyle = "#0F172A"; c.font = "600 12px 'IBM Plex Sans Thai', sans-serif"; c.fillText(rig.label, 12, gy - 10); }
+    }
+    const sleep = ms => new Promise(r => setTimeout(r, ms));
+    function tween(ms, fn) {
+      return new Promise(res => {
+        const t0 = performance.now();
+        const step = t => { const k = Math.min(1, (t - t0) / ms); fn(k); if (k < 1) requestAnimationFrame(step); else res(); };
+        requestAnimationFrame(step);
+      });
+    }
+
+    // ---------------- หน้าตัดหลุมเจาะ (SVG) ----------------
+    const COL = { top: 22, scale: 17, x: 52, w: 92 };
+    const ys = z => COL.top + z * COL.scale;
+    function renderColumn() {
+      const P = S.prof, d = S.drilledTo;
+      let g = "";
+      for (let z = 0; z <= TARGET; z += 3) {
+        g += `<line x1="${COL.x - 6}" x2="${COL.x}" y1="${ys(z)}" y2="${ys(z)}" stroke="#94A3B8"/><text x="${COL.x - 9}" y="${ys(z) + 4}" font-size="11" text-anchor="end" fill="#64748B">${z}</text>`;
+      }
+      P.layers.forEach(l => {
+        const a = l.from, b = Math.min(l.to, TARGET);
+        if (a >= TARGET) return;
+        const vis = Math.min(b, d);
+        if (vis > a) g += `<rect x="${COL.x}" y="${ys(a)}" width="${COL.w}" height="${(vis - a) * COL.scale}" fill="${LAYER[l.key].color}"/>`;
+        if (d >= b - 1e-6 || (d > a && d < b)) {
+          if (d > a) g += `<text x="${COL.x + COL.w / 2}" y="${ys((a + Math.min(b, d)) / 2) + 4}" font-size="10" text-anchor="middle" fill="#fff" font-weight="700">${LAYER[l.key].short}</text>`;
+        }
+      });
+      if (d < TARGET) {
+        g += `<rect x="${COL.x}" y="${ys(d)}" width="${COL.w}" height="${(TARGET - d) * COL.scale}" fill="#E5E7EB"/>`;
+        g += `<text x="${COL.x + COL.w / 2}" y="${ys((d + TARGET) / 2)}" font-size="28" text-anchor="middle" fill="#9CA3AF">?</text>`;
+      }
+      g += `<rect x="${COL.x}" y="${ys(0)}" width="${COL.w}" height="${TARGET * COL.scale}" fill="none" stroke="#334155"/>`;
+      if (d >= P.gwl) {
+        g += `<line x1="${COL.x}" x2="${COL.x + COL.w}" y1="${ys(P.gwl)}" y2="${ys(P.gwl)}" stroke="#2563EB" stroke-dasharray="4 3" stroke-width="1.5"/>`;
+        g += `<path d="M${COL.x + COL.w - 14} ${ys(P.gwl) - 8} h10 l-5 7 z" fill="#2563EB"/><text x="${COL.x + COL.w - 17}" y="${ys(P.gwl) - 2}" font-size="9" text-anchor="end" fill="#1D4ED8" font-weight="700">GWL</text>`;
+      }
+      P.points.forEach((p, i) => {
+        const y = ys(p.z);
+        if (p.star) g += `<text x="2" y="${y + 5}" font-size="14" fill="#D97706">★</text>`;
+        if (!p.done) return;
+        const mx = COL.x + COL.w + 10;
+        if (p.sampler === "ST") g += `<rect x="${mx}" y="${y - 5}" width="10" height="10" fill="#2563EB"/>`;
+        else g += `<circle cx="${mx + 5}" cy="${y}" r="5" fill="#C2410C"/><text x="${mx + 14}" y="${y + 4}" font-size="10" fill="#334155">${p.refusal ? "R" : "N=" + p.N}</text>`;
+      });
+      if (S.phase !== "finished" && S.cur < N_POINTS) {
+        const y = ys(S.prof.points[S.cur].z);
+        g += `<line x1="${COL.x - 4}" x2="${COL.x + COL.w + 4}" y1="${y}" y2="${y}" stroke="#DC2626" stroke-width="1.5" stroke-dasharray="2 2"/>`;
+      }
+      g += `<text x="${COL.x}" y="14" font-size="10" fill="#64748B">ลึก (ม.)  ■ ST  ● SS  ★ จุดตอกเอง</text>`;
+      $("#column").innerHTML = g;
+    }
+
+    // ---------------- ขั้นที่ ② : การเจาะ ----------------
+    const curPoint = () => S.prof.points[S.cur];
+    const needChoice = i => i === 0 || S.prof.points[i - 1].layer !== S.prof.points[i].layer;
+
+    function renderDrill() {
+      const P = S.prof, done = P.points.filter(p => p.done).length;
+      const p = curPoint();
+      $("#drill-status").innerHTML = S.phase === "finished"
+        ? `<span class="chip">✅ เจาะครบ ${N_POINTS} จุด ถึง ${TARGET} ม.</span><span class="chip">เลือกวิธีเก็บตัวอย่างผิด ${S.wrongChoices} ครั้ง</span>`
+        : `<span class="chip">จุดที่ ${S.cur + 1}/${N_POINTS}</span><span class="chip">ความลึก ${p.z.toFixed(1)} ม.</span>` +
+          (p.star ? `<span class="chip star-chip">★ จุดตอกเอง</span>` : "") +
+          `<span class="chip">ทำแล้ว ${done} จุด</span>`;
+
+      let panel = "", actions = "";
+      if (S.phase === "finished") {
+        panel = `<div class="fb ok">เจาะสำรวจเสร็จแล้ว! ไปดู Boring Log ในขั้นที่ ③</div>`;
+        actions = `<button type="button" class="lab-btn" data-go="3">ไปขั้นที่ ③ Boring Log →</button>`;
+      } else if (S.phase === "drill") {
+        panel = `<p class="lab-note">ขั้นต่อไป: เจาะล้างด้วยน้ำ (Wash boring) ลงไปถึง ${p.z.toFixed(1)} ม. แล้วเก็บตัวอย่าง</p>`;
+        actions = `<button type="button" class="lab-btn" data-act="drill">เจาะลงไปที่ ${p.z.toFixed(1)} ม.</button>
+          <button type="button" class="lab-btn outline" data-act="auto">ทำอัตโนมัติจนถึงจุดตัดสินใจถัดไป</button>
+          <button type="button" class="lab-btn outline" data-act="demo">สาธิตทั้งหมด (ข้ามการเจาะ)</button>`;
+      } else if (S.phase === "choose") {
+        panel = `<div class="fb info">พบชั้นดินใหม่ที่ ${p.z.toFixed(1)} ม. — <b>${LAYER[p.layer].name}</b><br><small>${LAYER[p.layer].desc}</small></div>
+          <p style="margin:.7rem 0 0"><b>เลือกวิธีเก็บตัวอย่างสำหรับชั้นนี้</b></p>
+          <div class="choice-row">
+            <button type="button" class="choice" data-pick="SS"><b>Split Spoon (SS) + SPT</b><span>ตอกด้วยค้อน 63.5 กก. ได้ค่า N แต่ตัวอย่างถูกรบกวน</span></button>
+            <button type="button" class="choice" data-pick="ST"><b>Shelby Tube (ST)</b><span>กดท่อผนังบาง ได้ตัวอย่างคงสภาพ ไม่มีค่า N</span></button>
+          </div>`;
+      } else if (S.phase === "sample") {
+        if (p.sampler === "ST") {
+          panel = `<p class="lab-note">กดท่อ Shelby (ASTM D1587) ลงในดินด้วยแรงสม่ำเสมอ แล้วดึงขึ้นมา ปิดหัวท้ายด้วยขี้ผึ้งเพื่อรักษาความชื้น</p>`;
+          actions = `<button type="button" class="lab-btn" data-act="push">กดท่อ Shelby เก็บตัวอย่าง ${p.id}</button>
+            <button type="button" class="lab-btn outline" data-act="auto">ทำอัตโนมัติจนถึงจุดตัดสินใจถัดไป</button>`;
+        } else {
+          const inc = S.blowInc;
+          panel = `<div style="display:flex;gap:1rem;align-items:center;flex-wrap:wrap">
+              <div><div class="lab-note">จำนวนครั้งในช่วงนี้</div><div class="blow-count">${S.blowN}</div></div>
+              <div class="lab-note" style="flex:1;min-width:200px">ตอกช่วงที่ <b>${Math.min(inc + 1, 3)}/3</b> ${inc === 0 ? "(ช่วงปรับฐาน ไม่นับเป็น N)" : "(นับเป็นค่า N)"} • หยุดเมื่อ: เกิน 50 ครั้งใน 15 ซม. ใด ๆ / เกิน 100 ครั้งรวม 3 ช่วง / ตอก 10 ครั้งแล้วไม่จม</div>
+            </div>
+            <div class="gauge">
+              <div class="gauge-bar">${[0, 1, 2].map(i => `<div class="seg ${i === 0 ? "seat" : ""}"><div class="fill" style="width:${S.pen[i] / 150 * 100}%"></div><span class="lbl">${i < inc ? p.blows[i] + " ครั้ง" : i === inc ? S.blowN + " ครั้ง" : "–"}</span></div>`).join("")}</div>
+              <div class="gauge-caption"><span>0–15 ซม. (seating)</span><span>15–30 ซม.</span><span>30–45 ซม.</span></div>
+            </div>`;
+          actions = `<button type="button" class="lab-btn" data-act="blow">🔨 ตอก 1 ครั้ง</button>
+            <button type="button" class="lab-btn outline" data-act="inc">ตอกจนครบช่วงนี้</button>` +
+            (p.star ? "" : `<button type="button" class="lab-btn outline" data-act="auto">ทำอัตโนมัติจนถึงจุดตัดสินใจถัดไป</button>`);
+        }
+      }
+      $("#drill-panel").innerHTML = panel;
+      $("#drill-actions").innerHTML = actions;
+      $("#drill-actions").querySelectorAll("button").forEach(b => (b.disabled = busy));
+      $("#drill-panel").querySelectorAll("button").forEach(b => (b.disabled = busy));
+      rig.label = S.phase === "sample" ? (curPoint().sampler === "ST" ? "Shelby Tube (กดท่อ ไม่ตอก)" : "Split Spoon + ค้อน SPT") : "";
+      $("#rig-tag").textContent = S.phase === "drill" ? "เครื่องเจาะแบบสามขา (Tripod) • Wash boring" : S.phase === "sample" ? (curPoint().sampler === "ST" ? "เก็บตัวอย่าง Shelby Tube" : "ทดสอบ SPT (ASTM D1586)") : "เครื่องเจาะแบบสามขา (Tripod)";
+      renderColumn();
+      drawRig();
+    }
+    function setFb(html) { $("#drill-fb").innerHTML = html; }
+
+    async function doDrill(fast) {
+      const p = curPoint(), from = S.drilledTo;
+      if (!fast) {
+        busy = true; renderDrill();
+        await tween(700, k => { S.drilledTo = from + (p.z - from) * k; renderColumn(); drawRig(); });
+        busy = false;
+      }
+      S.drilledTo = p.z;
+      if (needChoice(S.cur) && !S.chosen[p.layer]) S.phase = "choose";
+      else S.phase = "sample";
+      setFb("");
+      renderDrill();
+    }
+
+    function pick(choice) {
+      const p = curPoint();
+      if (choice === LAYER[p.layer].sampler) {
+        S.chosen[p.layer] = choice; S.phase = "sample";
+        setFb(`<div class="fb ok">${RIGHT_SAMPLER[choice]}</div>`);
+      } else {
+        S.wrongChoices++;
+        setFb(`<div class="fb bad"><b>ผลที่เกิดขึ้น:</b> ${WRONG_SAMPLER[p.layer]}<br>ลองเลือกใหม่อีกครั้ง</div>`);
+      }
+      renderDrill();
+    }
+
+    function finishPoint() {
+      const p = curPoint();
+      p.done = true;
+      S.cur++; S.blowInc = 0; S.blowN = 0; S.pen = [0, 0, 0];
+      if (S.cur >= N_POINTS) { S.phase = "finished"; S.drilledTo = TARGET; }
+      else S.phase = "drill";
+      renderTabs();
+    }
+
+    async function doPush(fast) {
+      if (!fast) {
+        busy = true; renderDrill();
+        await tween(600, k => { rig.label = `กดท่อ Shelby … ${Math.round(k * 100)}%`; drawRig(); });
+        busy = false;
+      }
+      const p = curPoint();
+      finishPoint();
+      if (!fast) setFb(`<div class="fb ok">ได้ตัวอย่าง ${p.id} ที่ ${p.z.toFixed(1)} ม. — ส่งห้องปฏิบัติการทดสอบ UC / Consolidation</div>`);
+      renderDrill();
+    }
+
+    // ตอก 1 ครั้ง: คืนค่า true เมื่อจบจุดนี้
+    async function blowOnce(fast) {
+      const p = curPoint(), i = S.blowInc;
+      const nInc = p.blows[i], mmInc = p.mm[i];
+      if (!fast) {
+        await tween(110, k => { rig.lift = k; drawRig(); });
+        await tween(70, k => { rig.lift = 1 - k; drawRig(); });
+        thud();
+      }
+      S.blowN++;
+      S.pen[i] = Math.min(150, mmInc * S.blowN / nInc);
+      if (S.blowN >= nInc) {
+        if (p.refusal && i === 2) {
+          if (!fast) setFb(`<div class="fb warn"><b>Refusal!</b> ตอกครบ 50 ครั้งแต่กระบอกจมเพียง ${mmInc} มม. ในช่วงที่ 3 — หยุดทดสอบและบันทึกเป็น 50/${mmInc} มม.</div>`);
+          finishPoint(); return true;
+        }
+        S.blowInc++; S.blowN = 0;
+        if (S.blowInc >= 3) {
+          if (!fast) setFb(`<div class="fb ok">ตัวอย่าง ${p.id} ที่ ${p.z.toFixed(1)} ม.: ${p.blows.join(" / ")} ครั้ง → <b>N = ${p.blows[1]} + ${p.blows[2]} = ${p.N} ครั้ง/ฟุต</b> (ไม่นับช่วงแรก)</div>`);
+          finishPoint(); return true;
+        }
+      }
+      return false;
+    }
+
+    async function blowAction(all) {
+      if (busy) return;
+      busy = true; renderDrill();
+      const startInc = S.blowInc;
+      let finished = false;
+      do { finished = await blowOnce(false); renderDrill(); } while (all && !finished && S.blowInc === startInc);
+      busy = false; renderDrill();
+    }
+
+    // ทำอัตโนมัติจนถึงจุดที่ต้องตัดสินใจ (เลือกวิธีเก็บตัวอย่าง หรือจุด ★)
+    async function autoRun(demo) {
+      if (busy) return;
+      busy = true; renderDrill();
+      while (S.phase !== "finished") {
+        const p = curPoint();
+        if (S.phase === "drill") {
+          S.drilledTo = p.z;
+          S.phase = needChoice(S.cur) && !S.chosen[p.layer] ? "choose" : "sample";
+        }
+        if (S.phase === "choose") {
+          if (!demo) break;
+          S.chosen[p.layer] = LAYER[p.layer].sampler; S.phase = "sample";
+        }
+        if (S.phase === "sample") {
+          if (p.star && p.sampler === "SS" && !demo && S.blowInc === 0 && S.blowN === 0) break;
+          if (p.sampler === "ST") finishPoint();
+          else { let f = false; while (!f) f = await blowOnce(true); }
+        }
+        renderColumn(); drawRig();
+        await sleep(demo ? 60 : 160);
+      }
+      busy = false;
+      if (S.phase === "choose") setFb(`<div class="fb info">หยุดอัตโนมัติ: เจอชั้นดินใหม่ ต้องเลือกวิธีเก็บตัวอย่าง</div>`);
+      else if (S.phase === "sample") setFb(`<div class="fb info">หยุดอัตโนมัติ: ถึงจุด <span class="star">★</span> แล้ว ลองตอก SPT เอง</div>`);
+      else setFb("");
+      renderDrill(); renderTabs();
+    }
+
+    // ---------------- ขั้นที่ ① ----------------
+    const DEPTH_OPTS = ["20 ม.", "30 ม.", "35–40 ม.", "50–60 ม."];
+    function renderStep1() {
+      const P = S.prof;
+      $("#project-info").innerHTML = `
+        <dt>โครงการ</dt><dd>อาคารสำนักงานสูง 5 ชั้น เขตบางเขน กรุงเทพฯ (โจทย์จำลอง)</dd>
+        <dt>หลุมเจาะ</dt><dd>BH-1 • เจาะล้าง (Wash Boring) ด้วยเครื่องสามขา</dd>
+        <dt>ระดับผิวดิน</dt><dd>+${P.elev.toFixed(2)} ม.รทก.</dd>
+        <dt>เครื่องมือ</dt><dd>${EH_TABLE.find(x => x.id === settings.eh).label.split(" —")[0]} • หลุม ${CB_TABLE.find(x => x.id === settings.cb).label.split(" (")[0]}</dd>`;
+      $("#depth-opts").innerHTML = DEPTH_OPTS.map((t, i) =>
+        `<button type="button" class="opt ${S.depthOk && i === 1 ? "right" : ""}" data-depth="${i}" ${S.depthOk ? "disabled" : ""}>${t}</button>`).join("");
+      if (S.depthOk) $("#depth-fb").innerHTML = `<div class="fb ok">ถูกต้อง! อาคารไม่เกิน 5 ชั้นในกรุงเทพฯ เจาะอย่างน้อย <b>30 ม.</b> เพื่อให้ผ่านชั้นดินเหนียวอ่อนและถึงชั้นทรายแรก
+        <div class="lab-actions" style="margin-top:.5rem"><button type="button" class="lab-btn" data-go="2">เริ่มเจาะสำรวจ →</button></div></div>`;
+    }
+
+    // ---------------- ขั้นที่ ③ ----------------
+    function renderLog() {
+      const P = S.prof;
+      $("#log-head").innerHTML = `
+        <div>PROJECT: <b>อาคาร 5 ชั้น (จำลอง)</b></div><div>BORING NO.: <b>BH-1</b></div>
+        <div>TOTAL DEPTH: <b>${TARGET.toFixed(2)} ม.</b></div><div>SURFACE ELEV.: <b>+${P.elev.toFixed(2)} ม.รทก.</b></div>
+        <div>OBSERVED WL: <b>${P.gwl.toFixed(1)} ม. จากผิวดิน</b></div><div>METHOD: <b>Wash Boring • SPT (${eh()}%)</b></div>`;
+      let prev = null;
+      $("#log-body").innerHTML = P.points.map(p => {
+        const info = LAYER[p.layer];
+        const blows = p.sampler === "ST" ? "—" : p.refusal ? `${p.blows[0]}-${p.blows[1]}-50/${p.mm[2]}มม.` : p.blows.join("-");
+        const N = p.sampler === "ST" ? "—" : p.refusal ? "R" : p.N;
+        const desc = prev !== p.layer ? info.desc : "〃";
+        prev = p.layer;
+        return `<tr class="${p.star ? "is-star" : ""}"><td class="num">${p.z.toFixed(1)}${p.star ? ' <span class="star">★</span>' : ""}</td>
+          <td class="sw" style="background:${info.color}"></td><td>${p.id}</td><td class="num">${blows}</td><td class="num"><b>${N}</b></td><td class="desc">${desc}</td></tr>`;
+      }).join("");
+      renderLogChart();
+
+      // คำถามรอยต่อชั้น
+      const pz = Math.floor(P.zs / DZ) * DZ;
+      const opts = [pz - 3, pz - 1.5, pz, pz + 1.5].map(a => ({ a, t: `${a.toFixed(1)}–${(a + DZ).toFixed(1)} ม.`, ok: Math.abs(a - pz) < 1e-6 }));
+      $("#log-opts").innerHTML = opts.map((o, i) =>
+        `<button type="button" class="opt ${S.logAnswered && o.ok ? "right" : ""}" data-log="${i}" data-ok="${o.ok}" ${S.logAnswered ? "disabled" : ""}>${o.t}</button>`).join("");
+      if (S.logAnswered) $("#log-fb").innerHTML = `<div class="fb ok">ถูกต้อง! ตัวอย่าง ST สุดท้ายของ Soft Clay อยู่ที่ ${pz.toFixed(1)} ม. และจุดถัดไปเป็นดินแข็งปานกลาง รอยต่อจึงอยู่ระหว่าง ${pz.toFixed(1)}–${(pz + DZ).toFixed(1)} ม. (ในงานจริงเราไม่รู้ตำแหน่งแน่นอนระหว่างจุดเก็บตัวอย่าง)</div>`;
+      else $("#log-fb").innerHTML = "";
+    }
+    function renderLogChart() {
+      const P = S.prof, x0 = 46, x1 = 285, y = z => 30 + z * 17.5, xs = n => x0 + (n / 60) * (x1 - x0);
+      let g = "";
+      P.layers.forEach(l => { const b = Math.min(l.to, TARGET); if (l.from < TARGET) g += `<rect x="${x0}" y="${y(l.from)}" width="${x1 - x0}" height="${(b - l.from) * 17.5}" fill="${LAYER[l.key].color}" opacity=".18"/>`; });
+      for (let n = 0; n <= 60; n += 10) g += `<line x1="${xs(n)}" x2="${xs(n)}" y1="${y(0)}" y2="${y(TARGET)}" stroke="#E5E7EB"/><text x="${xs(n)}" y="24" font-size="10" text-anchor="middle" fill="#64748B">${n}</text>`;
+      for (let z = 0; z <= TARGET; z += 3) g += `<line x1="${x0}" x2="${x1}" y1="${y(z)}" y2="${y(z)}" stroke="#F1F5F9"/><text x="${x0 - 6}" y="${y(z) + 4}" font-size="10" text-anchor="end" fill="#64748B">${z}</text>`;
+      g += `<text x="${(x0 + x1) / 2}" y="11" font-size="10.5" text-anchor="middle" fill="#334155" font-weight="600">SPT-N (ครั้ง/ฟุต)</text>`;
+      g += `<line x1="${x0}" x2="${x1}" y1="${y(P.gwl)}" y2="${y(P.gwl)}" stroke="#2563EB" stroke-dasharray="4 3"/><text x="${x1 - 2}" y="${y(P.gwl) - 3}" font-size="9.5" text-anchor="end" fill="#2563EB">GWL ${P.gwl.toFixed(1)} ม.</text>`;
+      const pts = P.points.filter(p => p.sampler === "SS");
+      const xy = pts.map(p => [p.refusal ? xs(60) : xs(p.N), y(p.z)]);
+      // เส้นเชื่อมเฉพาะจุดที่ต่อเนื่องกัน (ไม่ลากข้ามชั้นที่เก็บด้วย ST)
+      let seg = [];
+      const flush = () => { if (seg.length > 1) g += `<polyline points="${seg.map(a => a.join(",")).join(" ")}" fill="none" stroke="#C2410C" stroke-width="1.6"/>`; seg = []; };
+      P.points.forEach((p, i) => { if (p.sampler === "SS") seg.push(xy[pts.indexOf(p)]); else flush(); });
+      flush();
+      pts.forEach((p, i) => {
+        g += `<circle cx="${xy[i][0]}" cy="${xy[i][1]}" r="${p.star ? 5 : 3.5}" fill="${p.star ? "#D97706" : "#C2410C"}"/>`;
+        g += `<text x="${xy[i][0] + (p.refusal ? -8 : 7)}" y="${xy[i][1] + 4}" font-size="9.5" text-anchor="${p.refusal ? "end" : "start"}" fill="#334155">${p.refusal ? "R (>50)" : p.N}</text>`;
+      });
+      g += `<rect x="${x0}" y="${y(0)}" width="${x1 - x0}" height="${TARGET * 17.5}" fill="none" stroke="#334155"/>`;
+      $("#log-chart").innerHTML = g;
+    }
+
+    // ---------------- ขั้นที่ ④ ----------------
+    const FIELDS = [
+      { k: "Cd", label: "C<sub>d</sub>", hint: "จากความยาวก้านเจาะ", pct: 0.5, abs: 0.001, dp: 2 },
+      { k: "N60", label: "N<sub>60</sub>", hint: "ครั้ง/ฟุต", pct: 2, abs: 0.3, dp: 2 },
+      { k: "sig", label: "σ′<sub>o</sub>", hint: "kPa", pct: 2, abs: 1, dp: 1 },
+      { k: "CN", label: "C<sub>N</sub>", hint: "", pct: 2, abs: 0.02, dp: 3 },
+      { k: "N160", label: "(N<sub>1</sub>)<sub>60</sub>", hint: "ครั้ง/ฟุต", pct: 3, abs: 0.3, dp: 2 },
+      { k: "N160cs", label: "(N<sub>1</sub>)<sub>60,cs</sub>", hint: "Dilatancy (ทรายเท่านั้น)", pct: 3, abs: 0.3, dp: 2, sandOnly: true }
+    ];
+    const starPoints = () => S.prof.points.filter(p => p.star);
+
+    function renderLayerTable() {
+      const P = S.prof;
+      $("#layer-table").innerHTML = `<thead><tr><th>ชั้นดิน</th><th>ความลึก (ม.)</th><th>γ (kN/m³)</th></tr></thead><tbody>` +
+        P.layers.map(l => `<tr><td style="text-align:left"><span style="display:inline-block;width:10px;height:10px;background:${LAYER[l.key].color};border-radius:2px"></span> ${LAYER[l.key].name}</td>
+          <td class="num">${l.from.toFixed(1)} – ${l.key === "sand" ? TARGET.toFixed(1) + "+" : l.to.toFixed(1)}</td><td class="num">${LAYER[l.key].gamma.toFixed(1)}</td></tr>`).join("") +
+        `<tr><td style="text-align:left">ระดับน้ำใต้ดิน (z<sub>w</sub>)</td><td class="num" colspan="2">${P.gwl.toFixed(1)} ม. จากผิวดิน • γ<sub>w</sub> = 9.81 kN/m³</td></tr></tbody>`;
+    }
+
+    function renderCalc() {
+      renderLayerTable();
+      const solution = mode === "solution";
+      $("#star-cards").innerHTML = starPoints().map((p, si) => {
+        const c = calc(p), cl = classify(p, c);
+        const rows = FIELDS.filter(f => !f.sandOnly || c.soil === "sand").map(f => {
+          const v = c[f.k];
+          const cell = solution ? `<span class="val">${v.toFixed(f.dp)}</span>`
+            : `<input class="lab-answer" inputmode="decimal" data-exp="${v}" data-pct="${f.pct}" data-abs="${f.abs}" aria-label="${f.k} จุดที่ ${si + 1}">`;
+          return `<tr><th>${f.label}</th><td>${cell}</td><td class="hint">${f.hint}</td></tr>`;
+        }).join("");
+        const sel = solution ? `<span class="val">${cl.list[cl.idx].t}</span>`
+          : `<select class="lab-sel ask" data-acc="${[...cl.accepted].join(",")}" aria-label="จำแนกดิน จุดที่ ${si + 1}"><option value="">— เลือก —</option>${cl.list.map((o, i) => `<option value="${i}">${o.t}</option>`).join("")}</select>`;
+        const note = c.soil === "sand"
+          ? (c.dil ? "ทรายปนตะกอนใต้ระดับน้ำ และ (N₁)₆₀ > 15 → ต้องปรับแก้ Dilatancy" : "ไม่เข้าเงื่อนไข Dilatancy → (N₁)₆₀,cs = (N₁)₆₀")
+          : "ดินเหนียว: C<sub>N</sub> = 1";
+        return `<article class="star-card">
+          <h3><span class="star">★</span> จุดที่ ${si + 1} — ความลึก ${p.z.toFixed(1)} ม. (${p.id})</h3>
+          <dl class="kv">
+            <dt>ชั้นดิน</dt><dd>${LAYER[p.layer].short} (${c.soil === "sand" ? "ทราย" : "ดินเหนียว"})</dd>
+            <dt>N จากสนาม</dt><dd>${p.N} ครั้ง/ฟุต (${p.blows.join("/")})</dd>
+            <dt>ความยาวก้านเจาะ</dt><dd>${p.z.toFixed(1)} ม.</dd>
+            <dt>E<sub>h</sub> • C<sub>s</sub> • C<sub>b</sub></dt><dd>${eh()}% • ${cs().toFixed(2)} • ${cb().toFixed(2)}</dd>
+          </dl>
+          <table class="calc-table"><tbody>${rows}
+            <tr><th>จำแนกดิน</th><td colspan="2">${sel}<div class="hint" style="font-size:.74rem;color:var(--muted);margin-top:.2rem">${CLASS[sys].label}: ใช้${cl.basisText}</div></td></tr>
+          </tbody></table>
+          <p class="lab-note" style="margin:.5rem 0 0">${note}</p>
+        </article>`;
+      }).join("");
+      $("#calc-actions").hidden = solution;
+      $("#calc-score").hidden = solution || S.calcScore === null;
+      if (S.calcScore && !solution) setScore(S.calcScore);
+      $("#summary-wrap").hidden = !(solution || S.calcChecked);
+      renderSummary();
+    }
+
+    function checkField(inp) {
+      const exp = Number(inp.dataset.exp), pct = Number(inp.dataset.pct), abs = Number(inp.dataset.abs);
+      const raw = inp.value.trim().replace(/,/g, "");
+      const v = raw === "" ? NaN : Number(raw);
+      const ok = Number.isFinite(v) && Math.abs(v - exp) <= Math.max(Math.abs(exp) * pct / 100, abs);
+      inp.classList.toggle("is-correct", ok); inp.classList.toggle("is-wrong", !ok);
+      return ok;
+    }
+    function setScore(sc) {
+      const el = $("#calc-score");
+      el.textContent = `ถูก ${sc.ok} / ${sc.total} ช่อง (${Math.round(sc.ok / sc.total * 100)}%)`;
+      el.classList.toggle("all-ok", sc.ok === sc.total); el.hidden = false;
+    }
+    function checkCalc() {
+      let ok = 0, total = 0;
+      $("#star-cards").querySelectorAll(".lab-answer").forEach(i => { total++; if (checkField(i)) ok++; });
+      $("#star-cards").querySelectorAll("select.lab-sel").forEach(s => {
+        total++;
+        const good = s.value !== "" && s.dataset.acc.split(",").includes(s.value);
+        s.classList.remove("ask"); s.classList.toggle("is-correct", good); s.classList.toggle("is-wrong", !good);
+        if (good) ok++;
+      });
+      S.calcScore = { ok, total }; S.calcChecked = true;
+      setScore(S.calcScore);
+      $("#summary-wrap").hidden = false; renderSummary(); renderTabs();
+    }
+
+    function renderSummary() {
+      const rows = S.prof.points.filter(p => p.sampler === "SS").map(p => {
+        if (p.refusal) return `<tr><td class="num">${p.z.toFixed(1)}</td><td>${LAYER[p.layer].short}</td><td class="num">R</td><td colspan="6">Refusal (50/${p.mm[2]} มม.) — ไม่นำมาคำนวณ</td></tr>`;
+        const c = calc(p), cl = classify(p, c);
+        return `<tr class="${p.star ? "is-star" : ""}"><td class="num">${p.z.toFixed(1)}${p.star ? " ★" : ""}</td><td>${LAYER[p.layer].short}</td><td class="num">${p.N}</td>
+          <td class="num">${c.Cd.toFixed(2)}</td><td class="num">${c.N60.toFixed(1)}</td><td class="num">${c.sig.toFixed(1)}</td><td class="num">${c.CN.toFixed(2)}</td>
+          <td class="num">${c.N160.toFixed(1)}${c.dil ? ` → ${c.N160cs.toFixed(1)}` : ""}</td><td>${cl.list[cl.idx].t}</td></tr>`;
+      }).join("");
+      $("#summary-table").innerHTML = `<thead><tr><th>ลึก (ม.)</th><th>ชั้นดิน</th><th>N</th><th>C<sub>d</sub></th><th>N<sub>60</sub></th><th>σ′<sub>o</sub></th><th>C<sub>N</sub></th><th>(N<sub>1</sub>)<sub>60</sub></th><th>${CLASS[sys].label}</th></tr></thead><tbody>${rows}</tbody>`;
+    }
+
+    // ---------------- ขั้นที่ ⑤ ----------------
+    function pileOptions() {
+      const P = S.prof;
+      const stiffMid = R((P.zm + P.zst) / 2, 0), sandAt = Math.ceil(P.zst) + 2;
+      return [
+        { t: "ปลายเข็มในชั้นดินเหนียวอ่อน ที่ความลึกประมาณ 8 ม.", r: "wrong",
+          fb: "ไม่เหมาะ: ชั้นดินเหนียวอ่อนรับน้ำหนักได้น้อยและทรุดตัวมาก อีกทั้งการทรุดตัวของดินอ่อนรอบเสาเข็มยังทำให้เกิดแรงฉุดลง (negative skin friction)" },
+        { t: `ปลายเข็มในชั้นดินเหนียวแข็ง ที่ความลึกประมาณ ${stiffMid} ม.`, r: "partial",
+          fb: "พอใช้ได้: เสาเข็มแรงเสียดทานในดินเหนียวแข็งใช้กับอาคารขนาดเล็กได้ แต่ต้องตรวจสอบกำลังรับน้ำหนักและการทรุดตัว สำหรับอาคาร 5 ชั้น ชั้นทรายแน่นให้แรงแบกทานที่ปลายดีกว่า" },
+        { t: `ปลายเข็มในชั้นทรายแน่น ที่ความลึกประมาณ ${sandAt} ม.`, r: "right",
+          fb: "เหมาะสมที่สุด: ชั้นทรายแน่น (N > 30) ให้แรงแบกทานที่ปลายสูงและทรุดตัวน้อย เป็นชั้นวางปลายเสาเข็มที่นิยมในกรุงเทพฯ (ความยาวเข็มจริงต้องคำนวณจากน้ำหนักบรรทุกในวิชา Foundation Engineering)" },
+        { t: "ไม่ต้องใช้เสาเข็ม ใช้ฐานรากแผ่ที่ความลึก 1.5 ม.", r: "wrong",
+          fb: "ไม่เหมาะ: ใต้ชั้นผิวบนเป็นดินเหนียวอ่อนหนาหลายเมตร ฐานรากแผ่ของอาคาร 5 ชั้นจะทรุดตัวมาก" }
+      ];
+    }
+    function renderDecision() {
+      const opts = pileOptions();
+      $("#pile-opts").innerHTML = opts.map((o, i) => {
+        const cls = S.pileAnswer === null ? "" : i === S.pileAnswer ? o.r : (o.r === "right" ? "right" : "");
+        return `<button type="button" class="opt ${cls}" data-pile="${i}">${o.t}</button>`;
+      }).join("");
+      $("#pile-fb").innerHTML = S.pileAnswer === null ? "" :
+        `<div class="fb ${opts[S.pileAnswer].r === "right" ? "ok" : opts[S.pileAnswer].r === "partial" ? "warn" : "bad"}">${opts[S.pileAnswer].fb}</div>`;
+      const sc = S.calcScore;
+      $("#lab-summary").innerHTML = `
+        • เลือกวิธีเก็บตัวอย่างผิด <b>${S.wrongChoices}</b> ครั้ง<br>
+        • คำนวณจุด ★ ${sc ? `ถูก <b>${sc.ok}/${sc.total}</b> ช่อง` : "ยังไม่ได้ตรวจคำตอบ"}<br>
+        • ทุกจุดในหลุมนี้สุ่มขึ้นใหม่ทุกครั้งที่กด “สุ่มโจทย์ใหม่” ลองทำซ้ำเพื่อฝึกได้ไม่จำกัด`;
+    }
+
+    // ---------------- แท็บ ----------------
+    const STEPS = ["ภารกิจ", "เจาะและ SPT", "Boring Log", "คำนวณ", "ตัดสินใจ"];
+    function unlocked(n) { return n === 1 || (n === 2 && S.depthOk) || (n >= 3 && S.phase === "finished"); }
+    function doneStep(n) {
+      return (n === 1 && S.depthOk) || (n === 2 && S.phase === "finished") || (n === 3 && S.logAnswered) || (n === 4 && S.calcChecked) || (n === 5 && S.pileAnswer !== null);
+    }
+    function renderTabs() {
+      $("#tabs").innerHTML = STEPS.map((t, i) => {
+        const n = i + 1;
+        return `<button type="button" class="tab ${doneStep(n) ? "done" : ""}" role="tab" data-tab="${n}" aria-selected="${S.step === n}" ${unlocked(n) ? "" : "disabled"}>
+          <span class="no">${doneStep(n) ? "✓" : n}</span>${t}</button>`;
+      }).join("");
+    }
+    function go(n) {
+      if (!unlocked(n)) return;
+      S.step = n;
+      document.querySelectorAll("[data-step]").forEach(sec => (sec.hidden = Number(sec.dataset.step) !== n));
+      renderTabs();
+      if (n === 1) renderStep1();
+      if (n === 2) renderDrill();
+      if (n === 3) renderLog();
+      if (n === 4) renderCalc();
+      if (n === 5) renderDecision();
+      $("#tabs").scrollIntoView({ block: "nearest" });
+    }
+
+    // ---------------- events ----------------
+    document.addEventListener("click", e => {
+      const t = e.target.closest("button");
+      if (!t) return;
+      if (t.dataset.tab) go(Number(t.dataset.tab));
+      else if (t.dataset.go) go(Number(t.dataset.go));
+      else if (t.dataset.depth !== undefined) {
+        if (Number(t.dataset.depth) === 1) { S.depthOk = true; renderStep1(); renderTabs(); }
+        else { t.classList.add("wrong"); $("#depth-fb").innerHTML = `<div class="fb bad">ยังไม่ถูก ลองเปิดดูตารางความลึกหลุมเจาะด้านล่าง (คู่มือหน้า 7)</div>`; }
+      }
+      else if (t.dataset.pick) pick(t.dataset.pick);
+      else if (t.dataset.act && !busy) {
+        const a = t.dataset.act;
+        if (a === "drill") doDrill(false);
+        else if (a === "push") doPush(false);
+        else if (a === "blow") blowAction(false);
+        else if (a === "inc") blowAction(true);
+        else if (a === "auto") autoRun(false);
+        else if (a === "demo") autoRun(true);
+      }
+      else if (t.dataset.log !== undefined) {
+        if (t.dataset.ok === "true") { S.logAnswered = true; renderLog(); renderTabs(); }
+        else { t.classList.add("wrong"); $("#log-fb").innerHTML = `<div class="fb bad">ยังไม่ถูก ดูว่าตัวอย่าง ST ของ Soft Clay ตัวสุดท้ายอยู่ที่ความลึกเท่าใด และจุดถัดไปเป็นดินชนิดใด</div>`; }
+      }
+      else if (t.dataset.pile !== undefined) { S.pileAnswer = Number(t.dataset.pile); renderDecision(); renderTabs(); }
+      else if (t.dataset.mode) {
+        mode = t.dataset.mode;
+        document.querySelectorAll(".lab-mode button").forEach(b => b.setAttribute("aria-pressed", String(b === t)));
+        renderCalc();
+      }
+    });
+    $("#btn-check").addEventListener("click", checkCalc);
+    $("#btn-clear").addEventListener("click", () => { S.calcScore = null; renderCalc(); $("#calc-score").hidden = true; });
+    $("#sys").addEventListener("change", e => { sys = e.target.value; S.calcScore = null; renderCalc(); $("#calc-score").hidden = true; });
+    $("#btn-new").addEventListener("click", () => {
+      if (!confirm("สุ่มโจทย์ใหม่? ความคืบหน้าในหลุมนี้จะถูกล้าง")) return;
+      newState(); setFb(""); $("#depth-fb").innerHTML = ""; go(1);
+    });
+    $("#btn-sound").addEventListener("click", e => {
+      soundOn = !soundOn;
+      e.currentTarget.setAttribute("aria-pressed", String(soundOn));
+      e.currentTarget.textContent = soundOn ? "🔊 เสียงค้อน: เปิด" : "🔈 เสียงค้อน: ปิด";
+    });
+    function fillSelect(id, table, key) {
+      const el = $(id);
+      el.innerHTML = table.map(o => `<option value="${o.id}">${o.label}</option>`).join("");
+      el.value = settings[key];
+      el.addEventListener("change", () => { settings[key] = el.value; S.calcScore = null; renderStep1(); });
+    }
+    fillSelect("#set-eh", EH_TABLE, "eh");
+    fillSelect("#set-cb", CB_TABLE, "cb");
+    fillSelect("#set-cs", CS_TABLE, "cs");
+    window.addEventListener("resize", () => { if (S.step === 2) drawRig(); });
+
+    // สำหรับทดสอบความถูกต้องของสมการ (เปิด console แล้วเรียก SoilLab.check())
+    window.SoilLab = {
+      get state() { return S; },
+      calcFor: (z, N, soil, sig) => {
+        const Cd = cdOf(z), N60 = N * eh() * Cd * cs() * cb() / 60, CN = soil === "sand" ? Math.sqrt(100 / sig) : 1;
+        return { Cd, N60, CN, N160: CN * N60 };
+      }
+    };
+
+    newState();
+    go(1);
+  })();
+  </script>
+</body>
+</html>
