@@ -182,22 +182,23 @@ const MATERIALS_DATA = [
   },
 
   // --- 2. Soil Mechanics LAB ---
-  // เลข LAB ยึดตามแอปแบบทดสอบ (13 LAB): 01 Soil Investigation, 02 Atterberg, 04 Sieve, 06 Compaction, 08 Sand Cone
+  // เลข LAB ยึดตามแอปแบบทดสอบ (13 LAB) • lab ยึดมาตรฐาน ASTM เป็นหลัก
+  // url: "#" = แสดงเป็น "เร็ว ๆ นี้" (ใส่ลิงก์เมื่อ lab พร้อม)
   {
     courseId: "soil-mechanics-lab",
     type: "Virtual Lab",
     labCode: "LAB 01",
+    astmCode: "ASTM D1586 / D1587",
     title: "Soil Investigation (การสำรวจชั้นดิน)",
     description: "การเจาะสำรวจชั้นดิน การเก็บตัวอย่างดิน และการอ่านผล Boring Log (กำลังจัดเตรียมเนื้อหา)",
     tag: "HTML5 Simulation",
     url: "#"   // ← ใส่ลิงก์เมื่อพร้อม เช่น "labs/soil_investigation.html"
-  },
-  {
+  },  {
     courseId: "soil-mechanics-lab",
     type: "Virtual Lab",
     labCode: "LAB 02",
-    astmCode: "ASTM D4318",
-    title: "Atterberg Limits Test (Liquid Limit & Plastic Limit)",
+    astmCode: "ASTM D2216 / D4318",
+    title: "Water Content & Atterberg Limits (ปริมาณความชื้นและขีดจำกัดของอัตเตอร์เบิร์ก)",
     description: "ห้องปฏิบัติการเสมือนจริงการหาค่า Liquid Limit (Casagrande Cup) และ Plastic Limit พร้อมกราฟ Flow Curve",
     tag: "HTML5 Simulation",
     url: "labs/atterberg_limits_virtual_lab.html",
@@ -207,13 +208,22 @@ const MATERIALS_DATA = [
       "หาค่า Plastic Limit และคำนวณ Plasticity Index (PI)",
       "จำแนกดินเม็ดละเอียดด้วย Plasticity Chart ตามระบบ USCS"
     ]
+  },  {
+    courseId: "soil-mechanics-lab",
+    type: "Virtual Lab",
+    labCode: "LAB 03",
+    astmCode: "ASTM D854",
+    title: "Specific Gravity of Soil Solids – Gs (ความถ่วงจำเพาะของเม็ดดิน)",
+    description: "การหาค่าความถ่วงจำเพาะของเม็ดดินด้วยขวด Pycnometer",
+    tag: "HTML5 Simulation",
+    url: "#"
   },
   {
     courseId: "soil-mechanics-lab",
     type: "Virtual Lab",
     labCode: "LAB 04",
     astmCode: "ASTM D6913",
-    title: "Sieve Analysis Test (การวิเคราะห์ขนาดเม็ดดิน)",
+    title: "Sieve Analysis – Coarse-Grained Soil (การวิเคราะห์ขนาดเม็ดดินหยาบด้วยตะแกรงร่อน)",
     description: "จำลองการร่อนตะแกรงวิเคราะห์ขนาดเม็ดดิน พล็อตกราฟ Grain Size Distribution แบบโต้ตอบ",
     tag: "HTML5 Simulation",
     url: "labs/sieve_analysis.html",
@@ -223,13 +233,22 @@ const MATERIALS_DATA = [
       "เขียนกราฟการกระจายขนาดเม็ดดิน (Grain Size Distribution)",
       "หาค่า D10, D30, D60 และคำนวณ Cu, Cc เพื่อประเมินการคละตัวของดิน"
     ]
+  },  {
+    courseId: "soil-mechanics-lab",
+    type: "Virtual Lab",
+    labCode: "LAB 05",
+    astmCode: "ASTM D7928",
+    title: "Hydrometer Analysis – Fine-Grained Soil (การวิเคราะห์ขนาดเม็ดดินละเอียด)",
+    description: "การวิเคราะห์ขนาดเม็ดดินละเอียดด้วยไฮโดรมิเตอร์",
+    tag: "HTML5 Simulation",
+    url: "#"
   },
   {
     courseId: "soil-mechanics-lab",
     type: "Virtual Lab",
     labCode: "LAB 06",
-    astmCode: "ASTM D698",
-    title: "Standard Proctor Compaction Test (การบดอัดดิน)",
+    astmCode: "ASTM D698 / D1557",
+    title: "Compaction Test – Standard & Modified Proctor (การบดอัดดิน)",
     description: "การทดสอบหาความสัมพันธ์ระหว่างความชื้นและหน่วยน้ำหนักแห้งสูงสุด (OMC & MDD)",
     tag: "HTML5 Simulation",
     url: "labs/compaction_test.html",
@@ -239,14 +258,73 @@ const MATERIALS_DATA = [
       "เขียนกราฟความสัมพันธ์ความชื้น–หน่วยน้ำหนักแห้ง พร้อมเส้น Zero Air Voids",
       "หาค่า OMC และ MDD เพื่อใช้ควบคุมงานบดอัดในสนาม"
     ]
+  },  {
+    courseId: "soil-mechanics-lab",
+    type: "Virtual Lab",
+    labCode: "LAB 07",
+    astmCode: "ASTM D1883",
+    title: "California Bearing Ratio – CBR (อัตราส่วนรับน้ำหนักแคลิฟอร์เนีย)",
+    description: "การทดสอบหาค่า CBR ของดินบดอัดในห้องปฏิบัติการ",
+    tag: "HTML5 Simulation",
+    url: "#"
   },
   {
     courseId: "soil-mechanics-lab",
     type: "Virtual Lab",
     labCode: "LAB 08",
     astmCode: "ASTM D1556",
-    title: "Sand Cone Field Density Test (ความหนาแน่นในสนาม)",
-    description: "จำลองการทดสอบหาความหนาแน่นของดินในสนามด้วยวิธีกรวยทราย",
+    title: "Field Density Test – Sand Cone Method (ความหนาแน่นในสนาม)",
+    description: "การทดสอบความหนาแน่นในสนามด้วยวิธีกรวยทราย",
+    tag: "HTML5 Simulation",
+    url: "#"
+  },
+  {
+    courseId: "soil-mechanics-lab",
+    type: "Virtual Lab",
+    labCode: "LAB 09",
+    astmCode: "ASTM D2434 / D5084",
+    title: "Permeability Test – Constant & Falling Head (การซึมผ่านของน้ำ)",
+    description: "การทดสอบหาสัมประสิทธิ์การซึมผ่านของน้ำในดิน",
+    tag: "HTML5 Simulation",
+    url: "#"
+  },
+  {
+    courseId: "soil-mechanics-lab",
+    type: "Virtual Lab",
+    labCode: "LAB 10",
+    astmCode: "ASTM D2166",
+    title: "Unconfined Compression Test – UC (กำลังรับแรงอัดแบบไม่ถูกจำกัดด้านข้าง)",
+    description: "การทดสอบกำลังรับแรงอัดของดินเหนียวแบบไม่ถูกจำกัดด้านข้าง",
+    tag: "HTML5 Simulation",
+    url: "#"
+  },
+  {
+    courseId: "soil-mechanics-lab",
+    type: "Virtual Lab",
+    labCode: "LAB 11",
+    astmCode: "ASTM D3080",
+    title: "Direct Shear Test (กำลังรับแรงเฉือนโดยตรง)",
+    description: "การทดสอบกำลังรับแรงเฉือนของดินโดยตรง หาค่า c และ φ",
+    tag: "HTML5 Simulation",
+    url: "#"
+  },
+  {
+    courseId: "soil-mechanics-lab",
+    type: "Virtual Lab",
+    labCode: "LAB 12",
+    astmCode: "ASTM D2850 / D4767",
+    title: "Triaxial Compression Test – UU / CU / CD (แรงอัดสามแกน)",
+    description: "การทดสอบกำลังรับแรงอัดสามแกนและการวิเคราะห์วงกลมมอร์",
+    tag: "HTML5 Simulation",
+    url: "#"
+  },
+  {
+    courseId: "soil-mechanics-lab",
+    type: "Virtual Lab",
+    labCode: "LAB 13",
+    astmCode: "ASTM D2435",
+    title: "1-D Consolidation Test – Oedometer (การอัดตัวคายน้ำแบบหนึ่งมิติ)",
+    description: "การทดสอบการอัดตัวคายน้ำ หาค่า Cc, Cr และ Cv",
     tag: "HTML5 Simulation",
     url: "#"
   },
