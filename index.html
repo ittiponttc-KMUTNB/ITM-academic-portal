@@ -15,7 +15,7 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+Thai:wght@400;500;600;700&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="assets/site.css?v=21" />
+  <link rel="stylesheet" href="assets/site.css?v=22" />
   <style>
     /* ---------- Hero ---------- */
     .hero {
@@ -278,6 +278,9 @@
         <p class="section-sub">เข้าใช้งานได้ทันทีผ่านเบราว์เซอร์ ทั้งบนคอมพิวเตอร์และมือถือ</p>
       </div>
       <div class="labs-strip" id="labs-strip"></div>
+      <div class="research-toggle-wrap" id="labs-toggle-wrap" hidden>
+        <button type="button" class="research-toggle" id="labs-toggle" aria-expanded="false" aria-controls="labs-strip"></button>
+      </div>
     </section>
 
     <section class="section" id="classroom">
@@ -335,8 +338,8 @@
   </button>
 
   <script src="https://unpkg.com/lucide@1.86.0/dist/umd/lucide.min.js"></script>
-  <script src="data.js?v=21"></script>
-  <script src="assets/site.js?v=21"></script>
+  <script src="data.js?v=22"></script>
+  <script src="assets/site.js?v=22"></script>
   <script>
     const P = PROFILE_DATA;
 
@@ -383,11 +386,28 @@
     }
 
     // ---------- Featured (ready) Virtual Labs & Tools ----------
+    // หน้าแรกแสดงเฉพาะรายการ featured: true ใน data.js (ไม่มีเลย = LABS_PREVIEW ใบแรก) ที่เหลืออยู่หลังปุ่ม "ดูทั้งหมด"
+    const LABS_PREVIEW = 3;
+    let labsExpanded = false;
+
     function renderFeaturedLabs() {
       const ready = MATERIALS_DATA.filter(m => (m.type === "Virtual Lab" || m.type === "Tool") && isReady(m.url));
       const section = document.getElementById("labs");
       if (ready.length === 0) { section.remove(); document.querySelector('a[href="#labs"]')?.remove(); return; }
-      document.getElementById("labs-strip").innerHTML = ready.map(m => {
+      let preview = ready.filter(m => m.featured);
+      if (preview.length === 0) preview = ready.slice(0, LABS_PREVIEW);
+      const canCollapse = ready.length > preview.length;
+      const shown = canCollapse && !labsExpanded ? preview : ready;
+      const $wrap = document.getElementById("labs-toggle-wrap");
+      const $toggle = document.getElementById("labs-toggle");
+      $wrap.hidden = !canCollapse;
+      if (canCollapse) {
+        $toggle.setAttribute("aria-expanded", String(labsExpanded));
+        $toggle.innerHTML = labsExpanded
+          ? `พับเก็บ แสดงเฉพาะตัวอย่าง ${preview.length} รายการ ${icon("chevron-down", 18)}`
+          : `ดู Virtual Labs และเครื่องมือทั้งหมด (${ready.length} รายการ) ${icon("chevron-down", 18)}`;
+      }
+      document.getElementById("labs-strip").innerHTML = shown.map(m => {
         const c = COURSES_DATA.find(x => x.id === m.courseId) || {};
         return `
           <a ${linkAttrs(m.url)} class="lab-tile rise" style="--course-color:${esc(c.color)};--course-light:${esc(c.lightBg)}">
@@ -607,6 +627,12 @@
 
     renderHero();
     renderFeaturedLabs();
+    document.getElementById("labs-toggle").addEventListener("click", () => {
+      labsExpanded = !labsExpanded;
+      renderFeaturedLabs();
+      refreshIcons();
+      if (!labsExpanded) document.getElementById("labs").scrollIntoView({ behavior: "smooth", block: "start" });
+    });
     renderClassroom();
     renderCourses();
     initResearch();
