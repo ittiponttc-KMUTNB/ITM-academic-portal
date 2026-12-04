@@ -479,7 +479,23 @@ const MATERIALS_DATA = [
     url: "#"
   },
 
-  // --- 6. Material Testing ---
+  // --- 6. Material Testing ---  (รหัสแยกตามวัสดุ: CON = คอนกรีต, STEEL = เหล็ก, TIMBER = ไม้, ALT = วัสดุทางเลือก)
+  {
+    courseId: "material-testing",
+    type: "Virtual Lab",
+    labCode: "CON 00",
+    astmCode: "ACI 211.1-91",
+    title: "Concrete Mix Design (การออกแบบสัดส่วนผสมคอนกรีต)",
+    description: "ออกแบบส่วนผสมคอนกรีต 1 m³ ด้วยวิธีปริมาตรสัมบูรณ์ เปิดตาราง ACI แบบโต้ตอบ ปรับแก้ความชื้นหน้างาน และคำนวณแบตช์ทดลอง โจทย์แยกกลุ่ม 1–50",
+    tag: "HTML5 Simulation",
+    url: "labs/concrete-00-mix-design.html",
+    image: "images/labs/concrete-00.jpg",
+    objectives: [ // ตรงกับ CLO ใน spec (อาจารย์ตรวจแล้ว 4 ธ.ค. 2569)
+      "เลือกค่า Slump และ NMSA ให้เหมาะกับชนิดโครงสร้างและระยะเหล็กเสริม",
+      "เปิดตาราง ACI 211.1 หาน้ำ ฟองอากาศ w/c และปริมาตรหิน (รวมการ interpolate)",
+      "คำนวณส่วนผสมต่อ 1 m³ ด้วยวิธีปริมาตรสัมบูรณ์ และปรับแก้ความชื้นหน้างาน"
+    ]
+  },
   {
     courseId: "material-testing",
     type: "Lecture Notes",

@@ -1,0 +1,791 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>CON 00: การออกแบบสัดส่วนผสมคอนกรีต (ACI 211.1) - Virtual Lab | KMUTNB</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+Thai:wght@400;500;600;700&family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;600&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="shared/lab-shell.css?v=1" />
+  <style>
+    .lab-page { --lab-color: #0F766E; --lab-light: #F0FDFA; --carry: #C2410C; --carry-bg: #FFEDD5;
+      --c-water: #38BDF8; --c-cement: #94A3B8; --c-ca: #78716C; --c-air: #E0F2FE; --c-fa: #E4C590; }
+    .mono { font-family: 'JetBrains Mono', ui-monospace, monospace; }
+    .head-row { display: flex; justify-content: space-between; align-items: flex-end; gap: 1rem; flex-wrap: wrap; }
+    .head-tools { display: flex; gap: .45rem; flex-wrap: wrap; align-items: center; }
+    .icon-btn { display: inline-flex; align-items: center; gap: .35rem; font: inherit; font-size: .85rem; font-weight: 600; cursor: pointer;
+      border: 1px solid var(--border); background: #fff; color: var(--text); border-radius: 10px; padding: .4rem .75rem; }
+    .icon-btn:hover { border-color: var(--lab-color); color: var(--lab-color); }
+    .icon-btn[aria-pressed="true"] { background: var(--lab-light); border-color: var(--lab-color); color: var(--lab-color); }
+    .icon-btn svg { width: 16px; height: 16px; }
+    .icon-btn:focus-visible, .pick:focus-visible, .aci td.pickable:focus-visible { outline: 3px solid #F59E0B; outline-offset: 2px; }
+
+    .od-badge { display: inline-flex; gap: .4rem; align-items: center; font-size: .82rem; font-weight: 600; color: #1E3A8A; background: #EFF6FF; border: 1px solid #BFDBFE; border-radius: 8px; padding: .3rem .6rem; }
+    .scope { display: flex; gap: .5rem; flex-wrap: wrap; margin-top: .6rem; }
+
+    /* โจทย์ */
+    .prob-bar { display: flex; gap: .6rem; flex-wrap: wrap; align-items: center; margin-bottom: .9rem; }
+    .prob-bar select, .prob-grid input, .prob-grid select, .batch-sel { font: inherit; font-size: .9rem; padding: .35rem .5rem; border: 1px solid var(--border); border-radius: 8px; background: #fff; }
+    .prob-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(190px, 1fr)); gap: .55rem; }
+    .pf { border: 1px solid var(--border); border-radius: 10px; padding: .45rem .65rem; background: #FAFAF9; }
+    .pf .k { font-size: .76rem; color: var(--muted); display: block; }
+    .pf .v { font-weight: 700; font-size: 1rem; }
+    .pf input, .pf select { width: 100%; margin-top: .15rem; }
+    .pf.group-head { grid-column: 1 / -1; background: none; border: 0; padding: .3rem 0 0; font-weight: 700; font-size: .85rem; color: var(--lab-color); }
+
+    /* ขั้นตอน */
+    .steps { display: grid; gap: 1rem; }
+    .step { border: 1px solid var(--border); border-radius: 14px; padding: .9rem 1rem; background: #fff; }
+    .step h3 { margin: 0 0 .5rem; font-size: 1rem; display: flex; gap: .5rem; align-items: center; flex-wrap: wrap; }
+    .step .n { display: inline-grid; place-items: center; width: 1.7rem; height: 1.7rem; border-radius: 50%; background: var(--lab-color); color: #fff; font-size: .85rem; flex-shrink: 0; }
+    .step .ref { font-size: .75rem; font-weight: 600; color: var(--muted); background: #F1F5F9; border-radius: 6px; padding: .1rem .45rem; }
+    .step.done .n { background: var(--ok); }
+    .picks { display: flex; flex-wrap: wrap; gap: .4rem; margin: .5rem 0; }
+    .pick { font: inherit; font-size: .88rem; font-weight: 600; cursor: pointer; border: 1.5px solid var(--border); background: #fff; border-radius: 10px; padding: .4rem .8rem; }
+    .pick:hover { border-color: var(--lab-color); }
+    .pick.sel { border-color: var(--lab-color); background: var(--lab-light); color: var(--lab-color); }
+    .pick.good { border-color: var(--ok); background: var(--ok-bg); color: var(--ok); }
+    .pick.bad { border-color: var(--bad); background: var(--bad-bg); color: var(--bad); }
+    .fb { border-radius: 10px; padding: .55rem .75rem; font-size: .88rem; margin-top: .5rem; }
+    .fb.ok { background: var(--ok-bg); color: #14532D; }
+    .fb.bad { background: var(--bad-bg); color: #7F1D1D; }
+    .fb.warn { background: var(--carry-bg); color: #7C2D12; }
+    .fb.info { background: #F1F5F9; color: var(--text); }
+    .fb b { font-weight: 700; }
+    .two { display: grid; grid-template-columns: minmax(0, 1.1fr) minmax(0, 1fr); gap: 1rem; align-items: start; }
+    @media (max-width: 760px) { .two { grid-template-columns: minmax(0, 1fr); } }
+    .steps > *, .two > *, .cube-wrap > *, .lab-card { min-width: 0; }
+    .steps { grid-template-columns: minmax(0, 1fr); }
+
+    /* ตาราง ACI */
+    .aci { border-collapse: collapse; font-size: .84rem; width: 100%; }
+    .aci th, .aci td { border: 1px solid var(--border); padding: .35rem .45rem; text-align: center; }
+    .aci th { background: #F1F5F9; font-weight: 600; }
+    .aci td { font-family: 'JetBrains Mono', ui-monospace, monospace; }
+    .aci td.pickable { cursor: pointer; }
+    .aci td.pickable:hover { background: #FEF9C3; }
+    .aci .hl-row, .aci .hl-col { background: #FEF9C3; }
+    .aci .hl-cell { background: #FDE047 !important; font-weight: 700; outline: 2px solid #CA8A04; outline-offset: -2px; }
+    .aci .hl-good { background: var(--ok-bg) !important; color: var(--ok); font-weight: 700; outline: 2px solid var(--ok); outline-offset: -2px; }
+    .aci .hl-bad { background: var(--bad-bg) !important; color: var(--bad); font-weight: 700; outline: 2px solid var(--bad); outline-offset: -2px; }
+    .aci caption { caption-side: top; text-align: left; font-weight: 600; font-size: .82rem; color: var(--muted); padding-bottom: .3rem; }
+    .aci th.row-me { background: #FEF08A; }
+    .interp { font-family: 'JetBrains Mono', ui-monospace, monospace; font-size: .84rem; background: #F8FAFC; border: 1px dashed #CBD5E1; border-radius: 8px; padding: .5rem .7rem; margin-top: .5rem; overflow-x: auto; white-space: nowrap; }
+
+    /* ภาพตัดแบบหล่อ */
+    .section-svg { width: 100%; max-width: 420px; height: auto; display: block; margin: 0 auto; }
+
+    /* กล่อง 1 m³ */
+    .cube-wrap { display: grid; grid-template-columns: 150px minmax(0, 1fr); gap: 1rem; align-items: stretch; }
+    @media (max-width: 520px) { .cube-wrap { grid-template-columns: 96px minmax(0, 1fr); } .lg .val { font-size: .72rem; } }
+    .cube { position: relative; height: 340px; border: 3px solid #334155; border-top-style: dashed; border-radius: 0 0 10px 10px; background: repeating-linear-gradient(45deg, #F8FAFC 0 8px, #F1F5F9 8px 16px); display: flex; flex-direction: column-reverse; overflow: hidden; }
+    .layer { height: 0; transition: height .7s cubic-bezier(.2,.8,.2,1); display: grid; place-items: center; font-size: .72rem; font-weight: 700; color: #0F172A; overflow: hidden; white-space: nowrap; border-top: 1px solid rgba(15,23,42,.15); }
+    .layer.water { background: var(--c-water); }
+    .layer.cement { background: var(--c-cement); }
+    .layer.ca { background: radial-gradient(circle at 30% 40%, #A8A29E 0 6px, transparent 7px) 0 0/22px 18px, radial-gradient(circle at 70% 70%, #57534E 0 5px, transparent 6px) 0 0/26px 20px, var(--c-ca); color: #fff; }
+    .layer.air { background: radial-gradient(circle, #fff 0 3px, transparent 4px) 0 0/14px 12px, var(--c-air); }
+    .layer.fa { background: radial-gradient(circle, #C8A86A 0 1.5px, transparent 2px) 0 0/6px 6px, var(--c-fa); }
+    .cube-legend { display: grid; gap: .35rem; align-content: start; font-size: .86rem; }
+    .lg { display: grid; grid-template-columns: 14px 1fr auto; gap: .5rem; align-items: center; padding: .3rem .45rem; border-radius: 8px; border: 1px solid var(--border); opacity: .45; transition: opacity .3s; }
+    .lg.on { opacity: 1; }
+    .lg i { width: 14px; height: 14px; border-radius: 3px; }
+    .lg .val { font-family: 'JetBrains Mono', ui-monospace, monospace; font-size: .8rem; text-align: right; }
+    .lg.total { border-style: dashed; opacity: 1; font-weight: 700; }
+
+    /* Data sheet */
+    .ds td, .ds th { text-align: left; }
+    .ds td.c { text-align: center; }
+    .ds .src { font-size: .78rem; color: var(--muted); }
+    .ds .stepcol { width: 3rem; text-align: center; font-weight: 700; color: var(--lab-color); }
+    .ds .unit { font-size: .8rem; color: var(--muted); white-space: nowrap; }
+    .ds .val { font-family: 'JetBrains Mono', ui-monospace, monospace; font-weight: 700; text-align: center; }
+    .lab-answer.is-carry { border-color: var(--carry); background: var(--carry-bg); }
+    .legend-row { display: flex; gap: .8rem; flex-wrap: wrap; font-size: .8rem; color: var(--muted); margin-top: .5rem; }
+    .legend-row span::before { content: ""; display: inline-block; width: 11px; height: 11px; border-radius: 3px; margin-right: .3rem; vertical-align: -1px; border: 1.5px solid; }
+    .legend-row .l-ok::before { background: var(--ok-bg); border-color: var(--ok); }
+    .legend-row .l-carry::before { background: var(--carry-bg); border-color: var(--carry); }
+    .legend-row .l-bad::before { background: var(--bad-bg); border-color: var(--bad); }
+    .traps { display: grid; gap: .45rem; margin-top: .6rem; }
+
+    /* สรุป */
+    .locked { text-align: center; padding: 1.6rem 1rem; border: 2px dashed var(--border); border-radius: 12px; color: var(--muted); }
+    .predict { display: flex; gap: .8rem; align-items: center; flex-wrap: wrap; background: linear-gradient(135deg, var(--lab-light), #fff); border: 1px solid #99F6E4; border-radius: 12px; padding: .8rem 1rem; margin-top: .9rem; }
+    .predict .big { font-size: 1.5rem; font-weight: 700; color: var(--lab-color); }
+    .note-box { background: #FFFBEB; border: 1px solid #FDE68A; border-radius: 12px; padding: .7rem .9rem; font-size: .88rem; margin-top: .9rem; }
+    .note-box b { color: #92400E; }
+    .formula { display: none; }
+    .formula.open { display: block; }
+    .formula dl { display: grid; grid-template-columns: max-content 1fr; gap: .35rem 1rem; font-size: .88rem; margin: 0; }
+    .formula dt { font-weight: 700; color: var(--lab-color); }
+    .formula dd { margin: 0; font-family: 'JetBrains Mono', ui-monospace, monospace; font-size: .84rem; }
+    .saved { font-size: .85rem; color: var(--ok); font-weight: 600; }
+    .warn-box { margin-top: .6rem; }
+    @media (max-width: 520px) { .formula dl { grid-template-columns: 1fr; } .formula dt { margin-top: .4rem; } }
+  </style>
+</head>
+<body class="lab-page" data-mode="practice">
+  <header class="lab-head">
+    <div class="lab-wrap head-row">
+      <div>
+        <span class="lab-code">CON 00 • ACI 211.1-91</span>
+        <h1>การออกแบบสัดส่วนผสมคอนกรีต (Concrete Mix Design)</h1>
+        <p>ออกแบบส่วนผสมคอนกรีต 1 m³ ด้วยวิธีปริมาตรสัมบูรณ์ ปรับแก้ความชื้นหน้างาน แล้วส่งต่อไปทดสอบ Slump (CON 02) และกำลังอัด (CON 09)</p>
+      </div>
+      <div class="head-tools">
+        <div class="lab-mode" role="group" aria-label="เลือกโหมด">
+          <button type="button" data-mode="practice" aria-pressed="true">โหมดฝึกหัด</button>
+          <button type="button" data-mode="teacher" aria-pressed="false">โหมดผู้สอน (เฉลย)</button>
+        </div>
+        <button type="button" class="icon-btn" id="btn-formula" aria-pressed="false" aria-controls="formula">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M4 7h16M4 12h10M4 17h7"/><path d="m16 15 4 4m0-4-4 4"/></svg> สูตร
+        </button>
+        <button type="button" class="icon-btn" id="btn-sound" aria-pressed="true" title="เปิด/ปิดเสียง">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M11 5 6 9H2v6h4l5 4z"/><path class="wave" d="M15.5 8.5a5 5 0 0 1 0 7M19 5a10 10 0 0 1 0 14"/></svg> <span>เสียง</span>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <main class="lab-wrap">
+    <section class="lab-card formula" id="formula" aria-label="สรุปสูตร">
+      <h2>สรุปสูตร (ACI 211.1 วิธีปริมาตรสัมบูรณ์)</h2>
+      <dl>
+        <dt>NMSA</dt><dd>≤ min( b/5 , t/3 (พื้น) , 3s/4 ) → ปัดลงเป็นขนาดมาตรฐาน</dd>
+        <dt>f'cr</dt><dd>f'c &lt; 21: f'c + 7.0 · 21–35: f'c + 8.3 · &gt; 35: 1.10 f'c + 5.0 (MPa)</dd>
+        <dt>Interpolate</dt><dd>y = y₁ + (x − x₁)/(x₂ − x₁) × (y₂ − y₁)</dd>
+        <dt>ซีเมนต์</dt><dd>C = W / (w/c)</dd>
+        <dt>หิน (OD)</dt><dd>CA = (b/b₀) × DRUW</dd>
+        <dt>ปริมาตร</dt><dd>V = M / (SG × 1000) · V_air = Air/100 · V_W = W/1000</dd>
+        <dt>ทราย (OD)</dt><dd>FA = [1 − (V_W + V_C + V_CA + V_air)] × SG_FA × 1000</dd>
+        <dt>หน้างาน</dt><dd>CA_f = CA(1 + MC/100) · FA_f = FA(1 + MC/100)</dd>
+        <dt>น้ำปรับแก้</dt><dd>W_adj = W − CA(MC−Abs)/100 − FA(MC−Abs)/100</dd>
+        <dt>T</dt><dd>T = (W + C + CA + FA) / (1 − Air/100)</dd>
+      </dl>
+    </section>
+
+    <section class="lab-card">
+      <h2>วัตถุประสงค์การเรียนรู้</h2>
+      <ol>
+        <li>เลือกค่า Slump และ NMSA ให้เหมาะกับชนิดโครงสร้างและระยะเหล็กเสริม</li>
+        <li>เปิดตาราง ACI 211.1 หาปริมาณน้ำ ฟองอากาศ w/c และปริมาตรมวลรวมหยาบ (รวมการ interpolate)</li>
+        <li>คำนวณสัดส่วนผสมต่อ 1 m³ ด้วยวิธีปริมาตรสัมบูรณ์</li>
+        <li>ปรับแก้ความชื้นมวลรวมหน้างาน และคำนวณน้ำหนักชั่งสำหรับแบตช์ทดลอง</li>
+        <li>อธิบายผลของ w/c ต่อกำลังอัดและความสามารถเทได้ (พิสูจน์ต่อใน CON 02 และ CON 09)</li>
+      </ol>
+      <div class="scope">
+        <span class="od-badge">ฐาน SG และมวลมวลรวม = OD (อบแห้ง) ทั้งระบบ · MC/Abs อิง OD</span>
+        <span class="od-badge">คอนกรีตไม่กักกระจายฟองอากาศ (Non-air-entrained)</span>
+        <span class="od-badge">SG ซีเมนต์ 3.15 · น้ำ 1000 kg/m³</span>
+      </div>
+    </section>
+
+    <section class="lab-card" id="problem">
+      <h2>โจทย์</h2>
+      <div class="prob-bar">
+        <label>กลุ่มที่ <select id="group" aria-label="เลือกกลุ่ม"></select></label>
+        <button type="button" class="lab-btn" id="btn-random">สุ่มโจทย์</button>
+        <button type="button" class="lab-btn outline" id="btn-custom" aria-pressed="false">กรอกเอง</button>
+        <span class="lab-note" id="prob-note"></span>
+      </div>
+      <div class="prob-grid" id="prob-grid"></div>
+    </section>
+
+    <section class="lab-card">
+      <h2>1. โต๊ะออกแบบ</h2>
+      <div class="steps">
+        <div class="step" id="st1">
+          <h3><span class="n">1</span> เลือก Slump เป้าหมาย <span class="ref">Table 6.3.1</span></h3>
+          <div class="two">
+            <div class="lab-table-wrap"><table class="aci" id="t631"></table></div>
+            <div>
+              <p class="lab-note" style="margin-top:0">เลือกช่วง Slump ของ Table 6.3.3 ที่เหมาะกับโครงสร้างนี้</p>
+              <div class="picks" id="pick-slump"></div>
+              <div id="fb1"></div>
+            </div>
+          </div>
+        </div>
+
+        <div class="step" id="st2">
+          <h3><span class="n">2</span> เลือกขนาดโตสุดของมวลรวม (NMSA) <span class="ref">ACI 318 / ACI 211.1 §6.3.2</span></h3>
+          <div class="two">
+            <div><svg class="section-svg" id="sec-svg" viewBox="0 0 420 250" role="img" aria-label="ภาพตัดแบบหล่อและช่องว่างเหล็กเสริม"></svg></div>
+            <div>
+              <div id="nmsa-limits"></div>
+              <div class="picks" id="pick-nmsa"></div>
+              <div id="fb2"></div>
+            </div>
+          </div>
+        </div>
+
+        <div class="step" id="st3">
+          <h3><span class="n">3</span> หาปริมาณน้ำ W และฟองอากาศ <span class="ref">Table 6.3.3</span></h3>
+          <p class="lab-note" style="margin-top:0">คลิกช่องปริมาณน้ำที่ตรงกับ Slump (ขั้น 1) และ NMSA (ขั้น 2)</p>
+          <div class="lab-table-wrap"><table class="aci" id="t633"></table></div>
+          <div id="fb3"></div>
+        </div>
+
+        <div class="step" id="st4">
+          <h3><span class="n">4</span> กำลังอัดเฉลี่ยที่ต้องการ f'cr → w/c <span class="ref">ACI 318 · Table 6.3.4(a)</span></h3>
+          <div class="two">
+            <div class="lab-table-wrap"><table class="aci" id="tfcr"></table></div>
+            <div class="lab-table-wrap"><table class="aci" id="t634"></table></div>
+          </div>
+          <div id="fb4"></div>
+        </div>
+
+        <div class="step" id="st6">
+          <h3><span class="n">5</span> ซีเมนต์ C และปริมาตรหิน b/b₀ <span class="ref">Table 6.3.6</span></h3>
+          <div class="lab-table-wrap"><table class="aci" id="t636"></table></div>
+          <div id="fb6"></div>
+        </div>
+
+        <div class="step" id="st7">
+          <h3><span class="n">6</span> เติมกล่องคอนกรีต 1 m³ (ปริมาตรสัมบูรณ์) → ทรายคือส่วนที่เหลือ</h3>
+          <div class="cube-wrap">
+            <div class="cube" id="cube" aria-label="กล่องคอนกรีต 1 ลูกบาศก์เมตร">
+              <div class="layer water" data-k="VW"></div>
+              <div class="layer cement" data-k="VC"></div>
+              <div class="layer ca" data-k="VCA"></div>
+              <div class="layer air" data-k="VA"></div>
+              <div class="layer fa" data-k="VFA"></div>
+            </div>
+            <div>
+              <div class="cube-legend" id="cube-legend"></div>
+              <div class="lab-actions" id="cube-actions">
+                <button type="button" class="lab-btn" id="btn-fill">เติมทีละชั้น</button>
+                <button type="button" class="lab-btn outline" id="btn-empty">เทออก</button>
+              </div>
+              <p class="lab-note" id="cube-note"></p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="lab-card" id="record">
+      <h2>2. Data Sheet</h2>
+      <p class="lab-note" id="ds-intro" style="margin-top:0"></p>
+      <div class="lab-table-wrap">
+        <table class="lab-table ds">
+          <thead><tr><th class="stepcol">ขั้น</th><th>รายการ</th><th>สูตร / ที่มา</th><th class="c">ค่า</th><th>หน่วย</th></tr></thead>
+          <tbody id="ds-body"></tbody>
+        </table>
+      </div>
+      <div class="legend-row" id="ds-legend">
+        <span class="l-ok">ถูกต้อง</span>
+        <span class="l-carry">วิธีถูก แต่ค่าตั้งต้น (ขั้นก่อน) ผิด</span>
+        <span class="l-bad">ยังไม่ถูก</span>
+      </div>
+      <div class="lab-actions" id="ds-actions">
+        <button type="button" class="lab-btn" id="btn-check">ตรวจคำตอบ</button>
+        <button type="button" class="lab-btn outline" id="btn-clear">ล้างคำตอบ</button>
+      </div>
+      <span class="lab-score" id="score" hidden></span>
+      <div class="traps" id="traps"></div>
+      <p class="lab-note">ความคลาดเคลื่อนที่ยอมรับ: ค่าจากตารางต้องตรง (b/b₀ ±0.005) · f'cr ±0.1 MPa · w/c ±0.01 · ปริมาตร V ±0.0005 m³ (ตอบทศนิยม 4 ตำแหน่ง) · ค่าคำนวณอื่น ±0.5% • คะแนนนี้ใช้ฝึกเท่านั้น ไม่มีการบันทึก</p>
+    </section>
+
+    <section class="lab-card" id="summary">
+      <h2>3. สรุปและส่งต่อ</h2>
+      <div id="sum-body"></div>
+    </section>
+  </main>
+
+  <script src="shared/lab-shell.js?v=1" data-course="material-testing"></script>
+  <script>
+// ======================= ACI 211.1-91 (SI) — ตารางและการคำนวณ =======================
+const NMSA_LIST = [9.5, 12.5, 19, 25, 37.5, 50];
+const SLUMPS = [[25, 50], [75, 100], [150, 175]];
+const WATER = [[207,199,190,179,166,154],[228,216,205,193,181,169],[243,228,216,202,190,178]];
+const AIR = [3, 2.5, 2, 1.5, 1, 0.5];
+const WC_T = [[40,.42],[35,.47],[30,.54],[25,.61],[20,.69],[15,.79]];
+const FM_LIST = [2.4, 2.6, 2.8, 3.0];
+const BB0 = [[.50,.48,.46,.44],[.59,.57,.55,.53],[.66,.64,.62,.60],[.71,.69,.67,.65],[.75,.73,.71,.69],[.78,.76,.74,.72]];
+const STRUCT = {
+  footing: { name: "ฐานรากและกำแพงใต้ดิน", rec: [25, 75], slab: false },
+  beam:    { name: "คานและกำแพง คสล.", rec: [25, 100], slab: false },
+  column:  { name: "เสาอาคาร", rec: [25, 100], slab: false },
+  slab:    { name: "ถนนและพื้น", rec: [25, 75], slab: true }
+};
+const SG_C = 3.15;
+const rnd = (x, dp) => { const f = 10 ** dp; return Math.round((x + Number.EPSILON) * f) / f; };
+
+function slumpIndexFor(st) {
+  const max = STRUCT[st].rec[1]; let idx = 0;
+  SLUMPS.forEach((s, i) => { if (s[1] <= max) idx = i; });
+  return idx;
+}
+function nmsaLimits(p) {
+  const L = [{ key: "b", label: "1/5 ความกว้างแคบสุดของแบบ", val: p.b / 5, expr: `${p.b} / 5` }];
+  if (STRUCT[p.struct].slab) L.push({ key: "t", label: "1/3 ความหนาพื้น", val: p.t / 3, expr: `${p.t} / 3` });
+  L.push({ key: "s", label: "3/4 ระยะช่องว่างเหล็กเสริม", val: 0.75 * p.s, expr: `0.75 × ${p.s}` });
+  const limit = Math.min(...L.map(x => x.val));
+  let idx = -1; NMSA_LIST.forEach((n, i) => { if (n <= limit + 1e-9) idx = i; });
+  return { list: L, limit, idx: Math.max(idx, 0) };
+}
+function fcrOf(fc) {
+  if (fc < 21) return { v: rnd(fc + 7.0, 1), rule: 0 };
+  if (fc <= 35) return { v: rnd(fc + 8.3, 1), rule: 1 };
+  return { v: rnd(1.10 * fc + 5.0, 1), rule: 2 };
+}
+function wcOf(fcr) {
+  if (!(fcr >= 15 - 1e-9 && fcr <= 40 + 1e-9)) return null;
+  const ex = WC_T.findIndex(x => Math.abs(x[0] - fcr) < 1e-9);
+  if (ex >= 0) return { raw: WC_T[ex][1], v: WC_T[ex][1], i: ex, j: ex };
+  for (let i = 0; i < WC_T.length - 1; i++) {
+    const [f1, w1] = WC_T[i], [f2, w2] = WC_T[i + 1];
+    if (fcr <= f1 + 1e-9 && fcr >= f2 - 1e-9) {
+      const raw = w1 + (f1 - fcr) / (f1 - f2) * (w2 - w1);
+      return { raw, v: rnd(raw, 2), i, j: i + 1 };
+    }
+  }
+  return null;
+}
+function fcFromWc(wc) {
+  const T = WC_T;
+  if (wc <= T[0][1]) return T[0][0];
+  for (let i = 0; i < T.length - 1; i++) {
+    const [f1, w1] = T[i], [f2, w2] = T[i + 1];
+    if (wc >= w1 && wc <= w2) return f1 + (wc - w1) / (w2 - w1) * (f2 - f1);
+  }
+  return T[T.length - 1][0];
+}
+function bb0Of(ni, fm) {
+  const f = Math.min(3.0, Math.max(2.4, fm)); const row = BB0[ni];
+  const ex = FM_LIST.findIndex(x => Math.abs(x - f) < 1e-9);
+  if (ex >= 0) return { raw: row[ex], v: row[ex], i: ex, j: ex };
+  for (let i = 0; i < 3; i++) {
+    if (f <= FM_LIST[i + 1] + 1e-9) {
+      const raw = row[i] + (f - FM_LIST[i]) / 0.2 * (row[i + 1] - row[i]);
+      return { raw, v: rnd(raw, 3), i, j: i + 1 };
+    }
+  }
+}
+function calc(p) {
+  const si = slumpIndexFor(p.struct), nl = nmsaLimits(p), ni = nl.idx;
+  const W = WATER[si][ni], Air = AIR[ni];
+  const fcr = fcrOf(p.fc), wc = wcOf(fcr.v);
+  const bb = bb0Of(ni, p.FM);
+  const r = { si, ni, nl, W, Air, fcr: fcr.v, fcrRule: fcr.rule, wcInfo: wc, bbInfo: bb, bb0: bb.v, ok: !!wc };
+  if (!wc) return r;
+  r.wc = wc.v;
+  r.C = W / r.wc;
+  r.CA = r.bb0 * p.DRUW;
+  r.VW = W / 1000; r.VC = r.C / (SG_C * 1000); r.VCA = r.CA / (p.SGca * 1000); r.VA = Air / 100;
+  r.Vsum = r.VW + r.VC + r.VCA + r.VA; r.VFA = 1 - r.Vsum;
+  r.FA = r.VFA * p.SGfa * 1000;
+  r.CAf = r.CA * (1 + p.MCca / 100); r.FAf = r.FA * (1 + p.MCfa / 100);
+  r.Wadj = W - r.CA * (p.MCca - p.Absca) / 100 - r.FA * (p.MCfa - p.Absfa) / 100;
+  r.Mod = W + r.C + r.CA + r.FA; r.Mfield = r.Wadj + r.C + r.CAf + r.FAf;
+  r.T = r.Mod / (1 - Air / 100);
+  r.fcPred = fcFromWc(r.wc);
+  return r;
+}
+function mulberry32(a) { return function () { a |= 0; a = a + 0x6D2B79F5 | 0; let t = Math.imul(a ^ a >>> 15, 1 | a); t = t + Math.imul(t ^ t >>> 7, 61 | t) ^ t; return ((t ^ t >>> 14) >>> 0) / 4294967296; }; }
+const EXAMPLE = { group: 0, struct: "beam", fc: 25, b: 200, t: 0, s: 30, FM: 2.80, DRUW: 1600, SGca: 2.68, SGfa: 2.64, MCca: 1.0, Absca: 0.5, MCfa: 4.0, Absfa: 0.7 };
+function genProblem(g) {
+  if (!g) return { ...EXAMPLE };
+  const r = mulberry32(20261204 + g * 7919);
+  const pick = a => a[Math.floor(r() * a.length)];
+  const step = (min, max, st, dp) => rnd(min + Math.floor(r() * (Math.round((max - min) / st) + 1)) * st, dp);
+  const struct = pick(["footing", "beam", "column", "slab"]);
+  const target = pick([12.5, 19, 25]);
+  const s = pick({ 12.5: [20, 25], 19: [30], 25: [35, 40, 45] }[target]);
+  const b = struct === "footing" ? pick([600, 800, 1000]) : struct === "slab" ? pick([1000, 1500]) : pick([200, 250, 300, 350, 400]);
+  const t = struct === "slab" ? pick([100, 120, 150, 180, 200]) : 0;
+  const Absca = step(0.3, 1.0, 0.1, 1), Absfa = step(0.5, 1.5, 0.1, 1);
+  return {
+    group: g, struct, fc: pick([18, 21, 24, 25, 28, 30]), b, t, s,
+    FM: step(2.40, 3.00, 0.05, 2), DRUW: step(1500, 1700, 10, 0),
+    SGca: step(2.60, 2.75, 0.01, 2), SGfa: step(2.55, 2.68, 0.01, 2),
+    Absca, MCca: rnd(Math.max(0, Absca + step(-0.3, 1.0, 0.1, 1)), 1),
+    Absfa, MCfa: step(2.0, 6.0, 0.1, 1)
+  };
+}
+
+// ============================ UI ============================
+(function () {
+  "use strict";
+  const $ = id => document.getElementById(id);
+  const fmt = (x, dp) => Number.isFinite(x) ? rnd(x, dp).toFixed(dp) : "–";
+  const nmsaTxt = n => (n % 1 ? n.toFixed(1) : String(n));
+  const slumpTxt = s => `${s[0]}–${s[1]}`;
+  let P = genProblem(0), R = calc(P);
+  let mode = "practice", custom = false;
+  const pick = { slump: null, nmsa: null, cell: null };
+
+  // ---------- เสียง (Web Audio) ----------
+  let audio = null, soundOn = localStorage.getItem("con00_sound") !== "off";
+  function beep(freq = 520, dur = 0.07, type = "sine", vol = 0.06) {
+    if (!soundOn) return;
+    try {
+      audio = audio || new (window.AudioContext || window.webkitAudioContext)();
+      const o = audio.createOscillator(), g = audio.createGain();
+      o.type = type; o.frequency.value = freq; g.gain.value = vol;
+      g.gain.exponentialRampToValueAtTime(0.0001, audio.currentTime + dur);
+      o.connect(g).connect(audio.destination); o.start(); o.stop(audio.currentTime + dur);
+    } catch (e) { /* ไม่มีเสียงก็ไม่เป็นไร */ }
+  }
+  const good = () => { beep(660, .08); setTimeout(() => beep(880, .1), 70); };
+  const bad = () => beep(180, .16, "square", .04);
+  function setSound(on) {
+    soundOn = on; localStorage.setItem("con00_sound", on ? "on" : "off");
+    $("btn-sound").setAttribute("aria-pressed", String(on));
+    $("btn-sound").querySelector("span").textContent = on ? "เสียง" : "ปิดเสียง";
+    $("btn-sound").querySelector(".wave").style.display = on ? "" : "none";
+  }
+
+  // ---------- โจทย์ ----------
+  const FIELDS = [
+    { h: "โครงสร้างและกำลัง" },
+    { k: "struct", label: "ชนิดโครงสร้าง", type: "struct" },
+    { k: "fc", label: "f'c ที่ออกแบบ (ไม่มีข้อมูล SD)", unit: "MPa", dp: 0, min: 15, max: 45 },
+    { k: "b", label: "ความกว้างแคบสุดของแบบ b", unit: "mm", dp: 0, min: 50, max: 3000 },
+    { k: "t", label: "ความหนาพื้น t", unit: "mm", dp: 0, min: 50, max: 500, slabOnly: true },
+    { k: "s", label: "ระยะช่องว่างเหล็กเสริม s", unit: "mm", dp: 0, min: 10, max: 200 },
+    { h: "มวลรวมหยาบ (หิน)" },
+    { k: "DRUW", label: "หน่วยน้ำหนักอัดแน่นแห้ง DRUW", unit: "kg/m³", dp: 0, min: 1200, max: 2000 },
+    { k: "SGca", label: "SG bulk (OD) หิน", unit: "", dp: 2, min: 2.3, max: 3.0 },
+    { k: "MCca", label: "ความชื้นหน้างาน MC หิน", unit: "%", dp: 1, min: 0, max: 10 },
+    { k: "Absca", label: "การดูดซึม Abs หิน", unit: "%", dp: 1, min: 0, max: 5 },
+    { h: "มวลรวมละเอียด (ทราย)" },
+    { k: "FM", label: "โมดูลัสความละเอียด FM ทราย", unit: "", dp: 2, min: 2.4, max: 3.0 },
+    { k: "SGfa", label: "SG bulk (OD) ทราย", unit: "", dp: 2, min: 2.3, max: 3.0 },
+    { k: "MCfa", label: "ความชื้นหน้างาน MC ทราย", unit: "%", dp: 1, min: 0, max: 15 },
+    { k: "Absfa", label: "การดูดซึม Abs ทราย", unit: "%", dp: 1, min: 0, max: 5 }
+  ];
+  function renderProblem() {
+    const isSlab = STRUCT[P.struct].slab;
+    $("prob-grid").innerHTML = FIELDS.map(f => {
+      if (f.h) return `<div class="pf group-head">${f.h}</div>`;
+      if (f.slabOnly && !isSlab) return "";
+      if (f.type === "struct") {
+        return custom
+          ? `<label class="pf"><span class="k">${f.label}</span><select data-k="struct">${Object.entries(STRUCT).map(([k, s]) => `<option value="${k}"${k === P.struct ? " selected" : ""}>${s.name}</option>`).join("")}</select></label>`
+          : `<div class="pf"><span class="k">${f.label}</span><span class="v">${STRUCT[P.struct].name}</span></div>`;
+      }
+      const v = P[f.k];
+      return custom
+        ? `<label class="pf"><span class="k">${f.label}${f.unit ? ` (${f.unit})` : ""}</span><input type="number" inputmode="decimal" data-k="${f.k}" value="${v}" step="${f.dp ? 1 / 10 ** f.dp : 1}" min="${f.min}" max="${f.max}"></label>`
+        : `<div class="pf"><span class="k">${f.label}</span><span class="v mono">${Number(v).toFixed(f.dp)}</span> <span class="unit lab-note">${f.unit}</span></div>`;
+    }).join("");
+    $("prob-note").textContent = P.group ? `โจทย์กลุ่ม ${P.group} (กลุ่มเดียวกันได้โจทย์เดิมเสมอ)` : (custom ? "กรอกค่าเอง — ระบบคำนวณเฉลยให้ทันที" : "ตัวอย่างในเอกสารประกอบ (ใช้อธิบายในชั้นเรียน)");
+  }
+  function onProblemInput(e) {
+    const k = e.target.dataset.k; if (!k) return;
+    if (k === "struct") { P.struct = e.target.value; P.t = STRUCT[P.struct].slab ? (P.t || 150) : 0; renderProblem(); }
+    else { const v = parseFloat(e.target.value); if (!Number.isFinite(v)) return; P[k] = v; }
+    P.group = 0; $("group").value = "custom";
+    resetAll(false);
+  }
+
+  // ---------- ขั้น 1 Slump ----------
+  function renderStep1() {
+    const rows = [...Object.entries(STRUCT), ["mass", { name: "คอนกรีตหลา (Mass concrete)", rec: [25, 50] }]];
+    $("t631").innerHTML = `<caption>Slump แนะนำ (mm)</caption><tr><th>ชนิดโครงสร้าง</th><th>ต่ำสุด</th><th>สูงสุด</th></tr>` +
+      rows.map(([k, s]) => `<tr${k === P.struct ? ' class="hl-row"' : ""}><th${k === P.struct ? ' class="row-me"' : ""} style="text-align:left">${s.name}</th><td>${s.rec[0]}</td><td>${s.rec[1]}</td></tr>`).join("");
+    const show = mode === "teacher" ? R.si : pick.slump;
+    $("pick-slump").innerHTML = SLUMPS.map((s, i) => {
+      let c = "pick"; if (show === i) c += i === R.si ? " good" : " bad";
+      return `<button type="button" class="${c}" data-i="${i}">${slumpTxt(s)} mm</button>`;
+    }).join("");
+    const rec = STRUCT[P.struct].rec;
+    let fb = "";
+    if (show === R.si) fb = `<div class="fb ok"><b>ถูกต้อง</b> — ${STRUCT[P.struct].name} แนะนำ Slump ${rec[0]}–${rec[1]} mm จึงใช้ช่วง <b>${slumpTxt(SLUMPS[R.si])} mm</b> ซึ่งเป็นช่วงสูงสุดของ Table 6.3.3 ที่ยังไม่เกินค่าแนะนำ (เทและอัดแน่นง่ายที่สุดโดยไม่เปลืองน้ำ)</div>`;
+    else if (show != null && SLUMPS[show][1] > rec[1]) fb = `<div class="fb bad"><b>Slump สูงเกินค่าแนะนำ</b> (สูงสุด ${rec[1]} mm) — คอนกรีตเหลวเกินต้องใช้น้ำมากขึ้น จึงต้องใช้ซีเมนต์มากขึ้นเพื่อคง w/c และเสี่ยงต่อการแยกตัว (segregation) ของมวลรวม</div>`;
+    else if (show != null) fb = `<div class="fb warn"><b>ใช้ได้ แต่ข้นเกินจำเป็น</b> — ควรเลือกช่วงสูงสุดที่ยังไม่เกินค่าแนะนำ ${rec[1]} mm เพื่อให้เทและอัดแน่นรอบเหล็กเสริมได้ง่าย</div>`;
+    $("fb1").innerHTML = fb;
+    $("st1").classList.toggle("done", show === R.si);
+  }
+
+  // ---------- ขั้น 2 NMSA ----------
+  function sectionSvg(chosen) {
+    const s = P.s, W = 420, gapPx = 150, scale = gapPx / s;
+    const barD = Math.min(16 * scale, 60), cx = W / 2, cy = 140;
+    const lim = 0.75 * s, d = chosen != null ? NMSA_LIST[chosen] : null;
+    const over = d != null && d > R.nl.limit + 1e-9;
+    const stone = d != null ? Math.min(d * scale, 210) : 0;
+    const isSlab = STRUCT[P.struct].slab;
+    return `
+      <defs><pattern id="hatch" width="8" height="8" patternUnits="userSpaceOnUse" patternTransform="rotate(45)"><line x1="0" y1="0" x2="0" y2="8" stroke="#CBD5E1" stroke-width="2"/></pattern></defs>
+      <rect x="10" y="20" width="400" height="220" rx="6" fill="#F8FAFC" stroke="#94A3B8" stroke-width="2" stroke-dasharray="6 4"/>
+      <text x="20" y="40" font-size="11.5" fill="#526071">ภาพขยายช่องว่างระหว่างเหล็กเสริม (มาตราส่วนจริงเทียบ s)</text>
+      <circle cx="${cx - gapPx / 2 - barD / 2}" cy="${cy}" r="${barD / 2}" fill="#475569"/>
+      <circle cx="${cx + gapPx / 2 + barD / 2}" cy="${cy}" r="${barD / 2}" fill="#475569"/>
+      <line x1="${cx - gapPx / 2}" y1="${cy + barD / 2 + 26}" x2="${cx + gapPx / 2}" y2="${cy + barD / 2 + 26}" stroke="#0F172A" stroke-width="1.5" marker-start="url(#a)" marker-end="url(#a)"/>
+      <line x1="${cx - gapPx / 2}" y1="${cy - 8}" x2="${cx - gapPx / 2}" y2="${cy + barD / 2 + 32}" stroke="#94A3B8"/>
+      <line x1="${cx + gapPx / 2}" y1="${cy - 8}" x2="${cx + gapPx / 2}" y2="${cy + barD / 2 + 32}" stroke="#94A3B8"/>
+      <text x="${cx}" y="${cy + barD / 2 + 44}" font-size="13" text-anchor="middle" font-weight="700" fill="#0F172A">s = ${s} mm</text>
+      <line x1="${cx - lim * scale / 2}" y1="${cy - 70}" x2="${cx + lim * scale / 2}" y2="${cy - 70}" stroke="#0F766E" stroke-width="2" stroke-dasharray="4 3"/>
+      <text x="${cx}" y="${cy - 76}" font-size="11.5" text-anchor="middle" fill="#0F766E" font-weight="600">3s/4 = ${fmt(lim, 1)} mm</text>
+      ${d != null ? `<circle cx="${cx}" cy="${cy}" r="${stone / 2}" fill="${over ? "rgba(185,28,28,.25)" : "rgba(120,113,108,.55)"}" stroke="${over ? "#B91C1C" : "#57534E"}" stroke-width="2"/>
+      <text x="${cx}" y="${cy + 4}" font-size="12" text-anchor="middle" font-weight="700" fill="${over ? "#7F1D1D" : "#fff"}">${nmsaTxt(d)} mm</text>` : `<text x="${cx}" y="${cy + 4}" font-size="12" text-anchor="middle" fill="#94A3B8">เลือก NMSA →</text>`}
+      <text x="20" y="228" font-size="11.5" fill="#526071">b = ${P.b} mm${isSlab ? ` · t = ${P.t} mm` : ""} · เหล็ก Ø16 mm</text>
+      <defs><marker id="a" viewBox="0 0 10 10" refX="5" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M0 0 10 5 0 10z" fill="#0F172A"/></marker></defs>`;
+  }
+  function renderStep2() {
+    const show = mode === "teacher" ? R.ni : pick.nmsa;
+    const solved = show === R.ni || mode === "teacher";
+    $("nmsa-limits").innerHTML = `<table class="aci"><caption>ข้อจำกัด NMSA (เลือกค่าน้อยสุด)</caption><tr><th style="text-align:left">เกณฑ์</th><th>ค่า (mm)</th></tr>` +
+      R.nl.list.map(x => `<tr${solved && Math.abs(x.val - R.nl.limit) < 1e-9 ? ' class="hl-row"' : ""}><th style="text-align:left;font-weight:500">${x.label}</th><td>${x.expr} = ${solved ? fmt(x.val, 1) : "?"}</td></tr>`).join("") + `</table>`;
+    $("pick-nmsa").innerHTML = NMSA_LIST.map((n, i) => {
+      let c = "pick"; if (show === i) c += i === R.ni ? " good" : (n > R.nl.limit ? " bad" : " sel");
+      return `<button type="button" class="${c}" data-i="${i}">${nmsaTxt(n)} mm</button>`;
+    }).join("");
+    $("sec-svg").innerHTML = sectionSvg(show);
+    let fb = "";
+    const lim = R.nl.limit, ctl = R.nl.list.find(x => Math.abs(x.val - lim) < 1e-9);
+    if (show === R.ni) fb = `<div class="fb ok"><b>ถูกต้อง</b> — ข้อจำกัดที่ควบคุมคือ ${ctl.label} = ${fmt(lim, 1)} mm จึงใช้ขนาดมาตรฐานที่ใหญ่สุดไม่เกินค่านี้ = <b>${nmsaTxt(NMSA_LIST[R.ni])} mm</b> (หินใหญ่ขึ้น = ผิวที่ต้องเคลือบน้อยลง ใช้น้ำและซีเมนต์น้อยลง)</div>`;
+    else if (show != null && NMSA_LIST[show] > lim) {
+      const d = NMSA_LIST[show];
+      fb = `<div class="fb bad"><b>NMSA เกินข้อจำกัด</b> — หินขนาด ${nmsaTxt(d)} mm เกิน ${ctl.label} (= ${fmt(lim, 1)} mm) ${ctl.key === "s" ? "หินจะติดค้างระหว่างเหล็ก เกิดโพรงรังผึ้งใต้เหล็กเสริม" : ctl.key === "t" ? "หินใหญ่เกินไปเมื่อเทียบกับความหนาพื้น ทำให้ผิวไม่เรียบและเนื้อคอนกรีตไม่สม่ำเสมอ" : "หินใหญ่เกินไปเมื่อเทียบกับความกว้างแบบ เทและอัดแน่นไม่ทั่ว"}</div>`;
+    } else if (show != null) fb = `<div class="fb warn"><b>ไม่เกินข้อจำกัด แต่เล็กเกินจำเป็น</b> — หินเล็กลงทำให้พื้นที่ผิวมากขึ้น ต้องใช้น้ำและซีเมนต์มากขึ้น ควรเลือกขนาดใหญ่สุดที่ไม่เกิน ${fmt(lim, 1)} mm</div>`;
+    $("fb2").innerHTML = fb;
+    $("st2").classList.toggle("done", show === R.ni);
+  }
+
+  // ---------- ขั้น 3 Table 6.3.3 ----------
+  function renderStep3() {
+    const showCell = mode === "teacher" ? [R.si, R.ni] : pick.cell;
+    const head = `<caption>ปริมาณน้ำ (kg/m³) — คอนกรีตไม่กักกระจายฟองอากาศ</caption><tr><th>Slump (mm) \\ NMSA (mm)</th>${NMSA_LIST.map((n, j) => `<th${showCell && showCell[1] === j ? ' class="hl-col"' : ""}>${nmsaTxt(n)}</th>`).join("")}</tr>`;
+    const body = WATER.map((row, i) => `<tr><th${showCell && showCell[0] === i ? ' class="hl-row"' : ""}>${slumpTxt(SLUMPS[i])}</th>${row.map((w, j) => {
+      let c = "pickable";
+      if (showCell) {
+        if (showCell[0] === i && showCell[1] === j) c += (i === R.si && j === R.ni) ? " hl-good" : " hl-bad";
+        else if (showCell[0] === i || showCell[1] === j) c += " hl-row";
+      }
+      return `<td class="${c}" tabindex="0" data-i="${i}" data-j="${j}">${w}</td>`;
+    }).join("")}</tr>`).join("");
+    const air = `<tr><th>ฟองอากาศ (%)</th>${AIR.map((a, j) => `<td class="${showCell && showCell[1] === j ? (j === R.ni && showCell[0] === R.si ? "hl-good" : "hl-row") : ""}">${a}</td>`).join("")}</tr>`;
+    $("t633").innerHTML = head + body + air;
+    let fb = "";
+    if (showCell) {
+      const [i, j] = showCell;
+      if (i === R.si && j === R.ni) fb = `<div class="fb ok"><b>ถูกต้อง</b> — Slump ${slumpTxt(SLUMPS[i])} mm, NMSA ${nmsaTxt(NMSA_LIST[j])} mm → <b>W = ${R.W} kg/m³</b>, ฟองอากาศ (entrapped) = <b>${R.Air}%</b></div>`;
+      else {
+        const why = [];
+        if (i !== R.si) why.push(`แถว Slump ควรเป็น ${slumpTxt(SLUMPS[R.si])} mm (ดูขั้น 1)`);
+        if (j !== R.ni) why.push(`คอลัมน์ NMSA ควรเป็น ${nmsaTxt(NMSA_LIST[R.ni])} mm (ดูขั้น 2)`);
+        fb = `<div class="fb bad"><b>ยังไม่ถูก</b> — ${why.join(" และ ")}</div>`;
+      }
+    }
+    $("fb3").innerHTML = fb;
+    $("st3").classList.toggle("done", !!showCell && showCell[0] === R.si && showCell[1] === R.ni);
+  }
+
+  // ---------- ขั้น 4 f'cr, w/c ----------
+  function renderStep4() {
+    const T = mode === "teacher";
+    const rules = [["f'c < 21", "f'c + 7.0"], ["21 ≤ f'c ≤ 35", "f'c + 8.3"], ["f'c > 35", "1.10 f'c + 5.0"]];
+    $("tfcr").innerHTML = `<caption>f'cr เมื่อไม่มีข้อมูลส่วนเบี่ยงเบนมาตรฐาน (MPa)</caption><tr><th>f'c ที่ออกแบบ</th><th>f'cr</th></tr>` +
+      rules.map((r, i) => `<tr${i === R.fcrRule ? ' class="hl-row"' : ""}><th${i === R.fcrRule ? ' class="row-me"' : ""}>${r[0]}</th><td>${r[1]}</td></tr>`).join("");
+    const wi = R.wcInfo;
+    $("t634").innerHTML = `<caption>w/c ตามกำลังอัด 28 วัน (Non-air-entrained)</caption><tr><th>f'cr (MPa)</th>${WC_T.map(([f], k) => `<th${wi && (k === wi.i || k === wi.j) ? ' class="hl-col"' : ""}>${f}</th>`).join("")}</tr>` +
+      `<tr><th>w/c</th>${WC_T.map(([, w], k) => `<td${wi && (k === wi.i || k === wi.j) ? ' class="hl-cell"' : ""}>${w.toFixed(2)}</td>`).join("")}</tr>`;
+    let fb = `<div class="fb info">f'c = ${P.fc} MPa → ใช้แถวที่ไฮไลต์ ${T ? `→ <b>f'cr = ${fmt(R.fcr, 1)} MPa</b>` : "แล้วคำนวณ f'cr เอง"} · Table 6.3.4(a) ใช้ 2 คอลัมน์ที่ไฮไลต์ interpolate หา w/c แล้วปัด 2 ตำแหน่ง</div>`;
+    if (!wi) fb = `<div class="fb bad"><b>อยู่นอกช่วงตาราง</b> — f'cr = ${fmt(R.fcr, 1)} MPa ตาราง 6.3.4(a) ครอบคลุม 15–40 MPa เท่านั้น (ระบบไม่ extrapolate) ปรับ f'c ในโจทย์ใหม่</div>`;
+    else if (T) {
+      const [f1, w1] = WC_T[wi.i], [f2, w2] = WC_T[wi.j];
+      fb += wi.i === wi.j ? `<div class="interp">f'cr = ${fmt(R.fcr, 1)} MPa ตรงคอลัมน์ในตาราง → w/c = <b>${R.wc.toFixed(2)}</b> (ไม่ต้อง interpolate)</div>`
+        : `<div class="interp">w/c = ${w1.toFixed(2)} + (${f1} − ${fmt(R.fcr, 1)}) / (${f1} − ${f2}) × (${w2.toFixed(2)} − ${w1.toFixed(2)}) = ${wi.raw.toFixed(4)} → <b>${R.wc.toFixed(2)}</b></div>`;
+    }
+    $("fb4").innerHTML = fb;
+  }
+
+  // ---------- ขั้น 5 C, b/b0 ----------
+  function renderStep6() {
+    const T = mode === "teacher", bi = R.bbInfo;
+    $("t636").innerHTML = `<caption>ปริมาตรหินอัดแน่นแห้ง (b/b₀) ต่อคอนกรีต 1 m³</caption><tr><th>NMSA \\ FM ทราย</th>${FM_LIST.map((f, k) => `<th${k === bi.i || k === bi.j ? ' class="hl-col"' : ""}>${f.toFixed(2)}</th>`).join("")}</tr>` +
+      BB0.map((row, i) => `<tr${i === R.ni ? ' class="hl-row"' : ""}><th${i === R.ni ? ' class="row-me"' : ""}>${nmsaTxt(NMSA_LIST[i])}</th>${row.map((v, k) => `<td${i === R.ni && (k === bi.i || k === bi.j) ? ' class="hl-cell"' : ""}>${v.toFixed(2)}</td>`).join("")}</tr>`).join("");
+    let fb = `<div class="fb info">ซีเมนต์ <b>C = W / (w/c)</b> · ปริมาตรหิน: แถว NMSA ${nmsaTxt(NMSA_LIST[R.ni])} mm, FM = ${P.FM.toFixed(2)} → interpolate ระหว่างคอลัมน์ที่ไฮไลต์ แล้ว <b>CA = (b/b₀) × DRUW</b></div>`;
+    if (T && R.ok) {
+      const f1 = FM_LIST[bi.i], f2 = FM_LIST[bi.j], v1 = BB0[R.ni][bi.i], v2 = BB0[R.ni][bi.j];
+      fb += `<div class="interp">C = ${R.W} / ${R.wc.toFixed(2)} = <b>${fmt(R.C, 1)}</b> kg/m³<br>${bi.i === bi.j ? `b/b₀ = <b>${R.bb0.toFixed(3)}</b> (FM ${P.FM.toFixed(2)} ตรงคอลัมน์ในตาราง ไม่ต้อง interpolate)` : `b/b₀ = ${v1.toFixed(2)} + (${P.FM.toFixed(2)} − ${f1.toFixed(2)}) / (${f2.toFixed(2)} − ${f1.toFixed(2)}) × (${v2.toFixed(2)} − ${v1.toFixed(2)}) = <b>${R.bb0.toFixed(3)}</b>`}<br>CA = ${R.bb0.toFixed(3)} × ${P.DRUW} = <b>${fmt(R.CA, 1)}</b> kg/m³ (OD)</div>`;
+    }
+    $("fb6").innerHTML = fb;
+  }
+
+  // ---------- กล่อง 1 m³ ----------
+  const LAYERS = [
+    { k: "VW", m: "W", name: "น้ำ", cls: "water", color: "var(--c-water)" },
+    { k: "VC", m: "C", name: "ซีเมนต์", cls: "cement", color: "var(--c-cement)" },
+    { k: "VCA", m: "CA", name: "หิน (OD)", cls: "ca", color: "var(--c-ca)" },
+    { k: "VA", m: null, name: "ฟองอากาศ", cls: "air", color: "var(--c-air)" },
+    { k: "VFA", m: "FA", name: "ทราย (ที่เหลือ)", cls: "fa", color: "var(--c-fa)" }
+  ];
+  let filled = 0, fillTimer = null;
+  const unlocked = new Set();   // โหมดฝึกหัด: ชั้นที่ตอบถูกแล้ว
+  function layerOn(i) { return mode === "teacher" ? i < filled : unlocked.has(LAYERS[i].k); }
+  function renderCube() {
+    if (!R.ok) { document.querySelectorAll(".layer").forEach(l => l.style.height = "0"); $("cube-legend").innerHTML = ""; return; }
+    LAYERS.forEach((L, i) => {
+      const el = document.querySelector(`.layer[data-k="${L.k}"]`);
+      const on = layerOn(i);
+      el.style.height = on ? (R[L.k] * 100) + "%" : "0";
+      el.textContent = on && R[L.k] > 0.06 ? `${L.name.split(" ")[0]} ${fmt(R[L.k], 3)}` : "";
+    });
+    const sum = LAYERS.reduce((a, L, i) => a + (layerOn(i) ? R[L.k] : 0), 0);
+    $("cube-legend").innerHTML = LAYERS.slice().reverse().map(L => {
+      const i = LAYERS.indexOf(L), on = layerOn(i);
+      return `<div class="lg${on ? " on" : ""}"><i style="background:${L.color}"></i><span>${L.name}</span><span class="val">${on ? `${fmt(R[L.k], 4)} m³${L.m ? ` · ${fmt(R[L.m], 1)} kg` : ` · ${R.Air}%`}` : "?"}</span></div>`;
+    }).join("") + `<div class="lg total"><i></i><span>รวม</span><span class="val">${fmt(sum, 4)} / 1.0000 m³</span></div>`;
+    $("cube-actions").hidden = mode !== "teacher";
+    $("cube-note").textContent = mode === "teacher"
+      ? "กด \"เติมทีละชั้น\" — ปริมาตรสัมบูรณ์ V = M / (SG × 1000) ของน้ำ ซีเมนต์ หิน และฟองอากาศ เติมก่อน ทรายคือที่ว่างที่เหลือให้เต็ม 1 m³"
+      : "ชั้นวัสดุจะเติมเองเมื่อตอบค่าใน Data Sheet ถูก (น้ำ → W, ซีเมนต์ → C, หิน → CA, อากาศ → Air, ทราย → FA)";
+  }
+  function fillStep() {
+    if (filled >= LAYERS.length) { clearInterval(fillTimer); fillTimer = null; good(); return; }
+    filled++; beep(300 + filled * 90, .09, "triangle"); renderCube();
+  }
+
+  // ---------- Data Sheet ----------
+  // exp(u) = ค่าที่คาดหวังจากค่าที่นักศึกษากรอกในขั้นก่อน (carry-forward) ; tol: [ชนิด, ค่า]
+  const DS = [
+    { k: "W", st: 3, label: "ปริมาณน้ำ W", unit: "kg/m³", dp: 0, src: "Table 6.3.3", tol: ["abs", 0.5], exp: u => R.W },
+    { k: "Air", st: 3, label: "ฟองอากาศ (entrapped)", unit: "%", dp: 1, src: "Table 6.3.3", tol: ["abs", 0.05], exp: u => R.Air },
+    { k: "fcr", st: 4, label: "f'cr", unit: "MPa", dp: 1, src: "ACI 318 (ไม่มี SD)", tol: ["abs", 0.1], exp: u => R.fcr },
+    { k: "wc", st: 4, label: "w/c", unit: "–", dp: 2, src: "Table 6.3.4(a) interpolate", tol: ["abs", 0.0101], exp: u => { const w = wcOf(u.fcr); return w ? w.v : NaN; } },
+    { k: "C", st: 5, label: "ซีเมนต์ C", unit: "kg/m³", dp: 1, src: "W / (w/c)", tol: ["pct", 0.5], exp: u => u.W / u.wc },
+    { k: "bb0", st: 5, label: "b/b₀", unit: "–", dp: 3, src: "Table 6.3.6 interpolate", tol: ["abs", 0.0051], exp: u => R.bb0 },
+    { k: "CA", st: 5, label: "หิน CA (OD)", unit: "kg/m³", dp: 1, src: "(b/b₀) × DRUW", tol: ["pct", 0.5], exp: u => u.bb0 * P.DRUW },
+    { k: "VC", st: 6, label: "ปริมาตรซีเมนต์ V_C", unit: "m³", dp: 4, src: "C / (3.15 × 1000)", tol: ["abs", 0.0006], exp: u => u.C / (SG_C * 1000) },
+    { k: "VCA", st: 6, label: "ปริมาตรหิน V_CA", unit: "m³", dp: 4, src: "CA / (SG_CA × 1000)", tol: ["abs", 0.0006], exp: u => u.CA / (P.SGca * 1000),
+      trap: u => u.CA / (P.SGca * (1 + P.Absca / 100) * 1000) },
+    { k: "FA", st: 6, label: "ทราย FA (OD)", unit: "kg/m³", dp: 1, src: "[1 − ΣV] × SG_FA × 1000", tol: ["pct", 0.5], exp: u => (1 - u.W / 1000 - u.VC - u.VCA - u.Air / 100) * P.SGfa * 1000,
+      trap: u => (1 - u.W / 1000 - u.VC - u.VCA - u.Air / 100) * P.SGfa * (1 + P.Absfa / 100) * 1000 },
+    { k: "CAf", st: 7, label: "หินชั่งหน้างาน CA_f", unit: "kg/m³", dp: 1, src: "CA (1 + MC/100)", tol: ["pct", 0.5], exp: u => u.CA * (1 + P.MCca / 100) },
+    { k: "FAf", st: 7, label: "ทรายชั่งหน้างาน FA_f", unit: "kg/m³", dp: 1, src: "FA (1 + MC/100)", tol: ["pct", 0.5], exp: u => u.FA * (1 + P.MCfa / 100) },
+    { k: "Wadj", st: 7, label: "น้ำที่เติมจริง W_adj", unit: "kg/m³", dp: 1, src: "W − CA(MC−Abs)/100 − FA(MC−Abs)/100", tol: ["pct", 0.5],
+      exp: u => u.W - u.CA * (P.MCca - P.Absca) / 100 - u.FA * (P.MCfa - P.Absfa) / 100,
+      trap: u => u.W + u.CA * (P.MCca - P.Absca) / 100 + u.FA * (P.MCfa - P.Absfa) / 100 },
+    { k: "T", st: 7, label: "หน่วยน้ำหนักทางทฤษฎี T", unit: "kg/m³", dp: 1, src: "(W + C + CA + FA) / (1 − Air/100)", tol: ["pct", 0.5], exp: u => (u.W + u.C + u.CA + u.FA) / (1 - u.Air / 100) }
+  ];
+  const within = (v, e, tol) => Number.isFinite(v) && Number.isFinite(e) && Math.abs(v - e) <= (tol[0] === "abs" ? tol[1] : Math.abs(e) * tol[1] / 100) + 1e-9;
+  function renderDS() {
+    const T = mode === "teacher";
+    $("ds-intro").textContent = T
+      ? "โหมดผู้สอน: แสดงทุกค่าพร้อมที่มา (ตาราง/สูตร) ใช้อธิบายหน้าชั้นเรียน"
+      : "กรอกคำตอบ 14 ช่อง แล้วกด \"ตรวจคำตอบ\" — ระบบตรวจแบบต่อเนื่อง: ถ้าขั้นก่อนผิด ขั้นถัดไปจะตรวจจากค่าที่คุณกรอกเอง ผิดขั้นเดียวไม่ลามทั้งแผ่น";
+    if (!R.ok) { $("ds-body").innerHTML = `<tr><td colspan="5" class="c">f'cr อยู่นอกช่วงตาราง — ปรับโจทย์ก่อน</td></tr>`; return; }
+    const keep = {};
+    document.querySelectorAll("#ds-body .lab-answer").forEach(i => keep[i.dataset.k] = i.value);
+    $("ds-body").innerHTML = DS.map(d => `<tr><td class="stepcol">${d.st}</td><th scope="row" style="font-weight:600">${d.label}</th><td class="src">${d.src}</td>` +
+      (T ? `<td class="val">${fmt(R[d.k], d.dp)}</td>` : `<td class="c"><input class="lab-answer" inputmode="decimal" data-k="${d.k}" aria-label="${d.label}" value="${keep[d.k] || ""}"></td>`) +
+      `<td class="unit">${d.unit}</td></tr>`).join("");
+    $("ds-actions").hidden = T; $("ds-legend").hidden = T;
+    $("score").hidden = true; $("traps").innerHTML = "";
+  }
+  let allCorrect = false;
+  function checkDS() {
+    const u = {}, inputs = {};
+    document.querySelectorAll("#ds-body .lab-answer").forEach(i => inputs[i.dataset.k] = i);
+    let ok = 0, carry = 0; const traps = []; unlocked.clear();
+    DS.forEach(d => {
+      const inp = inputs[d.k], raw = inp.value.trim().replace(/,/g, ""), v = raw === "" ? NaN : Number(raw);
+      const truth = R[d.k], e = d.exp(u);
+      const isOk = within(v, truth, d.tol), isCarry = !isOk && within(v, e, d.tol);
+      inp.classList.toggle("is-correct", isOk); inp.classList.toggle("is-carry", isCarry); inp.classList.toggle("is-wrong", !isOk && !isCarry);
+      inp.title = isOk ? "ถูกต้อง" : isCarry ? "วิธีถูก แต่ค่าตั้งต้นจากขั้นก่อนผิด" : "ยังไม่ถูกต้อง";
+      if (isOk) ok++; if (isCarry) carry++;
+      if (!isOk && !isCarry && d.trap && Number.isFinite(v) && within(v, d.trap(u), d.tol)) traps.push(d.k);
+      u[d.k] = Number.isFinite(v) ? v : truth;   // carry-forward
+    });
+    ["W", "C", "CA", "Air", "FA"].forEach(k => { if (inputs[k].classList.contains("is-correct")) unlocked.add({ W: "VW", C: "VC", CA: "VCA", Air: "VA", FA: "VFA" }[k]); });
+    renderCube();
+    const n = DS.length;
+    $("score").textContent = `ถูก ${ok} / ${n} ช่อง (${Math.round(ok / n * 100)}%)${carry ? ` · วิธีถูกแต่ค่าตั้งต้นผิด ${carry} ช่อง` : ""}`;
+    $("score").classList.toggle("all-ok", ok === n); $("score").hidden = false;
+    const MSG = {
+      VCA: `<b>ใช้ SG คนละฐาน?</b> — ค่าที่กรอกตรงกับการใช้ SG แบบ SSD ของหิน (${(P.SGca * (1 + P.Absca / 100)).toFixed(3)}) แต่มวลหินเป็นฐาน OD ฐาน SG ไม่ตรงกับมวล ปริมาตรหินผิด ทำให้ปริมาณทรายคลาดเคลื่อน — ใช้ SG bulk (OD) = ${P.SGca.toFixed(2)}`,
+      FA: `<b>ใช้ SG คนละฐาน?</b> — ค่าที่กรอกตรงกับการใช้ SG แบบ SSD ของทราย ระบบนี้ใช้ฐาน OD ทั้งหมด (SG bulk OD = ${P.SGfa.toFixed(2)}) ฐาน SG ไม่ตรงกับมวล ทำให้ปริมาณทรายคลาดเคลื่อน`,
+      Wadj: `<b>ปรับน้ำผิดทิศ</b> — ทรายชื้นเกินค่าดูดซึม ${fmt(P.MCfa - P.Absfa, 1)}% จึงมีน้ำอิสระติดมาด้วย ต้อง<b>หัก</b>ออกจากน้ำที่เติม ถ้าไม่หัก (หรือบวกเพิ่ม) w/c จริงจะสูงขึ้น กำลังอัดลดลง`
+    };
+    $("traps").innerHTML = traps.map(k => `<div class="fb bad">${MSG[k]}</div>`).join("");
+    if (ok === n) good(); else bad();
+    allCorrect = ok === n; renderSummary();
+  }
+
+  // ---------- สรุป ----------
+  let batchV = 0.030;
+  function renderSummary() {
+    const T = mode === "teacher";
+    if (!R.ok) { $("sum-body").innerHTML = `<div class="locked">f'cr อยู่นอกช่วงตาราง</div>`; return; }
+    if (!T && !allCorrect) {
+      $("sum-body").innerHTML = `<div class="locked">ทำ Data Sheet ให้ถูกครบ 14 ช่องเพื่อปลดล็อกตารางสรุปส่วนผสม<br><small>หรือสลับเป็น "โหมดผู้สอน" เพื่อดูเฉลย</small></div>`;
+      return;
+    }
+    const rows = [["น้ำ", R.W, R.Wadj], ["ซีเมนต์", R.C, R.C], ["หิน", R.CA, R.CAf], ["ทราย", R.FA, R.FAf]];
+    const tot = [R.Mod, R.Mfield];
+    const opts = [0.010, 0.020, 0.030, 0.050, 0.100];
+    $("sum-body").innerHTML = `
+      <div class="lab-table-wrap"><table class="lab-table">
+        <thead><tr><th>วัสดุ</th><th>ออกแบบ (OD) kg/m³</th><th>ชั่งหน้างาน kg/m³</th><th>แบตช์ทดลอง ${batchV.toFixed(3)} m³ (kg)</th></tr></thead>
+        <tbody>${rows.map(r => `<tr><th>${r[0]}</th><td class="num">${fmt(r[1], 1)}</td><td class="num">${fmt(r[2], 1)}</td><td class="num"><b>${fmt(r[2] * batchV, 2)}</b></td></tr>`).join("")}
+        <tr><th>รวม</th><td class="num">${fmt(tot[0], 1)}</td><td class="num">${fmt(tot[1], 1)}</td><td class="num">${fmt(tot[1] * batchV, 2)}</td></tr></tbody>
+      </table></div>
+      <div class="lab-actions"><label>ปริมาตรแบตช์ <select class="batch-sel" id="batch">${opts.map(o => `<option value="${o}"${o === batchV ? " selected" : ""}>${o.toFixed(3)} m³</option>`).join("")}</select></label>
+        <span class="lab-note">0.030 m³ ≈ Slump 1 ครั้ง + ทรงกระบอก 150×300 mm 3 ก้อน พร้อมเผื่อ</span></div>
+      <div class="note-box"><b>ทำไมมวลหน้างานรวม (${fmt(tot[1], 1)}) มากกว่ามวลออกแบบ OD (${fmt(tot[0], 1)}) อยู่ ${fmt(tot[1] - tot[0], 1)} kg?</b><br>
+        ส่วนต่างคือ <b>น้ำที่มวลรวมดูดซึมไว้ (Abs)</b> — น้ำส่วนนี้อยู่ในเนื้อหินและทราย ไม่ทำปฏิกิริยากับซีเมนต์ จึงไม่นับใน w/c ส่วนน้ำอิสระที่เกินค่าดูดซึมถูกหักออกจากน้ำที่เติมแล้ว (W_adj)</div>
+      <div class="predict"><div>w/c = <b>${R.wc.toFixed(2)}</b> → คาดว่ากำลังอัด 28 วัน ≈</div><div class="big">${fmt(R.fcPred, 1)} MPa</div>
+        <div class="lab-note">(f'cr เป้าหมาย ${fmt(R.fcr, 1)} MPa · พิสูจน์ใน CON 09 ASTM C39) · หน่วยน้ำหนักทางทฤษฎี T = ${fmt(R.T, 1)} kg/m³ (เทียบใน CON 03)</div></div>
+      <div class="lab-actions"><button type="button" class="lab-btn" id="btn-save">บันทึกส่วนผสม → ไป CON 02 Slump</button> <span class="saved" id="saved" role="status"></span></div>`;
+    $("batch").addEventListener("change", e => { batchV = Number(e.target.value); renderSummary(); });
+    $("btn-save").addEventListener("click", saveProfile);
+  }
+  function saveProfile() {
+    const prof = { v: 1, group: P.group, fc: P.fc, fcr: R.fcr, slumpTarget: SLUMPS[R.si], nmsa: NMSA_LIST[R.ni],
+      W: R.W, air: R.Air, wc: R.wc, C: rnd(R.C, 1), CA: rnd(R.CA, 1), FA: rnd(R.FA, 1),
+      Wadj: rnd(R.Wadj, 1), CAf: rnd(R.CAf, 1), FAf: rnd(R.FAf, 1), T: rnd(R.T, 1), G: 0, savedAt: new Date().toISOString() };
+    try { localStorage.setItem("concrete_mix_profile", JSON.stringify(prof)); } catch (e) { /* โหมดส่วนตัว */ }
+    good();
+    $("saved").textContent = "บันทึกในเบราว์เซอร์นี้แล้ว — CON 02 Slump กำลังพัฒนา จะดึงส่วนผสมนี้ไปใช้อัตโนมัติ";
+  }
+
+  // ---------- รวม ----------
+  function renderAll() {
+    renderStep1(); renderStep2(); renderStep3(); renderStep4(); renderStep6(); renderCube(); renderDS(); renderSummary();
+  }
+  function resetAll(rerenderProblem = true) {
+    R = calc(P); pick.slump = pick.nmsa = pick.cell = null; unlocked.clear(); allCorrect = false;
+    filled = 0; if (fillTimer) { clearInterval(fillTimer); fillTimer = null; }
+    if (rerenderProblem) renderProblem();
+    document.querySelectorAll("#ds-body .lab-answer").forEach(i => i.value = "");
+    renderAll();
+  }
+  function loadGroup(g) { P = genProblem(g); custom = false; $("btn-custom").setAttribute("aria-pressed", "false"); $("group").value = String(g); resetAll(); }
+  function setMode(m) {
+    mode = m; document.body.dataset.mode = m;
+    document.querySelectorAll(".lab-mode button").forEach(b => b.setAttribute("aria-pressed", String(b.dataset.mode === m)));
+    filled = m === "teacher" ? 0 : filled; renderAll();
+  }
+
+  // ---------- events ----------
+  $("group").innerHTML = `<option value="0">ตัวอย่าง (เอกสารประกอบ)</option>` + Array.from({ length: 50 }, (_, i) => `<option value="${i + 1}">${i + 1}</option>`).join("") + `<option value="custom" hidden>กรอกเอง</option>`;
+  $("group").addEventListener("change", e => { if (e.target.value !== "custom") loadGroup(Number(e.target.value)); });
+  $("btn-random").addEventListener("click", () => { beep(); loadGroup(1 + Math.floor(Math.random() * 50)); });
+  $("btn-custom").addEventListener("click", () => { custom = !custom; $("btn-custom").setAttribute("aria-pressed", String(custom)); renderProblem(); });
+  $("prob-grid").addEventListener("change", onProblemInput);
+  $("pick-slump").addEventListener("click", e => { const b = e.target.closest(".pick"); if (!b || mode === "teacher") return; pick.slump = Number(b.dataset.i); pick.slump === R.si ? good() : bad(); renderStep1(); });
+  $("pick-nmsa").addEventListener("click", e => { const b = e.target.closest(".pick"); if (!b || mode === "teacher") return; pick.nmsa = Number(b.dataset.i); pick.nmsa === R.ni ? good() : bad(); renderStep2(); });
+  function pickCell(td) { if (!td || mode === "teacher") return; pick.cell = [Number(td.dataset.i), Number(td.dataset.j)]; (pick.cell[0] === R.si && pick.cell[1] === R.ni) ? good() : bad(); renderStep3(); }
+  $("t633").addEventListener("click", e => pickCell(e.target.closest("td.pickable")));
+  $("t633").addEventListener("keydown", e => { if (e.key === "Enter" || e.key === " ") { e.preventDefault(); pickCell(e.target.closest("td.pickable")); } });
+  $("btn-fill").addEventListener("click", () => { if (fillTimer) return; if (filled >= LAYERS.length) filled = 0; renderCube(); fillTimer = setInterval(fillStep, 650); fillStep(); });
+  $("btn-empty").addEventListener("click", () => { if (fillTimer) { clearInterval(fillTimer); fillTimer = null; } filled = 0; beep(200, .12, "sawtooth", .03); renderCube(); });
+  $("btn-check").addEventListener("click", checkDS);
+  $("btn-clear").addEventListener("click", () => { document.querySelectorAll("#ds-body .lab-answer").forEach(i => { i.value = ""; i.className = "lab-answer"; i.title = ""; }); unlocked.clear(); allCorrect = false; $("score").hidden = true; $("traps").innerHTML = ""; renderCube(); renderSummary(); });
+  document.querySelectorAll(".lab-mode button").forEach(b => b.addEventListener("click", () => setMode(b.dataset.mode)));
+  $("btn-formula").addEventListener("click", () => { const o = $("formula").classList.toggle("open"); $("btn-formula").setAttribute("aria-pressed", String(o)); if (o) $("formula").scrollIntoView({ behavior: "smooth", block: "start" }); });
+  $("btn-sound").addEventListener("click", () => setSound(!soundOn));
+  setSound(soundOn);
+
+  const qg = Number(new URLSearchParams(location.search).get("group"));
+  loadGroup(qg >= 1 && qg <= 50 ? Math.floor(qg) : 0);
+  window.CON00 = { calc, genProblem, get P() { return P; }, get R() { return R; }, setMode };   // สำหรับตรวจสอบ
+})();
+  </script>
+</body>
+</html>

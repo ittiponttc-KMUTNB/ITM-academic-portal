@@ -45,6 +45,9 @@
 - เปลี่ยนภาพเดิม → เพิ่มเลข `?v=N` ท้าย path ในฟิลด์ `image` (เช่น `cbr.jpg?v=2`) กันเบราว์เซอร์ใช้ภาพเก่า
 - Material Testing: **รหัสแยกตามวัสดุ** `CON xx` (คอนกรีต, CON 00 = Mix Design ACI 211.1, CON 09 = C39), `STEEL xx`, `TIMBER xx`,
   `ALT 01` (วัสดุทางเลือก — option อนาคต) ; spec คอนกรีตที่ `docs/specs/concrete-lab00-mix-design-spec.md` (อาจารย์ตอบคำถามครบแล้ว)
+  **CON 00 พร้อมใช้** (`labs/concrete-00-mix-design.html`, ไฟล์เดียว ไม่ใช้ CDN ยกเว้น Google Fonts) — ตาราง/สูตร ACI อยู่ส่วนบนของ `<script>`
+  ; test case = ตัวอย่างข้อ 5 ใน spec (กลุ่ม "ตัวอย่าง") ; โจทย์กลุ่ม 1–50 ใช้ seeded random (f'c สุ่มเฉพาะ 18–30 เพื่อให้ f'cr ≤ 40 อยู่ในตาราง)
+  ; ส่งต่อ lab ถัดไปผ่าน `localStorage["concrete_mix_profile"]` (CON 02 Slump ยังไม่ทำ)
 - Pavement Design: TOOL 01–05 ลิงก์ไป GitHub Pages ของ repo แยก (ESALs-Pave.HTML, Flexible_pavement.html,
   Rigid-pavement-HTML, K-optimum-rigid-pave, Asphalt-Mix-design)
 
