@@ -20,6 +20,10 @@
 - `labs/lab-template.html` — แม่แบบ lab ใหม่ (คัดลอกแล้วแก้จุด ✏️) โครง: วัตถุประสงค์ → อุปกรณ์จำลอง → ตารางบันทึก (โหมดฝึกหัด/เฉลย) → กราฟ → สรุป
 - คะแนนใน Virtual Lab ใช้ฝึกเท่านั้น **ไม่บันทึก/ไม่ส่งออก** (วัดผลจริงด้วย Pre/Post-test) — อาจารย์ตัดสินใจแล้ว
 - `images/labs/*.jpg` — ภาพตัวอย่างการ์ด Virtual Lab (800×500) อ้างด้วยฟิลด์ `image`
+- **ห้ามใช้ `cdn.tailwindcss.com` ใน lab** (CDN ช้า/ถูกบล็อก → หน้าพัง โลโก้ขยายเต็มจอ) — LAB 05, 07, 08 เปลี่ยนเป็น CSS คอมไพล์ฝังใน
+  `<style id="tailwind-compiled">` แล้ว (Tailwind v3.4.17, ธ.ค. 2569) ; เพิ่มคลาสใหม่ต้องคอมไพล์ใหม่:
+  `npx tailwindcss@3.4.17 -c tw.config.js -i in.css -o out.css --minify` (config = `content` ไฟล์นั้น + `theme.extend` เดิมของไฟล์
+  — ดูใน commit 62fba43, eb55a5e) แล้วแทนเนื้อหาใน `<style>` ; ค้าง: Font Awesome จาก `cdnjs` ใน LAB 02/04/05 (ถ้า CDN ล่มไอคอนหาย หน้าไม่พัง — ยังไม่ตัดสินใจแก้)
 
 ## กฎสำคัญ (ห้ามลืม)
 1. **Cache busting:** แก้ `data.js`, `assets/site.js` หรือ `assets/site.css` แล้วต้องเพิ่มเลข `?v=N` ทุกจุดใน
