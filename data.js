@@ -200,6 +200,7 @@ const MATERIALS_DATA = [
     type: "Virtual Lab",
     labCode: "LAB 02",
     astmCode: "ASTM D2216 / D4318",
+    featured: true,        // แสดงเป็นตัวอย่างในหน้าแรก (ที่เหลืออยู่หลังปุ่ม "ดูทั้งหมด")
     title: "Water Content & Atterberg Limits (ปริมาณความชื้นและขีดจำกัดของอัตเตอร์เบิร์ก)",
     description: "ห้องปฏิบัติการเสมือนจริงการหาค่า Liquid Limit (Casagrande Cup) และ Plastic Limit พร้อมกราฟ Flow Curve",
     tag: "HTML5 Simulation",
@@ -252,6 +253,7 @@ const MATERIALS_DATA = [
     type: "Virtual Lab",
     labCode: "LAB 06",
     astmCode: "ASTM D698 / D1557",
+    featured: true,        // แสดงเป็นตัวอย่างในหน้าแรก (ที่เหลืออยู่หลังปุ่ม "ดูทั้งหมด")
     title: "Compaction Test – Standard & Modified Proctor (การบดอัดดิน)",
     description: "การทดสอบหาความสัมพันธ์ระหว่างความชื้นและหน่วยน้ำหนักแห้งสูงสุด (OMC & MDD)",
     tag: "HTML5 Simulation",
@@ -267,6 +269,7 @@ const MATERIALS_DATA = [
     type: "Virtual Lab",
     labCode: "LAB 07",
     astmCode: "ASTM D1883",
+    featured: true,        // แสดงเป็นตัวอย่างในหน้าแรก (ที่เหลืออยู่หลังปุ่ม "ดูทั้งหมด")
     title: "California Bearing Ratio – CBR (อัตราส่วนรับน้ำหนักแคลิฟอร์เนีย)",
     description: "การทดสอบหาค่า CBR ของดินบดอัดในห้องปฏิบัติการ",
     tag: "HTML5 Simulation",
