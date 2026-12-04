@@ -43,6 +43,8 @@
   เล่น lab ให้ภาพมีดิน/อุปกรณ์ทำงาน (เลือกคำตอบที่ถูก ไม่ให้มีกล่องแจ้งเตือนสีแดง), ซ่อนแถบหัว sticky ชั่วคราว,
   เลื่อนให้กล่องอุปกรณ์อยู่บนสุด แล้วถ่าย (ได้ไฟล์ 800×500) บันทึกเป็น `images/labs/<ชื่อ>.jpg`
 - เปลี่ยนภาพเดิม → เพิ่มเลข `?v=N` ท้าย path ในฟิลด์ `image` (เช่น `cbr.jpg?v=2`) กันเบราว์เซอร์ใช้ภาพเก่า
+- Material Testing: **รหัสแยกตามวัสดุ** `CON xx` (คอนกรีต, CON 00 = Mix Design ACI 211.1, CON 09 = C39), `STEEL xx`, `TIMBER xx`,
+  `ALT 01` (วัสดุทางเลือก — option อนาคต) ; spec คอนกรีตที่ `docs/specs/concrete-lab00-mix-design-spec.md` (อาจารย์ตอบคำถามครบแล้ว)
 - Pavement Design: TOOL 01–05 ลิงก์ไป GitHub Pages ของ repo แยก (ESALs-Pave.HTML, Flexible_pavement.html,
   Rigid-pavement-HTML, K-optimum-rigid-pave, Asphalt-Mix-design)
 

@@ -483,7 +483,7 @@ const MATERIALS_DATA = [
   {
     courseId: "material-testing",
     type: "Lecture Notes",
-    labCode: "LAB 01",
+    labCode: "CON 09",
     astmCode: "ASTM C39",
     title: "การทดสอบกำลังอัดและสมบัติของคอนกรีตและมอร์ตาร์",
     description: "มาตรฐานการเตรียมตัวอย่าง การบ่ม และการทดสอบกำลังรับแรงอัดแกนเดียว",
@@ -493,7 +493,7 @@ const MATERIALS_DATA = [
   {
     courseId: "material-testing",
     type: "Lecture Notes",
-    labCode: "LAB 02",
+    labCode: "ALT 01",
     title: "การทดสอบวัสดุทางเลือกและวัสดุรีไซเคิลเพื่องานก่อสร้างที่ยั่งยืน",
     description: "กรณีศึกษาการทดสอบแผ่นชิ้นไม้อัดจากวัสดุเหลือใช้ทางการเกษตรและเปลือกหอยแครงเผา",
     tag: "PDF / Slides",
