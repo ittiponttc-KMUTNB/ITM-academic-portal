@@ -1,5 +1,7 @@
-# Spec: LAB 00 — การออกแบบสัดส่วนผสมคอนกรีต (Concrete Mix Design, ACI 211.1)
+# Spec: CON 01 (เดิม LAB 00 / CON 00) — การออกแบบสัดส่วนผสมคอนกรีต (Concrete Mix Design, ACI 211.1)
 
+> **สลับเลข 5 ธ.ค. 2569:** CON 00 = ทดสอบมวลรวม (ยังไม่ทำ) · **CON 01 = Mix Design (spec นี้)** ; ข้อความเดิมด้านล่างที่เขียน "LAB 00" หมายถึง lab นี้
+>
 > สถานะ: **ร่าง v1 รออาจารย์ตรวจ** (4 ธ.ค. 2569) — ยังไม่เขียนโค้ด
 > วิชา: Material Testing (`material-testing`) · เฟส 1 = LAB 00 → LAB 02 Slump → LAB 09 C39
 
@@ -139,9 +141,9 @@ f'cr > 40 หรือ < 15 → แจ้งเตือน "อยู่นอ�
 - LAB ปลายทางเปิดโดยไม่มีข้อมูล → ใช้ส่วนผสมตัวอย่าง (ข้อ 5) + แถบแจ้ง "ยังไม่ได้ทำ LAB 00"
 
 ## 11. ไฟล์และการเชื่อมกับเว็บ
-- ไฟล์: `labs/concrete-00-mix-design.html` (ไฟล์เดียว ไม่ใช้ CDN/Tailwind/Font Awesome ; ไอคอนเป็น SVG ฝัง)
+- ไฟล์: `labs/concrete-01-mix-design.html` (ไฟล์เดียว ไม่ใช้ CDN/Tailwind/Font Awesome ; ไอคอนเป็น SVG ฝัง)
 - Lab Shell 2 บรรทัด, `data-course="material-testing"`
-- `data.js`: เพิ่มรายการ `type: "Virtual Lab"` + ภาพการ์ด `images/labs/concrete-00.jpg` (+ bump `?v=N` ตามกฎ)
+- `data.js`: เพิ่มรายการ `type: "Virtual Lab"` + ภาพการ์ด `images/labs/concrete-01.jpg` (+ bump `?v=N` ตามกฎ)
 - กราฟ/ภาพ: SVG (ไม่ต้องจัดการ DPI) ; Web Audio เฉพาะเสียงคลิก/เติมวัสดุ + ปุ่มปิดเสียง
 - ขนาดคาดการณ์ 60–90 KB
 

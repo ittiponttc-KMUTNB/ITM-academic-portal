@@ -480,16 +480,27 @@ const MATERIALS_DATA = [
   },
 
   // --- 6. Material Testing ---  (รหัสแยกตามวัสดุ: CON = คอนกรีต, STEEL = เหล็ก, TIMBER = ไม้, ALT = วัสดุทางเลือก)
+  // ลำดับคอนกรีต: CON 00 ทดสอบมวลรวม → CON 01 Mix Design → CON 02 Slump → … → CON 09 C39 (สลับเลข 5 ธ.ค. 2569)
   {
     courseId: "material-testing",
     type: "Virtual Lab",
     labCode: "CON 00",
+    astmCode: "ASTM C136 / C29 / C127 / C128",
+    title: "Aggregate Testing (ทดสอบมวลรวมสำหรับคอนกรีต)",
+    description: "หาค่า FM ของทราย หน่วยน้ำหนักหิน (DRUW) ความถ่วงจำเพาะและการดูดซึมน้ำของหินและทราย เพื่อนำไปออกแบบส่วนผสมใน CON 01",
+    tag: "HTML5 Simulation",
+    url: "#"
+  },
+  {
+    courseId: "material-testing",
+    type: "Virtual Lab",
+    labCode: "CON 01",
     astmCode: "ACI 211.1-91",
     title: "Concrete Mix Design (ภารกิจผสมคอนกรีต)",
     description: "รับงาน เลือกหิน ตั้งสูตร w/c ชั่งวัสดุเติมกล่อง 1 m³ แล้วทดสอบ Slump และกำลังอัด พร้อมคิดราคาต่อคิว — มีแท็บฝึกคำนวณ Data Sheet ตาม ACI 211.1",
     tag: "HTML5 Simulation",
-    url: "labs/concrete-00-mix-design.html",
-    image: "images/labs/concrete-00.jpg?v=2",
+    url: "labs/concrete-01-mix-design.html",
+    image: "images/labs/concrete-01.jpg?v=1",
     objectives: [ // ตรงกับ CLO ใน spec (อาจารย์ตรวจแล้ว 4 ธ.ค. 2569)
       "เลือกค่า Slump และ NMSA ให้เหมาะกับชนิดโครงสร้างและระยะเหล็กเสริม",
       "เปิดตาราง ACI 211.1 หาน้ำ ฟองอากาศ w/c และปริมาตรหิน (รวมการ interpolate)",
