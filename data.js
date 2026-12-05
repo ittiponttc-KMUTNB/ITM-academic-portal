@@ -509,6 +509,22 @@ const MATERIALS_DATA = [
   },
   {
     courseId: "material-testing",
+    type: "Virtual Lab",
+    labCode: "CON 02",
+    astmCode: "ASTM C143/C143M",
+    title: "Slump Test (ทดสอบค่ายุบตัวคอนกรีตสด)",
+    description: "รับคอนกรีตจาก CON 01 เตรียมอุปกรณ์ ใส่ 3 ชั้น กระทุ้งชั้นละ 25 ครั้ง ยกกรวย 5 ± 2 วินาที แล้ววัดค่าและตัดสินใจเมื่อ Slump ไม่ผ่าน — มีแท็บจับผิดการทดสอบและใบรายงาน",
+    tag: "HTML5 Simulation",
+    url: "labs/concrete-02-slump.html",
+    image: "images/labs/concrete-02.jpg?v=1",
+    objectives: [ // ตรงกับ CLO ใน spec CON 02 (อาจารย์ตอบคำถามครบ 5 ธ.ค. 2569)
+      "ทดสอบ Slump ตามขั้นตอน ASTM C143/C143M ได้ถูกต้อง (3 ชั้น ชั้นละ 25 ครั้ง ยกกรวย 5 ± 2 วินาที)",
+      "อ่านค่าและจำแนกรูปแบบการยุบตัว (ยุบตัวจริง / เฉือน / พังทลาย) และรู้ว่าเมื่อไรผลใช้ไม่ได้",
+      "ตัดสินใจเมื่อ Slump ไม่ตรงเป้าหมาย และอธิบายว่าทำไมห้ามเติมน้ำหน้างาน"
+    ]
+  },
+  {
+    courseId: "material-testing",
     type: "Lecture Notes",
     labCode: "CON 09",
     astmCode: "ASTM C39",

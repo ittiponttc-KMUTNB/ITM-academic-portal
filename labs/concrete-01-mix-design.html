@@ -923,11 +923,11 @@ function genProblem(g) {
     $("btn-to-calc").addEventListener("click", () => setTab("calc"));
   }
   function saveProfile() {
-    const prof = { v: 1, group: P.group, fc: P.fc, fcr: R.fcr, slumpTarget: SLUMPS[G.si], nmsa: NMSA_LIST[G.ni],
+    const prof = { v: 1, group: P.group, struct: P.struct, fc: P.fc, fcr: R.fcr, slumpTarget: SLUMPS[G.si], nmsa: NMSA_LIST[G.ni],
       W: G.W, air: G.Air, wc: G.wc, C: rnd(G.C, 1), CA: rnd(G.CA, 1), FA: rnd(G.FA, 1),
       Wadj: rnd(G.Wadj, 1), CAf: rnd(G.CAf, 1), FAf: rnd(G.FAf, 1), T: rnd(G.T, 1), costPerM3: Math.round(costOf(G, prices).total), G: 0, savedAt: new Date().toISOString() };
     try { localStorage.setItem("concrete_mix_profile", JSON.stringify(prof)); } catch (e) { /* โหมดส่วนตัว */ }
-    good(); $("saved").textContent = "บันทึกแล้ว — CON 02 Slump กำลังพัฒนา จะดึงส่วนผสมนี้ไปใช้อัตโนมัติ";
+    good(); $("saved").innerHTML = 'บันทึกแล้ว — <a href="concrete-02-slump.html">เปิด CON 02 Slump Test →</a>';
   }
   $("btn-replay").addEventListener("click", () => go(1));
 

@@ -44,7 +44,7 @@
   เล่น lab ให้ภาพมีดิน/อุปกรณ์ทำงาน (เลือกคำตอบที่ถูก ไม่ให้มีกล่องแจ้งเตือนสีแดง), ซ่อนแถบหัว sticky ชั่วคราว,
   เลื่อนให้กล่องอุปกรณ์อยู่บนสุด แล้วถ่าย (ได้ไฟล์ 800×500) บันทึกเป็น `images/labs/<ชื่อ>.jpg`
 - เปลี่ยนภาพเดิม → เพิ่มเลข `?v=N` ท้าย path ในฟิลด์ `image` (เช่น `cbr.jpg?v=2`) กันเบราว์เซอร์ใช้ภาพเก่า
-- Material Testing: **รหัสแยกตามวัสดุ** `CON xx` (คอนกรีต เรียงตามลำดับงาน: CON 00 = ทดสอบมวลรวม [ยังไม่ทำ, url "#"], CON 01 = Mix Design ACI 211.1, CON 02 = Slump [spec ร่าง], CON 09 = C39), `STEEL xx`, `TIMBER xx`,
+- Material Testing: **รหัสแยกตามวัสดุ** `CON xx` (คอนกรีต เรียงตามลำดับงาน: CON 00 = ทดสอบมวลรวม [ยังไม่ทำ, url "#"], CON 01 = Mix Design ACI 211.1, CON 02 = Slump [พร้อมใช้], CON 09 = C39), `STEEL xx`, `TIMBER xx`,
   `ALT 01` (วัสดุทางเลือก — option อนาคต) ; spec คอนกรีตที่ `docs/specs/concrete-lab01-mix-design-spec.md` (อาจารย์ตอบคำถามครบแล้ว)
   **CON 01 พร้อมใช้** (`labs/concrete-01-mix-design.html` ; สลับเลขจาก CON 00 เมื่อ 5 ธ.ค. 2569 — ไฟล์ชื่อเดิมเป็นหน้า redirect ห้ามลบ, ไฟล์เดียว ไม่ใช้ CDN ยกเว้น Google Fonts) — ตาราง/สูตร ACI อยู่ส่วนบนของ `<script>`
   ; **รูปแบบเกม 5 ฉาก** (อาจารย์ขอ ธ.ค. 2569: เดิมดูเป็นโปรแกรมคำนวณ ตัวหนังสือเยอะ) รับงาน → เลือกหิน → ตั้งสูตร → ชั่งและเติม → ทดสอบผล
@@ -52,7 +52,11 @@
   ; ราคาวัสดุ (บาท/kg แก้ได้ เก็บใน localStorage) แสดงต้นทุนบาท/คิว — อาจารย์ขอให้แสดง kg และราคา ; Data Sheet 14 ช่องอยู่แท็บ "ฝึกคำนวณ"
   ; lab ใหม่ที่เป็นงานคำนวณ ควรออกแบบแนวเดียวกัน (ลงมือ + เห็นผลลัพธ์ ไม่ใช่ใบงาน)
   ; test case = ตัวอย่างข้อ 5 ใน spec (กลุ่ม "ตัวอย่าง") ; โจทย์กลุ่ม 1–50 ใช้ seeded random (f'c สุ่มเฉพาะ 18–30 เพื่อให้ f'cr ≤ 40 อยู่ในตาราง)
-  ; ส่งต่อ lab ถัดไปผ่าน `localStorage["concrete_mix_profile"]` (CON 02 Slump: spec `docs/specs/concrete-lab02-slump-spec.md` รออาจารย์ตอบ 5 ข้อ)
+  ; ส่งต่อ lab ถัดไปผ่าน `localStorage["concrete_mix_profile"]` 
+  ; **CON 02 Slump พร้อมใช้** (`labs/concrete-02-slump.html`, spec `docs/specs/concrete-lab02-slump-spec.md`) อ่าน `concrete_mix_profile` จาก CON 01 (ไม่มี → ส่วนผสมถูกต้องของกลุ่ม) แล้วเขียน `slump`, `slumpType`, `slumpStatus`, `slumpDecision` กลับ
+  ; Slump จำลองจากตาราง ACI 6.3.3 กลับด้าน ; ~1/3 ของกลุ่มได้นอกเป้า: สูง = ทรายเปียก (น้ำอิสระเกิน w/c ขึ้น) / ต่ำ = Slump loss ขนส่งนาน (น้ำเท่าเดิม) ; คำตอบที่ถูก: ผ่าน → ใช้ได้, ต่ำ → เพสต์ w/c เดิมหรือสารลดน้ำ, สูง → ไม่ใช้ ปรับสูตร ; เติมน้ำเปล่า = ผิดเสมอ (อาจารย์ตัดสิน)
+  ; นาฬิกา 2½ นาทีนับตามการกระทำ (เทจริง ×5, กระทุ้ง 1.2 s/ครั้ง, ปาดหน้า 8 s) ไม่ใช่เวลาจริง ×5 — ไม่งั้นแค่คลิก 75 ครั้งก็เกินเวลา
+  ; ไฟล์สร้างจาก template + core (mixcore.js + slumpcore.js) ด้วยสคริปต์ build ใน scratchpad — แก้ไฟล์ HTML ตรงๆ ได้เลยถ้าไม่มี scratchpad
 - Pavement Design: TOOL 01–05 ลิงก์ไป GitHub Pages ของ repo แยก (ESALs-Pave.HTML, Flexible_pavement.html,
   Rigid-pavement-HTML, K-optimum-rigid-pave, Asphalt-Mix-design)
 
