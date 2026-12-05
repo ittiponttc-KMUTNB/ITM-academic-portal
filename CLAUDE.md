@@ -56,6 +56,7 @@
   ; **CON 02 Slump พร้อมใช้** (`labs/concrete-02-slump.html`, spec `docs/specs/concrete-lab02-slump-spec.md`) อ่าน `concrete_mix_profile` จาก CON 01 (ไม่มี → ส่วนผสมถูกต้องของกลุ่ม) แล้วเขียน `slump`, `slumpType`, `slumpStatus`, `slumpDecision` กลับ
   ; Slump จำลองจากตาราง ACI 6.3.3 กลับด้าน ; ~1/3 ของกลุ่มได้นอกเป้า: สูง = ทรายเปียก (น้ำอิสระเกิน w/c ขึ้น) / ต่ำ = Slump loss ขนส่งนาน (น้ำเท่าเดิม) ; คำตอบที่ถูก: ผ่าน → ใช้ได้, ต่ำ → เพสต์ w/c เดิมหรือสารลดน้ำ, สูง → ไม่ใช้ ปรับสูตร ; เติมน้ำเปล่า = ผิดเสมอ (อาจารย์ตัดสิน)
   ; นาฬิกา 2½ นาทีนับตามการกระทำ (เทจริง ×5, กระทุ้ง 1.2 s/ครั้ง, ปาดหน้า 8 s) ไม่ใช่เวลาจริง ×5 — ไม่งั้นแค่คลิก 75 ครั้งก็เกินเวลา
+  ; **หลักเชื่อม lab (แบบ ข.):** ทุก lab เล่นเดี่ยวได้ ใช้ `genProblem(g)` seed เดียวกันให้ตัวเลขกลุ่มเดียวกันต่อกันทุก lab ; ดึงค่าจาก localStorage เป็นทางเลือกเสริมเท่านั้น
   ; ไฟล์สร้างจาก template + core (mixcore.js + slumpcore.js) ด้วยสคริปต์ build ใน scratchpad — แก้ไฟล์ HTML ตรงๆ ได้เลยถ้าไม่มี scratchpad
 - Pavement Design: TOOL 01–05 ลิงก์ไป GitHub Pages ของ repo แยก (ESALs-Pave.HTML, Flexible_pavement.html,
   Rigid-pavement-HTML, K-optimum-rigid-pave, Asphalt-Mix-design)
