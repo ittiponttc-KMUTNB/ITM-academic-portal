@@ -333,9 +333,15 @@ const MATERIALS_DATA = [
     labCode: "LAB 13",
     astmCode: "ASTM D2435",
     title: "1-D Consolidation Test – Oedometer (การอัดตัวคายน้ำแบบหนึ่งมิติ)",
-    description: "การทดสอบการอัดตัวคายน้ำ หาค่า Cc, Cr และ Cv",
+    description: "คำนวณ σ′vo จากหลุมเจาะ ตัดแต่งตัวอย่างลงวงแหวน ตั้งน้ำหนักแขวนบนคาน 1:10 เร่งเวลาอ่านเกจ ลากเส้นหา t90 (Taylor) และ t50 (Casagrande) เพื่อหา cv แล้วสร้างกราฟ e–log σ′ หา σ′p, Cc, Cr จำแนก NC/OC และตรวจตัวอย่างถูกรบกวน — มีแท็บฝึกคำนวณ Data Sheet ตามใบงานที่ 11",
     tag: "HTML5 Simulation",
-    url: "#"
+    url: "labs/consolidation.html",
+    image: "images/labs/consolidation.jpg?v=1",
+    objectives: [ // ตรงกับ CLO ใน spec LAB 13 (อาจารย์ตัดสินใจครบ 5 ธ.ค. 2569)
+      "คำนวณความเค้นประสิทธิผลในสนาม σ′vo และจัดลำดับน้ำหนักแขวนบนคานอัตราส่วน 1:10 ได้ถูกต้อง",
+      "หาค่า t90 (Taylor) และ t50 (Casagrande) จากค่าที่อ่านเกจ แล้วคำนวณสัมประสิทธิ์การอัดตัวคายน้ำ cv",
+      "เขียนกราฟ e–log σ′ หาค่า σ′p, Cc, Cr และ mv แล้วจำแนกดินเป็น NC/OC หรือสงสัยตัวอย่างถูกรบกวน"
+    ]
   },
   {
     courseId: "soil-mechanics-lab",
