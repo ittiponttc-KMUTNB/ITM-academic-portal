@@ -204,7 +204,7 @@
 
       <section class="lab-card scene" data-s="2">
         <h2 class="scene-title">ร่อนทราย (ASTM C136)</h2>
-        <p class="scene-cmd">เลือกตะแกรงสำหรับหา FM ของทรายให้ครบชุด (รวมถาดรอง) แล้วตรวจก่อนเขย่า</p>
+        <p class="scene-cmd">เลือกตะแกรงสำหรับหา FM ของทรายให้ครบชุด (รวมถาดรอง) แล้วตรวจก่อนเขย่า — ตัวใหญ่คือเบอร์ตะแกรง ตัวเล็กคือขนาดช่องเปิด</p>
         <div class="items" id="sieves"></div>
         <div class="acts" style="margin-top:.6rem"><button type="button" class="lab-btn outline" id="btn-sv-check">ตรวจชุดตะแกรง</button></div>
         <div class="fb" id="fb2a"></div>
@@ -216,7 +216,7 @@
             </div>
             <div>
               <table class="tbl" id="sv-tbl"></table>
-              <div class="stage" style="margin-top:.6rem;background:#fff"><svg id="chart" viewBox="0 0 320 200" role="img" aria-label="กราฟการกระจายขนาดเทียบเกณฑ์ C33"></svg></div>
+              <div class="stage" style="margin-top:.6rem;background:#fff"><svg id="chart" viewBox="0 0 320 212" role="img" aria-label="กราฟการกระจายขนาดเทียบเกณฑ์ C33"></svg></div>
             </div>
           </div>
           <div id="sv-q" hidden>
@@ -558,8 +558,8 @@ function resultsOf(a, rho = RHO_W) {
   const BOOK_ICO = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20V3H6.5A2.5 2.5 0 0 0 4 5.5z"/><path d="M4 19.5A2.5 2.5 0 0 0 6.5 22H20v-5"/></svg>';
   document.querySelectorAll(".book-btn").forEach(b => { b.innerHTML = b.innerHTML.replace("BOOK", BOOK_ICO); b.addEventListener("click", () => $(b.dataset.book).classList.toggle("open")); });
   $("b1").innerHTML = `<table>
-    <tr><td>C136 ร่อน</td><td>ทรายแห้ง ≥ 300 g (ใช้ 500 g) · ตะแกรง 9.5, 4.75, 2.36, 1.18, 0.600, 0.300, 0.150 mm + ถาดรอง · หายระหว่างร่อน ≤ 0.3%<br>FM = Σ % ค้างสะสม (ตะแกรงชุดมาตรฐาน) ÷ 100 — ไม่รวมถาดรอง</td></tr>
-    <tr><td>C33 ทราย</td><td>% ผ่าน 9.5: 100 · 4.75: 95–100 · 2.36: 80–100 · 1.18: 50–85 · 0.600: 25–60 · 0.300: 5–30 · 0.150: 0–10 ; ค้างระหว่างตะแกรงติดกัน ≤ 45% ; FM 2.3–3.1</td></tr>
+    <tr><td>C136 ร่อน</td><td>ทรายแห้ง ≥ 300 g (ใช้ 500 g) · ตะแกรง 3/8 นิ้ว (9.5), เบอร์ 4 (4.75), 8 (2.36), 16 (1.18), 30 (0.600), 50 (0.300), 100 (0.150 mm) + ถาดรอง · หายระหว่างร่อน ≤ 0.3%<br>FM = Σ % ค้างสะสม (ตะแกรงชุดมาตรฐาน) ÷ 100 — ไม่รวมถาดรอง</td></tr>
+    <tr><td>C33 ทราย</td><td>% ผ่าน 3/8": 100 · No.4: 95–100 · No.8: 80–100 · No.16: 50–85 · No.30: 25–60 · No.50: 5–30 · No.100: 0–10 ; ค้างระหว่างตะแกรงติดกัน ≤ 45% ; FM 2.3–3.1</td></tr>
     <tr><td>C29 หน่วยน้ำหนัก</td><td>ถังตาม NMSA: ≤ 12.5 mm 2.8 L · ≤ 25 mm 9.3 L · ≤ 37.5 mm 14 L · ใส่ 3 ชั้น กระทุ้งชั้นละ 25 ครั้ง ปาดหน้า<br>F = ρw ÷ มวลน้ำเต็มถัง · DRUW = มวลหิน × F · ρw = 1000 kg/m³ (มาตรฐาน: ตามอุณหภูมิ เช่น 997.5 ที่ 23 °C)</td></tr>
     <tr><td>C127 หิน</td><td>A อบแห้ง · B SSD ในอากาศ · C ในน้ำ → SG(OD) = A/(B−C) · SG(SSD) = B/(B−C) · SG(App) = A/(A−C) · Abs = (B−A)/A × 100</td></tr>
     <tr><td>C128 ทราย</td><td>S SSD 500 g · A อบแห้ง · B ขวด+น้ำ · C ขวด+ทราย+น้ำ → SG(OD) = A/(B+S−C) · SG(SSD) = S/(B+S−C) · SG(App) = A/(B+A−C) · Abs = (S−A)/A × 100</td></tr>
@@ -671,14 +671,14 @@ function resultsOf(a, rho = RHO_W) {
 
   // ---------- ฉาก 2: ร่อนทราย ----------
   const SV = [
-    { k: "19", t: "19", ok: false, why: "19 mm ใช้กับหิน — ทรายผ่าน 9.5 mm หมดอยู่แล้ว ไม่ต้องใช้" },
-    { k: "12.5", t: "12.5", ok: false, why: "12.5 mm ไม่อยู่ในอนุกรมตะแกรงที่ใช้หา FM (ลดทีละครึ่ง) ใช้กับหิน" },
+    { k: "19", t: "19", ok: false, why: "3/4 นิ้ว (19 mm) ใช้กับหิน — ทรายผ่าน 3/8 นิ้ว (9.5 mm) หมดอยู่แล้ว ไม่ต้องใช้" },
+    { k: "12.5", t: "12.5", ok: false, why: "1/2 นิ้ว (12.5 mm) ไม่อยู่ในอนุกรมตะแกรงที่ใช้หา FM (ลดทีละครึ่ง) ใช้กับหิน" },
     { k: "9.5", t: "9.5", ok: true }, { k: "4.75", t: "4.75", ok: true }, { k: "2.36", t: "2.36", ok: true },
-    { k: "2.00", t: "2.00", ok: false, why: "2.00 mm (เบอร์ 10) ใช้กับดิน ไม่อยู่ในชุด FM" },
+    { k: "2.00", t: "2.00", ok: false, why: "เบอร์ 10 (2.00 mm) ใช้กับดิน ไม่อยู่ในชุด FM" },
     { k: "1.18", t: "1.18", ok: true }, { k: "0.600", t: "0.600", ok: true },
-    { k: "0.425", t: "0.425", ok: false, why: "0.425 mm (เบอร์ 40) ใช้กับดิน ไม่อยู่ในชุด FM" },
+    { k: "0.425", t: "0.425", ok: false, why: "เบอร์ 40 (0.425 mm) ใช้กับดิน ไม่อยู่ในชุด FM" },
     { k: "0.300", t: "0.300", ok: true }, { k: "0.150", t: "0.150", ok: true },
-    { k: "0.075", t: "0.075", ok: false, why: "0.075 mm (เบอร์ 200) ใช้ล้างหาฝุ่นตาม C117 ไม่นับใน FM" },
+    { k: "0.075", t: "0.075", ok: false, why: "เบอร์ 200 (0.075 mm) ใช้ล้างหาฝุ่นตาม C117 ไม่นับใน FM" },
     { k: "pan", t: "ถาดรอง", ok: true }
   ];
   const sieveIco = k => k === "pan" ? `<svg viewBox="0 0 60 34" aria-hidden="true"><path d="M8 12 h44 v10 a4 4 0 0 1 -4 4 h-36 a4 4 0 0 1 -4 -4z" fill="#CBD5E1" stroke="#64748B"/></svg>`
@@ -687,7 +687,7 @@ function resultsOf(a, rho = RHO_W) {
     $("sieves").innerHTML = SV.map(s => {
       const on = st.sv.has(s.k); let cls = on ? " sel" : "";
       if (flash && on && !s.ok) cls = " bad"; if (st.svOk && on) cls = " good";
-      return `<button type="button" class="item${cls}" data-k="${s.k}" aria-pressed="${on}"${st.svOk ? " disabled" : ""}>${sieveIco(s.k)}${s.t}<small>${s.k === "pan" ? "รับส่วนที่ผ่าน" : "mm"}</small></button>`;
+      return `<button type="button" class="item${cls}" data-k="${s.k}" aria-pressed="${on}"${st.svOk ? " disabled" : ""}>${sieveIco(s.k)}${s.k === "pan" ? "ถาดรอง" : NO[s.k]}<small>${s.k === "pan" ? "รับส่วนที่ผ่าน" : s.t + " mm"}</small></button>`;
     }).join("");
   }
   $("sieves").addEventListener("click", e => {
@@ -701,10 +701,12 @@ function resultsOf(a, rho = RHO_W) {
     if (ok) { st.svOk = true; good(); renderSieves(); fb("fb2a", "ok", "✔", "ชุดตะแกรงถูกต้อง — เครื่องเรียงจากใหญ่ (บน) ไปเล็ก (ล่าง) ให้แล้ว"); $("sv-run").hidden = false; renderStack(); renderSvTable(); renderChart(); return; }
     bad(); renderSieves(true);
     const L = wrong.map(s => "✖ " + s.why);
-    if (miss.length) L.push("ขาด: " + miss.map(s => s.k === "pan" ? "ถาดรอง (รับส่วนที่ผ่าน 0.150 mm)" : s.t + " mm").join(", "));
+    if (miss.length) L.push("ขาด: " + miss.map(s => s.k === "pan" ? "ถาดรอง (รับส่วนที่ผ่านเบอร์ 100)" : sv(s.k)).join(", "));
     fb("fb2a", "bad", "✖", L.join("<br>") + "<br>แก้แล้วกดตรวจอีกครั้ง");
   });
   const STD = ["9.5", "4.75", "2.36", "1.18", "0.600", "0.300", "0.150"];
+  const NO = { "19": '3/4"', "12.5": '1/2"', "9.5": '3/8"', "4.75": "No.4", "2.36": "No.8", "2.00": "No.10", "1.18": "No.16", "0.600": "No.30", "0.425": "No.40", "0.300": "No.50", "0.150": "No.100", "0.075": "No.200" };
+  const sv = k => `${NO[k].startsWith("No") ? "เบอร์ " + NO[k].slice(3) : NO[k].replace('"', " นิ้ว")} (${k} mm)`;
   function renderStack() {
     const s = A.sieve, max = Math.max(...s.ret, s.pan);
     let h = "";
@@ -714,7 +716,7 @@ function resultsOf(a, rho = RHO_W) {
         : `<rect x="44" y="${y}" width="112" height="22" rx="3" fill="#E2E8F0" stroke="#64748B"/><line x1="46" y1="${y + 19}" x2="154" y2="${y + 19}" stroke="#94A3B8" stroke-dasharray="2 1.5" stroke-width="2"/>`;
       if (fill > 0) h += `<rect x="48" y="${y + (k === "pan" ? 16 : 18) - fill}" width="104" height="${fill}" fill="var(--sand)"/>`;
       const done = i < st.weighed;
-      h += `<text x="161" y="${y + 15}" font-size="9" fill="${done ? "#0F766E" : "#64748B"}" font-family="JetBrains Mono, monospace">${k === "pan" ? "ถาด" : k}${done ? " ✓" : ""}</text>`;
+      h += `<text x="161" y="${y + 15}" font-size="9" fill="${done ? "#0F766E" : "#64748B"}" font-family="JetBrains Mono, monospace">${k === "pan" ? "ถาด" : NO[k]}${done ? " ✓" : ""}</text>`;
     });
     h += `<rect x="30" y="236" width="140" height="10" rx="3" fill="#475569"/>`;
     if (!st.shaken) h = `<path d="M70 4 h60 l-8 10 h-44z" fill="var(--sand)" stroke="var(--sand-d)"/>` + h;
@@ -735,9 +737,9 @@ function resultsOf(a, rho = RHO_W) {
       if (i >= st.weighed) return;
       const m = i < 7 ? s.ret[i] : s.pan; acc += m;
       const cum = acc / s.M * 100;
-      rows += `<tr${flashLast && i === st.weighed - 1 ? ' class="new"' : ""}><td>${k === "pan" ? "ถาดรอง" : k}</td><td>${fmt(m, 1)}</td><td>${i < 7 ? fmt(cum, 1) : "–"}</td><td>${i < 7 ? fmt(100 - cum, 1) : "–"}</td></tr>`;
+      rows += `<tr${flashLast && i === st.weighed - 1 ? ' class="new"' : ""}><td>${k === "pan" ? "ถาดรอง" : `${NO[k]} <span style="color:var(--muted)">(${k})</span>`}</td><td>${fmt(m, 1)}</td><td>${i < 7 ? fmt(cum, 1) : "–"}</td><td>${i < 7 ? fmt(100 - cum, 1) : "–"}</td></tr>`;
     });
-    $("sv-tbl").innerHTML = `<tr><th>ตะแกรง (mm)</th><th>ค้าง (g)</th><th>ค้างสะสม %</th><th>ผ่าน %</th></tr>${rows || '<tr><td colspan="4" style="text-align:center;color:var(--muted);font-family:inherit">ยังไม่ได้ชั่ง</td></tr>'}`;
+    $("sv-tbl").innerHTML = `<tr><th>เบอร์ (mm)</th><th>ค้าง (g)</th><th>ค้างสะสม %</th><th>ผ่าน %</th></tr>${rows || '<tr><td colspan="4" style="text-align:center;color:var(--muted);font-family:inherit">ยังไม่ได้ชั่ง</td></tr>'}`;
   }
   const LX = d => 34 + (Math.log10(d) - Math.log10(0.15)) / (Math.log10(9.5) - Math.log10(0.15)) * 270, PY = p => 175 - p * 1.55;
   function renderChart() {
@@ -745,8 +747,8 @@ function resultsOf(a, rho = RHO_W) {
     let h = `<polygon points="${up.concat(lo).join(" ")}" fill="#99F6E4" opacity=".55"/>`;
     h += `<line x1="34" y1="175" x2="304" y2="175" stroke="#94A3B8"/><line x1="34" y1="20" x2="34" y2="175" stroke="#94A3B8"/>`;
     [0, 50, 100].forEach(p => { h += `<text x="30" y="${PY(p) + 3}" font-size="9" text-anchor="end" fill="#64748B">${p}</text>`; });
-    SIEVES.forEach(d => { h += `<line x1="${LX(d)}" y1="175" x2="${LX(d)}" y2="178" stroke="#94A3B8"/><text x="${LX(d)}" y="189" font-size="8.5" text-anchor="middle" fill="#64748B">${d}</text>`; });
-    h += `<text x="40" y="30" font-size="9.5" fill="#64748B">% ผ่าน</text><text x="300" y="199" font-size="9" text-anchor="end" fill="#64748B">ขนาดตะแกรง (mm, log)</text><text x="200" y="${PY(55)}" font-size="9.5" fill="#0F766E">แถบเกณฑ์ C33</text>`;
+    SIEVES.forEach(d => { h += `<line x1="${LX(d)}" y1="175" x2="${LX(d)}" y2="178" stroke="#94A3B8"/><text x="${LX(d)}" y="188" font-size="8.5" text-anchor="middle" fill="#64748B">${d}</text><text x="${LX(d)}" y="198" font-size="7.5" text-anchor="middle" fill="#0F766E">${NO[STD[SIEVES.indexOf(d)]]}</text>`; });
+    h += `<text x="40" y="30" font-size="9.5" fill="#64748B">% ผ่าน</text><text x="304" y="210" font-size="8.5" text-anchor="end" fill="#64748B">ขนาดช่องเปิด mm (log) / เบอร์ตะแกรง</text><text x="200" y="${PY(55)}" font-size="9.5" fill="#0F766E">แถบเกณฑ์ C33</text>`;
     const n = Math.min(st.weighed, 7), pts = [];
     for (let i = 0; i < n; i++) pts.push([LX(SIEVES[i]), PY(R.P[i])]);
     if (pts.length > 1) h += `<polyline points="${pts.map(p => p.join(",")).join(" ")}" fill="none" stroke="#0F766E" stroke-width="2.2"/>`;
@@ -760,10 +762,10 @@ function resultsOf(a, rho = RHO_W) {
     if (ok) { good(); fb("fb2b", "ok", "✔", `ถูกต้อง FM = ${fmt(R.FM, 2)} (Σ % ค้างสะสม ${fmt(sum, 0)} ÷ 100)`); }
     else if (near(v, R.FM + 1, 0.011)) { bad(); fb("fb2b", "bad", "✖", "รวมถาดรอง (100%) เข้าไปด้วย — FM นับเฉพาะตะแกรงชุดมาตรฐาน ไม่รวมถาดรอง"); }
     else if (near(v, R.P.reduce((a, b) => a + b, 0) / 100, 0.011)) { bad(); fb("fb2b", "bad", "✖", "ใช้ % ผ่าน — FM ต้องใช้ % ค้างสะสม"); }
-    else { bad(); fb("fb2b", "bad", "✖", "ยังไม่ถูก — รวม % ค้างสะสมของตะแกรง 9.5 ถึง 0.150 mm แล้วหาร 100"); }
+    else { bad(); fb("fb2b", "bad", "✖", "ยังไม่ถูก — รวม % ค้างสะสมของตะแกรง 3/8 นิ้ว (9.5 mm) ถึงเบอร์ 100 (0.150 mm) แล้วหาร 100"); }
     renderStepper();
   });
-  const WHY = [["fines", "ผ่านตะแกรง 0.150 mm เกิน 10% (ฝุ่น/ส่วนละเอียดมาก)"], ["gap", "ค้างระหว่างตะแกรงติดกันเกิน 45% (ทรายขนาดเดียว)"], ["fm", "FM อยู่นอกช่วง 2.3–3.1"]];
+  const WHY = [["fines", "ผ่านตะแกรงเบอร์ 100 (0.150 mm) เกิน 10% (ฝุ่น/ส่วนละเอียดมาก)"], ["gap", "ค้างระหว่างตะแกรงติดกันเกิน 45% (ทรายขนาดเดียว)"], ["fm", "FM อยู่นอกช่วง 2.3–3.1"]];
   const HAND = [["use", "ใช้ได้เลย เพราะ FM อยู่ในช่วงที่กำหนด"], ["fix", "ไม่รับใช้ตามสภาพ: แจ้งผู้ส่ง/เปลี่ยนแหล่ง หรือผสมทรายอื่นปรับขนาด — ถ้าจะใช้ต้องมีผลทดสอบคอนกรีตยืนยันว่าได้คุณภาพ (C33 อนุญาต)"], ["cement", "ใช้ได้ถ้าเพิ่มปูนซีเมนต์อีก 10% ชดเชย"]];
   function renderC33() {
     const pk = (arr, cur, first, right, attr) => arr.map(([k, t]) => `<button type="button" class="pick${cur === k ? (k === right ? " good" : " bad") : ""}" data-${attr}="${k}">${t}</button>`).join("");
@@ -785,7 +787,7 @@ function resultsOf(a, rho = RHO_W) {
   $("c33why").addEventListener("click", e => {
     const b = e.target.closest("[data-w]"); if (!b) return; st.why = b.dataset.w; const ok = st.why === A.fail; if (st.whyFirst === null) st.whyFirst = ok;
     ok ? good() : bad();
-    const det = A.fail === "fines" ? `ผ่าน 0.150 mm = ${fmt(R.P[6], 1)}% (เกณฑ์ 0–10%)` : (() => { const x = A.c33.iss.find(i => i.code === "gap"); return `ค้างระหว่าง ${STD[x.i - 1]} กับ ${STD[x.i]} mm = ${x.d}% (เกณฑ์ ≤ 45%)`; })();
+    const det = A.fail === "fines" ? `ผ่านเบอร์ 100 (0.150 mm) = ${fmt(R.P[6], 1)}% (เกณฑ์ 0–10%)` : (() => { const x = A.c33.iss.find(i => i.code === "gap"); return `ค้างระหว่าง${sv(STD[x.i - 1])} กับ${sv(STD[x.i])} = ${x.d}% (เกณฑ์ ≤ 45%)`; })();
     fb("fb2d", ok ? "ok" : "bad", ok ? "✔" : "✖", ok ? `ถูกต้อง — ${det}` : "ยังไม่ใช่ — ไล่ดูทีละเกณฑ์: แถบ % ผ่าน, ค้างระหว่างตะแกรงติดกัน, ช่วง FM");
     renderC33(); renderStepper();
   });
@@ -1048,7 +1050,7 @@ function resultsOf(a, rho = RHO_W) {
     const pick = (id, t) => Number.isFinite(V(id)) ? V(id) : t;   // ค่าของนักศึกษา ถ้ามี
     STD.slice(1).forEach((sz, j) => {
       const i = j + 1;
-      D.push({ id: "cum" + i, sec: "C136", label: `% ค้างสะสม ${sz} mm`, dp: 1, tol: 0.15, truth: R.cum[i], cf: () => (i > 1 ? pick("cum" + (i - 1), R.cum[i - 1]) : 0) + s.ret[i] / s.M * 100 });
+      D.push({ id: "cum" + i, sec: "C136", label: `% ค้างสะสม ${NO[sz]} (${sz} mm)`, dp: 1, tol: 0.15, truth: R.cum[i], cf: () => (i > 1 ? pick("cum" + (i - 1), R.cum[i - 1]) : 0) + s.ret[i] / s.M * 100 });
     });
     D.push({ id: "fm", sec: "C136", label: "FM", dp: 2, tol: 0.011, truth: R.FM, cf: () => [1, 2, 3, 4, 5, 6].reduce((a, i) => a + pick("cum" + i, R.cum[i]), 0) / 100, traps: [[R.FM + 1, "รวมถาดรองด้วย — FM ไม่รวมถาดรอง"]] });
     D.push({ id: "mw", sec: "C29", label: "มวลน้ำเต็มถัง (kg)", dp: 3, tol: 0.002, truth: k.Mw / 1000 });
@@ -1075,8 +1077,8 @@ function resultsOf(a, rho = RHO_W) {
     const D = dsDef(); DS.length = 0; DS.push(...D);
     const inp = id => { const d = D.find(x => x.id === id); return `<input id="ds-${id}" type="number" step="any" inputmode="decimal" aria-label="${d.label}"/>${dsKey ? ` <span class="key">${fmt(d.truth, d.dp)}</span>` : ""} <span class="msg" id="dm-${id}"></span>`; };
     const sec = (t, body) => `<h3 style="margin:1.1rem 0 .4rem;font-size:1rem">${t}</h3><div class="ds-wrap"><table class="ds">${body}</table></div>`;
-    let h = sec("1) ร่อนทราย ASTM C136 — มวลเริ่มต้น 500.0 g", `<tr><th>ตะแกรง (mm)</th><th style="text-align:right">ค้าง (g)</th><th>% ค้างสะสม</th></tr>` +
-      STD.map((sz, i) => `<tr><td>${sz}</td><td class="v">${fmt(s.ret[i], 1)}</td><td>${i === 0 ? '<span class="mono">0.0</span>' : inp("cum" + i)}</td></tr>`).join("") +
+    let h = sec("1) ร่อนทราย ASTM C136 — มวลเริ่มต้น 500.0 g", `<tr><th>เบอร์ (mm)</th><th style="text-align:right">ค้าง (g)</th><th>% ค้างสะสม</th></tr>` +
+      STD.map((sz, i) => `<tr><td>${NO[sz]} (${sz})</td><td class="v">${fmt(s.ret[i], 1)}</td><td>${i === 0 ? '<span class="mono">0.0</span>' : inp("cum" + i)}</td></tr>`).join("") +
       `<tr><td>ถาดรอง</td><td class="v">${fmt(s.pan, 1)}</td><td></td></tr><tr><td><b>FM</b></td><td></td><td>${inp("fm")}</td></tr>`);
     h += sec(`2) หน่วยน้ำหนักแบบกระทุ้ง ASTM C29 — ถัง ${k.V} L · ρw = 1000 kg/m³ (มาตรฐาน 997.5 ที่ 23 °C)`,
       `<tr><td>ถังเปล่า</td><td class="v">${kg(k.tare)} kg</td></tr><tr><td>ถัง + น้ำเต็ม</td><td class="v">${kg(k.Wfull)} kg</td></tr><tr><td>ถัง + หิน (กระทุ้ง)</td><td class="v">${kg(k.Gfull)} kg</td></tr>` +

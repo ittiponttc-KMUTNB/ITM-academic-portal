@@ -490,7 +490,7 @@ const MATERIALS_DATA = [
     description: "เลือกตะแกรงร่อนทรายหา FM และตัดสินเกณฑ์ C33 ตวงหินแบบกระทุ้งหา DRUW ชั่งในน้ำหา SG และการดูดซึม (มีมินิเกมกรวย SSD) อบหาความชื้น ได้บัตรมวลรวม 8 ค่าไปใช้ใน CON 01 — มีแท็บฝึกคำนวณ Data Sheet",
     tag: "HTML5 Simulation",
     url: "labs/concrete-00-aggregate.html",
-    image: "images/labs/concrete-00.jpg?v=1",
+    image: "images/labs/concrete-00.jpg?v=2",
     objectives: [
       "ทดสอบสมบัติมวลรวมตามมาตรฐาน ASTM ได้ถูกขั้นตอน (ร่อน ตวง ชั่งในน้ำ อบแห้ง)",
       "คำนวณ FM, DRUW, ความถ่วงจำเพาะ (OD / SSD / Apparent), การดูดซึม และความชื้น",
