@@ -73,6 +73,23 @@
     .mrow.good { border-color: var(--ok); background: var(--ok-bg); } .mrow.bad { border-color: var(--bad); background: var(--bad-bg); }
     .mrow b { font-size: .92rem; } .mrow small { display: block; color: var(--muted); font-size: .76rem; }
     @media (max-width: 560px) { .mrow { grid-template-columns: minmax(0, 1fr); } }
+    .sv-pick { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 230px); gap: 1rem; align-items: start; }
+    @media (max-width: 680px) { .sv-pick { grid-template-columns: minmax(0, 1fr); } }
+    .sv-cap { font-size: .82rem; font-weight: 700; color: var(--text); margin-bottom: .4rem; } .sv-cap span { font-weight: 400; color: var(--muted); }
+    .shelf { display: grid; grid-template-columns: repeat(6, minmax(0, 1fr)); gap: .45rem; }
+    @media (max-width: 520px) { .shelf { grid-template-columns: repeat(3, minmax(0, 1fr)); } }
+    #pan-slot .item { width: 100%; margin-top: .45rem; display: flex; align-items: center; justify-content: center; gap: .6rem; }
+    #pan-slot .item svg { width: 60px; height: 28px; }
+    .item:disabled { cursor: default; transform: none; }
+    .stackp { border: 1px dashed #CBD5E1; border-radius: 14px; background: #F8FAFC; padding: .5rem; min-height: 120px; display: flex; flex-direction: column; gap: 4px; }
+    .stackp .empty { margin: auto; text-align: center; font-size: .8rem; color: var(--muted); }
+    .sp { display: flex; justify-content: space-between; align-items: center; border: 1.5px solid #64748B; background: #E2E8F0; border-radius: 6px; padding: .2rem .55rem; font-family: 'JetBrains Mono', ui-monospace, monospace; font-size: .8rem; font-weight: 700; animation: drop .25s ease; }
+    .sp small { font-weight: 400; color: var(--muted); font-size: .72rem; }
+    .sp.pan { background: #CBD5E1; border-radius: 6px 6px 12px 12px; margin: 2px 8px 0; font-family: 'IBM Plex Sans Thai', sans-serif; }
+    .sp.bad { border-color: var(--bad); background: var(--bad-bg); color: #7F1D1D; }
+    .sp.good { border-color: var(--ok); background: var(--ok-bg); color: #14532D; }
+    .sp.miss { border-style: dashed; background: #fff; color: var(--bad); }
+    @keyframes drop { from { opacity: 0; transform: translateY(-6px); } to { opacity: 1; transform: none; } }
     .items { display: grid; gap: .45rem; grid-template-columns: repeat(auto-fill, minmax(min(100%, 92px), 1fr)); }
     .item { cursor: pointer; border: 2px solid var(--border); background: #fff; border-radius: 12px; padding: .35rem; text-align: center; font-size: .8rem; font-weight: 700; color: var(--text); transition: transform .12s, border-color .12s; font-family: 'JetBrains Mono', ui-monospace, monospace; }
     .item:hover { transform: translateY(-2px); border-color: var(--lab-color); }
@@ -205,8 +222,18 @@
       <section class="lab-card scene" data-s="2">
         <h2 class="scene-title">ร่อนทราย (ASTM C136)</h2>
         <p class="scene-cmd">เลือกตะแกรงสำหรับหา FM ของทรายให้ครบชุด (รวมถาดรอง) แล้วตรวจก่อนเขย่า — ตัวใหญ่คือเบอร์ตะแกรง ตัวเล็กคือขนาดช่องเปิด</p>
-        <div class="items" id="sieves"></div>
-        <div class="acts" style="margin-top:.6rem"><button type="button" class="lab-btn outline" id="btn-sv-check">ตรวจชุดตะแกรง</button></div>
+        <div class="sv-pick" id="sv-pick">
+          <div class="sv-left">
+            <div class="sv-cap">ชั้นวางตะแกรง <span>(ใหญ่ → เล็ก)</span></div>
+            <div class="shelf" id="sieves"></div>
+            <div id="pan-slot"></div>
+          </div>
+          <div class="sv-right">
+            <div class="sv-cap">ชุดที่เลือก <span id="sv-count"></span></div>
+            <div class="stackp" id="sv-stack"></div>
+            <button type="button" class="lab-btn" id="btn-sv-check" style="width:100%;margin-top:.6rem">ตรวจชุดตะแกรง</button>
+          </div>
+        </div>
         <div class="fb" id="fb2a"></div>
         <div id="sv-run" hidden>
           <div class="stage-row" style="margin-top:1rem">
@@ -684,22 +711,36 @@ function resultsOf(a, rho = RHO_W) {
   const sieveIco = k => k === "pan" ? `<svg viewBox="0 0 60 34" aria-hidden="true"><path d="M8 12 h44 v10 a4 4 0 0 1 -4 4 h-36 a4 4 0 0 1 -4 -4z" fill="#CBD5E1" stroke="#64748B"/></svg>`
     : `<svg viewBox="0 0 60 34" aria-hidden="true"><rect x="6" y="8" width="48" height="16" rx="3" fill="#E2E8F0" stroke="#64748B"/><path d="M8 22 h44" stroke="#94A3B8" stroke-dasharray="${Math.max(1, Number(k) * 0.6)} 1.5" stroke-width="3"/></svg>`;
   function renderSieves(flash) {
-    $("sieves").innerHTML = SV.map(s => {
-      const on = st.sv.has(s.k); let cls = on ? " sel" : "";
-      if (flash && on && !s.ok) cls = " bad"; if (st.svOk && on) cls = " good";
-      return `<button type="button" class="item${cls}" data-k="${s.k}" aria-pressed="${on}"${st.svOk ? " disabled" : ""}>${sieveIco(s.k)}${s.k === "pan" ? "ถาดรอง" : NO[s.k]}<small>${s.k === "pan" ? "รับส่วนที่ผ่าน" : s.t + " mm"}</small></button>`;
-    }).join("");
+    if (!flash) st.svFlag = false;
+    const btn = sv => {
+      const on = st.sv.has(sv.k); let cls = on ? " sel" : "";
+      if (st.svFlag && on && !sv.ok) cls = " bad"; if (st.svOk && on) cls = " good";
+      const pan = sv.k === "pan";
+      return `<button type="button" class="item${cls}" data-k="${sv.k}" aria-pressed="${on}"${st.svOk ? " disabled" : ""}>${sieveIco(sv.k)}<span>${pan ? "ถาดรอง" : NO[sv.k]}<small>${pan ? "รับส่วนที่ผ่านตะแกรงใบล่างสุด" : sv.t + " mm"}</small></span></button>`;
+    };
+    $("sieves").innerHTML = SV.filter(x => x.k !== "pan").map(btn).join("");
+    $("pan-slot").innerHTML = btn(SV.find(x => x.k === "pan"));
+    // ชุดที่กำลังประกอบ (เรียงใหญ่บน เล็กล่าง ถาดรองล่างสุด)
+    const picked = SV.filter(x => st.sv.has(x.k) && x.k !== "pan").sort((a, b) => Number(b.k) - Number(a.k));
+    const cls = x => st.svOk ? " good" : st.svFlag && !x.ok ? " bad" : "";
+    let h = picked.map(x => `<div class="sp${cls(x)}"><span>${NO[x.k]}</span><small>${x.t} mm</small></div>`).join("");
+    if (st.sv.has("pan")) h += `<div class="sp pan${st.svOk ? " good" : ""}"><span>ถาดรอง</span></div>`;
+    else if (st.svFlag) h += `<div class="sp pan miss"><span>ขาดถาดรอง</span></div>`;
+    $("sv-stack").innerHTML = h || '<div class="empty">ยังไม่ได้เลือก<br>แตะตะแกรงทางซ้าย</div>';
+    const n = picked.length;
+    $("sv-count").textContent = n || st.sv.has("pan") ? `(${n} ใบ${st.sv.has("pan") ? " + ถาดรอง" : ""})` : "";
+    $("btn-sv-check").disabled = st.svOk;
   }
-  $("sieves").addEventListener("click", e => {
-    const b = e.target.closest("[data-k]"); if (!b || st.svOk) return;
+  $("sv-pick").addEventListener("click", e => {
+    const b = e.target.closest(".item[data-k]"); if (!b || st.svOk) return;
     const k = b.dataset.k; st.sv.has(k) ? st.sv.delete(k) : st.sv.add(k); beep(400, .04); renderSieves();
   });
   $("btn-sv-check").addEventListener("click", () => {
     if (st.svOk) return;
     const wrong = SV.filter(s => !s.ok && st.sv.has(s.k)), miss = SV.filter(s => s.ok && !st.sv.has(s.k));
     const ok = !wrong.length && !miss.length; if (st.svFirst === null) st.svFirst = ok;
-    if (ok) { st.svOk = true; good(); renderSieves(); fb("fb2a", "ok", "✔", "ชุดตะแกรงถูกต้อง — เครื่องเรียงจากใหญ่ (บน) ไปเล็ก (ล่าง) ให้แล้ว"); $("sv-run").hidden = false; renderStack(); renderSvTable(); renderChart(); return; }
-    bad(); renderSieves(true);
+    if (ok) { st.svOk = true; good(); renderSieves(); fb("fb2a", "ok", "✔", "ชุดตะแกรงถูกต้อง — วางบนเครื่องเขย่าแล้ว เทตัวอย่างและเขย่าได้เลย"); $("sv-run").hidden = false; renderStack(); renderSvTable(); renderChart(); return; }
+    bad(); st.svFlag = true; renderSieves(true);
     const L = wrong.map(s => "✖ " + s.why);
     if (miss.length) L.push("ขาด: " + miss.map(s => s.k === "pan" ? "ถาดรอง (รับส่วนที่ผ่านเบอร์ 100)" : sv(s.k)).join(", "));
     fb("fb2a", "bad", "✖", L.join("<br>") + "<br>แก้แล้วกดตรวจอีกครั้ง");
