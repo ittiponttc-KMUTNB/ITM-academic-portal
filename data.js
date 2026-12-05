@@ -485,11 +485,17 @@ const MATERIALS_DATA = [
     courseId: "material-testing",
     type: "Virtual Lab",
     labCode: "CON 00",
-    astmCode: "ASTM C136 / C29 / C127 / C128",
+    astmCode: "ASTM C136 / C29 / C127 / C128 / C566",
     title: "Aggregate Testing (ทดสอบมวลรวมสำหรับคอนกรีต)",
-    description: "หาค่า FM ของทราย หน่วยน้ำหนักหิน (DRUW) ความถ่วงจำเพาะและการดูดซึมน้ำของหินและทราย เพื่อนำไปออกแบบส่วนผสมใน CON 01",
+    description: "เลือกตะแกรงร่อนทรายหา FM และตัดสินเกณฑ์ C33 ตวงหินแบบกระทุ้งหา DRUW ชั่งในน้ำหา SG และการดูดซึม (มีมินิเกมกรวย SSD) อบหาความชื้น ได้บัตรมวลรวม 8 ค่าไปใช้ใน CON 01 — มีแท็บฝึกคำนวณ Data Sheet",
     tag: "HTML5 Simulation",
-    url: "#"
+    url: "labs/concrete-00-aggregate.html",
+    image: "images/labs/concrete-00.jpg?v=1",
+    objectives: [
+      "ทดสอบสมบัติมวลรวมตามมาตรฐาน ASTM ได้ถูกขั้นตอน (ร่อน ตวง ชั่งในน้ำ อบแห้ง)",
+      "คำนวณ FM, DRUW, ความถ่วงจำเพาะ (OD / SSD / Apparent), การดูดซึม และความชื้น",
+      "ตัดสินคุณภาพทรายตาม ASTM C33 และอธิบายว่าแต่ละค่าใช้ตรงไหนใน Mix Design"
+    ]
   },
   {
     courseId: "material-testing",

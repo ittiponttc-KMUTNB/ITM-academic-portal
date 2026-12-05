@@ -239,7 +239,7 @@
         <div class="book" id="b1"></div>
         <div class="cones" id="cones"></div>
         <div class="fb" id="fb1"></div>
-        <details class="edit"><summary>แก้โจทย์เอง (สำหรับผู้สอน)</summary><div class="prob-grid" id="prob-grid"></div></details>
+        <details class="edit" id="edit"><summary>แก้โจทย์เอง (สำหรับผู้สอน)</summary><div id="agg-imp"></div><div class="prob-grid" id="prob-grid"></div></details>
         <div class="nav"><span></span><button type="button" class="lab-btn" data-next>ถัดไป: เลือกหิน →</button></div>
       </section>
 
@@ -603,7 +603,7 @@ function genProblem(g) {
   function renderJob() {
     const isSlab = STRUCT[P.struct].slab;
     $("job").innerHTML = `<div>${STRUCT_SVG[P.struct]}</div><div>
-      <span class="tag">ใบสั่งงาน ${P.group ? `กลุ่ม ${P.group}` : "ตัวอย่าง"}</span>
+      <span class="tag">ใบสั่งงาน ${P.src || (P.group ? `กลุ่ม ${P.group}` : $("group").value === "custom" ? "กรอกเอง" : "ตัวอย่าง")}</span>
       <h3>${VERB[P.struct]} กำลังอัด f'c ${P.fc} MPa</h3>
       <div class="facts">
         <span class="fact">แบบกว้าง <b>${P.b}</b> mm</span>${isSlab ? `<span class="fact">พื้นหนา <b>${P.t}</b> mm</span>` : ""}
@@ -947,8 +947,25 @@ function genProblem(g) {
     const k = e.target.dataset.k; if (!k) return;
     if (k === "struct") { P.struct = e.target.value; P.t = STRUCT[P.struct].slab ? (P.t || 150) : 0; }
     else { const v = parseFloat(e.target.value); if (!Number.isFinite(v)) return; P[k] = v; }
-    P.group = 0; $("group").value = "custom"; resetGame(false);
+    P.group = 0; delete P.src; $("group").value = "custom"; resetGame(false);
   });
+  // ดึงค่ามวลรวมที่นักศึกษาวัดเองจาก CON 00 (ทางเลือกเสริม — ไม่มีข้อมูลก็เล่นได้ปกติ)
+  const AGG_KEYS = [["FM", "FM", 2], ["DRUW", "DRUW", 0], ["SGca", "SG หิน", 3], ["SGfa", "SG ทราย", 3], ["Absca", "Abs หิน", 2], ["Absfa", "Abs ทราย", 2], ["MCca", "MC หิน", 2], ["MCfa", "MC ทราย", 2]];
+  function aggProfile() { try { const a = JSON.parse(localStorage.getItem("aggregate_profile") || "null"); return a && a.v === 1 && AGG_KEYS.every(([k]) => Number.isFinite(a[k])) ? a : null; } catch (e) { return null; } }
+  function renderAggImport(msg) {
+    const a = aggProfile();
+    if (!a) { $("agg-imp").innerHTML = ""; return; }
+    $("agg-imp").innerHTML = `<div style="display:flex;gap:.5rem;align-items:center;flex-wrap:wrap;margin:.5rem 0">
+      <button type="button" class="lab-btn outline" id="btn-agg">ใช้ค่าที่ฉันวัดจาก CON 00 (${a.group ? "กลุ่ม " + a.group : "ตัวอย่าง"})</button>
+      ${a.c33 === false ? '<span style="font-size:.8rem;color:#B91C1C;font-weight:600">⚠ ทรายชุดนี้ไม่ผ่าน ASTM C33</span>' : ""}</div>${msg || ""}`;
+    $("btn-agg").addEventListener("click", () => {
+      const a = aggProfile(); if (!a) { renderAggImport(); return; }
+      const base = genProblem(a.group || 0), diff = AGG_KEYS.filter(([k, , dp]) => Math.abs(a[k] - base[k]) > (k === "DRUW" ? base.DRUW * 0.005 : dp === 3 ? 0.005 : 0.05));
+      P = { ...base }; AGG_KEYS.forEach(([k]) => { P[k] = a[k]; }); P.group = 0; P.src = `ค่าที่วัดเองจาก CON 00 ${a.group ? "กลุ่ม " + a.group : "(ตัวอย่าง)"}`;
+      $("group").value = "custom"; resetGame(true);
+      renderAggImport(`<p style="font-size:.82rem;margin:.2rem 0 .4rem;color:${diff.length ? "#92400E" : "#15803D"}">${diff.length ? `ใช้ค่าที่วัดเองแล้ว — ต่างจากโจทย์${a.group ? "กลุ่ม " + a.group : "ตัวอย่าง"} ตรง: ${diff.map(d => d[1]).join(", ")}` : `ใช้ค่าที่วัดเองแล้ว — ตรงกับโจทย์${a.group ? "กลุ่ม " + a.group : "ตัวอย่าง"} ทุกช่อง`}${a.c33 === false ? " · ทรายไม่ผ่าน C33 (ออกแบบได้ แต่ควรปรับขนาดทรายก่อนใช้จริง)" : ""}</p>`);
+    });
+  }
   function resetGame(rerenderEditor = true) {
     R = calc(P); Object.assign(ch, { si: null, ni: null, cellOk: false, wc: 0.65, wcTouched: false });
     $("wc").value = "0.65"; scene = 1; maxScene = 1; fill.key = null;
@@ -957,7 +974,7 @@ function genProblem(g) {
     if (!R.wcInfo) fb("fb1", "bad", "✖", `f'cr ${fmt(R.fcr, 1)} MPa อยู่นอกตาราง ACI (15–40 MPa) — ปรับ f'c`);
     renderStepper(); renderDS(true);
   }
-  function loadGroup(g) { P = genProblem(g); $("group").value = String(g); resetGame(); }
+  function loadGroup(g) { P = genProblem(g); $("group").value = String(g); resetGame(); renderAggImport(); }
   $("group").innerHTML = `<option value="0">ตัวอย่าง</option>` + Array.from({ length: 50 }, (_, i) => `<option value="${i + 1}">${i + 1}</option>`).join("") + `<option value="custom" hidden>กรอกเอง</option>`;
   $("group").addEventListener("change", e => { if (e.target.value !== "custom") loadGroup(Number(e.target.value)); });
   $("btn-random").addEventListener("click", () => loadGroup(1 + Math.floor(Math.random() * 50)));
