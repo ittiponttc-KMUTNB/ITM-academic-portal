@@ -930,7 +930,7 @@ function mixOfGroup(g) {
         <tr><td>w/c จริง</td><td class="r">${fmt(T.wcAct, 3)}</td><td>(ออกแบบ ${fmt(mix.wc, 2)})</td></tr>
         <tr><td>f'c คาดการณ์ 28 วัน</td><td class="r">${fmt(T.fcAct, 1)}</td><td>MPa (ออกแบบ ${fmt(T.fcDesign, 1)})</td></tr></table>
         <div style="margin-top:.35rem">บทเรียน: ${T.kind === "low" ? "วางแผนขนส่งให้เทได้ทันเวลา ถ้า Slump ต่ำให้แก้ด้วยเพสต์ w/c เดิมหรือสารลดน้ำ" : "วัดความชื้นมวลรวมก่อนผสมทุกครั้ง (CON 00) แล้วปรับน้ำตาม"} — อย่าแก้ Slump ด้วยน้ำเปล่า</div></div>
-      <div class="lab-actions"><button type="button" class="lab-btn" id="btn-save">บันทึกผล Slump</button><button type="button" class="lab-btn outline" id="btn-to-quiz">ไปจับผิดการทดสอบ + ใบรายงาน</button> <span class="saved" id="saved" role="status">${res.saved ? "บันทึกแล้ว" : ""}</span></div></div>`;
+      <div class="lab-actions"><button type="button" class="lab-btn" id="btn-save">บันทึกผล Slump</button><button type="button" class="lab-btn outline" id="btn-to-quiz">ไปจับผิดการทดสอบ + ใบรายงาน</button><a class="lab-btn outline" href="concrete-09-compressive.html${gDay ? "?group=" + gDay : ""}">ไป CON 09 กำลังอัด${gDay ? " กลุ่ม " + gDay : ""} →</a> <span class="saved" id="saved" role="status">${res.saved ? "บันทึกแล้ว" : ""}</span></div></div>`;
     $("btn-save").addEventListener("click", saveResult);
     $("btn-to-quiz").addEventListener("click", () => setTab("quiz"));
     if (n === 3 && !renderVerdict.cheered) { renderVerdict.cheered = true; fanfare(); }
@@ -939,7 +939,7 @@ function mixOfGroup(g) {
     const p = srcKey === "profile" ? { ...profile } : { ...mix, savedAt: new Date().toISOString() };
     Object.assign(p, { slump: T.read, slumpType: liftType(), slumpStatus: T.status, slumpDecision: res.dec, slumpAt: new Date().toISOString() });
     try { localStorage.setItem("concrete_mix_profile", JSON.stringify(p)); } catch (e) { /* โหมดส่วนตัว */ }
-    res.saved = true; good(); $("saved").textContent = "บันทึกแล้ว — CON 09 (กำลังอัด) กำลังพัฒนา จะดึงผลนี้ไปใช้";
+    res.saved = true; good(); $("saved").textContent = "บันทึกแล้ว — ไปต่อ CON 09 ทดสอบกำลังอัดได้";
   }
   $("btn-replay").addEventListener("click", () => { loadSrc(srcKey); });
 

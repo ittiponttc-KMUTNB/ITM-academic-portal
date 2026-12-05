@@ -1,0 +1,1002 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>CON 09: กำลังรับแรงอัดของคอนกรีตทรงกระบอก (ASTM C39) - Virtual Lab | KMUTNB</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+Thai:wght@400;500;600;700&family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;600&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="shared/lab-shell.css?v=1" />
+  <style>
+    .lab-page { --lab-color: #0F766E; --lab-light: #F0FDFA; --gold: #D97706; --conc: #D6D3CC; --conc-d: #A8A29E; --steel: #64748B; }
+    .lab-page [hidden] { display: none !important; }
+    .mono { font-family: 'JetBrains Mono', ui-monospace, monospace; }
+    .lab-page button, .lab-page select, .lab-page input { font-family: inherit; }
+    .head-row { display: flex; justify-content: space-between; align-items: flex-end; gap: 1rem; flex-wrap: wrap; }
+    .icon-btn { display: inline-flex; align-items: center; gap: .35rem; font-size: .85rem; font-weight: 600; cursor: pointer; border: 1px solid var(--border); background: #fff; color: var(--text); border-radius: 10px; padding: .4rem .75rem; }
+    .icon-btn:hover { border-color: var(--lab-color); color: var(--lab-color); }
+    .icon-btn[aria-pressed="true"] { background: var(--lab-light); border-color: var(--lab-color); color: var(--lab-color); }
+    .icon-btn svg { width: 16px; height: 16px; }
+    :is(.icon-btn, .pick, .tab, .dot, .tagc, .hold, .chip):focus-visible { outline: 3px solid #F59E0B; outline-offset: 2px; }
+    .tabs { display: flex; gap: .4rem; margin-top: 1rem; border-bottom: 2px solid var(--border); }
+    .tab { border: 0; background: none; padding: .6rem 1rem; font-size: .95rem; font-weight: 600; color: var(--muted); cursor: pointer; border-bottom: 3px solid transparent; margin-bottom: -2px; }
+    .tab[aria-selected="true"] { color: var(--lab-color); border-bottom-color: var(--lab-color); }
+    .stepper { display: flex; align-items: center; gap: .3rem; margin: 1rem 0 .2rem; flex-wrap: wrap; }
+    .dot { display: inline-flex; align-items: center; gap: .4rem; border: 1px solid var(--border); background: #fff; border-radius: 999px; padding: .3rem .75rem .3rem .35rem; font-size: .82rem; font-weight: 600; color: var(--muted); cursor: pointer; }
+    .dot b { display: inline-grid; place-items: center; width: 1.5rem; height: 1.5rem; border-radius: 50%; background: #E2E8F0; color: var(--muted); font-size: .78rem; }
+    .dot.cur { border-color: var(--lab-color); color: var(--lab-color); background: var(--lab-light); }
+    .dot.cur b { background: var(--lab-color); color: #fff; }
+    .dot.ok b { background: var(--ok); color: #fff; }
+    .dot[disabled] { opacity: .45; cursor: not-allowed; }
+    .bar-line { flex: 1 1 12px; height: 2px; background: var(--border); min-width: 8px; }
+    .scene { display: none; }
+    .scene.on { display: block; animation: rise .35s ease; }
+    @keyframes rise { from { opacity: 0; transform: translateY(8px); } to { opacity: 1; transform: none; } }
+    .scene-title { display: flex; align-items: center; gap: .6rem; margin: 0 0 .2rem; font-size: 1.25rem; }
+    .scene-cmd { margin: 0 0 1rem; color: var(--muted); font-size: .95rem; }
+    .nav { display: flex; justify-content: space-between; gap: .5rem; margin-top: 1.1rem; flex-wrap: wrap; }
+    .lab-btn[disabled] { opacity: .45; cursor: not-allowed; filter: none; }
+    .pick { cursor: pointer; border: 2px solid var(--border); background: #fff; border-radius: 14px; padding: .55rem .8rem; font-weight: 600; font-size: .9rem; text-align: left; transition: transform .12s, border-color .12s; color: var(--text); }
+    .pick:hover { transform: translateY(-2px); border-color: var(--lab-color); }
+    .pick.good { border-color: var(--ok); background: var(--ok-bg); }
+    .pick.bad { border-color: var(--bad); background: var(--bad-bg); }
+    .pick:disabled { cursor: default; transform: none; }
+    .pick small { display: block; font-weight: 400; color: var(--muted); font-size: .78rem; }
+    .picks { display: grid; gap: .5rem; grid-template-columns: repeat(auto-fit, minmax(min(100%, 210px), 1fr)); }
+    .fb { border-radius: 12px; padding: .6rem .85rem; font-size: .92rem; margin-top: .75rem; display: flex; gap: .5rem; align-items: flex-start; }
+    .fb:empty { display: none; }
+    .fb.ok { background: var(--ok-bg); color: #14532D; }
+    .fb.bad { background: var(--bad-bg); color: #7F1D1D; }
+    .fb.meh { background: #FEF3C7; color: #78350F; }
+    .fb.info { background: #F1F5F9; color: var(--text); }
+    .fb .ico { font-size: 1.1rem; line-height: 1.3; }
+    .book-btn { display: inline-flex; align-items: center; gap: .3rem; font-size: .8rem; font-weight: 600; border: 1px dashed #94A3B8; background: #fff; color: #334155; border-radius: 8px; padding: .25rem .6rem; cursor: pointer; }
+    .book-btn svg { width: 14px; height: 14px; }
+    .book { display: none; margin-top: .6rem; background: #FFFDF7; border: 1px solid #FDE68A; border-radius: 12px; padding: .7rem .8rem; font-size: .88rem; }
+    .book.open { display: block; animation: rise .25s ease; }
+    .book table { border-collapse: collapse; width: 100%; }
+    .book td { border-top: 1px solid #FDE68A; padding: .3rem .4rem; vertical-align: top; }
+    .book td:first-child { font-weight: 600; white-space: nowrap; color: #92400E; }
+    .src-bar { display: flex; gap: .6rem; align-items: center; flex-wrap: wrap; margin-bottom: .8rem; }
+    .src-bar select { font: inherit; padding: .35rem .5rem; border: 1px solid var(--border); border-radius: 8px; background: #fff; }
+    .ticket { display: grid; grid-template-columns: minmax(0, 110px) minmax(0, 1fr); gap: 1rem; align-items: center; border: 1px solid var(--border); border-radius: 14px; padding: .8rem 1rem; background: #fff; }
+    .ticket .tag { font-size: .78rem; color: var(--muted); }
+    .ticket h3 { margin: .1rem 0 .5rem; font-size: 1.1rem; }
+    .facts { display: grid; grid-template-columns: repeat(auto-fit, minmax(130px, 1fr)); gap: .4rem; }
+    .fact { background: #F8FAFC; border-radius: 10px; padding: .35rem .55rem; }
+    .fact span { display: block; font-size: .72rem; color: var(--muted); }
+    .fact b { font-family: 'JetBrains Mono', ui-monospace, monospace; font-size: .92rem; }
+    .fact.hi { background: var(--lab-light); } .fact.hi b { color: var(--lab-color); }
+    .note { margin-top: .5rem; font-size: .86rem; border-left: 3px solid #F59E0B; background: #FFFBEB; padding: .35rem .6rem; border-radius: 0; }
+    @media (max-width: 520px) { .ticket { grid-template-columns: 1fr; } .ticket > svg { max-width: 90px; margin: 0 auto; } }
+    .tank { border: 1px solid #7DD3FC; background: #E0F2FE; border-radius: 14px; padding: .6rem; }
+    .tank-cap { font-size: .8rem; font-weight: 700; color: #075985; margin-bottom: .4rem; }
+    .tags { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: .5rem; }
+    @media (max-width: 560px) { .tags { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+    .tagc { cursor: pointer; border: 2px solid transparent; background: rgba(255,255,255,.7); border-radius: 12px; padding: .35rem; text-align: center; font-size: .76rem; color: var(--text); transition: transform .12s; }
+    .tagc:hover { transform: translateY(-2px); border-color: var(--lab-color); }
+    .tagc svg { width: 46px; height: 62px; display: block; margin: 0 auto .2rem; }
+    .tagc b { display: block; font-size: .8rem; }
+    .tagc.sel { border-color: var(--lab-color); background: #fff; }
+    .tagc.good { border-color: var(--ok); background: var(--ok-bg); }
+    .tagc.bad { border-color: var(--bad); background: var(--bad-bg); animation: shake .3s; }
+    @keyframes shake { 25% { transform: translateX(-4px); } 75% { transform: translateX(4px); } }
+    .acts { display: flex; gap: .5rem; flex-wrap: wrap; align-items: center; }
+    .step-h { font-size: 1rem; margin: 1rem 0 .5rem; display: flex; align-items: center; gap: .45rem; }
+    .step-h i { font-style: normal; display: inline-grid; place-items: center; width: 1.4rem; height: 1.4rem; border-radius: 50%; background: var(--lab-color); color: #fff; font-size: .75rem; }
+    .grid2 { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 1rem; }
+    @media (max-width: 720px) { .grid2 { grid-template-columns: minmax(0, 1fr); } }
+    .panel { border: 1px solid var(--border); border-radius: 14px; padding: .7rem .8rem; background: #fff; }
+    .panel h3 { margin: 0 0 .4rem; font-size: 1rem; }
+    .stage { background: linear-gradient(#F8FAFC, #EEF2F7); border: 1px solid var(--border); border-radius: 14px; padding: .4rem; }
+    .stage svg { width: 100%; height: auto; display: block; }
+    .chips { display: flex; gap: .4rem; flex-wrap: wrap; margin: .5rem 0; }
+    .chip { cursor: pointer; border: 1.5px solid var(--border); background: #fff; border-radius: 999px; padding: .3rem .7rem; font-size: .82rem; font-weight: 600; color: var(--text); }
+    .chip:hover { border-color: var(--lab-color); }
+    .chip.done { background: var(--ok-bg); border-color: var(--ok); color: #14532D; cursor: default; }
+    .reads { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: .4rem; margin: .4rem 0; }
+    .rd { background: #F8FAFC; border-radius: 10px; padding: .3rem .5rem; }
+    .rd span { display: block; font-size: .72rem; color: var(--muted); }
+    .rd b { font-family: 'JetBrains Mono', ui-monospace, monospace; font-size: .95rem; }
+    .rd.new { animation: flash 1s ease; }
+    @keyframes flash { from { background: #FEF3C7; } to { background: #F8FAFC; } }
+    .meters { display: flex; gap: 1.2rem; flex-wrap: wrap; align-items: baseline; margin: .3rem 0; }
+    .meter span { display: block; font-size: .75rem; color: var(--muted); }
+    .meter b { font-size: 1.6rem; font-family: 'JetBrains Mono', ui-monospace, monospace; }
+    .meter.sm b { font-size: 1.05rem; }
+    .hold { user-select: none; -webkit-user-select: none; touch-action: none; }
+    .hold.down { filter: brightness(.9); transform: scale(.98); }
+    .ans-row { display: flex; gap: .5rem; align-items: center; flex-wrap: wrap; margin-top: .5rem; }
+    .ans-row label { font-size: .88rem; }
+    .ans-row input, .tbl input, .ds input { width: 6.5rem; font-family: 'JetBrains Mono', ui-monospace, monospace; padding: .35rem .5rem; border: 1px solid var(--border); border-radius: 8px; text-align: center; font-size: .9rem; }
+    .tbl input.ok { border-color: var(--ok); background: var(--ok-bg); } .tbl input.bad { border-color: var(--bad); background: var(--bad-bg); }
+    .tbl { width: 100%; border-collapse: collapse; font-size: .86rem; }
+    .tbl th, .tbl td { padding: .3rem .4rem; border-bottom: 1px solid var(--border); text-align: right; }
+    .tbl th { color: var(--muted); font-weight: 600; font-size: .78rem; }
+    .tbl td { font-family: 'JetBrains Mono', ui-monospace, monospace; }
+    .tbl td:first-child, .tbl th:first-child { text-align: left; }
+    .tbl td.ok { color: var(--ok); } .tbl td.bad { color: var(--bad); }
+    .tbl tr.me td { background: var(--lab-light); }
+    .tbl-wrap { overflow-x: auto; }
+    .types { display: grid; grid-template-columns: repeat(6, minmax(0, 1fr)); gap: .4rem; }
+    @media (max-width: 560px) { .types { grid-template-columns: repeat(3, minmax(0, 1fr)); } }
+    .types .pick { text-align: center; padding: .35rem .25rem; font-size: .74rem; }
+    .types .pick svg { width: 32px; height: 48px; display: block; margin: 0 auto .15rem; }
+    .cube { margin-top: 1rem; border: 1.5px dashed #94A3B8; border-radius: 14px; padding: .7rem .85rem; background: #F8FAFC; }
+    .cube h3 { margin: 0 0 .3rem; font-size: 1rem; display: flex; align-items: center; gap: .4rem; }
+    .verdict { margin-top: 1rem; border: 2px solid var(--lab-color); border-radius: 16px; padding: .9rem 1rem; background: #fff; }
+    .stars { font-size: 1.9rem; letter-spacing: .25rem; color: var(--gold); }
+    .crit { display: grid; gap: .35rem; margin: .5rem 0; font-size: .9rem; }
+    .crit div { display: flex; gap: .45rem; }
+    .badge { display: inline-block; font-size: .78rem; font-weight: 700; padding: .15rem .6rem; border-radius: 999px; }
+    .badge.ok { background: var(--ok-bg); color: #14532D; } .badge.bad { background: var(--bad-bg); color: #7F1D1D; } .badge.meh { background: #FEF3C7; color: #78350F; }
+    .saved { font-size: .85rem; color: var(--ok); }
+    .ds { width: 100%; border-collapse: collapse; font-size: .88rem; }
+    .ds th, .ds td { padding: .35rem .45rem; border-bottom: 1px solid var(--border); text-align: left; vertical-align: middle; }
+    .ds th { color: var(--muted); font-size: .78rem; font-weight: 600; }
+    .ds td.v { font-family: 'JetBrains Mono', ui-monospace, monospace; text-align: right; }
+    .ds input.ok { border-color: var(--ok); background: var(--ok-bg); }
+    .ds input.cf { border-color: #F59E0B; background: #FEF3C7; }
+    .ds input.bad { border-color: var(--bad); background: var(--bad-bg); }
+    .ds .msg { font-size: .78rem; color: var(--muted); }
+    .ds .msg.bad { color: var(--bad); } .ds .msg.cf { color: #92400E; }
+    .ds .key { font-family: 'JetBrains Mono', ui-monospace, monospace; font-size: .8rem; color: var(--lab-color); }
+    .ds-wrap { overflow-x: auto; }
+    .legend { display: flex; gap: .8rem; flex-wrap: wrap; font-size: .8rem; color: var(--muted); margin: .4rem 0; }
+    .legend span::before { content: ""; display: inline-block; width: .8rem; height: .8rem; border-radius: 3px; margin-right: .3rem; vertical-align: -1px; }
+    .legend .l1::before { background: var(--ok-bg); border: 1px solid var(--ok); } .legend .l2::before { background: #FEF3C7; border: 1px solid #F59E0B; } .legend .l3::before { background: var(--bad-bg); border: 1px solid var(--bad); }
+    @media print {
+      body.print-ds .lab-head, body.print-ds #tab-game, body.print-ds .no-print { display: none !important; }
+      body.print-ds .lab-card { border: 0; box-shadow: none; }
+    }
+  </style>
+</head>
+<body class="lab-page">
+  <header class="lab-head">
+    <div class="lab-wrap head-row">
+      <div>
+        <span class="lab-code">CON 09 • ASTM C39 / C1231 · ACI 318</span>
+        <h1>กำลังรับแรงอัดของคอนกรีตทรงกระบอก (Compressive Strength)</h1>
+        <p>รับตัวอย่าง → วัดและตรวจผิว → กดทดสอบ → อ่านผล → ตัดสินรับคอนกรีต — ปลายทางของคอนกรีตที่ออกแบบใน CON 01</p>
+      </div>
+      <button type="button" class="icon-btn" id="btn-sound" aria-pressed="true" title="เปิด/ปิดเสียง">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M11 5 6 9H2v6h4l5 4z"/><path class="wave" d="M15.5 8.5a5 5 0 0 1 0 7M19 5a10 10 0 0 1 0 14"/></svg> <span>เสียง</span>
+      </button>
+    </div>
+    <div class="lab-wrap" style="padding-top:0;padding-bottom:0">
+      <div class="tabs" role="tablist">
+        <button class="tab" role="tab" aria-selected="true" data-tab="game">ภารกิจ</button>
+        <button class="tab" role="tab" aria-selected="false" data-tab="ds">ฝึกคำนวณ (Data Sheet)</button>
+      </div>
+    </div>
+  </header>
+
+  <main class="lab-wrap">
+    <div id="tab-game">
+      <nav class="stepper" id="stepper" aria-label="ฉาก"></nav>
+
+      <section class="lab-card scene" data-s="1">
+        <h2 class="scene-title">รับตัวอย่าง</h2>
+        <p class="scene-cmd">อ่านใบส่งตัวอย่าง แล้วหยิบก้อนทรงกระบอกชุดอายุ 28 วันของกลุ่มจากบ่อบ่มให้ถูก 2 ก้อน</p>
+        <div class="src-bar">
+          <label>โจทย์ <select id="src" aria-label="เลือกกลุ่ม"></select></label>
+          <button type="button" class="book-btn" data-book="b1">BOOK คู่มือ C39 / ACI 318</button>
+        </div>
+        <div class="book" id="b1"></div>
+        <div class="ticket" id="ticket"></div>
+        <h3 class="step-h"><i>1</i>หยิบก้อนจากบ่อบ่ม (อายุ 28 วัน ± 20 ชม.)</h3>
+        <div class="tank"><div class="tank-cap">บ่อบ่มน้ำปูนขาว 23 ± 2 °C — แตะป้ายเพื่อเลือก 2 ก้อน</div><div class="tags" id="tags"></div></div>
+        <div class="acts" style="margin-top:.6rem"><button type="button" class="lab-btn outline" id="btn-tags">ตรวจก้อนที่เลือก</button></div>
+        <div class="fb" id="fb1a"></div>
+        <div id="moist-q" hidden>
+          <h3 class="step-h"><i>2</i>ขึ้นจากบ่อแล้วทำอย่างไรต่อ?</h3>
+          <div class="picks" id="moist"></div>
+          <div class="fb" id="fb1b"></div>
+        </div>
+        <div class="nav"><span></span><button type="button" class="lab-btn" data-next>ถัดไป: วัดและตรวจผิว →</button></div>
+      </section>
+
+      <section class="lab-card scene" data-s="2">
+        <h2 class="scene-title">วัดขนาดและตรวจผิวหน้า</h2>
+        <p class="scene-cmd">วัดเส้นผ่านศูนย์กลาง 2 แนวตั้งฉากที่กลางความสูงและความยาว แล้วตรวจปลายด้วยฉากก่อนใส่แผ่นยาง</p>
+        <div class="grid2" id="meas"></div>
+        <div class="nav"><button type="button" class="lab-btn outline" data-prev>← ย้อนกลับ</button><button type="button" class="lab-btn" data-next>ถัดไป: กดทดสอบ →</button></div>
+      </section>
+
+      <section class="lab-card scene" data-s="3">
+        <h2 class="scene-title">กดทดสอบ (ASTM C39)</h2>
+        <p class="scene-cmd">ตั้งอัตราน้ำหนักเป็น kN/s จากพื้นที่ที่วัดได้ (0.25 ± 0.05 MPa/s) แล้วกดค้างให้แรงขึ้นต่อเนื่องจนก้อนแตก — เวลาเร่ง ×10</p>
+        <div class="grid2">
+          <div class="stage"><svg id="mach" viewBox="0 0 240 270" role="img" aria-label="เครื่องทดสอบแรงอัด"></svg></div>
+          <div>
+            <div class="chips" id="cyl-chips"></div>
+            <div class="rd" style="margin-bottom:.4rem"><span>พื้นที่ก้อนนี้ (จาก d̄ ที่วัด)</span><b id="area-now"></b></div>
+            <div class="ans-row"><label for="in-rate">อัตรา (kN/s)</label><input id="in-rate" type="number" step="0.01" inputmode="decimal" /><button type="button" class="lab-btn outline" id="btn-rate">ตั้งอัตรา</button></div>
+            <div class="fb" id="fb3a"></div>
+            <div class="meters"><div class="meter"><span>แรง (kN)</span><b id="kn">0.0</b></div><div class="meter sm"><span>หน่วยแรง (MPa)</span><b id="mpa">0.00</b></div><div class="meter sm"><span>เวลา (s)</span><b id="tt">0</b></div></div>
+            <svg id="graph" viewBox="0 0 260 90" style="width:100%;background:#fff;border:1px solid var(--border);border-radius:10px" aria-label="กราฟแรงกับเวลา"></svg>
+            <div class="acts" style="margin-top:.5rem"><button type="button" class="lab-btn hold" id="btn-hold" disabled>กดค้าง: ให้แรง</button><button type="button" class="lab-btn outline" id="btn-next-cyl" hidden>ใส่ก้อนที่ 2 →</button></div>
+            <div class="fb" id="fb3b"></div>
+          </div>
+        </div>
+        <div class="nav"><button type="button" class="lab-btn outline" data-prev>← ย้อนกลับ</button><button type="button" class="lab-btn" data-next>ถัดไป: อ่านผล →</button></div>
+      </section>
+
+      <section class="lab-card scene" data-s="4">
+        <h2 class="scene-title">อ่านผล</h2>
+        <p class="scene-cmd">คำนวณกำลังอัดของแต่ละก้อน (f = P ÷ A ปัด 0.1 MPa) หาค่าเฉลี่ย ตรวจช่วงต่าง และระบุรูปแบบการแตก</p>
+        <div class="tbl-wrap"><table class="tbl" id="res"></table></div>
+        <div class="ans-row"><label for="in-avg">ผลทดสอบ (เฉลี่ย 2 ก้อน) =</label><input id="in-avg" type="number" step="0.1" inputmode="decimal" /> MPa <button type="button" class="lab-btn outline" id="btn-f">ตรวจ</button></div>
+        <div class="fb" id="fb4a"></div>
+        <div id="rng-q" hidden>
+          <h3 class="step-h"><i>2</i>ช่วงต่างของ 2 ก้อน (|f₁ − f₂| ÷ เฉลี่ย)</h3>
+          <div class="picks" id="rng"></div>
+          <div class="fb" id="fb4b"></div>
+        </div>
+        <div id="type-q" hidden>
+          <h3 class="step-h"><i>3</i>ก้อนแตกแบบใด? <span style="font-weight:400;font-size:.85rem;color:var(--muted)">(ดูภาพในฉาก 3)</span></h3>
+          <div id="types"></div>
+          <div class="fb" id="fb4c"></div>
+        </div>
+        <div class="nav"><button type="button" class="lab-btn outline" data-prev>← ย้อนกลับ</button><button type="button" class="lab-btn" data-next>ถัดไป: ตัดสิน →</button></div>
+      </section>
+
+      <section class="lab-card scene" data-s="5">
+        <h2 class="scene-title">ตัดสินรับคอนกรีต (ACI 318)</h2>
+        <p class="scene-cmd">ตรวจผลทดสอบ 3 ครั้งต่อเนื่องตามเกณฑ์ (ก) และ (ข) แล้วตัดสิน — f'c ของกลุ่ม <b id="fc5"></b></p>
+        <div class="tbl-wrap"><table class="tbl" id="aci"></table></div>
+        <div class="ans-row"><label for="in-avg3">ค่าเฉลี่ย 3 ครั้ง =</label><input id="in-avg3" type="number" step="0.1" inputmode="decimal" /> MPa <button type="button" class="lab-btn outline" id="btn-avg3">ตรวจ</button></div>
+        <div class="fb" id="fb5a"></div>
+        <div id="ab-q" hidden>
+          <h3 class="step-h"><i>2</i>เกณฑ์ (ก) เฉลี่ย 3 ครั้ง ≥ f'c</h3>
+          <div class="picks" id="crit-a"></div>
+          <h3 class="step-h"><i>3</i>เกณฑ์ (ข) ไม่มีผลใดต่ำกว่า f'c − 3.5 MPa (≈ 35 ksc)</h3>
+          <div class="picks" id="crit-b"></div>
+          <div class="fb" id="fb5b"></div>
+        </div>
+        <div id="dec-q" hidden>
+          <h3 class="step-h"><i>4</i>ตัดสินคอนกรีตชุดนี้ <span style="font-weight:400;font-size:.85rem;color:var(--muted)">(อ่านหมายเหตุในใบส่งตัวอย่างประกอบ)</span></h3>
+          <div class="picks" id="dec"></div>
+          <div class="fb" id="fb5c"></div>
+        </div>
+        <div class="cube" id="cube-q" hidden>
+          <h3><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M12 3 3 7.5v9L12 21l9-4.5v-9z"/><path d="M3 7.5 12 12l9-4.5M12 12v9"/></svg>การ์ดลูกบาศก์ — งานอีกแห่งของผู้รับเหมา</h3>
+          <div id="cube-txt" style="font-size:.9rem"></div>
+          <div class="picks" id="cube" style="margin-top:.5rem"></div>
+          <div class="fb" id="fb5d"></div>
+        </div>
+        <div id="verdict"></div>
+        <div class="nav"><button type="button" class="lab-btn outline" data-prev>← ย้อนกลับ</button><button type="button" class="lab-btn outline" id="btn-replay">เริ่มภารกิจใหม่</button></div>
+      </section>
+    </div>
+
+    <div id="tab-ds" hidden>
+      <section class="lab-card">
+        <h2>ฝึกคำนวณ (Data Sheet)</h2>
+        <p class="lab-note" style="margin-top:-.4rem">ข้อมูลของ <b id="ds-who"></b> (ชุดเดียวกับภารกิจ เปลี่ยนกลุ่มได้ที่ฉาก 1) — กรอกแล้วกด "ตรวจ" ระบบตรวจแบบต่อเนื่อง: ค่าก่อนหน้าผิดแต่วิธีถูกจะได้สีส้ม</p>
+        <div class="legend"><span class="l1">ถูก</span><span class="l2">วิธีถูก (ใช้ค่าก่อนหน้าของคุณ)</span><span class="l3">ผิด</span></div>
+        <div id="ds"></div>
+        <div class="lab-actions no-print"><span class="lab-score" id="ds-score" hidden></span>
+          <button type="button" class="lab-btn" id="btn-ds-check">ตรวจ</button>
+          <button type="button" class="lab-btn outline" id="btn-ds-clear">ล้าง</button>
+          <button type="button" class="lab-btn outline" id="btn-ds-key" aria-pressed="false">แสดงเฉลย (ผู้สอน)</button>
+          <button type="button" class="lab-btn outline" id="btn-ds-print">พิมพ์</button></div>
+      </section>
+    </div>
+  </main>
+
+  <script src="shared/lab-shell.js?v=1" data-course="material-testing"></script>
+  <script>
+// ACI 211.1-91 core (copied verbatim into the lab page) — used here for test cases
+const NMSA_LIST = [9.5, 12.5, 19, 25, 37.5, 50];
+const SLUMPS = [[25, 50], [75, 100], [150, 175]];
+const WATER = [[207,199,190,179,166,154],[228,216,205,193,181,169],[243,228,216,202,190,178]];
+const AIR = [3, 2.5, 2, 1.5, 1, 0.5];
+const WC_T = [[40,.42],[35,.47],[30,.54],[25,.61],[20,.69],[15,.79]];
+const FM_LIST = [2.4, 2.6, 2.8, 3.0];
+const BB0 = [[.50,.48,.46,.44],[.59,.57,.55,.53],[.66,.64,.62,.60],[.71,.69,.67,.65],[.75,.73,.71,.69],[.78,.76,.74,.72]];
+const STRUCT = {
+  footing: { name: "ฐานรากและกำแพงใต้ดิน", rec: [25, 75], slab: false },
+  beam:    { name: "คานและกำแพง คสล.", rec: [25, 100], slab: false },
+  column:  { name: "เสาอาคาร", rec: [25, 100], slab: false },
+  slab:    { name: "ถนนและพื้น", rec: [25, 75], slab: true }
+};
+const SG_C = 3.15;
+const rnd = (x, dp) => { const f = 10 ** dp; return Math.round((x + Number.EPSILON) * f) / f; };
+
+function slumpIndexFor(st) {
+  const max = STRUCT[st].rec[1]; let idx = 0;
+  SLUMPS.forEach((s, i) => { if (s[1] <= max) idx = i; });
+  return idx;
+}
+function nmsaLimits(p) {
+  const L = [{ key: "b", label: "1/5 ความกว้างแคบสุดของแบบ", val: p.b / 5, expr: `${p.b} / 5` }];
+  if (STRUCT[p.struct].slab) L.push({ key: "t", label: "1/3 ความหนาพื้น", val: p.t / 3, expr: `${p.t} / 3` });
+  L.push({ key: "s", label: "3/4 ระยะช่องว่างเหล็กเสริม", val: 0.75 * p.s, expr: `0.75 × ${p.s}` });
+  const limit = Math.min(...L.map(x => x.val));
+  let idx = -1; NMSA_LIST.forEach((n, i) => { if (n <= limit + 1e-9) idx = i; });
+  return { list: L, limit, idx: Math.max(idx, 0) };
+}
+function fcrOf(fc) {
+  if (fc < 21) return { v: rnd(fc + 7.0, 1), rule: 0 };
+  if (fc <= 35) return { v: rnd(fc + 8.3, 1), rule: 1 };
+  return { v: rnd(1.10 * fc + 5.0, 1), rule: 2 };
+}
+function wcOf(fcr) {
+  if (!(fcr >= 15 - 1e-9 && fcr <= 40 + 1e-9)) return null;
+  for (let i = 0; i < WC_T.length - 1; i++) {
+    const [f1, w1] = WC_T[i], [f2, w2] = WC_T[i + 1];
+    if (fcr <= f1 + 1e-9 && fcr >= f2 - 1e-9) {
+      const raw = w1 + (f1 - fcr) / (f1 - f2) * (w2 - w1);
+      return { raw, v: rnd(raw, 2), i, j: i + 1 };
+    }
+  }
+  return null;
+}
+function fcFromWc(wc) {
+  const T = WC_T;
+  if (wc <= T[0][1]) return T[0][0];
+  for (let i = 0; i < T.length - 1; i++) {
+    const [f1, w1] = T[i], [f2, w2] = T[i + 1];
+    if (wc >= w1 && wc <= w2) return f1 + (wc - w1) / (w2 - w1) * (f2 - f1);
+  }
+  return T[T.length - 1][0];
+}
+function bb0Of(ni, fm) {
+  const f = Math.min(3.0, Math.max(2.4, fm)); const row = BB0[ni];
+  for (let i = 0; i < 3; i++) {
+    if (f <= FM_LIST[i + 1] + 1e-9) {
+      const raw = row[i] + (f - FM_LIST[i]) / 0.2 * (row[i + 1] - row[i]);
+      return { raw, v: rnd(raw, 3), i, j: i + 1 };
+    }
+  }
+}
+// o = ค่าที่นักศึกษาเลือกเอง { si, ni, wc } (ไม่ใส่ = ค่าที่ถูกต้องตาม ACI)
+function calc(p, o = {}) {
+  const nl = nmsaLimits(p), si = o.si ?? slumpIndexFor(p.struct), ni = o.ni ?? nl.idx;
+  const W = WATER[si][ni], Air = AIR[ni];
+  const fcr = fcrOf(p.fc), wc = wcOf(fcr.v);
+  const bb = bb0Of(ni, p.FM);
+  const r = { si, ni, nl, W, Air, fcr: fcr.v, fcrRule: fcr.rule, wcInfo: wc, bbInfo: bb, bb0: bb.v, ok: !!(wc || o.wc) };
+  if (!r.ok) return r;
+  r.wc = o.wc ?? wc.v;
+  r.C = W / r.wc;
+  r.CA = r.bb0 * p.DRUW;
+  r.VW = W / 1000; r.VC = r.C / (SG_C * 1000); r.VCA = r.CA / (p.SGca * 1000); r.VA = Air / 100;
+  r.Vsum = r.VW + r.VC + r.VCA + r.VA; r.VFA = 1 - r.Vsum;
+  r.FA = r.VFA * p.SGfa * 1000;
+  r.CAf = r.CA * (1 + p.MCca / 100); r.FAf = r.FA * (1 + p.MCfa / 100);
+  r.Wadj = W - r.CA * (p.MCca - p.Absca) / 100 - r.FA * (p.MCfa - p.Absfa) / 100;
+  r.Mod = W + r.C + r.CA + r.FA; r.Mfield = r.Wadj + r.C + r.CAf + r.FAf;
+  r.T = r.Mod / (1 - Air / 100);
+  r.fcPred = fcFromWc(r.wc);
+  return r;
+}
+// ราคาวัสดุ (บาท/kg) — คิดจากน้ำหนักชั่งหน้างาน
+const PRICE_DEFAULT = { w: 0.02, c: 3.20, g: 0.60, s: 0.50 };
+function costOf(r, pr) {
+  const items = { w: r.Wadj * pr.w, c: r.C * pr.c, g: r.CAf * pr.g, s: r.FAf * pr.s };
+  return { ...items, total: items.w + items.c + items.g + items.s };
+}
+function mulberry32(a) { return function () { a |= 0; a = a + 0x6D2B79F5 | 0; let t = Math.imul(a ^ a >>> 15, 1 | a); t = t + Math.imul(t ^ t >>> 7, 61 | t) ^ t; return ((t ^ t >>> 14) >>> 0) / 4294967296; }; }
+const EXAMPLE = { group: 0, struct: "beam", fc: 25, b: 200, t: 0, s: 30, FM: 2.80, DRUW: 1600, SGca: 2.68, SGfa: 2.64, MCca: 1.0, Absca: 0.5, MCfa: 4.0, Absfa: 0.7 };
+function genProblem(g) {
+  if (!g) return { ...EXAMPLE };
+  const r = mulberry32(20261204 + g * 7919);
+  const pick = a => a[Math.floor(r() * a.length)];
+  const step = (min, max, st, dp) => rnd(min + Math.floor(r() * (Math.round((max - min) / st) + 1)) * st, dp);
+  const struct = pick(["footing", "beam", "column", "slab"]);
+  const target = pick([12.5, 19, 25]);
+  const s = pick({ 12.5: [20, 25], 19: [30], 25: [35, 40, 45] }[target]);
+  const b = struct === "footing" ? pick([600, 800, 1000]) : struct === "slab" ? pick([1000, 1500]) : pick([200, 250, 300, 350, 400]);
+  const t = struct === "slab" ? pick([100, 120, 150, 180, 200]) : 0;
+  const Absca = step(0.3, 1.0, 0.1, 1), Absfa = step(0.5, 1.5, 0.1, 1);
+  return {
+    group: g, struct, fc: pick([18, 21, 24, 25, 28, 30]), b, t, s,
+    FM: step(2.40, 3.00, 0.05, 2), DRUW: step(1500, 1700, 10, 0),
+    SGca: step(2.60, 2.75, 0.01, 2), SGfa: step(2.55, 2.68, 0.01, 2),
+    Absca, MCca: rnd(Math.max(0, Absca + step(-0.3, 1.0, 0.1, 1)), 1),
+    Absfa, MCfa: step(2.0, 6.0, 0.1, 1)
+  };
+}
+// CON 09 core — กำลังอัดทรงกระบอก ASTM C39 จาก genProblem(g) + calc() (ต้องโหลด mixcore.js ก่อน)
+const CUBE_K = 0.80, CUBE_K_HI = 0.83, KSC = 10.2;   // ทรงกระบอก ≈ 0.80 × ลูกบาศก์ (รับ 0.80–0.83) ; 1 MPa = 10.2 ksc
+const RATE_LO = 0.20, RATE_HI = 0.30;                 // MPa/s (0.25 ± 0.05)
+const RANGE_MAX = 8.0;                                // % ช่วงต่าง 2 ก้อน 150×300 (C39 สภาพสนาม)
+const LD_K = [[1.75, 0.98], [1.50, 0.96], [1.25, 0.93], [1.00, 0.87]];
+const areaOf = d => Math.PI * d * d / 4;
+// w/c จากกำลังอัด (กลับตาราง ACI ; ต่ำกว่า 15 MPa ต่อเส้นตรงช่วงสุดท้าย)
+function wcFromFc(f) {
+  const T = WC_T;
+  for (let i = 0; i < T.length - 1; i++) {
+    const [f1, w1] = T[i], [f2, w2] = T[i + 1];
+    if (f <= f1 && f >= f2) return w1 + (f1 - f) / (f1 - f2) * (w2 - w1);
+  }
+  const [f1, w1] = T[T.length - 2], [f2, w2] = T[T.length - 1];
+  return w2 + (f2 - f) / (f1 - f2) * (w2 - w1);
+}
+function ldFactor(ld) {
+  if (ld > 1.75 + 1e-9) return 1;
+  for (let i = 0; i < LD_K.length - 1; i++) {
+    const [l1, k1] = LD_K[i], [l2, k2] = LD_K[i + 1];
+    if (ld <= l1 + 1e-9 && ld >= l2 - 1e-9) return k1 + (ld - l1) / (l2 - l1) * (k2 - k1);
+  }
+  return LD_K[LD_K.length - 1][1];
+}
+// เกณฑ์ ACI 318 (f'c ≤ 35 MPa)
+function aciOf(fc, tests) {
+  const avg = tests.reduce((a, b) => a + b, 0) / tests.length, lo = Math.min(...tests);
+  const a = avg >= fc - 1e-9, b = lo >= fc - 3.5 - 1e-9;
+  return { avg, lo, a, b, pass: a && b };
+}
+function compOf(g) {
+  const p = genProblem(g), c = calc(p);
+  const r = mulberry32(20261209 + g * 7919), rf = mulberry32(20261210 + g * 7919);
+  const ri = (a, b) => a + Math.floor(r() * (b - a + 1)), uf = (a, b) => a + r() * (b - a);
+  const cause = g === 0 ? null : (rf() < 0.2 ? (rf() < 0.5 ? "water" : "cure") : null);
+  const pred = fcFromWc(c.wc);
+  const S = g === 0 ? pred : cause ? p.fc - uf(4.2, 6.0) : pred * uf(0.95, 1.03);
+  let wcAct = c.wc, addW = 0;
+  if (cause === "water") { wcAct = wcFromFc(S); addW = Math.round((wcAct - c.wc) * c.C / 5) * 5; }
+  // ทรงกระบอก 2 ก้อน
+  let cyl;
+  if (g === 0) cyl = [{ d: [150.2, 150.0], L: 300.5, P: 600.5, type: 1 }, { d: [149.8, 150.1], L: 301.0, P: 586.0, type: 2 }];
+  else {
+    const e1 = uf(-0.025, 0.025), e2 = Math.max(-0.03, Math.min(0.03, -e1 + uf(-0.02, 0.02)));
+    const types = [1, 1, 2, 2, 3];
+    cyl = [e1, e2].map(e => {
+      const d = [rnd(150 + uf(-0.4, 0.4), 1), rnd(150 + uf(-0.4, 0.4), 1)], A = areaOf((d[0] + d[1]) / 2);
+      return { d, L: rnd(300 + ri(-2, 4) * 0.5, 1), P: rnd(S * (1 + e) * A / 1000, 1), type: types[ri(0, 4)] };
+    });
+  }
+  cyl.forEach(k => { k.dm = (k.d[0] + k.d[1]) / 2; k.A = areaOf(k.dm); k.f = k.P * 1000 / k.A; k.ld = k.L / k.dm; });
+  const tilt = g === 0 ? 1 : (r() < 0.6 ? ri(0, 1) : -1);
+  cyl.forEach((k, i) => { k.tilt = i === tilt ? rnd(uf(0.8, 1.6), 1) : rnd(uf(0.1, 0.3), 1); });
+  if (g === 0) cyl[1].tilt = 1.0;
+  const avg = (cyl[0].f + cyl[1].f) / 2, range = Math.abs(cyl[0].f - cyl[1].f) / avg * 100;
+  // ประวัติ 2 ผลก่อนหน้า (คอนกรีตชุดเดียวกัน วันเทก่อน ๆ)
+  const hist = g === 0 ? [31.2, 29.8] : [0, 0].map(() => rnd(p.fc + (c.fcr - p.fc) * uf(0.55, 1.1), 1));
+  const tests = [...hist, rnd(avg, 1)], aci = aciOf(p.fc, tests);
+  // การ์ดลูกบาศก์: ไม่ผ่าน → ค่าลูกบาศก์ ≥ f'c แต่ ×0.83 ยังไม่ถึง ; ผ่าน → ×0.80 ก็ยังเกิน
+  const cubeOk = g === 0 ? false : r() < 0.5;
+  const cubeMPa = g === 0 ? 290 / KSC : cubeOk ? p.fc / CUBE_K * uf(1.04, 1.15) : p.fc * uf(1.04, 1 / CUBE_K_HI - 0.03);
+  const cubeKsc = Math.round(cubeMPa * KSC / 5) * 5;
+  // แท็กในบ่อบ่ม: วันหล่อ/อายุ (ชั่วโมง)
+  const ageH = 28 * 24 + (g === 0 ? 2 : ri(-4, 3));   // วันทดสอบคงที่ 10:00 → หล่อ 07:00–14:00
+  // ก้อนเจาะ (Data Sheet ฝึกแก้ L/D)
+  const core = { d: 94.0, L: g === 0 ? 141.0 : rnd(94 * uf(1.3, 1.7), 0) };
+  core.ld = core.L / core.d; core.k = ldFactor(core.ld);
+  core.P = rnd(S * 0.92 * areaOf(core.d) / 1000, 1); core.f = core.P * 1000 / areaOf(core.d); core.fc = core.f * core.k;
+  return { g, p, c, cause, pred, S, wcAct, addW, cyl, tilt, avg, range, hist, tests, aci, cubeKsc, cubeOk, ageH, core };
+}
+(function () {
+  "use strict";
+  const $ = id => document.getElementById(id);
+  const fmt = (x, dp) => Number.isFinite(x) ? rnd(x, dp).toFixed(dp) : "–";
+  const fmtN = (x, dp) => Number.isFinite(x) ? rnd(x, dp).toLocaleString("en-US", { minimumFractionDigits: dp, maximumFractionDigits: dp }) : "–";
+  const near = (a, b, tol) => Number.isFinite(a) && Number.isFinite(b) && Math.abs(a - b) <= tol + 1e-9;
+  const num = id => { const v = $(id).value.trim(); return v === "" ? NaN : Number(v); };
+  const ksc = m => Math.round(m * KSC);
+  const BOOK_ICO = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20V3H6.5A2.5 2.5 0 0 0 4 5.5z"/><path d="M4 19.5A2.5 2.5 0 0 0 6.5 22H20v-5"/></svg>';
+  document.querySelectorAll(".book-btn").forEach(b => { b.innerHTML = b.innerHTML.replace("BOOK", BOOK_ICO); b.addEventListener("click", () => $(b.dataset.book).classList.toggle("open")); });
+  $("b1").innerHTML = `<table>
+    <tr><td>ตัวอย่าง</td><td>ทรงกระบอก 150 × 300 mm ; 1 ผลทดสอบ = เฉลี่ย 2 ก้อน · อายุ 28 วัน ± 20 ชม. (7 วัน ± 6 ชม.) · ทดสอบทันทีที่ขึ้นจากบ่อ ผิวยังชื้น (ก้อนแห้งให้ค่าสูงเกินจริง) · 7 วัน ≈ 65–70% ของ 28 วัน</td></tr>
+    <tr><td>วัดขนาด</td><td>d 2 แนวตั้งฉากที่กลางความสูง ใช้ค่าเฉลี่ย ; ต่างกัน > 2% ห้ามทดสอบ · L/D ≤ 1.75 คูณตัวคูณแก้ (1.75 → 0.98 · 1.50 → 0.96 · 1.25 → 0.93 · 1.00 → 0.87)</td></tr>
+    <tr><td>ปลายก้อน</td><td>ตั้งฉากกับแกน เอียงได้ไม่เกิน 0.5° — เกินต้องเจียร/ตัดก่อน ; แผ่นยางไม่ยึดติด (ASTM C1231) ใส่ในถ้วยเหล็ก ใช้ได้ 10–85 MPa</td></tr>
+    <tr><td>อัตราน้ำหนัก</td><td>0.25 ± 0.05 MPa/s ต่อเนื่องไม่หยุด → kN/s = MPa/s × A (mm²) ÷ 1000 (150 mm ≈ 4.4 kN/s)</td></tr>
+    <tr><td>ผล</td><td>f = P ÷ A (P เป็น N, A = π d̄²/4 mm²) ปัด 0.1 MPa · ช่วงต่าง 2 ก้อน ≤ 8% ของค่าเฉลี่ย (C39 สภาพสนาม) · แตกแบบ Type 1–6</td></tr>
+    <tr><td>ACI 318</td><td>(ก) เฉลี่ย 3 ผลต่อเนื่อง ≥ f'c และ (ข) ไม่มีผลใด < f'c − 3.5 MPa (f'c ≤ 35) — วสท. ใช้หลักเดียวกันในหน่วย ksc (35 ksc) · ไม่ผ่าน → สืบสวน เจาะแกน ASTM C42: เฉลี่ย 3 แกน ≥ 0.85 f'c และไม่มีแกนใด < 0.75 f'c</td></tr>
+    <tr><td>ลูกบาศก์</td><td>1 MPa = 10.2 ksc · ทรงกระบอก ≈ 0.80 × ลูกบาศก์ 150 mm (ค่าประมาณ ขึ้นกับระดับกำลัง: EN 206 0.78–0.83, วสท. มีกราฟ) — ใช้ประเมินเบื้องต้น ตรวจรับจริงต้องทดสอบตามแบบที่สัญญาระบุ (ไม่ระบุ → ไทยถือทรงกระบอก)</td></tr></table>`;
+
+  // ---------- เสียง ----------
+  let audio = null, soundOn = localStorage.getItem("con00_sound") !== "off";
+  function beep(freq = 520, dur = 0.07, type = "sine", vol = 0.06, delay = 0) {
+    if (!soundOn) return;
+    try {
+      audio = audio || new (window.AudioContext || window.webkitAudioContext)();
+      const t = audio.currentTime + delay, o = audio.createOscillator(), gn = audio.createGain();
+      o.type = type; o.frequency.value = freq; gn.gain.setValueAtTime(vol, t); gn.gain.exponentialRampToValueAtTime(0.0001, t + dur);
+      o.connect(gn).connect(audio.destination); o.start(t); o.stop(t + dur);
+    } catch (e) { /* ไม่มีเสียงก็ได้ */ }
+  }
+  const good = () => { beep(660, .08); beep(880, .12, "sine", .06, .08); };
+  const bad = () => beep(170, .18, "square", .035);
+  const crack = () => { beep(90, .25, "sawtooth", .09); beep(60, .3, "square", .05, .05); };
+  const fanfare = () => [523, 659, 784, 1047].forEach((f, i) => beep(f, .15, "triangle", .06, i * .11));
+  function setSound(on) {
+    soundOn = on; try { localStorage.setItem("con00_sound", on ? "on" : "off"); } catch (e) { /* */ }
+    $("btn-sound").setAttribute("aria-pressed", String(on));
+    $("btn-sound").querySelector("span").textContent = on ? "เสียง" : "ปิดเสียง";
+    $("btn-sound").querySelector(".wave").style.display = on ? "" : "none";
+  }
+  function fb(id, cls, ico, msg) { const el = $(id); el.className = "fb " + cls; el.innerHTML = msg ? `<span class="ico">${ico}</span><span>${msg}</span>` : ""; }
+
+  // ---------- สถานะ ----------
+  let g = 0, A = null, st = null, scene = 1, maxScene = 1, timer = null;
+  const NAMES = ["รับตัวอย่าง", "วัดและตรวจผิว", "กดทดสอบ", "อ่านผล", "ตัดสิน"];
+  const MONTHS = ["ม.ค.", "ก.พ.", "มี.ค.", "เม.ย.", "พ.ค.", "มิ.ย.", "ก.ค.", "ส.ค.", "ก.ย.", "ต.ค.", "พ.ย.", "ธ.ค."];
+  const TEST0 = new Date(2026, 11, 1, 10, 0);
+  const addH = (d, h) => new Date(d.getTime() + h * 3600000);
+  const dTxt = d => `${d.getDate()} ${MONTHS[d.getMonth()]} ${d.getFullYear() + 543} ${String(d.getHours()).padStart(2, "0")}:${String(d.getMinutes()).padStart(2, "0")}`;
+  const ageTxt = h => `${Math.floor(h / 24)} วัน ${h % 24} ชม.`;
+  function newState() {
+    return {
+      tags: new Set(), tagFirst: null, tagOk: false, moist: null, moistFirst: null,
+      meas: [[false, false, false], [false, false, false]], prep: [null, null], prepFirst: [null, null],
+      rate: null, rateFirst: null, cur: 0, F: 0, t: 0, pts: [], broken: [false, false], paused: 0,
+      fIn: [null, null], fFirst: null, fOk: false, avgIn: null, rng: null, rngFirst: null,
+      type: [null, null], typeFirst: [null, null], avg3: null, avg3First: null,
+      ca: null, cb: null, abFirst: null, dec: null, decFirst: null, cube: null, cubeFirst: null, saved: false
+    };
+  }
+
+  // ---------- แถบฉาก ----------
+  function canLeave(s) {
+    if (s === 1) return st.tagOk && st.moist === "wet";
+    if (s === 2) return st.meas.every(m => m.every(Boolean)) && A.cyl.every((k, i) => st.prep[i] === prepAns(i));
+    if (s === 3) return st.broken[0] && st.broken[1];
+    if (s === 4) return st.fOk && st.rng === rngAns() && st.type.every((t, i) => t === A.cyl[i].type);
+    return true;
+  }
+  function renderStepper() {
+    $("stepper").innerHTML = NAMES.map((n, i) => {
+      const s = i + 1, cls = s === scene ? "cur" : (s < maxScene || s < scene ? "ok" : "");
+      return `${i ? '<span class="bar-line"></span>' : ""}<button type="button" class="dot ${cls}" data-go="${s}"${s > maxScene ? " disabled" : ""}><b>${s}</b>${n}</button>`;
+    }).join("");
+    document.querySelectorAll(".scene").forEach(el => {
+      el.classList.toggle("on", Number(el.dataset.s) === scene);
+      const nx = el.querySelector("[data-next]"); if (nx) nx.disabled = !canLeave(Number(el.dataset.s));
+    });
+  }
+  function go(s) {
+    if (s > scene && !canLeave(scene)) return;
+    stopHold();
+    scene = s; maxScene = Math.max(maxScene, s); beep(480, .05);
+    if (s === 2) renderMeas();
+    if (s === 3) renderPress();
+    if (s === 4) renderRes();
+    if (s === 5) renderAci();
+    renderStepper();
+    document.querySelector(".scene.on").scrollIntoView({ behavior: "smooth", block: "start" });
+  }
+  $("stepper").addEventListener("click", e => { const b = e.target.closest("[data-go]"); if (b && !b.disabled) go(Number(b.dataset.go)); });
+  document.querySelectorAll("[data-next]").forEach(b => b.addEventListener("click", () => go(scene + 1)));
+  document.querySelectorAll("[data-prev]").forEach(b => b.addEventListener("click", () => go(scene - 1)));
+
+  // ---------- ฉาก 1 ----------
+  const CYL_ICO = (fill = "var(--conc)") => `<svg viewBox="0 0 46 62" aria-hidden="true"><ellipse cx="23" cy="56" rx="17" ry="4" fill="${fill}" stroke="#78716C"/><rect x="6" y="8" width="34" height="48" fill="${fill}" stroke="#78716C"/><ellipse cx="23" cy="8" rx="17" ry="4" fill="#E7E5E4" stroke="#78716C"/><circle cx="15" cy="24" r="1.4" fill="#A8A29E"/><circle cx="29" cy="36" r="1.8" fill="#A8A29E"/><circle cx="19" cy="46" r="1.2" fill="#A8A29E"/></svg>`;
+  function testTime() { return TEST0; }
+  function tagList() {
+    const t = testTime(), mk = (id, castH, lbl, ok, why) => ({ id, cast: addH(t, -castH), age: castH, lbl, ok, why });
+    const L = [
+      mk("A", A.ageH, `กลุ่ม ${g || "ตัวอย่าง"} · ก้อน A`, true),
+      mk("B", A.ageH, `กลุ่ม ${g || "ตัวอย่าง"} · ก้อน B`, true),
+      mk("C", 7 * 24 + 1, `กลุ่ม ${g || "ตัวอย่าง"} · ก้อน C`, false, "อายุเพิ่ง 7 วัน — เป็นชุดทดสอบ 7 วันของการเทครั้งหลัง"),
+      mk("D", A.ageH + 48, `กลุ่ม ${g || "ตัวอย่าง"} · ก้อน D`, false, "อายุเกิน 28 วัน + 20 ชม. — เลยกำหนดทดสอบแล้ว")
+    ];
+    const r = mulberry32(20261211 + g * 7919);
+    for (let i = L.length - 1; i > 0; i--) { const j = Math.floor(r() * (i + 1)); [L[i], L[j]] = [L[j], L[i]]; }
+    return L;
+  }
+  const NOTES = {
+    water: () => `หมายเหตุหน้างาน: ผู้ควบคุมงานบันทึกว่า "คนขับรถโม่เติมน้ำเพิ่มประมาณ ${A.addW} ลิตร/คิว เพราะคอนกรีตเทยาก" — หล่อก้อนตัวอย่างหลังเติมน้ำ บ่มในบ่อตามมาตรฐาน`,
+    cure: () => `หมายเหตุหน้างาน: ก้อนตัวอย่างชุดนี้วางกลางแดดหน้างาน 3 วันก่อนส่งเข้าบ่อบ่ม (ไม่มีผ้าคลุม) — คอนกรีตในโครงสร้างบ่มด้วยน้ำตามแผน`
+  };
+  function renderTicket() {
+    const p = A.p, c = A.c;
+    $("ticket").innerHTML = `${CYL_ICO()}
+      <div><span class="tag">ใบส่งตัวอย่าง ${g ? "กลุ่ม " + g : "ตัวอย่าง"} · ${STRUCT[p.struct].name}</span><h3>ทดสอบกำลังอัด 28 วัน — ทรงกระบอก 150 × 300 mm</h3>
+      <div class="facts">
+        <div class="fact hi"><span>f'c ที่ออกแบบ</span><b>${p.fc} MPa (${ksc(p.fc)} ksc)</b></div>
+        <div class="fact"><span>w/c ที่ออกแบบ (CON 01)</span><b>${fmt(c.wc, 2)}</b></div>
+        <div class="fact"><span>CON 01 ทำนาย f'c 28 วัน</span><b>≈ ${fmt(A.pred, 1)} MPa</b></div>
+        <div class="fact"><span>วันหล่อ (ชุดที่ส่งทดสอบ)</span><b>${dTxt(addH(TEST0, -A.ageH))}</b></div>
+        <div class="fact hi"><span>วันนี้ (เวลาทดสอบ)</span><b>${dTxt(testTime())}</b></div>
+      </div>
+      ${A.cause ? `<div class="note">${NOTES[A.cause]()}</div>` : `<div class="note" style="border-color:var(--border);background:#F8FAFC">หมายเหตุหน้างาน: — (ไม่มี)</div>`}</div>`;
+  }
+  function renderTags() {
+    const L = tagList(), shown = st.tagFirst !== null;
+    $("tags").innerHTML = L.map(t => {
+      const sel = st.tags.has(t.id), cls = st.tagOk ? (t.ok ? " good" : "") : sel ? (shown && st.lastCheck ? (t.ok ? " good" : " bad") : " sel") : "";
+      return `<button type="button" class="tagc${cls}" data-t="${t.id}"${st.tagOk ? " disabled" : ""}>${CYL_ICO()}<b>${t.lbl}</b>หล่อ ${dTxt(t.cast)}</button>`;
+    }).join("");
+  }
+  $("tags").addEventListener("click", e => {
+    const b = e.target.closest("[data-t]"); if (!b || st.tagOk) return;
+    const id = b.dataset.t; st.lastCheck = false; st.tags.has(id) ? st.tags.delete(id) : st.tags.add(id); beep(600, .03); renderTags();
+  });
+  $("btn-tags").addEventListener("click", () => {
+    if (st.tagOk) return;
+    if (st.tags.size !== 2) { fb("fb1a", "meh", "!", "เลือกให้ครบ 2 ก้อน (1 ผลทดสอบ = เฉลี่ย 2 ก้อน)"); return; }
+    const L = tagList(), ok = L.every(t => st.tags.has(t.id) === t.ok); if (st.tagFirst === null) st.tagFirst = ok; st.lastCheck = true;
+    if (ok) { st.tagOk = true; good(); fb("fb1a", "ok", "✔", `ถูกต้อง — อายุ ${ageTxt(A.ageH)} อยู่ในช่วง 28 วัน ± 20 ชม.`); $("moist-q").hidden = false; renderMoist(); }
+    else { bad(); const w = L.find(t => st.tags.has(t.id) && !t.ok); fb("fb1a", "bad", "✖", w ? `ป้าย ${w.lbl}: ${w.why} — นับอายุจากวันหล่อถึงวันนี้` : "ยังไม่ครบ — นับอายุแต่ละก้อนจากวันหล่อถึงเวลาทดสอบ"); }
+    renderTags(); renderStepper();
+  });
+  const MOIST = [["dry", "ผึ่งให้ผิวแห้งสนิท 1 วันก่อนทดสอบ จะได้ไม่ลื่นบนแท่น"], ["wet", "เช็ดน้ำที่ผิวออก แล้วทดสอบทันทีขณะก้อนยังชื้น"], ["late", "แช่น้ำต่อไว้ก่อน ทดสอบวันจันทร์ที่ว่าง (เลยกำหนดอายุ)"]];
+  function renderMoist() {
+    $("moist").innerHTML = MOIST.map(([k, t]) => `<button type="button" class="pick${st.moist === k ? (k === "wet" ? " good" : " bad") : ""}" data-m="${k}">${t}</button>`).join("");
+  }
+  $("moist").addEventListener("click", e => {
+    const b = e.target.closest("[data-m]"); if (!b) return; st.moist = b.dataset.m; const ok = st.moist === "wet"; if (st.moistFirst === null) st.moistFirst = ok;
+    ok ? good() : bad();
+    fb("fb1b", ok ? "ok" : "bad", ok ? "✔" : "✖", ok ? "ถูกต้อง — C39 ให้ทดสอบทันทีขณะชื้น ก้อนที่แห้งจะได้กำลังอัดสูงเกินจริง" : st.moist === "dry" ? "ไม่ถูก — ก้อนที่ผึ่งแห้งให้ค่ากำลังอัดสูงเกินจริง C39 ให้ทดสอบขณะชื้น" : "ไม่ถูก — ต้องทดสอบภายใน 28 วัน ± 20 ชม. เลยกำหนดแล้วผลใช้ตรวจรับไม่ได้");
+    renderMoist(); renderStepper();
+  });
+
+  // ---------- ฉาก 2 ----------
+  const PREP = [["pad", "ใส่แผ่นยางในถ้วยเหล็กได้เลย"], ["grind", "เจียรปลายให้ได้ฉากก่อน แล้วใส่แผ่นยาง"], ["double", "ใส่แผ่นยางซ้อน 2 แผ่นชดเชยความเอียง"]];
+  const prepAns = i => A.cyl[i].tilt > 0.5 ? "grind" : "pad";
+  function caliper(i) {
+    const k = A.cyl[i], m = st.meas[i], last = m[2] ? "L" : m[1] ? "d2" : m[0] ? "d1" : null;
+    const val = last === "L" ? fmt(k.L, 1) : last === "d2" ? fmt(k.d[1], 1) : last === "d1" ? fmt(k.d[0], 1) : "0.0";
+    const horiz = last !== "L";
+    return `<svg viewBox="0 0 220 150" role="img" aria-label="เวอร์เนียร์วัดก้อน ${i + 1}">
+      <rect x="80" y="20" width="60" height="112" fill="var(--conc)" stroke="#78716C"/><ellipse cx="110" cy="20" rx="30" ry="6" fill="#E7E5E4" stroke="#78716C"/>
+      <line x1="80" y1="${horiz ? 76 : 0}" x2="140" y2="${horiz ? 76 : 0}" stroke="#0F766E" stroke-dasharray="3 3" ${horiz ? "" : 'opacity="0"'}/>
+      ${horiz ? `<rect x="40" y="70" width="140" height="10" rx="2" fill="#94A3B8"/><rect x="72" y="62" width="8" height="26" fill="#475569"/><rect x="140" y="62" width="8" height="26" fill="#475569"/>`
+        : `<rect x="160" y="14" width="10" height="124" rx="2" fill="#94A3B8"/><rect x="146" y="12" width="26" height="8" fill="#475569"/><rect x="146" y="132" width="26" height="8" fill="#475569"/>`}
+      <rect x="8" y="104" width="62" height="26" rx="4" fill="#0F172A"/><text x="39" y="122" text-anchor="middle" font-family="JetBrains Mono, monospace" font-size="13" fill="#5EEAD4">${val}</text>
+      <text x="39" y="142" text-anchor="middle" font-size="9" fill="#64748B">mm</text>
+      ${k.tilt > 0.5 && m[2] ? `<path d="M80 20 L140 ${20 - 5}" stroke="#B91C1C" stroke-width="2"/>` : ""}
+    </svg>`;
+  }
+  function renderMeas() {
+    $("meas").innerHTML = A.cyl.map((k, i) => {
+      const m = st.meas[i], dd = Math.abs(k.d[0] - k.d[1]) / k.dm * 100;
+      const chips = [["d1", "วัด d แนวที่ 1"], ["d2", "หมุน 90° วัด d แนวที่ 2"], ["L", "วัดความยาว L"]].map(([id, t], j) =>
+        `<button type="button" class="chip${m[j] ? " done" : ""}" data-c="${i}" data-j="${j}"${m[j] || (j && !m[j - 1]) ? " disabled" : ""}>${m[j] ? "<i>✓</i>" : ""}${t}</button>`).join("");
+      const prepShown = m.every(Boolean);
+      return `<div class="panel"><h3>ก้อนที่ ${i + 1}</h3><div class="stage">${caliper(i)}</div><div class="chips">${chips}</div>
+        <div class="reads"><div class="rd"><span>d₁ (mm)</span><b>${m[0] ? fmt(k.d[0], 1) : "–"}</b></div><div class="rd"><span>d₂ (mm)</span><b>${m[1] ? fmt(k.d[1], 1) : "–"}</b></div><div class="rd"><span>L (mm)</span><b>${m[2] ? fmt(k.L, 1) : "–"}</b></div></div>
+        ${m[1] ? `<div style="font-size:.82rem;color:var(--muted)">d̄ = ${fmt(k.dm, 2)} mm · d ต่างกัน ${fmt(dd, 2)}% (≤ 2% ใช้ได้)${m[2] ? ` · L/D = ${fmt(k.ld, 2)} (> 1.75 ไม่ต้องแก้)` : ""}</div>` : ""}
+        ${prepShown ? `<div style="margin-top:.5rem;font-size:.88rem"><b>ตรวจปลายด้วยฉาก:</b> เอียง <span class="mono">${fmt(k.tilt, 1)}°</span> (เกณฑ์ ≤ 0.5°)</div>
+          <div class="picks" style="grid-template-columns:1fr;margin-top:.35rem">${PREP.map(([p, t]) => `<button type="button" class="pick${st.prep[i] === p ? (p === prepAns(i) ? " good" : " bad") : ""}" data-p="${p}" data-i="${i}">${t}</button>`).join("")}</div>
+          <div class="fb" id="fb2-${i}"></div>` : ""}</div>`;
+    }).join("");
+    A.cyl.forEach((k, i) => { if (st.prep[i] && $("fb2-" + i)) prepFb(i); });
+  }
+  function prepFb(i) {
+    const ok = st.prep[i] === prepAns(i), k = A.cyl[i];
+    fb("fb2-" + i, ok ? "ok" : "bad", ok ? "✔" : "✖", ok ? (k.tilt > 0.5 ? `ถูกต้อง — เอียง ${fmt(k.tilt, 1)}° เกิน 0.5° ต้องเจียรก่อน ไม่งั้นแรงกดไม่สม่ำเสมอ ก้อนแตกที่ปลายและได้ค่าต่ำ` : "ถูกต้อง — ปลายได้ฉาก ใส่แผ่นยางไม่ยึดติด (C1231) ทดสอบได้เลย")
+      : st.prep[i] === "double" ? "ไม่ถูก — C1231 ใช้แผ่นยางแผ่นเดียวในถ้วยเหล็ก การซ้อนแผ่นไม่ได้แก้ความเอียง" : k.tilt > 0.5 ? `ไม่ถูก — เอียง ${fmt(k.tilt, 1)}° เกิน 0.5° แผ่นยางรับความเอียงขนาดนี้ไม่ได้` : "ไม่จำเป็น — ปลายเอียงไม่เกิน 0.5° ใส่แผ่นยางได้เลย");
+  }
+  $("meas").addEventListener("click", e => {
+    const c = e.target.closest("[data-c]");
+    if (c && !c.disabled) { const i = +c.dataset.c, j = +c.dataset.j; st.meas[i][j] = true; beep(700, .04); renderMeas(); renderStepper(); return; }
+    const p = e.target.closest("[data-p]"); if (!p) return;
+    const i = +p.dataset.i; st.prep[i] = p.dataset.p; const ok = st.prep[i] === prepAns(i); if (st.prepFirst[i] === null) st.prepFirst[i] = ok;
+    ok ? good() : bad(); renderMeas(); renderStepper();
+  });
+
+  // ---------- ฉาก 3 ----------
+  const TYPES = [
+    [1, "กรวยสองข้าง", "M6 4 L20 30 L34 4 M6 56 L20 30 L34 56"],
+    [2, "กรวย + แตกยาว", "M6 4 L20 26 L34 4 M20 26 L20 56"],
+    [3, "แตกตามยาว", "M14 4 L16 56 M26 4 L24 56"],
+    [4, "เฉือนเฉียง", "M6 12 L34 48"],
+    [5, "แตกข้างที่ปลาย", "M6 46 L18 56 M34 46 L22 56"],
+    [6, "คล้าย 5 ปลายแหลม", "M6 40 L20 56 L34 40"]
+  ];
+  const typePath = t => TYPES.find(x => x[0] === t)[2];
+  function machine() {
+    const i = st.cur, k = A.cyl[i], P = k.P, F = st.F, br = st.broken[i], sq = br ? 4 : F / P * 3;
+    return `<rect x="18" y="8" width="16" height="250" fill="#64748B"/><rect x="206" y="8" width="16" height="250" fill="#64748B"/>
+      <rect x="18" y="8" width="204" height="26" rx="3" fill="#334155"/><rect x="18" y="236" width="204" height="26" rx="3" fill="#334155"/>
+      <rect x="90" y="34" width="60" height="${10 + sq}" fill="#475569"/>
+      <g transform="translate(0 ${sq})"><rect x="70" y="44" width="100" height="10" fill="#1E293B"/><rect x="73" y="54" width="94" height="6" fill="#B45309"/></g>
+      <g${br ? ' opacity=".92"' : ""}><rect x="75" y="${60 + sq}" width="90" height="${164 - sq}" fill="var(--conc)" stroke="#78716C"/>
+      <circle cx="96" cy="96" r="2.2" fill="#A8A29E"/><circle cx="140" cy="130" r="2.8" fill="#A8A29E"/><circle cx="108" cy="180" r="2" fill="#A8A29E"/><circle cx="150" cy="86" r="1.6" fill="#A8A29E"/><circle cx="120" cy="206" r="2.2" fill="#A8A29E"/>
+      ${br ? `<g transform="translate(75 ${60 + sq}) scale(3 ${(164 - sq) / 54}) translate(-5 -3)"><path d="${typePath(k.type)}" stroke="#292524" stroke-width="2.4" fill="none" vector-effect="non-scaling-stroke"/></g>` : ""}</g>
+      <rect x="73" y="224" width="94" height="6" fill="#B45309"/><rect x="66" y="230" width="108" height="6" fill="#1E293B"/>
+      <text x="120" y="252" text-anchor="middle" font-size="10" fill="#E2E8F0">ก้อนที่ ${i + 1}${br ? " — แตกแล้ว" : ""}</text>`;
+  }
+  function graph() {
+    const P = A.cyl[st.cur].P, T = P / (st.rate || 4.4) * 1.15;
+    const pts = st.pts.map(([t, f]) => `${(t / T * 250 + 5).toFixed(1)},${(85 - f / P * 74).toFixed(1)}`).join(" ");
+    return `<line x1="5" y1="85" x2="255" y2="85" stroke="#CBD5E1"/><line x1="5" y1="5" x2="5" y2="85" stroke="#CBD5E1"/>
+      <text x="10" y="14" font-size="9" fill="#64748B">แรง</text><text x="250" y="80" font-size="9" fill="#64748B" text-anchor="end">เวลา</text>
+      <polyline points="${pts || "5,85"}" fill="none" stroke="#0F766E" stroke-width="2"/>`;
+  }
+  function renderPress() {
+    const i = st.cur, k = A.cyl[i];
+    $("mach").innerHTML = machine(); $("graph").innerHTML = graph();
+    $("kn").textContent = fmt(st.F, 1); $("mpa").textContent = fmt(st.F * 1000 / k.A, 2); $("tt").textContent = Math.round(st.t);
+    $("area-now").textContent = `d̄ ${fmt(k.dm, 2)} mm → A = π d̄²/4 = ${fmtN(k.A, 0)} mm²`;
+    $("cyl-chips").innerHTML = A.cyl.map((c, j) => `<span class="chip${st.broken[j] ? " done" : ""}" style="cursor:default">${st.broken[j] ? "<i>✓</i>" : ""}ก้อน ${j + 1}${st.broken[j] ? ` · P = ${fmt(c.P, 1)} kN` : ""}</span>`).join("");
+    $("btn-hold").disabled = !(st.rate && !st.broken[i]);
+    $("btn-next-cyl").hidden = !(i === 0 && st.broken[0] && !st.broken[1]);
+    $("btn-rate").disabled = !!st.rate; $("in-rate").disabled = !!st.rate;
+  }
+  $("btn-rate").addEventListener("click", () => {
+    const v = num("in-rate"), k = A.cyl[st.cur]; if (!Number.isFinite(v)) { fb("fb3a", "meh", "!", "กรอกอัตราเป็น kN/s ก่อน"); return; }
+    const m = v * 1000 / k.A, ok = m >= RATE_LO - 1e-9 && m <= RATE_HI + 1e-9; if (st.rateFirst === null) st.rateFirst = ok;
+    if (ok) { st.rate = v; good(); fb("fb3a", "ok", "✔", `ตั้งแล้ว ${fmt(v, 2)} kN/s = ${fmt(m, 3)} MPa/s อยู่ในช่วง 0.20–0.30 (0.25 × ${fmtN(k.A, 0)} ÷ 1000 = ${fmt(0.25 * k.A / 1000, 2)} kN/s) — กดค้างปุ่มด้านล่าง`); }
+    else {
+      bad();
+      const msg = near(v, 0.25, 0.051) ? "นั่นคือหน่วย MPa/s — เครื่องตั้งเป็น kN/s ต้องคูณพื้นที่ (mm²) แล้วหาร 1000"
+        : near(v, 0.25 * k.A, 0.05 * k.A) ? "นั่นคือ N/s — หาร 1000 ให้เป็น kN/s"
+        : near(v * 1000 / (Math.PI * k.dm * k.dm), 0.25, 0.05) ? "ใช้ π d² — พื้นที่วงกลม = π d²/4"
+        : `ได้ ${fmt(m, 2)} MPa/s ${m > RATE_HI ? "เร็วเกิน (ค่ากำลังอัดจะสูงเกินจริง)" : "ช้าเกิน"} — ต้อง 0.25 ± 0.05 MPa/s × A ÷ 1000`;
+      fb("fb3a", "bad", "✖", msg);
+    }
+    renderPress(); renderStepper();
+  });
+  function tick() {
+    const i = st.cur, k = A.cyl[i], P = k.P;
+    const dt = 0.9, slow = st.F / P > 0.85 ? 0.55 : 1;
+    st.t += dt; st.F = Math.min(P, st.F + st.rate * dt * slow);
+    st.pts.push([st.t, st.F]);
+    if (st.F >= P - 1e-9) {
+      st.broken[i] = true; stopHold(); crack();
+      $("mach").parentElement.classList.add("shake"); setTimeout(() => $("mach").parentElement.classList.remove("shake"), 900);
+      st.pts.push([st.t + 1.5, P * 0.55], [st.t + 3, P * 0.3]);
+      fb("fb3b", "ok", "✔", `ก้อนที่ ${i + 1} แตก — แรงสูงสุด P = ${fmt(P, 1)} kN (บันทึกแรงสูงสุด ไม่ใช่แรงหลังแตก) ; ดูรอยแตกไว้ใช้ในฉาก 4`);
+      renderStepper();
+    }
+    renderPress();
+  }
+  function startHold() {
+    const i = st.cur; if (!st.rate || st.broken[i] || timer) return;
+    $("btn-hold").classList.add("down"); if (!st.pts.length) st.pts.push([0, 0]);
+    timer = setInterval(tick, 90);
+  }
+  function stopHold(user) {
+    if (!timer) return; clearInterval(timer); timer = null; $("btn-hold").classList.remove("down");
+    const i = st.cur, k = A.cyl[i];
+    if (user && !st.broken[i] && st.F > 0.2 * k.P) { st.paused++; bad(); fb("fb3b", "meh", "!", "หยุดให้แรงกลางทาง — C39 ต้องให้น้ำหนักต่อเนื่องจนแตก (บันทึกเป็นข้อผิดพลาดขั้นตอน) กดค้างต่อให้จบ"); }
+  }
+  const hb = $("btn-hold");
+  hb.addEventListener("pointerdown", e => { e.preventDefault(); startHold(); });
+  ["pointerup", "pointerleave", "pointercancel"].forEach(ev => hb.addEventListener(ev, () => stopHold(true)));
+  hb.addEventListener("keydown", e => { if ((e.key === " " || e.key === "Enter") && !e.repeat) { e.preventDefault(); startHold(); } });
+  hb.addEventListener("keyup", e => { if (e.key === " " || e.key === "Enter") stopHold(true); });
+  $("btn-next-cyl").addEventListener("click", () => {
+    st.cur = 1; st.F = 0; st.t = 0; st.pts = [];
+    const m = st.rate * 1000 / A.cyl[1].A;
+    fb("fb3a", "info", "ℹ", `ก้อนที่ 2 ใช้อัตราเดิม ${fmt(st.rate, 2)} kN/s ได้ (= ${fmt(m, 3)} MPa/s เพราะพื้นที่ต่างกันไม่ถึง 1%)`); fb("fb3b", "", "", "");
+    renderPress();
+  });
+
+  // ---------- ฉาก 4 ----------
+  const rngAns = () => A.range <= RANGE_MAX ? "ok" : "no";
+  function renderRes() {
+    $("res").innerHTML = `<tr><th>ก้อน</th><th>d̄ (mm)</th><th>A (mm²)</th><th>P (kN)</th><th>f = P ÷ A (MPa)</th></tr>` +
+      A.cyl.map((k, i) => `<tr><td>${i + 1}</td><td>${fmt(k.dm, 2)}</td><td>${fmtN(k.A, 0)}</td><td>${fmt(k.P, 1)}</td><td><input id="in-f${i}" type="number" step="0.1" inputmode="decimal" aria-label="กำลังอัดก้อนที่ ${i + 1}" value="${st.fIn[i] ?? ""}" ${st.fOk ? 'class="ok" disabled' : ""}/></td></tr>`).join("");
+    if (st.avgIn != null) $("in-avg").value = st.avgIn;
+    $("in-avg").disabled = st.fOk; $("btn-f").disabled = st.fOk;
+    $("rng-q").hidden = !st.fOk; $("type-q").hidden = !st.fOk;
+    $("rng").innerHTML = [["ok", "≤ 8% — ใช้ค่าเฉลี่ยเป็นผลทดสอบได้"], ["no", "> 8% — ผลกระจายเกิน ต้องสงสัยการเก็บ บ่ม หรือทดสอบ"]].map(([k2, t]) => `<button type="button" class="pick${st.rng === k2 ? (k2 === rngAns() ? " good" : " bad") : ""}" data-r="${k2}">${t}</button>`).join("");
+    $("types").innerHTML = A.cyl.map((k, i) => `<div style="font-size:.88rem;font-weight:600;margin:.5rem 0 .3rem">ก้อนที่ ${i + 1}</div><div class="types">` + TYPES.map(([n, t, d]) =>
+      `<button type="button" class="pick${st.type[i] === n ? (n === k.type ? " good" : " bad") : ""}" data-ty="${n}" data-i="${i}"><svg viewBox="0 0 40 60" aria-hidden="true"><rect x="5" y="3" width="30" height="54" fill="var(--conc)" stroke="#78716C"/><path d="${d}" stroke="#292524" stroke-width="2" fill="none"/></svg>Type ${n}<br>${t}</button>`).join("") + `</div>`).join("");
+  }
+  $("btn-f").addEventListener("click", () => {
+    const v = [num("in-f0"), num("in-f1")], av = num("in-avg");
+    if (!v.every(Number.isFinite) || !Number.isFinite(av)) { fb("fb4a", "meh", "!", "กรอก f ทั้ง 2 ก้อนและค่าเฉลี่ยก่อน"); return; }
+    st.fIn = v; st.avgIn = av;
+    const okF = A.cyl.map((k, i) => near(v[i], k.f, 0.06)), okA = near(av, A.avg, 0.06) || near(av, (rnd(A.cyl[0].f, 1) + rnd(A.cyl[1].f, 1)) / 2, 0.06);
+    const ok = okF.every(Boolean) && okA; if (st.fFirst === null) st.fFirst = ok;
+    A.cyl.forEach((k, i) => { $("in-f" + i).className = okF[i] ? "ok" : "bad"; });
+    if (ok) { st.fOk = true; good(); fb("fb4a", "ok", "✔", `ถูกต้อง — f₁ = ${fmt(A.cyl[0].f, 1)}, f₂ = ${fmt(A.cyl[1].f, 1)} MPa · ผลทดสอบ = ${fmt(A.avg, 1)} MPa (${ksc(A.avg)} ksc)`); renderRes(); }
+    else {
+      bad();
+      const i = okF.indexOf(false), k = A.cyl[Math.max(i, 0)], x = v[Math.max(i, 0)];
+      const msg = i < 0 ? "ค่าเฉลี่ยยังไม่ถูก — (f₁ + f₂) ÷ 2" : near(x, k.f / 1000, 0.001) ? "ลืมแปลง kN เป็น N (× 1000)" : near(x, k.f / 4, 0.06) ? "ใช้ π d² — พื้นที่ = π d²/4 (หรือใช้ d แทนรัศมีใน π r²)" : near(x, k.P * 1000 / areaOf(150), 0.06) ? "ใกล้แล้ว แต่ใช้ d = 150 ตามป้าย — ต้องใช้ d̄ ที่วัดได้" : near(x, k.f * 4, 0.3) ? "พื้นที่เล็กไป 4 เท่า — ใช้ d เป็นรัศมี" : `ก้อนที่ ${i + 1} ยังไม่ถูก — f = P (N) ÷ A (mm²)`;
+      fb("fb4a", "bad", "✖", msg);
+    }
+    renderStepper();
+  });
+  $("rng").addEventListener("click", e => {
+    const b = e.target.closest("[data-r]"); if (!b) return; st.rng = b.dataset.r; const ok = st.rng === rngAns(); if (st.rngFirst === null) st.rngFirst = ok;
+    ok ? good() : bad();
+    fb("fb4b", ok ? "ok" : "bad", ok ? "✔" : "✖", `${ok ? "ถูกต้อง" : "ไม่ถูก"} — |${fmt(A.cyl[0].f, 1)} − ${fmt(A.cyl[1].f, 1)}| ÷ ${fmt(A.avg, 1)} = ${fmt(A.range, 1)}% ${A.range <= RANGE_MAX ? "≤" : ">"} 8%`);
+    renderRes(); renderStepper();
+  });
+  $("types").addEventListener("click", e => {
+    const b = e.target.closest("[data-ty]"); if (!b) return; const i = +b.dataset.i, n = +b.dataset.ty, k = A.cyl[i];
+    st.type[i] = n; const ok = n === k.type; if (st.typeFirst[i] === null) st.typeFirst[i] = ok; ok ? good() : bad();
+    const all = st.type.every((t, j) => t === A.cyl[j].type);
+    fb("fb4c", ok ? "ok" : "bad", ok ? "✔" : "✖", ok ? (all ? "ถูกทั้ง 2 ก้อน — Type 1–3 คือการแตกปกติ ; Type 5–6 มักเกิดจากปลายไม่เรียบหรือแผ่นยางเสื่อม ต้องบันทึกไว้" : `ก้อนที่ ${i + 1} ถูก — Type ${n}`) : `ก้อนที่ ${i + 1} ยังไม่ใช่ — กลับไปดูภาพรอยแตกในฉาก 3`);
+    renderRes(); renderStepper();
+  });
+
+  // ---------- ฉาก 5 ----------
+  const DEC = [["accept", "ยอมรับคอนกรีต", "ผ่านทั้ง (ก) และ (ข)"], ["weak", "คอนกรีตไม่ได้คุณภาพ", "เจาะแกน C42 หาขอบเขต แล้วพิจารณาเสริมกำลัง/รื้อ"], ["specimen", "สงสัยก้อนตัวอย่าง", "เจาะแกน C42 จากโครงสร้างก่อนสรุป"]];
+  const decAns = () => !A.cause ? "accept" : A.cause === "water" ? "weak" : "specimen";
+  const myTest = () => rnd(A.avg, 1);
+  function renderAci() {
+    const p = A.p, T = A.tests;
+    $("fc5").textContent = `${p.fc} MPa (${ksc(p.fc)} ksc) · เกณฑ์ (ข) ≥ ${fmt(p.fc - 3.5, 1)} MPa`;
+    $("aci").innerHTML = `<tr><th>ผลทดสอบ (เฉลี่ย 2 ก้อน)</th><th>MPa</th><th>ksc</th></tr>` +
+      [["ครั้งที่ 1 (ประวัติการเทก่อนหน้า)", T[0]], ["ครั้งที่ 2 (ประวัติการเทก่อนหน้า)", T[1]], ["ครั้งที่ 3 (กลุ่มนี้ — ฉาก 4)", T[2]]].map(([t, v], i) => `<tr${i === 2 ? ' class="me"' : ""}><td>${t}</td><td>${fmt(v, 1)}</td><td>${ksc(v)}</td></tr>`).join("");
+    if (st.avg3 != null) $("in-avg3").value = st.avg3;
+    const avgOk = st.avg3 != null && near(st.avg3, A.aci.avg, 0.06);
+    $("in-avg3").disabled = avgOk; $("btn-avg3").disabled = avgOk;
+    $("ab-q").hidden = !avgOk;
+    const pk = (cur, right, attr) => [["y", "ผ่าน"], ["n", "ไม่ผ่าน"]].map(([k, t]) => `<button type="button" class="pick${cur === k ? (k === right ? " good" : " bad") : ""}" data-${attr}="${k}">${t}</button>`).join("");
+    $("crit-a").innerHTML = pk(st.ca, A.aci.a ? "y" : "n", "ca"); $("crit-b").innerHTML = pk(st.cb, A.aci.b ? "y" : "n", "cb");
+    const abOk = st.ca === (A.aci.a ? "y" : "n") && st.cb === (A.aci.b ? "y" : "n");
+    $("dec-q").hidden = !abOk;
+    $("dec").innerHTML = DEC.map(([k, t, s]) => `<button type="button" class="pick${st.dec === k ? (k === decAns() ? " good" : " bad") : ""}" data-d="${k}">${t}<small>${s}</small></button>`).join("");
+    $("cube-q").hidden = st.dec !== decAns();
+    const cm = A.cubeKsc / KSC, cy = cm * CUBE_K;
+    $("cube-txt").innerHTML = `ผู้รับเหมาอีกโครงการส่งผลทดสอบมาเป็น <b>ลูกบาศก์ 150 mm = ${A.cubeKsc} ksc</b> โดยแบบระบุ <b>f'c = ${p.fc} MPa (ทรงกระบอก)</b> — ผลนี้ถึงกำลังที่แบบกำหนดหรือไม่?`;
+    const CUBE = [["direct", `ผ่าน — ${A.cubeKsc} ksc ≈ ${fmt(cm, 1)} MPa ≥ ${p.fc}`], ["conv-ok", `ผ่าน — × 0.80 ≈ ${fmt(cy, 1)} MPa ≥ ${p.fc}`], ["conv-no", `ไม่ผ่าน — × 0.80 ≈ ${fmt(cy, 1)} MPa < ${p.fc} ต้องทดสอบทรงกระบอกหรือเจาะแกน`]];
+    $("cube").innerHTML = CUBE.map(([k, t]) => `<button type="button" class="pick${st.cube === k ? (k === cubeAns() ? " good" : " bad") : ""}" data-cu="${k}">${t}</button>`).join("");
+    renderVerdict();
+  }
+  const cubeAns = () => A.cubeOk ? "conv-ok" : "conv-no";
+  $("btn-avg3").addEventListener("click", () => {
+    const v = num("in-avg3"); if (!Number.isFinite(v)) { fb("fb5a", "meh", "!", "กรอกค่าเฉลี่ย 3 ครั้งก่อน"); return; }
+    st.avg3 = v; const ok = near(v, A.aci.avg, 0.06); if (st.avg3First === null) st.avg3First = ok; ok ? good() : bad();
+    fb("fb5a", ok ? "ok" : "bad", ok ? "✔" : "✖", ok ? `ถูกต้อง — (${A.tests.map(x => fmt(x, 1)).join(" + ")}) ÷ 3 = ${fmt(A.aci.avg, 1)} MPa` : near(v, (A.tests[2] + A.p.fc) / 2, 0.06) ? "ต้องเฉลี่ย 3 ผลทดสอบต่อเนื่อง ไม่ใช่เทียบกับ f'c" : "ยังไม่ถูก — รวม 3 ผลทดสอบแล้วหาร 3");
+    renderAci(); renderStepper();
+  });
+  function abClick(attr, key) {
+    return e => {
+      const b = e.target.closest(`[data-${attr}]`); if (!b) return; st[key] = b.dataset[attr];
+      const ra = A.aci.a ? "y" : "n", rb = A.aci.b ? "y" : "n";
+      if (st.ca && st.cb) {
+        const ok = st.ca === ra && st.cb === rb; if (st.abFirst === null) st.abFirst = ok; ok ? good() : bad();
+        fb("fb5b", ok ? "ok" : "bad", ok ? "✔" : "✖", `(ก) เฉลี่ย ${fmt(A.aci.avg, 1)} ${A.aci.a ? "≥" : "<"} ${A.p.fc} → ${A.aci.a ? "ผ่าน" : "ไม่ผ่าน"} · (ข) ต่ำสุด ${fmt(A.aci.lo, 1)} ${A.aci.b ? "≥" : "<"} ${fmt(A.p.fc - 3.5, 1)} → ${A.aci.b ? "ผ่าน" : "ไม่ผ่าน"}${ok ? "" : " — ตอบใหม่ให้ตรง"}`);
+      }
+      renderAci(); renderStepper();
+    };
+  }
+  $("crit-a").addEventListener("click", abClick("ca", "ca"));
+  $("crit-b").addEventListener("click", abClick("cb", "cb"));
+  $("dec").addEventListener("click", e => {
+    const b = e.target.closest("[data-d]"); if (!b) return; st.dec = b.dataset.d; const ok = st.dec === decAns(); if (st.decFirst === null) st.decFirst = ok; ok ? good() : bad();
+    const why = {
+      accept: `ผ่านทั้ง (ก) และ (ข) — ยอมรับคอนกรีต ; ผลจริง ${fmt(A.avg, 1)} MPa ใกล้ที่ CON 01 ทำนายไว้ ${fmt(A.pred, 1)} MPa (w/c ${fmt(A.c.wc, 2)})`,
+      weak: `เติมน้ำ ${A.addW} ลิตร/คิว → w/c จริง ≈ ${fmt(A.wcAct, 2)} (ออกแบบ ${fmt(A.c.wc, 2)}) → กำลังอัดเหลือ ≈ ${fmt(fcFromWc(A.wcAct), 1)} MPa ตามตาราง ACI ; ก้อนบ่มถูกต้อง จึงเป็นคอนกรีตที่อ่อนจริง — เจาะแกน C42 หาขอบเขตแล้วเสริมกำลัง/รื้อ (นี่คือเหตุผลที่ห้ามเติมน้ำใน CON 02)`,
+      specimen: `ประวัติ 2 ครั้งก่อนปกติ แต่ก้อนชุดนี้ตากแดด 3 วันก่อนบ่ม ความชื้นไม่พอให้ปูนทำปฏิกิริยา ก้อนจึงไม่เป็นตัวแทนของคอนกรีตในโครงสร้าง — เจาะแกน C42: เฉลี่ย 3 แกน ≥ 0.85 f'c และไม่มีแกนใด < 0.75 f'c จึงยอมรับได้`
+    };
+    const wrong = { accept: A.aci.pass ? "" : "ไม่ผ่านเกณฑ์ (ข) — ยอมรับเลยไม่ได้", weak: A.cause === "cure" ? "ยังเร็วไป — หมายเหตุบอกว่าก้อนตัวอย่างบ่มไม่ดี ผลต่ำอาจมาจากก้อน ไม่ใช่คอนกรีต" : "ผ่านเกณฑ์ ACI แล้ว ไม่มีเหตุให้ปฏิเสธ", specimen: A.cause === "water" ? "ก้อนบ่มถูกต้อง แต่หมายเหตุบอกว่าเติมน้ำ — คอนกรีตอ่อนจริง ไม่ใช่ปัญหาก้อน" : "ผ่านเกณฑ์ ACI แล้ว ไม่ต้องสงสัยตัวอย่าง" };
+    fb("fb5c", ok ? "ok" : "bad", ok ? "✔" : "✖", ok ? "ถูกต้อง — " + why[decAns()] : wrong[st.dec]);
+    renderAci(); renderStepper();
+  });
+  $("cube").addEventListener("click", e => {
+    const b = e.target.closest("[data-cu]"); if (!b) return; st.cube = b.dataset.cu; const ok = st.cube === cubeAns(); if (st.cubeFirst === null) st.cubeFirst = ok; ok ? good() : bad();
+    const cm = A.cubeKsc / KSC;
+    fb("fb5d", ok ? "ok" : "bad", ok ? "✔" : "✖", ok ? `ถูกต้อง — ลูกบาศก์ ${fmt(cm, 1)} MPa × 0.80 ≈ ${fmt(cm * CUBE_K, 1)} (× 0.83 ≈ ${fmt(cm * CUBE_K_HI, 1)}) ${A.cubeOk ? "≥" : "<"} f'c ${A.p.fc} ; การแปลงเป็นค่าประมาณ ใช้ตรวจรับจริงต้องทดสอบตามแบบที่สัญญาระบุ`
+      : st.cube === "direct" ? "กับดัก — ลูกบาศก์ให้ค่าสูงกว่าทรงกระบอก (สัดส่วน 1:1 แรงเสียดทานแผ่นกดยึดรั้งทั้งก้อน) เทียบกับ f'c ทรงกระบอกตรง ๆ ไม่ได้ ต้องแปลงก่อน (≈ 0.80)" : `คำนวณใหม่ — ${fmt(cm, 1)} × 0.80 = ${fmt(cm * CUBE_K, 1)} MPa เทียบกับ ${A.p.fc}`);
+    renderAci(); renderStepper();
+  });
+
+  // ---------- สรุป ----------
+  function issues() {
+    const L = [];
+    if (st.tagFirst === false) L.push("หยิบก้อนผิดอายุ");
+    if (st.moistFirst === false) L.push("ไม่ทดสอบขณะชื้น/เลยกำหนด");
+    if (st.prepFirst.some(x => x === false)) L.push("เตรียมปลายก้อนไม่ถูก");
+    if (st.paused) L.push(`หยุดให้แรงกลางทาง ${st.paused} ครั้ง`);
+    return L;
+  }
+  function renderVerdict() {
+    if (st.cube !== cubeAns()) { $("verdict").innerHTML = ""; return; }
+    const iss = issues(), s1 = iss.length === 0;
+    const s2 = st.rateFirst && st.fFirst && st.avg3First;
+    const s3 = st.typeFirst.every(Boolean) && st.rngFirst && st.abFirst && st.decFirst && st.cubeFirst;
+    const n = [s1, s2, s3].filter(Boolean).length;
+    const row = (ok, t) => `<div><span>${ok ? "✅" : "❌"}</span><span>${t}</span></div>`;
+    const badge = A.aci.pass ? '<span class="badge ok">ยอมรับ</span>' : A.cause === "cure" ? '<span class="badge meh">สงสัยตัวอย่าง → เจาะแกน</span>' : '<span class="badge bad">ไม่ได้คุณภาพ → เจาะแกน</span>';
+    $("verdict").innerHTML = `<div class="verdict"><h3 style="margin:0 0 .3rem">ใบรายงาน C39 — ${g ? "กลุ่ม " + g : "ตัวอย่าง"} ${badge}</h3>
+      <div class="tbl-wrap"><table class="tbl"><tr><th>รายการ</th><th>ค่า</th></tr>
+        <tr><td>f₁ / f₂ (Type ${A.cyl[0].type} / ${A.cyl[1].type})</td><td>${fmt(A.cyl[0].f, 1)} / ${fmt(A.cyl[1].f, 1)} MPa</td></tr>
+        <tr><td>ผลทดสอบ 28 วัน</td><td>${fmt(A.avg, 1)} MPa (${ksc(A.avg)} ksc)</td></tr>
+        <tr><td>CON 01 ทำนาย / f'c</td><td>${fmt(A.pred, 1)} / ${A.p.fc} MPa</td></tr>
+        <tr><td>ACI 318 (ก) / (ข)</td><td>${A.aci.a ? "ผ่าน" : "ไม่ผ่าน"} / ${A.aci.b ? "ผ่าน" : "ไม่ผ่าน"}</td></tr></table></div>
+      <div class="stars" aria-label="ได้ ${n} ดาว">${"★".repeat(n)}${"☆".repeat(3 - n)}</div>
+      <div class="crit">${row(s1, s1 ? "ทำตามขั้นตอน C39 ครบ (อายุ ความชื้น ปลายก้อน ให้แรงต่อเนื่อง)" : "ขั้นตอน: " + iss.join(" · "))}
+        ${row(s2, s2 ? "คำนวณอัตรา กำลังอัด และค่าเฉลี่ยถูกตั้งแต่ครั้งแรก" : "มีค่าที่คำนวณไม่ถูกในครั้งแรก — ฝึกเพิ่มในแท็บ Data Sheet")}
+        ${row(s3, s3 ? "จำแนกการแตก ตรวจเกณฑ์ ตัดสิน และการ์ดลูกบาศก์ถูกตั้งแต่ครั้งแรก" : "การจำแนก/เกณฑ์/การตัดสิน หรือการ์ดลูกบาศก์ยังไม่ถูกในครั้งแรก")}</div>
+      <div class="lab-actions"><button type="button" class="lab-btn" id="btn-save">บันทึกผลลงโปรไฟล์คอนกรีต</button>
+        <button type="button" class="lab-btn outline" id="btn-to-ds">ฝึกคำนวณ Data Sheet</button> <span class="saved" id="saved" role="status">${st.saved ? "บันทึกแล้ว" : ""}</span></div></div>`;
+    $("btn-save").addEventListener("click", saveResult);
+    $("btn-to-ds").addEventListener("click", () => setTab("ds"));
+    if (n === 3 && !renderVerdict.cheered) { renderVerdict.cheered = true; fanfare(); }
+  }
+  function saveResult() {
+    let p = null; try { p = JSON.parse(localStorage.getItem("concrete_mix_profile") || "null"); } catch (e) { /* */ }
+    if (!p || typeof p !== "object") p = { v: 1 };
+    p.c39 = { group: g, f: A.cyl.map(k => rnd(k.f, 1)), test: rnd(A.avg, 1), tests: A.tests, fc: A.p.fc, aciA: A.aci.a, aciB: A.aci.b, decision: st.dec, savedAt: new Date().toISOString() };
+    try { localStorage.setItem("concrete_mix_profile", JSON.stringify(p)); st.saved = true; $("saved").textContent = "บันทึกแล้ว"; good(); } catch (e) { $("saved").textContent = "บันทึกไม่ได้ (โหมดส่วนตัว)"; }
+  }
+  function srcOptions() { $("src").innerHTML = `<option value="0">ตัวอย่าง</option>` + Array.from({ length: 50 }, (_, i) => `<option value="${i + 1}">กลุ่ม ${i + 1}</option>`).join(""); }
+  $("btn-replay").addEventListener("click", () => load(g));
+
+  // ---------- Data Sheet ----------
+  let dsKey = false;
+  const DS = [];
+  function dsDef() {
+    const D = [], V = id => num("ds-" + id), pick = (id, t) => Number.isFinite(V(id)) ? V(id) : t, p = A.p, co = A.core;
+    A.cyl.forEach((k, i) => {
+      const j = i + 1;
+      D.push({ id: "dm" + j, sec: i, label: `d̄ ก้อน ${j} (mm)`, dp: 2, tol: 0.006, truth: k.dm });
+      D.push({ id: "a" + j, sec: i, label: `A ก้อน ${j} (mm²)`, dp: 0, tol: 3, truth: k.A, cf: () => areaOf(pick("dm" + j, k.dm)), traps: [[Math.PI * k.dm * k.dm, "ลืมหาร 4 — π d²/4"], [areaOf(150), "ใช้ d = 150 ตามป้าย ต้องใช้ d̄ ที่วัด"]] });
+      D.push({ id: "f" + j, sec: i, label: `f ก้อน ${j} (MPa)`, dp: 1, tol: 0.06, truth: k.f, cf: () => k.P * 1000 / pick("a" + j, k.A), traps: [[k.f / 1000, "ลืม × 1000 (kN → N)"]] });
+    });
+    D.push({ id: "avg", label: "ผลทดสอบ = เฉลี่ย 2 ก้อน (MPa)", dp: 1, tol: 0.06, truth: A.avg, cf: () => (pick("f1", A.cyl[0].f) + pick("f2", A.cyl[1].f)) / 2 });
+    D.push({ id: "rng", label: "ช่วงต่าง (%) ≤ 8 ?", dp: 1, tol: 0.15, truth: A.range, cf: () => { const a = pick("f1", A.cyl[0].f), b = pick("f2", A.cyl[1].f); return Math.abs(a - b) / ((a + b) / 2) * 100; } });
+    D.push({ id: "rate", label: "อัตรา 0.25 MPa/s ของก้อน 1 (kN/s)", dp: 2, tol: 0.011, truth: 0.25 * A.cyl[0].A / 1000, cf: () => 0.25 * pick("a1", A.cyl[0].A) / 1000, traps: [[0.25, "นั่นคือ MPa/s — คูณพื้นที่แล้วหาร 1000"], [0.25 * A.cyl[0].A, "นั่นคือ N/s — หาร 1000"]] });
+    D.push({ id: "avg3", label: "เฉลี่ย 3 ผลต่อเนื่อง (MPa)", dp: 1, tol: 0.06, truth: A.aci.avg, cf: () => (A.tests[0] + A.tests[1] + pick("avg", A.avg)) / 3 });
+    D.push({ id: "limb", label: "เกณฑ์ (ข): f'c − 3.5 (MPa)", dp: 1, tol: 0.01, truth: p.fc - 3.5, traps: [[p.fc - 35, "35 คือหน่วย ksc — ใช้ 3.5 MPa"]] });
+    D.push({ id: "cld", label: "แกนเจาะ L/D", dp: 2, tol: 0.006, truth: co.ld });
+    D.push({ id: "cf", label: "แกนเจาะ f ก่อนแก้ (MPa)", dp: 1, tol: 0.06, truth: co.f });
+    D.push({ id: "ck", label: "ตัวคูณแก้ L/D (เทียบตาราง)", dp: 3, tol: 0.003, truth: co.k, cf: () => ldFactor(pick("cld", co.ld)) });
+    D.push({ id: "cfc", label: "แกนเจาะ f หลังแก้ (MPa)", dp: 1, tol: 0.06, truth: co.fc, cf: () => pick("cf", co.f) * pick("ck", co.k), traps: [[co.f / co.k, "หารด้วยตัวคูณ — ต้องคูณ (ค่าลดลง)"]] });
+    const cm = A.cubeKsc / KSC;
+    D.push({ id: "cube", label: `ลูกบาศก์ ${A.cubeKsc} ksc → MPa`, dp: 1, tol: 0.06, truth: cm, traps: [[A.cubeKsc * KSC, "กลับด้าน — ksc ÷ 10.2"]] });
+    D.push({ id: "cyl", label: "→ ทรงกระบอกโดยประมาณ (MPa)", dp: 1, tol: 0.06, truth: cm * CUBE_K, ok: v => v >= pick("cube", cm) * CUBE_K - 0.06 && v <= pick("cube", cm) * CUBE_K_HI + 0.06, traps: [[cm / CUBE_K, "หาร 0.80 — ทรงกระบอกต้องน้อยกว่าลูกบาศก์ จึงคูณ"]] });
+    return D;
+  }
+  function renderDS() {
+    $("ds-who").textContent = g ? "กลุ่ม " + g : "โจทย์ตัวอย่าง";
+    const D = dsDef(); DS.length = 0; DS.push(...D);
+    const inp = id => { const d = D.find(x => x.id === id); return `<input id="ds-${id}" type="number" step="any" inputmode="decimal" aria-label="${d.label}"/>${dsKey ? ` <span class="key">${fmt(d.truth, d.dp)}</span>` : ""} <span class="msg" id="dm-${id}"></span>`; };
+    const row = id => `<tr><td>${D.find(x => x.id === id).label}</td><td colspan="2">${inp(id)}</td></tr>`;
+    const sec = (t, body) => `<h3 style="margin:1.1rem 0 .4rem;font-size:1rem">${t}</h3><div class="ds-wrap"><table class="ds">${body}</table></div>`;
+    let h = sec(`1) ทรงกระบอก 150 × 300 mm ASTM C39 — f'c = ${A.p.fc} MPa`, `<tr><th>ก้อน</th><th style="text-align:right">d₁ / d₂ / L (mm)</th><th style="text-align:right">P (kN)</th></tr>` +
+      A.cyl.map((k, i) => `<tr><td>${i + 1}</td><td class="v">${fmt(k.d[0], 1)} / ${fmt(k.d[1], 1)} / ${fmt(k.L, 1)}</td><td class="v">${fmt(k.P, 1)}</td></tr>`).join("") +
+      ["dm1", "a1", "f1", "dm2", "a2", "f2", "avg", "rng", "rate"].map(row).join(""));
+    h += sec("2) เกณฑ์ ACI 318", `<tr><td>ผลทดสอบครั้งที่ 1 / 2 (ประวัติ)</td><td class="v">${fmt(A.tests[0], 1)} / ${fmt(A.tests[1], 1)} MPa</td></tr>` + ["avg3", "limb"].map(row).join(""));
+    h += sec(`3) แกนเจาะ ASTM C42 — d ${fmt(A.core.d, 1)} mm · L ${fmt(A.core.L, 1)} mm · P ${fmt(A.core.P, 1)} kN`, `<tr><td colspan="3" class="msg">ตาราง L/D: 1.75 → 0.98 · 1.50 → 0.96 · 1.25 → 0.93 · 1.00 → 0.87 (ค่าระหว่างกลาง interpolate)</td></tr>` + ["cld", "cf", "ck", "cfc"].map(row).join(""));
+    h += sec("4) ลูกบาศก์ 150 mm (1 MPa = 10.2 ksc · ทรงกระบอก ≈ 0.80 × ลูกบาศก์)", ["cube", "cyl"].map(row).join(""));
+    $("ds").innerHTML = h; $("ds-score").hidden = true;
+  }
+  function checkDS() {
+    let ok = 0, tot = 0;
+    DS.forEach(d => {
+      const el = $("ds-" + d.id), msg = $("dm-" + d.id), v = num("ds-" + d.id); el.className = ""; msg.className = "msg"; msg.textContent = ""; tot++;
+      if (!Number.isFinite(v)) return;
+      if (d.ok ? d.ok(v) : near(v, d.truth, d.tol)) { el.className = "ok"; ok++; return; }
+      if (d.cf && near(v, d.cf(), d.tol)) { el.className = "cf"; msg.className = "msg cf"; msg.textContent = "วิธีถูก แต่ใช้ค่าก่อนหน้าที่ผิด"; ok += 0.5; return; }
+      const tr = (d.traps || []).find(([t]) => near(v, t, Math.max(d.tol, Math.abs(t) * 0.002)));
+      el.className = "bad"; msg.className = "msg bad"; msg.textContent = tr ? tr[1] : "ยังไม่ถูก";
+    });
+    $("ds-score").hidden = false; $("ds-score").textContent = `ได้ ${ok} / ${tot}`; $("ds-score").classList.toggle("all-ok", ok === tot);
+    ok === tot ? fanfare() : beep(520, .06);
+  }
+  $("btn-ds-check").addEventListener("click", checkDS);
+  $("btn-ds-clear").addEventListener("click", () => { renderDS(); });
+  $("btn-ds-key").addEventListener("click", () => {
+    const keep = Object.fromEntries(DS.map(d => [d.id, $("ds-" + d.id).value]));
+    dsKey = !dsKey; $("btn-ds-key").setAttribute("aria-pressed", String(dsKey)); $("btn-ds-key").textContent = dsKey ? "ซ่อนเฉลย" : "แสดงเฉลย (ผู้สอน)";
+    renderDS(); DS.forEach(d => { $("ds-" + d.id).value = keep[d.id] || ""; });
+  });
+  $("btn-ds-print").addEventListener("click", () => { document.body.classList.add("print-ds"); window.print(); setTimeout(() => document.body.classList.remove("print-ds"), 500); });
+
+  // ---------- แท็บ ----------
+  function setTab(t) {
+    document.querySelectorAll(".tab").forEach(b => b.setAttribute("aria-selected", String(b.dataset.tab === t)));
+    $("tab-game").hidden = t !== "game"; $("tab-ds").hidden = t !== "ds";
+    window.scrollTo({ top: 0, behavior: "smooth" });
+  }
+  document.querySelectorAll(".tab").forEach(b => b.addEventListener("click", () => setTab(b.dataset.tab)));
+
+  // ---------- เริ่ม ----------
+  function load(gr) {
+    stopHold();
+    g = gr; A = compOf(g); st = newState(); scene = 1; maxScene = 1; renderVerdict.cheered = false;
+    $("src").value = String(g);
+    ["fb1a", "fb1b", "fb3a", "fb3b", "fb4a", "fb4b", "fb4c", "fb5a", "fb5b", "fb5c", "fb5d"].forEach(id => fb(id, "", "", ""));
+    ["in-rate", "in-avg", "in-avg3"].forEach(id => { $(id).value = ""; $(id).disabled = false; });
+    $("moist-q").hidden = true;
+    renderTicket(); renderTags(); renderMoist(); renderMeas(); renderPress(); renderRes(); renderAci(); $("verdict").innerHTML = "";
+    renderStepper(); renderDS();
+  }
+  $("src").addEventListener("change", () => load(Number($("src").value)));
+  $("btn-sound").addEventListener("click", () => setSound(!soundOn));
+  setSound(soundOn);
+  srcOptions();
+  const qs = new URLSearchParams(location.search), qg = Number(qs.get("group"));
+  load(qg >= 1 && qg <= 50 ? Math.floor(qg) : 0);
+  if (qs.get("tab") === "ds") setTab("ds");
+  window.CON09 = { get A() { return A; }, get st() { return st; }, go, load, setTab };   // สำหรับตรวจสอบ
+})();
+  </script>
+</body>
+</html>

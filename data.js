@@ -531,13 +531,19 @@ const MATERIALS_DATA = [
   },
   {
     courseId: "material-testing",
-    type: "Lecture Notes",
+    type: "Virtual Lab",
     labCode: "CON 09",
-    astmCode: "ASTM C39",
-    title: "การทดสอบกำลังอัดและสมบัติของคอนกรีตและมอร์ตาร์",
-    description: "มาตรฐานการเตรียมตัวอย่าง การบ่ม และการทดสอบกำลังรับแรงอัดแกนเดียว",
-    tag: "PDF / Slides",
-    url: "#"
+    astmCode: "ASTM C39/C39M · ACI 318",
+    title: "Compressive Strength (กำลังรับแรงอัดคอนกรีตทรงกระบอก)",
+    description: "รับก้อนทรงกระบอก 28 วันจากบ่อบ่ม วัดขนาด ตรวจปลายก้อน ตั้งอัตรา kN/s แล้วกดค้างจนก้อนแตก จำแนกรูปแบบการแตก และตัดสินรับคอนกรีตตาม ACI 318 (มีการ์ดแปลงผลลูกบาศก์ ksc) — มีแท็บฝึกคำนวณ Data Sheet",
+    tag: "HTML5 Simulation",
+    url: "labs/concrete-09-compressive.html",
+    image: "images/labs/concrete-09.jpg?v=1",
+    objectives: [ // ตรงกับ CLO ใน spec CON 09 (อาจารย์ตัดสินใจครบ 5 ธ.ค. 2569)
+      "เตรียมและทดสอบกำลังอัดทรงกระบอกตามขั้นตอน ASTM C39 ได้ถูกต้อง (วัดขนาด ตรวจปลายก้อน อัตราน้ำหนัก 0.25 ± 0.05 MPa/s)",
+      "คำนวณกำลังอัด จำแนกรูปแบบการแตก (Type 1–6) และตรวจความน่าเชื่อถือของผล (ช่วงต่างระหว่างก้อน, L/D)",
+      "ตัดสินการยอมรับคอนกรีตตามเกณฑ์ ACI 318 และอธิบายผลของ w/c การเติมน้ำ และการบ่มต่อกำลังอัด"
+    ]
   },
   {
     courseId: "material-testing",
