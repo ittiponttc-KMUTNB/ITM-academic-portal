@@ -140,6 +140,55 @@
     .legend { display: flex; gap: .8rem; flex-wrap: wrap; font-size: .8rem; color: var(--muted); margin: .4rem 0; }
     .legend span::before { content: ""; display: inline-block; width: .8rem; height: .8rem; border-radius: 3px; margin-right: .3rem; vertical-align: -1px; }
     .legend .l1::before { background: var(--ok-bg); border: 1px solid var(--ok); } .legend .l2::before { background: #FEF3C7; border: 1px solid #F59E0B; } .legend .l3::before { background: var(--bad-bg); border: 1px solid var(--bad); }
+    /* การ์ดขั้นตอน (เฉลยแบบแยกขั้น) */
+    .sol { display: grid; grid-template-columns: minmax(0, 170px) minmax(0, 1fr); gap: .9rem; align-items: start; margin-top: .75rem; }
+    .sol.nofig { grid-template-columns: minmax(0, 1fr); }
+    .sol:empty { display: none; }
+    .sol-fig { background: #F8FAFC; border: 1px solid var(--border); border-radius: 12px; padding: .4rem; }
+    .sol-fig svg { width: 100%; height: auto; display: block; }
+    .sol-steps { display: grid; gap: .45rem; min-width: 0; }
+    .sc { border: 1px solid var(--border); border-radius: 12px; padding: .45rem .75rem; background: #fff; min-width: 0; }
+    .sc h4 { margin: 0 0 .15rem; font-size: .92rem; display: flex; gap: .45rem; align-items: center; }
+    .sc h4 i { font-style: normal; display: inline-grid; place-items: center; flex: 0 0 auto; width: 1.3rem; height: 1.3rem; border-radius: 50%; background: #E2E8F0; color: #334155; font-size: .72rem; }
+    .sc .eq { font-family: 'JetBrains Mono', ui-monospace, monospace; font-size: .84rem; color: #334155; overflow-wrap: anywhere; }
+    .sc .eq.v { color: var(--text); }
+    .sc .eq b { color: var(--lab-color); }
+    .sc table { border-collapse: collapse; font-family: 'JetBrains Mono', ui-monospace, monospace; font-size: .82rem; margin-top: .1rem; }
+    .sc td { padding: .1rem .5rem .1rem 0; white-space: nowrap; }
+    .sc .eq { overflow-x: auto; }
+    .sc tr.sum td { border-top: 1px solid var(--border); font-weight: 700; }
+    .sc tr.bad td { color: #B91C1C; }
+    .sc .why { font-size: .84rem; color: #B91C1C; margin-top: .15rem; }
+    .sc.bad { border-color: var(--bad); background: var(--bad-bg); } .sc.bad h4 i { background: var(--bad); color: #fff; }
+    .sc.res { border-color: var(--ok); background: var(--ok-bg); } .sc.res h4 i { background: var(--ok); color: #fff; }
+    .sol-foot { font-size: .8rem; color: var(--muted); }
+    @media (max-width: 520px) { .sol { grid-template-columns: minmax(0, 1fr); } .sol-fig { max-width: 230px; margin: 0 auto; width: 100%; } }
+    /* ปุ่มลงมือบนภาพ / ชิ้นส่วน */
+    .hot { cursor: pointer; }
+    .hot .hl { fill: transparent; stroke: transparent; stroke-width: 2.5; stroke-dasharray: 5 4; transition: stroke .15s; }
+    .hot:hover .hl, .hot:focus .hl { stroke: #F59E0B; }
+    .hot:focus { outline: none; }
+    .tray { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 92px), 1fr)); gap: .4rem; }
+    .part { cursor: pointer; border: 1.5px solid var(--border); background: #fff; border-radius: 12px; padding: .3rem .3rem .35rem; font-size: .76rem; font-weight: 600; color: var(--text); display: grid; justify-items: center; gap: .15rem; }
+    .part svg { width: 100%; max-width: 78px; height: auto; }
+    .part:hover { border-color: var(--lab-color); }
+    .part[disabled] { opacity: .3; cursor: default; }
+    .part.shake { animation: shake .4s ease; border-color: var(--bad); }
+    @keyframes shake { 20%, 60% { transform: translateX(-5px); } 40%, 80% { transform: translateX(5px); } }
+    .guide { margin: .4rem 0 .2rem; padding: 0; list-style: none; display: grid; gap: .25rem; font-size: .82rem; }
+    .guide li { display: flex; gap: .45rem; align-items: flex-start; color: var(--muted); }
+    .guide li.cur { color: var(--text); font-weight: 600; }
+    .guide li.done { color: #166534; }
+    .guide li b { flex: 0 0 auto; display: inline-grid; place-items: center; width: 1.2rem; height: 1.2rem; border-radius: 50%; background: #E2E8F0; font-size: .7rem; }
+    .guide li.cur b { background: var(--lab-color); color: #fff; } .guide li.done b { background: var(--ok); color: #fff; }
+    .sw { display: inline-block; width: 1.4rem; height: 0; border-top: 2.5px solid; vertical-align: middle; margin: 0 .2rem; }
+    .sw.dash { border-top-style: dashed; }
+    .svo-chip { display: inline-flex; gap: .3rem; align-items: center; background: #EFF6FF; color: #1D4ED8; border: 1px solid #BFDBFE; border-radius: 999px; padding: .1rem .6rem; font-size: .8rem; font-weight: 600; }
+    .review { margin-top: .6rem; border: 1px solid #FDE68A; background: #FFFBEB; border-radius: 12px; padding: .5rem .75rem; font-size: .88rem; }
+    .review h4 { margin: 0 0 .3rem; font-size: .92rem; color: #92400E; }
+    .review div { display: flex; gap: .5rem; align-items: center; justify-content: space-between; padding: .2rem 0; border-top: 1px dashed #FDE68A; }
+    .review div:first-of-type { border-top: 0; }
+    .pt-hit { cursor: pointer; fill: transparent; }
     /* เครื่อง */
     #beam { transition: transform .6s ease; transform-origin: 300px 160px; }
     #jack { transition: transform .5s ease; }
@@ -194,6 +243,7 @@
         <h3 class="step-h"><i>1</i>σ′vo = σv − u ที่ความลึกตัวอย่าง เท่ากับเท่าไร?</h3>
         <div class="picks" id="p-svo"></div>
         <div class="fb" id="fb1"></div>
+        <div class="sol" id="sol1"></div>
         <div class="nav"><span></span><button type="button" class="lab-btn" data-next>ถัดไป: เตรียมตัวอย่าง →</button></div>
       </section>
 
@@ -203,15 +253,15 @@
         <div class="grid-m">
           <div class="stage"><svg id="prep" viewBox="0 0 320 200" role="img" aria-label="การกดวงแหวนลงในดิน"></svg></div>
           <div>
-            <h3 class="step-h" style="margin-top:0"><i>1</i>ตัดแต่งดินรอบวงแหวนด้วยวิธีใด?</h3>
+            <h3 class="step-h" style="margin-top:0"><i>1</i>กดวงแหวนลงในดินด้วยวิธีใด?</h3>
             <div class="picks" id="p-trim"></div>
             <div class="fb" id="fb2a"></div>
+            <div id="q-prep" hidden>
+              <h3 class="step-h"><i>2</i>ตัดแต่ง เก็บเศษดิน และชั่ง <span style="font-weight:400;font-size:.8rem;color:var(--muted)">(คลิกบนภาพหรือปุ่ม)</span></h3>
+              <div class="mbtns" id="pbtns"></div>
+              <div class="fb" id="fb2b"></div>
+            </div>
           </div>
-        </div>
-        <div id="q-wipe" hidden>
-          <h3 class="step-h"><i>2</i>ก่อนชั่งวงแหวน + ดิน</h3>
-          <div class="picks" id="p-wipe"></div>
-          <div class="fb" id="fb2b"></div>
         </div>
         <div id="q-calc0" hidden>
           <h3 class="step-h"><i>3</i>ผลชั่ง — คำนวณ w0 และ e0</h3>
@@ -220,25 +270,28 @@
             <label for="in-e0" style="margin-left:.4rem">e0 =</label><input id="in-e0" type="number" step="any" inputmode="decimal" />
             <button type="button" class="lab-btn outline" id="btn-e0">ตรวจ</button></div>
           <div class="fb" id="fb2c"></div>
+          <div class="sol" id="sol2"></div>
         </div>
         <div class="nav"><button type="button" class="lab-btn outline" data-prev>← ย้อนกลับ</button><button type="button" class="lab-btn" data-next>ถัดไป: ติดตั้งและให้น้ำหนัก →</button></div>
       </section>
 
       <section class="lab-card scene" data-s="3">
         <h2 class="scene-title">ติดตั้งและให้น้ำหนัก</h2>
-        <p class="scene-cmd">ประกอบเซลล์ วางบนเครื่อง คำนวณน้ำหนักแขวนบนคาน 1:10 แล้วให้น้ำหนักแรก — คานต้องได้ระดับก่อนหมุนเหล็กค้ำลง</p>
+        <p class="scene-cmd">ประกอบเซลล์ คำนวณน้ำหนักแขวนบนคาน 1:10 แล้วให้น้ำหนักแรกบนเครื่อง — ยันเหล็กค้ำก่อนแขวนแผ่น และคานต้องได้ระดับก่อนปล่อยเหล็กค้ำ</p>
         <div class="grid-m">
-          <div class="stage"><svg id="mach" viewBox="0 0 620 450" role="img" aria-label="เครื่องทดสอบการอัดตัวคายน้ำแบบคาน 1:10"></svg></div>
+          <div id="host3"><div class="stage" id="mach-stage"><svg id="mach" viewBox="0 0 620 450" role="img" aria-label="เครื่องทดสอบการอัดตัวคายน้ำแบบคาน 1:10 — คลิกชิ้นส่วนของเครื่องเพื่อใช้งาน"></svg></div></div>
           <div>
-            <h3 class="step-h" style="margin-top:0"><i>1</i>เรียงชั้นในเซลล์ (จากล่างขึ้นบน)</h3>
-            <div class="picks" id="p-cell"></div>
+            <h3 class="step-h" style="margin-top:0"><i>1</i>เรียงชั้นในเซลล์ — คลิกชิ้นส่วนจากล่างขึ้นบน</h3>
+            <div class="sol-fig" style="max-width:260px;margin:0 auto .5rem"><svg id="cellsvg" viewBox="0 0 220 132" role="img" aria-label="ภาพตัดเซลล์ที่กำลังประกอบ"></svg></div>
+            <div class="tray" id="tray"></div>
             <div class="fb" id="fb3a"></div>
           </div>
         </div>
         <div id="q-load" hidden>
-          <h3 class="step-h"><i>2</i><span>ตารางน้ำหนักแขวน (R = 10, A = <span id="a-txt"></span> cm²)</span></h3>
-          <div class="ans-row"><label for="in-hang">แถว σ′vo: น้ำหนักแขวน = σA/R =</label><input id="in-hang" type="number" step="any" inputmode="decimal" /> kg <button type="button" class="lab-btn outline" id="btn-hang">ตรวจ</button></div>
+          <h3 class="step-h"><i>2</i><span>ตารางน้ำหนักแขวน (R = 10, A = <span id="a-txt"></span> cm²) <span class="svo-chip" id="svo3"></span></span></h3>
+          <div class="ans-row"><label for="in-hang">แถว σ′vo (<span id="svo3b"></span>): น้ำหนักแขวน = σA/R =</label><input id="in-hang" type="number" step="any" inputmode="decimal" /> kg <button type="button" class="lab-btn outline" id="btn-hang">ตรวจ</button></div>
           <div class="fb" id="fb3b"></div>
+          <div class="sol nofig" id="sol3"></div>
           <div id="q-plates" hidden>
             <p class="lab-note" style="margin:.6rem 0 .3rem">เลือกแผ่นน้ำหนักที่ใช้จริงทุกแถว (แผ่นที่มี 0.5, 1, 2, 4, 8, 16, 32 kg ; ต่ำกว่า 0.5 kg ให้ข้าม)</p>
             <div class="tbl-wrap"><table class="tbl" id="t-load"></table></div>
@@ -247,7 +300,8 @@
           </div>
         </div>
         <div id="q-mach" hidden>
-          <h3 class="step-h"><i>3</i><span>ให้น้ำหนักแรก <span class="mono" id="first-L"></span> kg</span></h3>
+          <h3 class="step-h"><i>3</i><span>ให้น้ำหนักแรก <span class="mono" id="first-L"></span> kg — คลิกที่ชิ้นส่วนของเครื่องตามลำดับการทำจริง</span></h3>
+          <p class="lab-note" style="margin:0 0 .3rem">คลิกบนภาพ (เหล็กค้ำ · ที่แขวนแผ่น · เซลล์ · เกจ · ระดับน้ำบนคาน) หรือใช้ปุ่มด้านล่าง</p>
           <div class="mbtns" id="mbtns"></div>
           <div class="fb" id="fb3d"></div>
         </div>
@@ -256,22 +310,28 @@
 
       <section class="lab-card scene" data-s="4">
         <h2 class="scene-title">อ่านเกจและหา cv</h2>
-        <p class="scene-cmd">เร่งเวลาแต่ละขั้นน้ำหนัก 24 ชม. อ่านเกจตามเวลา — ขั้น <b>2 → 4 kg</b> ลากเส้นหา t90 (Taylor) และ t50 (Casagrande) เอง แล้วคำนวณ cv</p>
+        <p class="scene-cmd">เดินเวลาแต่ละขั้นน้ำหนัก 24 ชม. — ขั้น 1 kg และ 2 kg เพิ่มน้ำหนักเองบนเครื่อง จากนั้นเร่งอัตโนมัติ ; ขั้น <b>2 → 4 kg</b> ลากเส้นหา t90 (Taylor) และ t50 (Casagrande) เอง แล้วคำนวณ cv</p>
         <div class="grid-m">
           <div class="panel">
-            <div class="acts"><button type="button" class="lab-btn" id="btn-run">▶ เดินเวลา</button><span class="lab-note" id="run-txt" style="margin:0"></span></div>
+            <div id="host4"></div>
+            <div class="mbtns" id="mbtns4"></div>
+            <div class="fb" id="fb4m"></div>
+            <div class="acts" style="margin-top:.5rem"><button type="button" class="lab-btn" id="btn-run">▶ เดินเวลา</button><span class="lab-note" id="run-txt" style="margin:0"></span></div>
             <div class="reads"><div class="rd"><span>น้ำหนักแขวน</span><b id="r-L">–</b></div><div class="rd"><span>เวลา</span><b id="r-t">–</b></div><div class="rd"><span>เกจ (mm)</span><b id="r-d">–</b></div></div>
-            <div class="tbl-wrap"><table class="tbl" id="t-steps"></table></div>
           </div>
           <div class="panel">
             <h3>ค่าเกจตามเวลา — ขั้น <span id="cur-step"></span></h3>
+            <div id="dial4" style="display:flex;justify-content:center;margin:.2rem 0"></div>
             <div class="tbl-scroll"><table class="tbl" id="t-read"></table></div>
+            <h3 style="margin-top:.7rem">ผลแต่ละขั้น</h3>
+            <div class="tbl-wrap"><table class="tbl" id="t-steps"></table></div>
           </div>
         </div>
         <div id="q-fit" hidden>
           <div class="grid2" style="margin-top:1rem">
             <div class="panel">
               <h3>Taylor — เกจ กับ √t</h3>
+              <ol class="guide" id="gd-tay"></ol>
               <svg class="plot" id="pl-tay" viewBox="0 0 360 250" aria-label="กราฟ Taylor"></svg>
               <div class="slider"><label for="sl-tay">ความชันเส้นช่วงต้น</label><input type="range" id="sl-tay" min="0" max="1000" value="300" /></div>
               <div class="reads"><div class="rd"><span>√t90</span><b id="r-q90">–</b></div><div class="rd"><span>t90 (นาที)</span><b id="r-t90">–</b></div><div class="rd"><span>&nbsp;</span><button type="button" class="lab-btn outline" id="btn-t90" style="padding:.3rem .6rem">ยืนยัน t90</button></div></div>
@@ -279,6 +339,7 @@
             </div>
             <div class="panel">
               <h3>Casagrande — เกจ กับ log t</h3>
+              <ol class="guide" id="gd-cas"></ol>
               <svg class="plot" id="pl-cas" viewBox="0 0 360 250" aria-label="กราฟ Casagrande"></svg>
               <div class="chips" id="ch-t1" aria-label="เลือก t1"></div>
               <div class="slider"><label for="sl-cas">จุดสัมผัสช่วงชัน</label><input type="range" id="sl-cas" min="0" max="1000" value="200" /></div>
@@ -293,6 +354,7 @@
               <label for="in-cv50" style="margin-left:.4rem">cv (t50) =</label><input id="in-cv50" type="number" step="any" inputmode="decimal" /> cm²/นาที
               <button type="button" class="lab-btn outline" id="btn-cv">ตรวจ</button></div>
             <div class="fb" id="fb4c"></div>
+            <div class="sol" id="sol4"></div>
           </div>
         </div>
         <div class="nav"><button type="button" class="lab-btn outline" data-prev>← ย้อนกลับ</button><button type="button" class="lab-btn" data-next>ถัดไป: กราฟ e–log σ′ →</button></div>
@@ -304,7 +366,11 @@
         <div class="grid-m">
           <div class="panel">
             <svg class="plot" id="pl-e" viewBox="0 0 560 360" aria-label="กราฟ e กับ log σ′"></svg>
+            <div class="legend" style="margin:.3rem 0 0"><span>● ช่วงอัด</span><span>○ ช่วงถอนน้ำหนัก</span><span><i class="sw dash" style="border-color:#2563EB"></i>σ′vo (ฉาก 1)</span></div>
+            <h3 class="step-h"><i>1</i>หา σ′p ด้วยวิธี Casagrande ทีละขั้น</h3>
+            <ol class="guide" id="gd-e"></ol>
             <div class="slider"><label for="sl-p">จุดโค้งมากที่สุด</label><input type="range" id="sl-p" min="0" max="1000" value="850" /></div>
+            <div class="acts"><button type="button" class="lab-btn outline" id="btn-cg">ขั้นต่อไป ▸</button></div>
             <div class="reads"><div class="rd"><span>σ′ ที่จุดเลือก</span><b id="r-sm">–</b></div><div class="rd"><span>σ′p (ksc)</span><b id="r-sp">–</b></div><div class="rd"><span>&nbsp;</span><button type="button" class="lab-btn outline" id="btn-sp" style="padding:.3rem .6rem">ยืนยัน σ′p</button></div></div>
             <div class="fb" id="fb5a"></div>
           </div>
@@ -314,14 +380,23 @@
           </div>
         </div>
         <div id="q-cc" hidden>
-          <h3 class="step-h"><i>2</i>ดัชนีการอัดตัว Cc และดัชนีการพองตัว Cr</h3>
-          <div class="ans-row"><label for="in-cc">Cc =</label><input id="in-cc" type="number" step="any" inputmode="decimal" />
-            <label for="in-cr" style="margin-left:.4rem">Cr =</label><input id="in-cr" type="number" step="any" inputmode="decimal" />
+          <h3 class="step-h"><i>2</i><span>ดัชนีการอัดตัว Cc — คลิก 2 จุดบนกราฟในช่วงที่ใช้หา Cc</span></h3>
+          <div class="acts"><span class="lab-note" id="cc-pts" style="margin:0"></span><button type="button" class="chip" data-reset="cc">เลือกจุดใหม่</button></div>
+          <div class="sol nofig" id="sol5c"></div>
+          <div class="ans-row" id="row-cc" hidden><label for="in-cc">Cc =</label><input id="in-cc" type="number" step="any" inputmode="decimal" />
             <button type="button" class="lab-btn outline" id="btn-cc">ตรวจ</button></div>
           <div class="fb" id="fb5b"></div>
+          <div id="q-cr" hidden>
+            <h3 class="step-h"><i>3</i><span>ดัชนีการพองตัว Cr — คลิก 2 จุดบนกราฟในช่วงที่ใช้หา Cr</span></h3>
+            <div class="acts"><span class="lab-note" id="cr-pts" style="margin:0"></span><button type="button" class="chip" data-reset="cr">เลือกจุดใหม่</button></div>
+            <div class="sol nofig" id="sol5r"></div>
+            <div class="ans-row" id="row-cr" hidden><label for="in-cr">Cr =</label><input id="in-cr" type="number" step="any" inputmode="decimal" />
+              <button type="button" class="lab-btn outline" id="btn-cr">ตรวจ</button></div>
+            <div class="fb" id="fb5r"></div>
+          </div>
         </div>
         <div id="q-cls" hidden>
-          <h3 class="step-h"><i>3</i><span>จำแนกดินตัวอย่างนี้ <span style="font-weight:400;font-size:.85rem;color:var(--muted)">(เทียบ σ′p กับ σ′vo และอ่านหมายเหตุในใบส่งตัวอย่าง)</span></span></h3>
+          <h3 class="step-h"><i>4</i><span>จำแนกดินตัวอย่างนี้ <span style="font-weight:400;font-size:.85rem;color:var(--muted)">(เทียบ σ′p กับ σ′vo และอ่านหมายเหตุในใบส่งตัวอย่าง)</span></span></h3>
           <div class="picks" id="p-cls"></div>
           <div class="fb" id="fb5c"></div>
         </div>
@@ -588,7 +663,7 @@ const CORE13 = (() => {
     <tr><td>ค่าเริ่มต้น</td><td>w0 = Mw/Ms · ρ = Mwet/(A·H0) · ρd = ρ/(1+w) · Hs = Mdry/(Gs·ρw·A) · Hv = H − Hs · e = Hv/Hs · S = w·Gs/e</td></tr>
     <tr><td>σ′vo</td><td>σv = Σ γ·h (เหนือน้ำใช้ γt, ใต้น้ำใช้ γsat) · u = γw·(z − ระดับน้ำ) · σ′vo = σv − u · 1 t/m² = 0.1 ksc · 1 ksc = 98.07 kPa</td></tr>
     <tr><td>น้ำหนัก</td><td>คาน 1:10 → แรงบนตัวอย่าง = R × น้ำหนักแขวน · น้ำหนักแขวน = σ·A/R · เริ่ม ⅛ σ′vo แล้วเพิ่มทีละ 2 เท่า (LIR = 1) ถึง 32 σ′vo · แถวที่ได้ต่ำกว่า 0.5 kg ข้าม · ปัดเป็นแผ่นที่มี · ถอนกลับ 32 → 8 → 2 → 0.5 kg เพื่อหา Cr</td></tr>
-    <tr><td>เครื่อง</td><td>เซลล์: หินพรุนอิ่มน้ำ → กระดาษกรอง → ดิน → กระดาษกรอง → หินพรุน → ฝากด · เติมน้ำท่วม · ตั้งเกจ · ยันเหล็กค้ำทุกครั้งก่อนเพิ่ม/ถอนแผ่น · ปรับคานให้ได้ระดับ (ฟองอากาศอยู่กลาง) ก่อนหมุนเหล็กค้ำลง</td></tr>
+    <tr><td>เครื่อง</td><td>เซลล์: หินพรุนอิ่มน้ำ → กระดาษกรอง → ดิน → กระดาษกรอง → หินพรุน → ฝากด · ยันเหล็กค้ำขึ้นรับคาน → แขวนแผ่น → เติมน้ำท่วม → ตั้งเกจ → ปรับคานให้ได้ระดับ (ฟองอากาศอยู่กลาง) → ปล่อยเหล็กค้ำ · ยันเหล็กค้ำทุกครั้งก่อนเพิ่ม/ถอนแผ่น · ห้ามตั้งเกจใหม่ระหว่างทดสอบ</td></tr>
     <tr><td>อ่านเกจ</td><td>0.25, 0.5, 1, 2, 4, 8, 15, 30 นาที, 1, 2, 4, 8, 16, 24 ชม. ต่อหนึ่งขั้น</td></tr>
     <tr><td>Taylor (√t)</td><td>ลากเส้นตรงผ่านจุดช่วงต้น ตัดแกนตั้งที่ ds → ลากเส้นที่ 2 จาก ds ให้ค่าแกนนอนเป็น 1.15 เท่า → จุดตัดกับกราฟคือ √t90 · cv = 0.848·Hav²/(4·t90)</td></tr>
     <tr><td>Casagrande (log t)</td><td>d0 = d(t1) + [d(t1) − d(4t1)] โดย 4t1 ยังอยู่ช่วงต้น · d100 = จุดตัดเส้นสัมผัสช่วงชันกับเส้น secondary · d50 = (d0 + d100)/2 → t50 · cv = 0.197·Hav²/(4·t50) · ระบาย 2 ทาง Hdr = Hav/2 (เลข 4 ในสูตรมาจาก Hdr² แล้ว ห้ามหาร 2 ซ้ำ)</td></tr>
@@ -621,25 +696,45 @@ const CORE13 = (() => {
   function fb(id, cls, ico, msg) { const el = $(id); el.className = "fb " + cls; el.innerHTML = msg ? `<span class="ico">${ico}</span><span>${msg}</span>` : ""; }
   function shuffle(L, seed) { const r = C.mulberry32(seed); for (let i = L.length - 1; i > 0; i--) { const j = Math.floor(r() * (i + 1)); [L[i], L[j]] = [L[j], L[i]]; } return L; }
 
+  // ---------- การ์ดขั้นตอน (เฉลยแบบแยกขั้น) ----------
+  // step = { t: หัวข้อ/สูตร, f: บรรทัดอธิบาย, v: แทนค่า (แสดงเมื่อ show), cls: "bad" | "res", why: เหตุผลเมื่อผิด }
+  function stepsHTML(steps, show) {
+    return steps.map((s, i) => `<div class="sc ${s.cls || ""}"><h4><i>${s.n || i + 1}</i><span>${s.t}</span></h4>${s.f ? `<div class="eq">${s.f}</div>` : ""}${show && s.v ? `<div class="eq v">${s.v}</div>` : ""}${s.why ? `<div class="why">${s.why}</div>` : ""}</div>`).join("");
+  }
+  function sol(id, fig, steps, o = {}) {
+    const el = $(id); if (!el) return;
+    if (!steps) { el.innerHTML = ""; return; }
+    el.classList.toggle("nofig", !fig);
+    el.innerHTML = (fig ? `<div class="sol-fig">${fig}</div>` : "") + `<div class="sol-steps">${stepsHTML(steps, !!o.show)}` +
+      (o.foot && o.show ? `<div class="sol-foot">${o.foot}</div>` : "") +
+      (!o.show && o.key ? `<div><button type="button" class="book-btn" data-show="${o.key}">ดูวิธีทำ</button></div>` : "") + `</div>`;
+  }
+  const SOLS = {};   // key → ฟังก์ชันวาดการ์ดใหม่ เมื่อกด "ดูวิธีทำ"
+  document.addEventListener("click", e => { const b = e.target.closest("[data-show]"); if (!b || !st) return; st.show[b.dataset.show] = true; beep(600, .04); (SOLS[b.dataset.show] || (() => {}))(); });
+  // ปุ่ม/พื้นที่คลิกบนภาพ SVG ให้กดด้วยคีย์บอร์ดได้
+  function hotKeys(svg, fn) { svg.addEventListener("keydown", e => { const h = e.target.closest(".hot"); if (h && (e.key === "Enter" || e.key === " ")) { e.preventDefault(); fn(h); } }); svg.addEventListener("click", e => { const h = e.target.closest(".hot"); if (h) fn(h); }); }
+  const hot = (key, attr, label, shape) => `<g class="hot" ${attr}="${key}" tabindex="0" role="button" aria-label="${label}"><title>${label}</title>${shape}</g>`;
+
   // ---------- สถานะ ----------
   let g = 0, P = null, st = null, scene = 1, maxScene = 1, timer = null;
   const NAMES = ["รับตัวอย่าง", "เตรียมตัวอย่าง", "ติดตั้งและให้น้ำหนัก", "อ่านเกจหา cv", "e–log σ′"];
   const TS = () => P.load[C.TSTEP];
   function newState() {
     return {
-      svo: null, svoFirst: null, trim: null, trimFirst: null, wipe: null, wipeFirst: null, e0Ok: false, e0First: null,
-      cell: null, cellFirst: null, hangOk: false, hangFirst: null, platesOk: false, platesFirst: null,
-      m: { water: false, zero: false, plate: false, level: false, down: false }, mErr: [],
-      done: 0, running: false, jackQ: null, jackFirst: null, reads: [], curStep: 0,
-      t1: null, tay: 150, cas: 250, t90: null, t90First: null, t90Ok: false, t50: null, t50First: null, t50Ok: false, cvOk: false, cvFirst: null,
-      pv: 850, sp: null, spFirst: null, spOk: false, ccOk: false, ccFirst: null, cls: null, clsFirst: null, dsig: 0.5
+      show: {}, svo: null, svoFirst: null, trim: null, trimFirst: null, prep: { trim: false, can: false, weigh: false }, pErr: [], e0Ok: false, e0First: null, e0Bad: null,
+      cell: null, cellFirst: null, stack: [], used: [], hangOk: false, hangFirst: null, hangBad: null, platesOk: false, platesFirst: null,
+      m: { water: false, zero: false, jack: false, plate: false, level: false, down: false }, mErr: [], loaded: 0,
+      done: 0, running: false, reads: [], curStep: 0,
+      t1: null, tay: 150, cas: 250, t90: null, t90First: null, t90Ok: false, t50: null, t50First: null, t50Ok: false, cvOk: false, cvFirst: null, cvBad: null,
+      pv: 850, cg: 0, sp: null, spFirst: null, spOk: false, pk: { cc: [], cr: [] }, ccDone: false, crDone: false, ccBad: null, crBad: null,
+      ccOk: false, ccFirst: null, cls: null, clsFirst: null, dsig: 0.5
     };
   }
 
   // ---------- แถบฉาก ----------
   function canLeave(s) {
     if (s === 1) return st.svo === "ok";
-    if (s === 2) return st.trim === "wire" && st.wipe === "wipe" && st.e0Ok;
+    if (s === 2) return st.trim === "wire" && st.prep.trim && st.prep.can && st.prep.weigh && st.e0Ok;
     if (s === 3) return st.m.down;
     if (s === 4) return st.done >= P.steps.length && st.cvOk;
     return true;
@@ -658,7 +753,7 @@ const CORE13 = (() => {
     if (s > scene && !canLeave(scene)) return;
     stopRun();
     scene = s; maxScene = Math.max(maxScene, s); beep(480, .05);
-    if (s === 3) updateMachine();
+    if (s === 3 || s === 4) { $(s === 3 ? "host3" : "host4").appendChild($("mach-stage")); renderMachBtns(); updateMachine(); }
     if (s === 4) renderRun();
     if (s === 5) renderE();
     renderStepper();
@@ -707,43 +802,81 @@ const CORE13 = (() => {
   $("p-svo").addEventListener("click", e => {
     const b = e.target.closest("[data-v]"); if (!b) return;
     st.svo = b.dataset.v; const ok = st.svo === "ok"; if (st.svoFirst === null) st.svoFirst = ok; ok ? good() : bad();
-    const msg = {
-      ok: `ถูกต้อง — σv = ${fmt(P.gt, 2)}(${fmt(P.gwt, 1)}) + ${fmt(P.gsat, 2)}(${fmt(P.z - P.gwt, 1)}) = ${fmt(P.sigV * 10, 2)} t/m² = ${ksc(P.sigV)} · u = 1.00(${fmt(P.z - P.gwt, 1)}) = ${ksc(P.u)} → σ′vo = <b>${ksc(P.svo)}</b> (${kpa(P.svo)} kPa) ใช้ตั้งลำดับน้ำหนักในฉาก 3`,
-      sv: "นั่นคือ σv รวม — ยังไม่หักแรงดันน้ำ u = γw × (z − ระดับน้ำใต้ดิน)",
-      sat: `เหนือระดับน้ำ (0–${fmt(P.gwt, 1)} m) ต้องใช้ γt ไม่ใช่ γsat ทั้งชั้น`,
-      sub: "เหนือระดับน้ำไม่มีแรงลอยตัว ใช้ γt เต็ม — หัก γw เฉพาะส่วนที่อยู่ใต้น้ำ (หรือหัก u ทีเดียวตอนท้าย)"
-    };
-    fb("fb1", ok ? "ok" : "bad", ok ? "✔" : "✖", msg[st.svo]);
-    renderSvo(); renderStepper();
+    fb("fb1", ok ? "ok" : "bad", ok ? "✔" : "✖", ok ? `ถูกต้อง — σ′vo = <b>${ksc(P.svo)}</b> (${kpa(P.svo)} kPa)` : "ยังไม่ถูก — ดูขั้นที่เป็นสีแดงด้านล่าง แล้วลองเลือกใหม่");
+    renderSvo(); renderSol1(); renderStepper();
   });
+  // ภาพชั้นดินข้างเฉลย (ไม่ตามมาตราส่วน ชั้นบนอย่างน้อย 24 px ให้อ่านป้ายได้)
+  function profileFig() {
+    const z = P.z, w = P.gwt, top = 14, bot = 196, yw = top + Math.max(24, (bot - top) * w / z);
+    return `<svg viewBox="0 0 170 226" aria-hidden="true">
+      <rect x="6" y="${top}" width="96" height="${yw - top}" fill="#E7D7C9"/><rect x="6" y="${yw}" width="96" height="${bot + 12 - yw}" fill="#CBB3A1"/>
+      <path d="M0 ${top}h108" stroke="#5B4636" stroke-width="2"/>
+      <path d="M0 ${yw}h108" stroke="#2563EB" stroke-width="1.5" stroke-dasharray="5 3"/><path d="M86 ${yw - 8}l5 7 5-7z" fill="#2563EB"/>
+      <text x="11" y="${(top + yw) / 2 + 4}" font-size="11" fill="#5B4636">γt ${fmt(P.gt, 2)}</text>
+      <text x="11" y="${(yw + bot) / 2 + 4}" font-size="11" fill="#3F2A22">γsat ${fmt(P.gsat, 2)}</text>
+      <rect x="42" y="${bot - 7}" width="24" height="14" rx="2" fill="var(--lab-color)"/>
+      <path d="M118 ${top}V${yw}M114 ${top}h8M114 ${yw}h8M118 ${yw}V${bot}M114 ${bot}h8" stroke="#64748B"/>
+      <text x="124" y="${(top + yw) / 2 + 4}" font-size="11" fill="#334155">${fmt(w, 1)} m</text>
+      <text x="124" y="${(yw + bot) / 2 + 4}" font-size="11" fill="#334155">${fmt(z - w, 1)} m</text>
+      <text x="6" y="222" font-size="11" fill="#334155">ตัวอย่าง z = ${fmt(z, 1)} m</text></svg>`;
+  }
+  function renderSol1() {
+    if (!st.svo) return sol("sol1", null);
+    const v = st.svo, ok = v === "ok", show = ok || !!st.show.s1, hw = P.z - P.gwt, a = P.gt * P.gwt, b = P.gsat * hw;
+    const rowTop = v === "sat" ? ' class="bad"' : "";
+    const S = [
+      { t: "หน่วยแรงรวม σv = Σ γ · h (ทีละชั้น)",
+        f: `<table><tr${rowTop}><td>เหนือน้ำ</td><td>0 – ${fmt(P.gwt, 1)} m</td><td>γt × h</td></tr><tr><td>ใต้น้ำ</td><td>${fmt(P.gwt, 1)} – ${fmt(P.z, 1)} m</td><td>γsat × h</td></tr></table>`,
+        v: `<table><tr><td>เหนือน้ำ</td><td>${fmt(P.gt, 2)} × ${fmt(P.gwt, 1)}</td><td>= ${fmt(a, 2)}</td></tr><tr><td>ใต้น้ำ</td><td>${fmt(P.gsat, 2)} × ${fmt(hw, 1)}</td><td>= ${fmt(b, 2)}</td></tr><tr class="sum"><td>รวม σv</td><td></td><td>= ${fmt(a + b, 2)} t/m²</td></tr><tr><td></td><td></td><td>= ${ksc(P.sigV)}</td></tr></table>`,
+        cls: v === "sat" ? "bad" : "", why: v === "sat" ? `เหนือระดับน้ำ (0 – ${fmt(P.gwt, 1)} m) ดินไม่อิ่มน้ำ ต้องใช้ γt ไม่ใช่ γsat` : "" },
+      { t: "แรงดันน้ำ u = γw · hw", f: "hw = z − ระดับน้ำใต้ดิน (คิดเฉพาะส่วนที่อยู่ใต้น้ำ)",
+        v: `u = 1.00 × ${fmt(hw, 1)} = ${fmt(hw, 2)} t/m² = ${ksc(P.u)}`,
+        cls: v === "sub" ? "bad" : "", why: v === "sub" ? "หักน้ำตลอดความลึก z — เหนือระดับน้ำไม่มีแรงดันน้ำ ให้ใช้ hw = z − ระดับน้ำ" : "" },
+      { t: "σ′vo = σv − u", v: `σ′vo = ${fmt(P.sigV, 3)} − ${fmt(P.u, 3)} = <b>${ksc(P.svo)}</b> ≈ ${kpa(P.svo)} kPa`,
+        cls: v === "sv" ? "bad" : ok ? "res" : "", why: v === "sv" ? "ค่าที่เลือกคือ σv — ยังไม่ได้หักแรงดันน้ำ u" : "" }
+    ];
+    sol("sol1", profileFig(), S, { show, key: "s1", foot: "10 t/m² = 1 ksc ≈ 98 kPa · σ′vo ใช้ต่อในตารางน้ำหนัก (ฉาก 3) และเส้น σ′vo บนกราฟ (ฉาก 5)" });
+  }
+  SOLS.s1 = renderSol1;
 
   // ---------- ฉาก 2 ----------
   function renderPrep() {
-    const cut = st.trim === "wire", wiped = st.wipe === "wipe";
-    const ringY = cut ? 112 : 70;
-    $("prep").innerHTML = `<rect x="0" y="168" width="320" height="32" fill="#CBD5E1"/>
-      ${cut ? `<rect x="118" y="112" width="84" height="56" fill="var(--soil)" stroke="#3F2A22"/>
-        <path d="M60 168l18-10 12 10zM230 168l14-12 16 12z" fill="#A47264" opacity=".8"/>`
-        : `<rect x="70" y="112" width="180" height="56" rx="4" fill="var(--soil)" stroke="#3F2A22"/><path d="M70 120h180" stroke="#6B4338" stroke-dasharray="4 6"/>`}
-      <g style="transition:transform .6s ease;transform:translateY(${cut ? 0 : 0}px)">
-        <rect x="116" y="${ringY}" width="88" height="22" fill="var(--steel)" stroke="var(--ink)" stroke-width="1.5"/>
-        <rect x="122" y="${ringY + 3}" width="76" height="16" fill="${cut ? "var(--soil)" : "#F1F5F9"}" stroke="var(--ink)" stroke-width=".8"/>
-        ${cut ? "" : '<path d="M160 40v22" stroke="var(--lab-color)" stroke-width="3"/><path d="M152 56l8 10 8-10z" fill="var(--lab-color)"/>'}
-      </g>
-      ${cut ? '<path d="M100 104 C140 96 180 96 222 104" fill="none" stroke="#64748B" stroke-width="1.5"/><circle cx="100" cy="104" r="3" fill="#64748B"/><circle cx="222" cy="104" r="3" fill="#64748B"/>' : ""}
-      ${wiped ? `<rect x="240" y="40" width="70" height="44" rx="6" fill="#1F2937"/><rect x="246" y="46" width="58" height="18" rx="3" fill="#BEF264"/>
-        <text x="300" y="60" text-anchor="end" font-family="JetBrains Mono, monospace" font-size="11" fill="#1F2937">${fmt(P.Mring_soil, 2)}</text>
-        <rect x="236" y="84" width="78" height="6" fill="#475569"/>` : ""}`;
+    const pr = st.prep, stage = st.trim !== "wire" ? 0 : pr.trim ? 2 : 1;
+    const ring = (y, inner) => `<rect x="116" y="${y}" width="88" height="22" fill="var(--steel)" stroke="var(--ink)" stroke-width="1.5"/><rect x="122" y="${y + 3}" width="76" height="16" fill="${inner}" stroke="var(--ink)" stroke-width=".8"/>`;
+    let h = `<rect x="0" y="168" width="320" height="32" fill="#CBD5E1"/>`;
+    // กระป๋องความชื้น (ซ้าย)
+    h += hot("can", "data-p", "กระป๋องความชื้น — เก็บเศษดินหาความชื้น", `<rect class="hl" x="6" y="110" width="64" height="60" rx="6"/>
+      <path d="M15 132v30a22 5 0 0 0 44 0v-30" fill="#CBD5E1" stroke="#64748B"/><ellipse cx="37" cy="132" rx="22" ry="5" fill="#E2E8F0" stroke="#64748B"/>
+      ${pr.can ? '<path d="M20 133q8-12 17-4q9-9 17 4z" fill="var(--soil)" stroke="#3F2A22" stroke-width=".8"/>' : ""}`);
+    // ตาชั่ง (ขวา)
+    h += hot("weigh", "data-p", "ตาชั่ง — ชั่งวงแหวน + ดิน", `<rect class="hl" x="236" y="104" width="80" height="66" rx="6"/>
+      <rect x="242" y="150" width="70" height="18" rx="3" fill="#1F2937"/><rect x="248" y="154" width="42" height="10" rx="2" fill="#BEF264"/>
+      <text x="288" y="162" text-anchor="end" font-family="JetBrains Mono, monospace" font-size="8.5" fill="#1F2937">${pr.weigh ? fmt(P.Mring_soil, 2) : "0.00"}</text>
+      <rect x="246" y="144" width="62" height="6" rx="2" fill="#475569"/>
+      ${pr.weigh ? '<rect x="251" y="122" width="52" height="22" fill="var(--steel)" stroke="var(--ink)" stroke-width="1.2"/><rect x="255" y="125" width="44" height="16" fill="var(--soil)"/>' : ""}`);
+    // ก้อนดิน + วงแหวน (กลาง)
+    if (stage === 0) {
+      h += `<rect x="100" y="112" width="120" height="56" rx="4" fill="var(--soil)" stroke="#3F2A22"/><path d="M100 120h120" stroke="#6B4338" stroke-dasharray="4 6"/>` + ring(70, "#F1F5F9") +
+        '<path d="M160 40v22" stroke="var(--lab-color)" stroke-width="3"/><path d="M152 56l8 10 8-10z" fill="var(--lab-color)"/>';
+    } else if (stage === 1) {
+      h += `<rect x="100" y="140" width="120" height="28" fill="var(--soil)" stroke="#3F2A22"/><rect x="122" y="96" width="76" height="44" fill="var(--soil)" stroke="#3F2A22"/>` + ring(112, "var(--soil)") +
+        hot("trim", "data-p", "วงแหวน — ตัดแต่งหน้าดิน", `<rect class="hl" x="104" y="88" width="112" height="56" rx="6"/>`) +
+        '<path d="M100 98 C140 90 180 90 220 98" fill="none" stroke="#64748B" stroke-width="1.5"/><circle cx="100" cy="98" r="3" fill="#64748B"/><circle cx="220" cy="98" r="3" fill="#64748B"/>';
+    } else {
+      if (!pr.weigh) h += ring(146, "var(--soil)") + hot("trim", "data-p", "วงแหวน (ตัดแต่งแล้ว)", `<rect class="hl" x="110" y="140" width="100" height="34" rx="6"/>`);
+      if (!pr.can) h += '<path d="M78 168l12-14 10 14zM224 168l10-12 12 12z" fill="#A47264" stroke="#6B4338" stroke-width=".8"/>';
+    }
+    $("prep").innerHTML = h;
   }
   const TRIM = [
-    { k: "wire", t: "ลวดตัดดินตัดดินรอบนอกวงแหวนทีละน้อย ขณะค่อย ๆ กดวงแหวนลง" },
-    { k: "knife", t: "มีดปาดดินรอบ ๆ แล้วกดวงแหวนลงแรง ๆ ครั้งเดียวให้จบ" },
-    { k: "fill", t: "ปาดหน้าด้วย spatula ส่วนที่ขาดอัดเศษดินเติมให้เต็มวงแหวน" }
+    { k: "wire", t: "ค่อย ๆ กดวงแหวนลงทีละน้อย พร้อมใช้ลวดตัดดินรอบนอกออกก่อนถึงคมวงแหวน" },
+    { k: "knife", t: "ใช้มีดปาดดินรอบ ๆ แล้วกดวงแหวนลงแรง ๆ ครั้งเดียวให้จบ" },
+    { k: "fill", t: "กดวงแหวนลงจนสุด ส่วนที่ดินขาดอัดเศษดินเติมให้เต็มวงแหวน" }
   ];
-  const WIPE = [
-    { k: "wipe", t: "ปาดหน้าดินให้เสมอขอบวงแหวน เช็ดดินที่ติดผิวนอกออก แล้วชั่ง" },
-    { k: "now", t: "ชั่งทันที ดินที่ติดผิวนอกวงแหวนเล็กน้อยไม่มีผล" },
-    { k: "soak", t: "แช่ทั้งวงแหวนในน้ำก่อนชั่ง ให้ดินอิ่มตัวเต็มที่" }
+  const PREP = [
+    { k: "trim", t: "ตัดแต่งหน้าบน–ล่างด้วยลวดให้เสมอขอบ" },
+    { k: "can", t: "เก็บเศษดินใส่กระป๋องหาความชื้น" },
+    { k: "weigh", t: "ชั่งวงแหวน + ดิน" }
   ];
   function renderPicks(el, L, cur, okK, seed) {
     $(el).innerHTML = shuffle(L.slice(), seed).map(o => `<button type="button" class="pick${cur === o.k ? (o.k === okK ? " good" : " bad") : ""}" data-v="${o.k}">${o.t}${o.s ? `<small>${o.s}</small>` : ""}</button>`).join("");
@@ -751,38 +884,87 @@ const CORE13 = (() => {
   function renderScene2() {
     renderPrep();
     renderPicks("p-trim", TRIM, st.trim, "wire", 7001 + g);
-    $("q-wipe").hidden = st.trim !== "wire";
-    renderPicks("p-wipe", WIPE, st.wipe, "wipe", 7101 + g);
-    $("q-calc0").hidden = st.wipe !== "wipe";
+    $("q-prep").hidden = st.trim !== "wire";
+    $("pbtns").innerHTML = shuffle(PREP.slice(), 7151 + g).map(b => `<button type="button" class="mbtn${st.prep[b.k] ? " done" : ""}" data-p="${b.k}">${b.t}<span class="st">${st.prep[b.k] ? "✔" : ""}</span></button>`).join("");
+    const pr = st.prep; $("q-calc0").hidden = !(pr.trim && pr.can && pr.weigh);
     const rd = (t, v) => `<div class="rd"><span>${t}</span><b>${v}</b></div>`;
     $("w-reads").innerHTML = rd("D / H0 (cm)", `${fmt(C.D, 3)} / ${fmt(C.H0, 3)}`) + rd("วงแหวน (g)", fmt(P.Mring, 2)) + rd("วงแหวน + ดิน (g)", fmt(P.Mring_soil, 2)) +
       rd("กระป๋อง (g)", fmt(P.can, 2)) + rd("เศษดินเปียก + กระป๋อง", fmt(P.wetCan, 2)) + rd("เศษดินแห้ง + กระป๋อง", fmt(P.dryCan, 2)) +
-      rd("ดินแห้งทั้งก้อน* (g)", fmt(P.Mdry, 2)) + rd("Gs", fmt(P.Gs, 2)) + rd("ρw (g/cm³)", "1.00");
+      rd("ดินแห้งทั้งก้อน (อบหลังทดสอบ, g)", fmt(P.Mdry, 2)) + rd("Gs", fmt(P.Gs, 2)) + rd("ρw (g/cm³)", "1.00");
+    renderSol2();
   }
   $("p-trim").addEventListener("click", e => {
     const b = e.target.closest("[data-v]"); if (!b) return; st.trim = b.dataset.v; const ok = st.trim === "wire"; if (st.trimFirst === null) st.trimFirst = ok; ok ? good() : bad();
     fb("fb2a", ok ? "ok" : "bad", ok ? "✔" : "✖", ok ? "ถูกต้อง — ตัดดินรอบนอกก่อนแล้วกดวงแหวนตามลงทีละน้อย ดินในวงแหวนจึงไม่ถูกบีบ" : st.trim === "knife" ? "กดแรงทีเดียวและมีดลากผิวดิน → โครงสร้างดินถูกรบกวน กราฟ e–log σ′ จะโค้งมนและ σ′p ต่ำกว่าจริง" : "ห้ามอัดดินเติม — ส่วนที่อัดเติมเป็นดินถูกรบกวน หน้าดินเว้าให้ตัดแต่งใหม่");
     renderScene2(); renderStepper();
   });
-  $("p-wipe").addEventListener("click", e => {
-    const b = e.target.closest("[data-v]"); if (!b) return; st.wipe = b.dataset.v; const ok = st.wipe === "wipe"; if (st.wipeFirst === null) st.wipeFirst = ok; ok ? good() : bad();
-    fb("fb2b", ok ? "ok" : "bad", ok ? "✔" : "✖", ok ? `ถูกต้อง — วงแหวน + ดิน = ${fmt(P.Mring_soil, 2)} g` : st.wipe === "now" ? "ดินที่ติดผิวนอกทำให้ Mwet เกินจริง → ρ และ e0 คลาด" : "ห้ามแช่ — ดินจะพองตัวและน้ำผิวนอกทำให้มวลเกิน ชั่งในสภาพธรรมชาติ");
+  function prepAct(k) {
+    if (st.trim !== "wire") return;
+    const pr = st.prep, perr = (code, msg) => { if (!st.pErr.includes(code)) st.pErr.push(code); bad(); fb("fb2b", "bad", "✖", msg); };
+    if (k === "trim") {
+      if (pr.trim) return fb("fb2b", "info", "ℹ", "ตัดแต่งหน้าดินแล้ว");
+      pr.trim = true; good(); fb("fb2b", "ok", "✔", `ตัดแต่งหน้าบน–ล่างด้วยลวดแล้ว — ดินเต็มวงแหวนพอดี สูง H0 = ${fmt(C.H0, 3)} cm`);
+    }
+    if (k === "can") {
+      if (!pr.trim) return perr("can", "ยังไม่มีเศษดิน — ตัดแต่งหน้าดินก่อน แล้วเก็บเศษที่ตัดออกไปหาความชื้น");
+      if (pr.can) return;
+      pr.can = true; good(); fb("fb2b", "ok", "✔", "เก็บเศษดินที่ตัดออกใส่กระป๋องแล้ว — ชั่งแล้วอบหา w0 (ดินในวงแหวนเก็บไว้ทดสอบ)");
+    }
+    if (k === "weigh") {
+      if (!pr.trim) return perr("weigh", "ดินส่วนเกินยังล้นขอบวงแหวน — มวลจะเกินจริงและความสูงไม่เท่า H0 ตัดแต่งให้เสมอขอบก่อนชั่ง");
+      if (pr.weigh) return;
+      pr.weigh = true; good(); fb("fb2b", "ok", "✔", `ชั่งวงแหวน + ดินได้ ${fmt(P.Mring_soil, 2)} g (วงแหวนเปล่า ${fmt(P.Mring, 2)} g)`);
+    }
     renderScene2(); renderStepper();
-  });
+  }
+  $("pbtns").addEventListener("click", e => { const b = e.target.closest("[data-p]"); if (b) prepAct(b.dataset.p); });
+  hotKeys($("prep"), h => prepAct(h.dataset.p));
+  // แผนภาพสามส่วนข้างเฉลย
+  function phaseFig(show) {
+    const H = 170, top = 14, hs = H * P.Hs / C.H0, yS = top + H - hs;
+    return `<svg viewBox="0 0 170 200" aria-hidden="true">
+      <rect x="34" y="${top}" width="66" height="${H - hs}" fill="#BFDBFE" stroke="#475569"/>
+      <rect x="34" y="${yS}" width="66" height="${hs}" fill="var(--soil)" stroke="#475569"/>
+      <text x="67" y="${top + (H - hs) / 2 + 4}" text-anchor="middle" font-size="11" fill="#1E3A8A">ช่องว่าง</text>
+      <text x="67" y="${yS + hs / 2 + 4}" text-anchor="middle" font-size="11" fill="#fff">เนื้อดิน</text>
+      <path d="M20 ${top}V${top + H}M16 ${top}h8M16 ${top + H}h8" stroke="#64748B"/>
+      <text x="14" y="${top + H / 2}" font-size="11" fill="#334155" text-anchor="middle" transform="rotate(-90 14 ${top + H / 2})">H0 = ${fmt(C.H0, 3)} cm</text>
+      <path d="M108 ${top}V${yS}M104 ${top}h8M104 ${yS}h8M108 ${yS}V${top + H}M104 ${top + H}h8" stroke="#64748B"/>
+      <text x="113" y="${top + (H - hs) / 2}" font-size="11" fill="#334155">Hv</text>
+      <text x="113" y="${yS + hs / 2}" font-size="11" fill="#334155">Hs</text>
+      ${show ? `<text x="113" y="${top + (H - hs) / 2 + 13}" font-size="10" fill="#334155">${fmt(P.Hv0, 4)}</text><text x="113" y="${yS + hs / 2 + 13}" font-size="10" fill="#334155">${fmt(P.Hs, 4)}</text>` : ""}</svg>`;
+  }
+  function renderSol2() {
+    if (st.e0First === null) return sol("sol2", null);
+    const ok = st.e0Ok, show = ok || !!st.show.s2, bd = ok ? null : st.e0Bad;
+    const Mw = P.wetCan - P.dryCan, Ms = P.dryCan - P.can, w = P.w0 / 100;
+    const mark = n => bd && bd.n === n ? { cls: "bad", why: bd.why } : {};
+    const S = [
+      Object.assign({ t: "ความชื้นจากเศษดิน w0 = Mw / Ms", f: "Mw = (เปียก + กระป๋อง) − (แห้ง + กระป๋อง) · Ms = (แห้ง + กระป๋อง) − กระป๋อง",
+        v: `w0 = (${fmt(P.wetCan, 2)} − ${fmt(P.dryCan, 2)}) / (${fmt(P.dryCan, 2)} − ${fmt(P.can, 2)}) = ${fmt(Mw, 2)} / ${fmt(Ms, 2)} = <b>${fmt(P.w0, 1)}%</b>` }, mark(1)),
+      Object.assign({ t: "มวลดินในวงแหวน", f: "Mwet = (วงแหวน + ดิน) − วงแหวน · Mdry = อบดินทั้งก้อนหลังทดสอบ",
+        v: `Mwet = ${fmt(P.Mring_soil, 2)} − ${fmt(P.Mring, 2)} = ${fmt(P.Mwet, 2)} g · Mdry = ${fmt(P.Mdry, 2)} g<br>ตรวจ: Mwet / (1 + w0) = ${fmt(P.Mwet, 2)} / ${fmt(1 + w, 3)} = ${fmt(P.Mwet / (1 + w), 2)} g ✓` }, mark(2)),
+      Object.assign({ t: "ความสูงเนื้อดิน Hs = Mdry / (Gs · ρw · A)", f: "A = πD² / 4",
+        v: `A = π(${fmt(C.D, 3)})² / 4 = ${fmt(C.A, 2)} cm²<br>Hs = ${fmt(P.Mdry, 2)} / (${fmt(P.Gs, 2)} × 1.00 × ${fmt(C.A, 2)}) = <b>${fmt(P.Hs, 4)} cm</b>` }, mark(3)),
+      Object.assign({ t: "อัตราส่วนช่องว่าง e0 = Hv / Hs = (H0 − Hs) / Hs",
+        v: `e0 = (${fmt(C.H0, 3)} − ${fmt(P.Hs, 4)}) / ${fmt(P.Hs, 4)} = <b>${fmt(P.e0, 3)}</b>`, cls: ok ? "res" : "" }, mark(4))
+    ];
+    sol("sol2", phaseFig(show), S, { show, key: "s2", foot: `ตรวจ: S = w0 · Gs / e0 = ${fmt(w, 3)} × ${fmt(P.Gs, 2)} / ${fmt(P.e0, 3)} = ${fmt(P.S, 0)}% → ดินอิ่มตัว ✓` });
+  }
+  SOLS.s2 = renderSol2;
   $("btn-e0").addEventListener("click", () => {
     const w = num("in-w0"), e = num("in-e0");
     const wOk = near(w, P.w0, 0.15), eOk = near(e, P.e0, 0.006), ok = wOk && eOk;
     if (st.e0First === null) st.e0First = ok; st.e0Ok = ok; ok ? good() : bad();
     const wWet = (P.wetCan - P.dryCan) / (P.wetCan - P.can) * 100, Hs = P.Hs, HsNoG = P.Mdry / C.A;
-    let m;
-    if (ok) m = `ถูกต้อง — w0 = ${fmt(P.w0, 1)}% · Hs = Mdry/(Gs·A) = ${fmt(Hs, 4)} cm · e0 = (H0 − Hs)/Hs = <b>${fmt(P.e0, 3)}</b> (S = ${fmt(P.S, 0)}% ดินอิ่มตัว)`;
-    else if (!wOk) m = near(w, wWet, 0.15) ? "w0 หารด้วยมวลดินเปียก — ต้องหารด้วยมวลดินแห้ง" : "w0 ยังไม่ถูก — w = (ดินเปียก − ดินแห้ง) ÷ (ดินแห้ง − กระป๋อง) × 100";
-    else if (near(e, C.H0 / Hs, 0.01)) m = "นั่นคือ H0/Hs = 1 + e0 — ลบ 1";
-    else if (near(e, (C.H0 - HsNoG) / HsNoG, 0.01)) m = "Hs ลืมหาร Gs — Hs = Mdry/(Gs·ρw·A)";
-    else m = "e0 ยังไม่ถูก — Hs = Mdry/(Gs·A) แล้ว e0 = (H0 − Hs)/Hs (A = πD²/4)";
-    fb("fb2c", ok ? "ok" : "bad", ok ? "✔" : "✖", m + (ok ? "" : "<br><small>* ดินแห้งทั้งก้อนได้จากการอบตัวอย่างหลังจบการทดสอบ</small>"));
+    if (ok) st.e0Bad = null;
+    else if (!wOk) st.e0Bad = { n: 1, why: near(w, wWet, 0.15) ? "หารด้วยมวลดินเปียก — ต้องหารด้วยมวลดินแห้ง Ms" : "w0 ยังไม่ถูก — ตรวจ Mw และ Ms อีกครั้ง (คูณ 100 ให้เป็น %)" };
+    else if (near(e, C.H0 / Hs, 0.01)) st.e0Bad = { n: 4, why: "ค่าที่ได้คือ H0 / Hs = 1 + e0 — ต้องใช้ Hv = H0 − Hs" };
+    else if (near(e, (C.H0 - HsNoG) / HsNoG, 0.01)) st.e0Bad = { n: 3, why: "ลืมหาร Gs — Hs คือความสูงของเนื้อดินล้วน" };
+    else st.e0Bad = { n: 3, why: "ตรวจ A = πD²/4 และ Hs อีกครั้ง แล้วคำนวณ e0 ใหม่" };
+    fb("fb2c", ok ? "ok" : "bad", ok ? "✔" : "✖", ok ? `ถูกต้อง — w0 = ${fmt(P.w0, 1)}% · e0 = <b>${fmt(P.e0, 3)}</b>` : "ยังไม่ถูก — ดูขั้นที่เป็นสีแดงด้านล่าง");
     if (ok) { $("in-w0").classList.add("ok"); $("in-e0").classList.add("ok"); }
-    renderStepper();
+    renderSol2(); renderStepper();
   });
 
   // ---------- ฉาก 3: เครื่อง ----------
@@ -853,18 +1035,25 @@ const CORE13 = (() => {
           </g>
           <g id="drops"><circle class="drop" cx="462" cy="100" r="2" fill="#2563EB"/><circle class="drop" cx="568" cy="100" r="2" fill="#2563EB"/><circle class="drop" cx="515" cy="47" r="2" fill="#2563EB"/></g>
         </g>
-      </g>`;
+      </g>
+      ${hot("jack", "data-m", "เหล็กค้ำ", '<rect class="hl" x="336" y="166" width="76" height="126" rx="8"/>')}
+      ${hot("plate", "data-m", "ที่แขวนแผ่นน้ำหนัก", '<rect class="hl" x="528" y="300" width="88" height="116" rx="8"/>')}
+      ${hot("water", "data-m", "เซลล์ — เติมน้ำ", '<rect class="hl" x="252" y="82" width="100" height="44" rx="8"/>')}
+      ${hot("zero", "data-m", "เกจวัดการทรุด", '<rect class="hl" x="274" y="0" width="52" height="46" rx="8"/>')}
+      ${hot("level", "data-m", "ระดับน้ำบนคาน — ปรับระดับ", '<rect class="hl" x="456" y="128" width="68" height="28" rx="8"/>')}`;
   }
   function flash(id) { const el = $(id); if (!el) return; el.classList.remove("warn-flash"); void el.getBoundingClientRect(); el.classList.add("warn-flash"); }
   // H ปัจจุบัน (cm) สำหรับภาพ: จากค่าเกจ
   let dialNow = 1.0;
+  const MANUAL = 3;   // ขั้น index 1, 2 (1 kg, 2 kg) เพิ่มน้ำหนักเองบนเครื่อง ; ตั้งแต่ขั้น 4 kg ระบบเพิ่มให้
+  function platesShown() { const k = st.m.plate ? st.loaded : st.loaded - 1; if (k < 0) return 0; return C.PLATES.indexOf(P.steps[Math.min(k, P.steps.length - 1)].L) + 1; }
   function updateMachine() {
     if (!$("beam")) $("mach").innerHTML = machineSVG();
-    const m = st.m, nPl = !m.plate ? 0 : Math.max(1, C.PLATES.indexOf(curLoad()) + 1);
-    $("beam").style.transform = `rotate(${m.level ? 0 : -2.2}deg)`;
-    $("bubble").setAttribute("cx", m.level ? 490 : 506);
+    const m = st.m, nPl = platesShown();
+    $("beam").style.transform = `rotate(${m.level ? 0 : m.plate ? 2.2 : -2.2}deg)`;
+    $("bubble").setAttribute("cx", m.level ? 490 : m.plate ? 474 : 506);
     document.querySelectorAll("#plates .plate").forEach((p, i) => p.style.display = i < nPl ? "" : "none");
-    $("jack").style.transform = `translateY(${m.down ? 12 : 0}px)`;
+    $("jack").style.transform = `translateY(${m.jack ? 0 : 12}px)`;
     $("cell-water").setAttribute("opacity", m.water ? .8 : 0);
     $("ins-water").setAttribute("opacity", m.water ? .7 : 0);
     $("ins-stack").setAttribute("opacity", st.cell === "ok" ? 1 : 0);
@@ -874,48 +1063,88 @@ const CORE13 = (() => {
     $("inset").classList.toggle("draining", !!st.running || (m.down && st.done === 0 && scene === 3));
     $("needle").style.transform = `rotate(${((1.0 - dialNow) * 10 % 1) * 360}deg)`;
   }
-  function curLoad() { return P.steps[Math.min(st.curStep, P.steps.length - 1)].L; }
-  const CELL = [
-    { k: "ok", t: "หินพรุนอิ่มน้ำ → กระดาษกรอง → ดินในวงแหวน → กระดาษกรอง → หินพรุน → ฝากด" },
-    { k: "nostone", t: "ฐานเซลล์ → ดินในวงแหวน → ฝากด (ไม่ต้องใช้หินพรุน)" },
-    { k: "dry", t: "หินพรุนแห้ง → ดินในวงแหวน → หินพรุนแห้ง → ฝากด (ไม่ใช้กระดาษกรอง)" }
-  ];
+  function slam() {
+    const bm = $("beam"); bm.style.transition = "transform .15s ease-in"; bm.style.transform = "rotate(6deg)";
+    $("needle").style.transform = `rotate(${((1.0 - dialNow) * 10 % 1) * 360 + 140}deg)`;
+    setTimeout(() => { bm.style.transition = ""; updateMachine(); }, 650);
+  }
+
+  // ---------- ฉาก 3: ประกอบเซลล์ ----------
+  const PARTS = [{ id: "s1", k: "stone" }, { id: "s2", k: "stone" }, { id: "p1", k: "paper" }, { id: "p2", k: "paper" }, { id: "r", k: "ring" }, { id: "c", k: "cap" }];
+  const ORDER = ["stone", "paper", "ring", "paper", "stone", "cap"];
+  const PNAME = { stone: "หินพรุน (แช่น้ำ)", paper: "กระดาษกรอง", ring: "ดินในวงแหวน", cap: "ฝากด" };
+  const PICO = {
+    stone: '<svg viewBox="0 0 80 40" aria-hidden="true"><rect x="2" y="22" width="76" height="15" rx="3" fill="#BFDBFE"/><rect x="8" y="12" width="64" height="16" fill="#CFC8B8" stroke="#444441"/><g fill="#A8A196"><circle cx="18" cy="18" r="1.6"/><circle cx="32" cy="23" r="1.6"/><circle cx="46" cy="17" r="1.6"/><circle cx="60" cy="22" r="1.6"/></g></svg>',
+    paper: '<svg viewBox="0 0 80 40" aria-hidden="true"><ellipse cx="40" cy="22" rx="34" ry="9" fill="#fff" stroke="#94A3B8"/><ellipse cx="40" cy="22" rx="22" ry="5" fill="none" stroke="#E2E8F0"/></svg>',
+    ring: '<svg viewBox="0 0 80 40" aria-hidden="true"><rect x="6" y="8" width="68" height="26" fill="var(--steel)" stroke="#444441" stroke-width="1.5"/><rect x="11" y="11" width="58" height="20" fill="var(--soil)"/></svg>',
+    cap: '<svg viewBox="0 0 80 40" aria-hidden="true"><rect x="14" y="20" width="52" height="12" fill="var(--steel)" stroke="#444441"/><circle cx="40" cy="14" r="6" fill="var(--steel)" stroke="#444441"/></svg>'
+  };
+  const HINT = ["ชั้นล่างสุดคือหินพรุนอิ่มน้ำ — ให้น้ำในดินระบายออกทางด้านล่าง", "ต้องวางกระดาษกรองกั้นก่อน ไม่งั้นเม็ดดินจะอุดรูหินพรุน", "ชั้นถัดไปคือตัวอย่างดินในวงแหวน",
+    "ต้องวางกระดาษกรองกั้นก่อน ไม่งั้นเม็ดดินจะอุดรูหินพรุน", "ด้านบนต้องมีหินพรุนด้วย น้ำจึงระบายออกได้ 2 ทาง (Hdr = H/2)", "ฝากดวางบนสุด รับแรงจากคานส่งลงตัวอย่าง"];
+  function cellSVG() {
+    const HH = { stone: 14, paper: 3, ring: 26, cap: 10 }, WW = { stone: 100, paper: 104, ring: 110, cap: 60 };
+    let y = 112, h = `<rect x="18" y="112" width="184" height="14" rx="2" fill="#94A3B8"/><rect x="30" y="30" width="5" height="82" fill="#DCEBF7" stroke="#7FA7C9"/><rect x="185" y="30" width="5" height="82" fill="#DCEBF7" stroke="#7FA7C9"/>`;
+    st.stack.forEach(k => {
+      const hh = HH[k], w = WW[k], x = 110 - w / 2; y -= hh;
+      if (k === "stone") h += `<rect x="${x}" y="${y}" width="${w}" height="${hh}" fill="#CFC8B8" stroke="#444441"/><g fill="#A8A196"><circle cx="${x + 14}" cy="${y + 5}" r="1.5"/><circle cx="${x + 38}" cy="${y + 9}" r="1.5"/><circle cx="${x + 62}" cy="${y + 5}" r="1.5"/><circle cx="${x + 86}" cy="${y + 9}" r="1.5"/></g>`;
+      if (k === "paper") h += `<rect x="${x}" y="${y}" width="${w}" height="${hh}" fill="#fff" stroke="#94A3B8" stroke-width=".8"/>`;
+      if (k === "ring") h += `<rect x="${x}" y="${y}" width="${w}" height="${hh}" fill="var(--steel)" stroke="#444441"/><rect x="${x + 6}" y="${y + 2}" width="${w - 12}" height="${hh - 4}" fill="var(--soil)"/>`;
+      if (k === "cap") h += `<rect x="${x}" y="${y}" width="${w}" height="${hh}" fill="var(--steel)" stroke="#444441"/><circle cx="110" cy="${y - 5}" r="5" fill="var(--steel)" stroke="#444441"/>`;
+    });
+    if (st.cell !== "ok") h += `<path d="M110 ${y - 22}v12" stroke="var(--lab-color)" stroke-width="2.5"/><path d="M104 ${y - 12}l6 7 6-7z" fill="var(--lab-color)"/>`;
+    return h;
+  }
+  $("tray").addEventListener("click", e => {
+    const b = e.target.closest("[data-part]"); if (!b || b.disabled || st.cell === "ok") return;
+    const p = PARTS.find(x => x.id === b.dataset.part), i = st.stack.length;
+    if (p.k !== ORDER[i]) {
+      if (st.cellFirst === null) st.cellFirst = false; bad();
+      b.classList.remove("shake"); void b.offsetWidth; b.classList.add("shake");
+      fb("fb3a", "bad", "✖", HINT[i]); return;
+    }
+    st.used.push(p.id); st.stack.push(p.k); good();
+    if (st.stack.length === ORDER.length) { st.cell = "ok"; if (st.cellFirst === null) st.cellFirst = true; fb("fb3a", "ok", "✔", "ประกอบเซลล์ครบ — หินพรุนอิ่มน้ำทั้งบนและล่าง น้ำระบายออกได้ 2 ทาง กระดาษกรองกันเม็ดดินอุดรูหิน (ดูกรอบขยายบนภาพเครื่อง)"); }
+    else fb("fb3a", "info", "ℹ", `วาง${PNAME[p.k]} แล้ว (${st.stack.length}/6)`);
+    renderScene3(); renderStepper();
+  });
+
+  // ---------- ฉาก 3: ตารางน้ำหนัก ----------
   function loadSel(r) { return r.sel === null ? "skip" : String(r.sel); }
+  function renderSol3() {
+    if (st.hangFirst === null) return sol("sol3", null);
+    const r = P.loadRows[3], ok = st.hangOk, show = ok || !!st.show.s3;
+    sol("sol3", null, [{ t: "น้ำหนักแขวน = σ · A / R", f: "คาน 1 : 10 ขยายแรง 10 เท่า → แขวนเพียง 1/10 ของแรงที่ต้องกดดิน (σ · A)",
+      v: `${fmt(P.svo, 3)} ksc × ${fmt(C.A, 2)} cm² ÷ 10 = <b>${fmt(r.L, 2)} kg</b>`, cls: ok ? "res" : "bad", why: ok ? "" : st.hangBad }], { show, key: "s3" });
+  }
+  SOLS.s3 = renderSol3;
   function renderScene3() {
-    renderPicks("p-cell", CELL, st.cell, "ok", 7201 + g);
+    $("cellsvg").innerHTML = cellSVG();
+    $("tray").innerHTML = shuffle(PARTS.slice(), 7201 + g).map(p => `<button type="button" class="part" data-part="${p.id}"${st.used.includes(p.id) || st.cell === "ok" ? " disabled" : ""} aria-label="${PNAME[p.k]}">${PICO[p.k]}<span>${PNAME[p.k]}</span></button>`).join("");
     $("q-load").hidden = st.cell !== "ok";
     $("a-txt").textContent = fmt(C.A, 2);
+    $("svo3").textContent = `σ′vo = ${ksc(P.svo)} (จากฉาก 1)`; $("svo3b").textContent = ksc(P.svo);
     $("q-plates").hidden = !st.hangOk;
     if (!$("t-load").dataset.built || $("t-load").dataset.g !== String(g)) {
       const opts = ["", "skip", ...C.PLATES.map(String)];
       $("t-load").innerHTML = `<tr><th>ขั้น</th><th>σ (ksc)</th><th>σA/R (kg)</th><th>แผ่นที่ใช้</th></tr>` + P.loadRows.map((r, i) =>
-        `<tr><td>${r.lbl}</td><td>${fmt(r.s, 3)}</td><td>${fmt(r.L, 2)}</td><td><select id="sel-${i}" aria-label="แผ่นที่ใช้ ${r.lbl}">${opts.map(o => `<option value="${o}">${o === "" ? "— เลือก —" : o === "skip" ? "ข้าม" : o + " kg"}</option>`).join("")}</select></td></tr>`).join("");
+        `<tr class="${r.k === 1 ? "me" : ""}"><td>${r.lbl}</td><td>${fmt(r.s, 3)}</td><td${r.k === 1 ? ' id="me-L"' : ""}>${fmt(r.L, 2)}</td><td><select id="sel-${i}" aria-label="แผ่นที่ใช้ ${r.lbl}">${opts.map(o => `<option value="${o}">${o === "" ? "— เลือก —" : o === "skip" ? "ข้าม" : o + " kg"}</option>`).join("")}</select></td></tr>`).join("");
       $("t-load").dataset.built = "1"; $("t-load").dataset.g = String(g);
     }
+    { const me = $("me-L"), r = P.loadRows.find(x => x.k === 1); if (me && r) me.textContent = st.hangOk ? fmt(r.L, 2) : "?"; }
     $("q-mach").hidden = !st.platesOk;
     $("first-L").textContent = fmt(P.load[0].L, 1);
-    const m = st.m, B = [
-      { k: "water", t: "เติมน้ำท่วมตัวอย่าง" }, { k: "zero", t: "ตั้งเกจที่ 10.000 mm" }, { k: "plate", t: `แขวนแผ่น ${fmt(P.load[0].L, 1)} kg` },
-      { k: "level", t: "ปรับระดับคาน" }, { k: "down", t: "หมุนเหล็กค้ำลง (ปล่อยน้ำหนัก)" }
-    ];
-    $("mbtns").innerHTML = B.map(b => `<button type="button" class="mbtn${m[b.k] ? " done" : ""}" data-m="${b.k}"${m.down ? " disabled" : ""}>${b.t}<span class="st">${m[b.k] ? "✔" : ""}</span></button>`).join("");
-    updateMachine();
+    renderSol3(); renderMachBtns(); updateMachine();
   }
-  $("p-cell").addEventListener("click", e => {
-    const b = e.target.closest("[data-v]"); if (!b) return; st.cell = b.dataset.v; const ok = st.cell === "ok"; if (st.cellFirst === null) st.cellFirst = ok; ok ? good() : bad();
-    fb("fb3a", ok ? "ok" : "bad", ok ? "✔" : "✖", ok ? "ถูกต้อง — หินพรุนอิ่มน้ำทั้งบนและล่างให้น้ำระบายออกได้ 2 ทาง (ดูกรอบขยายบนภาพ) กระดาษกรองกันเม็ดดินอุดรูหิน" : st.cell === "nostone" ? "ไม่มีหินพรุน น้ำในดินระบายออกไม่ได้ — ทดสอบแบบระบาย 2 ทาง (Hdr = H/2) ไม่ได้" : "หินพรุนแห้งจะดูดน้ำจากดิน และไม่มีกระดาษกรองเม็ดดินจะอุดรูหินพรุน");
-    renderScene3(); renderStepper();
-  });
   $("btn-hang").addEventListener("click", () => {
     const v = num("in-hang"), r = P.loadRows[3], ok = rel(v, r.L, 0.012);
     if (st.hangFirst === null) st.hangFirst = ok; st.hangOk = st.hangOk || ok; ok ? good() : bad();
-    let m;
-    if (ok) m = `ถูกต้อง — ${fmt(P.svo, 3)} × ${fmt(C.A, 2)} ÷ 10 = <b>${fmt(r.L, 2)} kg</b> คาน 1:10 ขยายแรง 10 เท่า ระบบเติมแถวอื่นให้แล้ว`;
-    else if (rel(v, r.s * C.A, 0.02)) m = "ลืมหาร R — ใส่น้ำหนัก 10 เท่า ดินจะถูกบีบทะลักออกจากวงแหวน";
-    else if (rel(v, r.s * C.R / C.A, 0.02)) m = "สลับ A กับ R — น้ำหนักแขวน = σ × A ÷ R";
-    else if (rel(v, kpa(r.s) * C.A / C.R, 0.03)) m = "ใช้ σ เป็น kPa — ตารางใช้ ksc (kg/cm²) จึงได้ kg โดยตรง";
-    else m = "ยังไม่ถูก — น้ำหนักแขวน (kg) = σ′vo (ksc) × A (cm²) ÷ R";
-    fb("fb3b", ok ? "ok" : "bad", ok ? "✔" : "✖", m); if (ok) $("in-hang").classList.add("ok");
+    if (ok) st.hangBad = null;
+    else if (rel(v, r.s * C.A, 0.02)) st.hangBad = "ลืมหาร R — ใส่น้ำหนัก 10 เท่า ดินจะถูกบีบทะลักออกจากวงแหวน";
+    else if (rel(v, r.s * C.R / C.A, 0.02)) st.hangBad = "สลับ A กับ R — น้ำหนักแขวน = σ × A ÷ R";
+    else if (rel(v, kpa(r.s) * C.A / C.R, 0.03)) st.hangBad = "ใช้ σ เป็น kPa — ตารางใช้ ksc (kg/cm²) จึงได้ kg โดยตรง";
+    else st.hangBad = "ยังไม่ถูก — ใช้ σ′vo (ksc) จากฉาก 1 คูณ A (cm²) แล้วหาร R";
+    fb("fb3b", ok ? "ok" : "bad", ok ? "✔" : "✖", ok ? `ถูกต้อง — แขวน ${fmt(r.L, 2)} kg · ระบบเติมแถวอื่นให้แล้ว` : "ยังไม่ถูก — ดูการ์ดด้านล่าง");
+    if (ok) $("in-hang").classList.add("ok");
     renderScene3();
   });
   $("btn-plates").addEventListener("click", () => {
@@ -926,22 +1155,61 @@ const CORE13 = (() => {
       `ผิด ${wrong} แถว — ${under ? "แถวที่ได้ต่ำกว่า 0.5 kg ให้ข้าม (แขวนน้อยกว่าน้ำหนักที่แขวนเองไม่ได้) · " : ""}เลือกแผ่นที่ใกล้ σA/R ที่สุด`);
     renderScene3(); renderStepper();
   });
-  $("mbtns").addEventListener("click", e => {
-    const b = e.target.closest("[data-m]"); if (!b || st.m.down) return; const k = b.dataset.m, m = st.m;
-    const err = (code, msg, el) => { if (!st.mErr.includes(code)) st.mErr.push(code); bad(); flash(el); fb("fb3d", "bad", "✖", msg); };
-    if (k === "water") { m.water = true; good(); fb("fb3d", "ok", "✔", "เติมน้ำท่วมตัวอย่างแล้ว — ตัวอย่างต้องจมน้ำตลอดการทดสอบ"); }
-    if (k === "zero") { m.zero = true; good(); fb("fb3d", "ok", "✔", "ตั้งเกจที่ 10.000 mm — เกจลดลงเมื่อดินทรุด"); }
-    if (k === "plate") { m.plate = true; m.level = false; good(); fb("fb3d", "info", "ℹ", `แขวน ${fmt(P.load[0].L, 1)} kg แล้ว — เหล็กค้ำยังยันคานอยู่ แรงยังไม่ถึงดิน · เพิ่มน้ำหนักทำให้คานเอียง ต้องปรับระดับ`); }
-    if (k === "level") { m.level = true; good(); fb("fb3d", "ok", "✔", "ปรับระดับแล้ว — ฟองอากาศอยู่กลาง แรงบนดินจึงเท่ากับ R × น้ำหนักแขวนพอดี"); }
-    if (k === "down") {
-      if (!m.water) return err("water", "ยังไม่เติมน้ำ — ดินจะแห้งผิวและเกิดแรงดูด ผลคลาด", "cell-water");
-      if (!m.zero) return err("zero", "ยังไม่ตั้งเกจ — การทรุดช่วงวินาทีแรกจะอ่านไม่ได้", "needle");
-      if (!m.plate) { bad(); return fb("fb3d", "bad", "✖", "ยังไม่ได้แขวนแผ่นน้ำหนัก"); }
-      if (!m.level) return err("level", "คานยังเอียง — ปรับระดับก่อนหมุนเหล็กค้ำลง ไม่งั้นแรงบนตัวอย่างไม่เท่ากับ R × น้ำหนักแขวน", "beam");
-      m.down = true; good(); fb("fb3d", "ok", "✔", "ปล่อยน้ำหนักแล้ว — น้ำเริ่มไหลออกทางหินพรุน (กรอบขยาย) ไปฉาก 4 เพื่อเดินเวลาและอ่านเกจ");
+
+  // ---------- เครื่อง: คลิกบนภาพหรือปุ่ม (ฉาก 3 ให้น้ำหนักแรก, ฉาก 4 ขั้น 1 kg และ 2 kg) ----------
+  function pendingStep() {   // ขั้นที่รอเพิ่มน้ำหนักด้วยมือ ; -1 = ไม่ต้องเพิ่ม
+    if (!st.m.down) return 0;
+    const k = st.done; return (!st.running && k >= 1 && k < MANUAL && st.loaded === k) ? k : -1;
+  }
+  function renderMachBtns() {
+    const tgt = scene === 4 ? "mbtns4" : "mbtns"; $(scene === 4 ? "mbtns" : "mbtns4").innerHTML = "";
+    const k = pendingStep(), m = st.m;
+    if ((scene === 4 && k < 1) || (scene === 3 && !st.platesOk) || (scene !== 3 && scene !== 4)) { $(tgt).innerHTML = ""; return; }
+    const L = P.steps[Math.max(0, k)].L, dis = scene === 3 && m.down;
+    const B = [{ k: "jack", t: m.jack ? "ปล่อยเหล็กค้ำ (เริ่มให้น้ำหนัก)" : "ยันเหล็กค้ำขึ้นรับคาน", d: false }, { k: "plate", t: k ? `แขวนแผ่นเพิ่มเป็น ${L} kg` : `แขวนแผ่น ${L} kg`, d: m.plate },
+      { k: "level", t: "ปรับระดับคาน", d: m.plate && m.level }];
+    if (scene === 3) B.push({ k: "water", t: "เติมน้ำท่วมตัวอย่าง", d: m.water }, { k: "zero", t: "ตั้งเกจที่ 10.000 mm", d: m.zero });
+    $(tgt).innerHTML = shuffle(B, 7251 + g).map(b => `<button type="button" class="mbtn${b.d || dis ? " done" : ""}" data-m="${b.k}"${dis ? " disabled" : ""}>${b.t}<span class="st">${b.d || dis ? "✔" : ""}</span></button>`).join("");
+  }
+  function machAct(k) {
+    if (st.running) return;
+    const m = st.m, id = scene === 4 ? "fb4m" : "fb3d";
+    const msg = (c, t) => fb(id, c, c === "ok" ? "✔" : c === "bad" ? "✖" : "ℹ", t);
+    const err = (code, t, el) => { if (!st.mErr.includes(code)) st.mErr.push(code); bad(); flash(el); msg("bad", t); };
+    if (scene === 3 && !st.platesOk) return;
+    if (k === "zero" && m.down) return err("reset", "ห้ามตั้งเกจใหม่ระหว่างทดสอบ — ค่าเกจต้องต่อเนื่องตลอด ใช้ผลต่างหา ΔH แต่ละขั้น", "needle");
+    if (k === "water" && m.down) return msg("info", "ตัวอย่างจมน้ำอยู่แล้ว — ต้องจมน้ำตลอดการทดสอบ");
+    const pk = pendingStep();
+    if (pk < 0) return msg("info", st.done >= P.steps.length ? "ทดสอบครบทุกขั้นแล้ว" : scene === 3 ? "ให้น้ำหนักแรกแล้ว — ไปฉาก 4" : "ตอนนี้ยังไม่ต้องเพิ่มน้ำหนัก — ใช้ปุ่มเดินเวลา");
+    const L = P.steps[pk].L;
+    if (k === "water") { m.water = true; good(); msg("ok", "เติมน้ำท่วมตัวอย่างแล้ว — ตัวอย่างต้องจมน้ำตลอดการทดสอบ"); }
+    if (k === "zero") { m.zero = true; good(); msg("ok", "ตั้งเกจที่ 10.000 mm — เกจลดลงเมื่อดินทรุด"); }
+    if (k === "plate") {
+      if (m.plate) msg("info", `แขวนแผ่นรวม ${L} kg แล้ว`);
+      else if (!m.jack) { err("jack", "คานไม่ได้ยัน — แผ่นกระแทกตัวอย่างทันที เข็มเกจกระโดด โครงสร้างดินเสียหาย · ยกแผ่นออก แล้วยันเหล็กค้ำขึ้นรับคานก่อน", "beam"); slam(); return; }
+      else { m.plate = true; m.level = false; good(); msg("info", `แขวนแผ่นรวม ${L} kg แล้ว — เหล็กค้ำยังรับคานอยู่ แรงยังไม่ถึงดิน · น้ำหนักทำให้คานเอียง ต้องปรับระดับ`); }
     }
-    renderScene3(); renderStepper();
-  });
+    if (k === "level") {
+      if (!m.plate) msg("info", "ยังไม่ได้แขวนแผ่น — ปรับระดับหลังแขวนแผ่น เพราะน้ำหนักทำให้คานเอียง");
+      else { m.level = true; good(); msg("ok", "ปรับระดับแล้ว — ฟองอากาศอยู่กลาง แรงบนดินจึงเท่ากับ R × น้ำหนักแขวนพอดี"); }
+    }
+    if (k === "jack") {
+      if (!m.jack) { m.jack = true; good(); msg("ok", "ยันเหล็กค้ำขึ้นรับคานแล้ว — วางแผ่นน้ำหนักได้โดยไม่กระแทกตัวอย่าง"); }
+      else if (!m.plate) { bad(); msg("bad", "ยังไม่ได้แขวนแผ่นน้ำหนัก"); }
+      else if (!m.water) return err("water", "ยังไม่เติมน้ำ — ดินจะแห้งผิวและเกิดแรงดูด ผลคลาด", "cell-water");
+      else if (!m.zero) return err("zero", "ยังไม่ตั้งเกจ — การทรุดช่วงวินาทีแรกจะอ่านไม่ได้", "needle");
+      else if (!m.level) return err("level", "คานยังเอียง — ปรับระดับก่อนปล่อยเหล็กค้ำ ไม่งั้นแรงบนตัวอย่างไม่เท่ากับ R × น้ำหนักแขวน", "beam");
+      else {
+        m.jack = false; m.plate = false; st.loaded = pk + 1; good();
+        if (!m.down) { m.down = true; msg("ok", "ปล่อยน้ำหนักแล้ว — น้ำเริ่มไหลออกทางหินพรุน (กรอบขยาย) ไปฉาก 4 เพื่อเดินเวลาและอ่านเกจ"); }
+        else msg("ok", `ปล่อยน้ำหนัก ${L} kg แล้ว — กดเดินเวลา`);
+      }
+    }
+    if (scene === 3) renderScene3(); else { renderMachBtns(); updateMachine(); renderRun(); }
+    renderStepper();
+  }
+  ["mbtns", "mbtns4"].forEach(id => $(id).addEventListener("click", e => { const b = e.target.closest("[data-m]"); if (b && !b.disabled) machAct(b.dataset.m); }));
+  hotKeys($("mach"), h => machAct(h.dataset.m));
 
   // ---------- ฉาก 4: เดินเวลา ----------
   function dialSVG(d) {
@@ -951,59 +1219,62 @@ const CORE13 = (() => {
       <line x1="60" y1="60" x2="60" y2="18" stroke="var(--lab-color)" stroke-width="2.5" stroke-linecap="round" transform="rotate(${ang} 60 60)"/><circle cx="60" cy="60" r="4" fill="#334155"/></svg>`;
   }
   function stepName(k) { const s = P.steps[k]; if (!s) return "–"; const prev = k ? P.steps[k - 1].L : 0; return s.unload ? `ถอน ${prev} → ${s.L} kg` : `${prev} → ${s.L} kg`; }
+  function runState() {
+    const k = st.done;
+    if (k >= P.steps.length) return "all";
+    if (st.running) return "running";
+    if (k > C.TSTEP && !st.cvOk) return "lock";
+    if (st.loaded > k) return "ready";
+    if (k < MANUAL) return "load";
+    return "auto";
+  }
   function renderRun() {
-    const k = st.curStep, s = P.steps[Math.min(k, P.steps.length - 1)];
-    const lock = st.done > C.TSTEP && !st.cvOk;
-    const all = st.done >= P.steps.length;
-    $("btn-run").disabled = st.running || all || lock || (st.done >= 1 && st.done === k && st.jackQ !== "up");
-    $("btn-run").textContent = all ? "ครบทุกขั้นแล้ว" : st.done === k ? `▶ เดินเวลา 24 ชม. (${stepName(k)})` : "▶ เดินเวลา";
-    $("run-txt").textContent = lock ? "ลากเส้นหา t90 / t50 และคำนวณ cv ด้านล่างให้เสร็จก่อน" : all ? "ถอนน้ำหนักครบ — ไปฉาก 5" : "";
-    $("r-L").textContent = `${fmt(s.L, 1)} kg`;
-    $("cur-step").textContent = stepName(Math.min(st.reads.length ? st.readsStep : k, P.steps.length - 1));
+    const k = Math.min(st.done, P.steps.length - 1), rs = runState(), btn = $("btn-run");
+    btn.disabled = !(rs === "ready" || rs === "auto");
+    btn.textContent = rs === "all" ? "ครบทุกขั้นแล้ว" : rs === "running" ? "⏳ กำลังเดินเวลา…" :
+      rs === "auto" ? (st.done === C.TSTEP ? "⏩ เร่งอัตโนมัติ: ขั้น 2 → 4 kg" : "⏩ เร่งอัตโนมัติจนจบ (8 → 32 kg และถอนน้ำหนัก)") : `▶ เดินเวลา 24 ชม. (${stepName(k)})`;
+    $("run-txt").textContent = rs === "lock" ? "ลากเส้นหา t90 / t50 และคำนวณ cv ด้านล่างให้เสร็จก่อน" : rs === "all" ? "ถอนน้ำหนักครบ — ไปฉาก 5" :
+      rs === "load" ? `เพิ่มน้ำหนักเป็น ${P.steps[k].L} kg บนเครื่องก่อน (คลิกที่เครื่องหรือปุ่มด้านบน)` : rs === "auto" && st.done === C.TSTEP ? "ขั้นต่อจากนี้ระบบเพิ่มน้ำหนักให้ (ทำแบบเดียวกับที่ฝึกแล้ว)" : "";
+    $("r-L").textContent = st.loaded ? `${fmt(P.steps[Math.min(st.loaded, P.steps.length) - 1].L, 1)} kg` : "–";
+    $("cur-step").textContent = stepName(st.reads.length ? st.readsStep : k);
     $("t-steps").innerHTML = `<tr><th>ขั้น</th><th>σ (ksc)</th><th>เกจสุดท้าย (mm)</th><th>H (cm)</th></tr><tr><td>เริ่ม</td><td>0</td><td>10.000</td><td>${fmt(C.H0, 4)}</td></tr>` +
-      P.steps.slice(0, st.done).map((x, i) => `<tr class="${i === C.TSTEP ? "me" : ""}"><td>${x.unload ? "ถอน " : ""}${x.L} kg</td><td>${fmt(x.s, 3)}</td><td>${fmt(x.d * 10, 3)}</td><td>${fmt(x.Hf, 4)}</td></tr>`).join("");
+      P.steps.slice(0, st.done).map((x, i) => `<tr class="${i === C.TSTEP || i === C.TSTEP - 1 ? "me" : ""}"><td>${x.unload ? "ถอน " : ""}${x.L} kg</td><td>${fmt(x.s, 3)}</td><td>${fmt(x.d * 10, 3)}</td><td>${fmt(x.Hf, 4)}</td></tr>`).join("");
     $("t-read").innerHTML = `<tr><th>เวลา</th><th>√t</th><th>เกจ (mm)</th></tr>` + st.reads.map(r => `<tr><td>${tTxt(r.t)}</td><td>${fmt(Math.sqrt(r.t), 2)}</td><td>${fmt(r.d * 10, 3)}</td></tr>`).join("");
-    // คำถามยันเหล็กค้ำ ก่อนเพิ่มน้ำหนักครั้งแรก
-    let q = $("q-jack");
-    if (!q) { q = document.createElement("div"); q.id = "q-jack"; q.innerHTML = `<h3 class="step-h"><i>!</i>ก่อนเพิ่มแผ่นน้ำหนักขั้นถัดไป ต้องทำอะไร?</h3><div class="picks" id="p-jack"></div><div class="fb" id="fb4j"></div>`; $("btn-run").closest(".panel").appendChild(q); $("p-jack").addEventListener("click", jackPick); }
-    q.hidden = !(st.done >= 1);
-    renderPicks("p-jack", JACK, st.jackQ, "up", 7301 + g);
     $("q-fit").hidden = st.done <= C.TSTEP;
     if (st.done > C.TSTEP) renderFit();
-    const dd = st.reads.length ? st.reads[st.reads.length - 1].d : (k ? P.steps[k - 1].d : 1.0);
+    const dd = st.reads.length ? st.reads[st.reads.length - 1].d : (st.done ? P.steps[st.done - 1].d : 1.0);
     $("r-d").textContent = fmt(dd * 10, 3);
-    let dl = $("dial4"); if (!dl) { dl = document.createElement("div"); dl.id = "dial4"; dl.style.cssText = "display:flex;justify-content:center;margin:.3rem 0"; $("t-steps").closest(".tbl-wrap").before(dl); }
-    dl.innerHTML = dialSVG(dd);
-  }
-  const JACK = [
-    { k: "up", t: "หมุนเหล็กค้ำขึ้นยันคานก่อน แล้วค่อยวางแผ่น ปรับระดับ และหมุนลง" },
-    { k: "drop", t: "วางแผ่นเพิ่มบนที่แขวนได้เลย เครื่องยังทำงานอยู่" },
-    { k: "reset", t: "ตั้งเกจกลับเป็น 10.000 mm ทุกครั้งที่เพิ่มน้ำหนัก" }
-  ];
-  function jackPick(e) {
-    const b = e.target.closest("[data-v]"); if (!b) return; st.jackQ = b.dataset.v; const ok = st.jackQ === "up"; if (st.jackFirst === null) st.jackFirst = ok; ok ? good() : bad();
-    fb("fb4j", ok ? "ok" : "bad", ok ? "✔" : "✖", ok ? "ถูกต้อง — ยันคานก่อนทุกครั้ง แผ่นจึงไม่กระแทกตัวอย่าง (ขั้นต่อ ๆ ไประบบทำให้อัตโนมัติ)" : st.jackQ === "drop" ? "แผ่นที่วางบนคานที่ลอยอยู่จะกระแทกตัวอย่าง — เกจกระโดด โครงสร้างดินเสียหาย" : "ห้ามตั้งเกจใหม่ — ค่าเกจต้องต่อเนื่องตลอดการทดสอบ ใช้ผลต่างหา ΔH แต่ละขั้น");
-    renderRun();
+    $("dial4").innerHTML = dialSVG(dd);
+    if (scene === 4) renderMachBtns();
   }
   function stopRun() { if (timer) { clearInterval(timer); timer = null; } if (st) st.running = false; }
-  $("btn-run").addEventListener("click", () => {
-    if (st.running || st.done >= P.steps.length) return;
-    const k = st.done, s = P.steps[k], times = C.TIMES; let i = 0;
+  function runStep(k, ms, cb) {
+    const s = P.steps[k], times = C.TIMES; let i = 0;
+    const m = st.m; st.loaded = Math.max(st.loaded, k + 1); m.level = true; m.plate = false; m.jack = false;
     st.curStep = k; st.running = true; st.reads = []; st.readsStep = k; beep(520, .06);
-    st.m.down = true; st.m.level = true;
+    fb("fb4m", "", "", "");
     timer = setInterval(() => {
       const t = times[i], d = s.unload ? s.dStart + (s.d - s.dStart) * (0.3 + 0.7 * (1 - Math.exp(-t / 20))) : C.dialAt(s, t);
       const dr = i === times.length - 1 ? s.d : d;
       st.reads.push({ t, d: dr }); dialNow = dr; tick();
       $("r-t").textContent = tTxt(t);
-      renderRun(); if (scene === 3) updateMachine();
+      renderRun(); if (scene === 3 || scene === 4) updateMachine();
       i++;
       if (i >= times.length) {
-        stopRun(); st.done = k + 1; st.curStep = Math.min(k + 1, P.steps.length - 1); good();
-        renderRun(); renderStepper();
+        stopRun(); st.done = k + 1; st.curStep = Math.min(k + 1, P.steps.length - 1);
+        if (cb) cb(); else { good(); renderRun(); updateMachine(); renderStepper(); }
       }
-    }, 170);
-    renderRun();
+    }, ms);
+    renderRun(); updateMachine();
+  }
+  $("btn-run").addEventListener("click", () => {
+    const rs = runState(), k = st.done;
+    if (rs === "ready") runStep(k, 170);
+    else if (rs === "auto") {
+      const end = k === C.TSTEP ? C.TSTEP : P.steps.length - 1;
+      const chain = j => runStep(j, j === C.TSTEP ? 120 : 60, () => { if (j < end) chain(j + 1); else { good(); renderRun(); updateMachine(); renderStepper(); } });
+      chain(k);
+    }
   });
 
   // ---------- ฉาก 4: กราฟ Taylor / Casagrande ----------
@@ -1061,14 +1332,23 @@ const CORE13 = (() => {
     $("ch-t1").innerHTML = `<span style="font-size:.8rem;color:var(--muted);align-self:center">หา d0 จาก t1 กับ 4t1:</span>` + T1.map(t => `<button type="button" class="chip${st.t1 === t ? " sel" : ""}" data-t1="${t}">${t} → ${4 * t} นาที</button>`).join("");
     return res;
   }
+  const sw = (c, dash) => `<i class="sw${dash ? " dash" : ""}" style="border-color:${c}"></i>`;
+  function guide(id, items, cur) { $(id).innerHTML = items.map((t, i) => `<li class="${i < cur ? "done" : i === cur ? "cur" : ""}"><b>${i < cur ? "✓" : i + 1}</b><span>${t}</span></li>`).join(""); }
+  function renderGuides() {
+    guide("gd-tay", [`${sw("#2563EB")}ปรับความชันเส้นตรงให้ทับจุดอ่านช่วงต้น (0.25–4 นาที)`, `${sw("#16A34A", 1)}เส้นที่ 2 ให้ค่า √t เป็น 1.15 เท่าของเส้นแรก (ระบบวาดให้)`,
+      "◯ จุดที่เส้นที่ 2 ตัดกราฟ = √t90 → t90 = (√t90)² แล้วกดยืนยัน"], st.t90Ok ? 3 : st.tayMoved ? 2 : 0);
+    guide("gd-cas", [`${sw("#7C3AED", 1)}เลือก t1 ช่วงต้น → d0 = 2·d(t1) − d(4t1)`, `${sw("#2563EB")}เลื่อนเส้นสัมผัสไปที่ช่วงชันที่สุด ให้ตัดเส้นช่วงท้าย ${sw("#0891B2")}→ d100`,
+      `${sw("#16A34A", 1)}d50 = (d0 + d100) / 2 → อ่าน t50 บนกราฟ แล้วกดยืนยัน`], st.t50Ok ? 3 : !st.t1 ? 0 : st.casMoved ? 2 : 1);
+  }
   function renderFit() {
     $("sl-tay").value = st.tay; $("sl-cas").value = st.cas;
-    renderTaylor(); renderCas();
+    renderTaylor(); renderCas(); renderGuides();
     $("sl-tay").disabled = $("btn-t90").disabled = st.t90Ok; $("sl-cas").disabled = $("btn-t50").disabled = st.t50Ok || !st.t1;
     $("q-cv").hidden = !(st.t90Ok && st.t50Ok);
+    renderSol4();
   }
-  $("sl-tay").addEventListener("input", e => { st.tay = Number(e.target.value); renderTaylor(); });
-  $("sl-cas").addEventListener("input", e => { st.cas = Number(e.target.value); renderCas(); });
+  $("sl-tay").addEventListener("input", e => { st.tay = Number(e.target.value); renderTaylor(); if (!st.tayMoved) { st.tayMoved = true; renderGuides(); } });
+  $("sl-cas").addEventListener("input", e => { st.cas = Number(e.target.value); renderCas(); if (!st.casMoved) { st.casMoved = true; renderGuides(); } });
   $("ch-t1").addEventListener("click", e => { const b = e.target.closest("[data-t1]"); if (!b || st.t50Ok) return; st.t1 = Number(b.dataset.t1); beep(600, .04); renderFit(); });
   $("btn-t90").addEventListener("click", () => {
     const s = TS(), res = renderTaylor(), ok = rel(res.t90, s.t90, 0.10);
@@ -1093,16 +1373,38 @@ const CORE13 = (() => {
     const t9 = 0.848 * H * H / (4 * st.t90), t5 = 0.197 * H * H / (4 * st.t50);
     const ok9 = rel(c9, t9, 0.025) || rel(c9, 0.848 * s.Hav ** 2 / (4 * st.t90), 0.025), ok5 = rel(c5, t5, 0.025) || rel(c5, 0.197 * s.Hav ** 2 / (4 * st.t50), 0.025);
     const ok = havOk && ok9 && ok5; if (st.cvFirst === null) st.cvFirst = ok; st.cvOk = st.cvOk || ok; ok ? good() : bad();
-    let m;
-    if (ok) m = `ถูกต้อง — Hav = (${fmt(s.Hb, 4)} + ${fmt(s.Hf, 4)})/2 = ${fmt(s.Hav, 4)} cm · cv = ${fmt(t9, 4)} (Taylor) / ${fmt(t5, 4)} (Casagrande) cm²/นาที — เดินเวลาขั้นที่เหลือต่อได้`;
-    else if (!havOk) m = near(hav, C.H0, 0.001) ? "ใช้ H0 — ต้องใช้ความสูงเฉลี่ยของขั้นนี้ (H ก่อน + H หลัง)/2 จากตารางซ้าย" : near(hav, s.Hf, 0.001) || near(hav, s.Hb, 0.001) ? "Hav = (H ก่อนเพิ่มน้ำหนัก + H สุดท้ายของขั้นนี้) ÷ 2" : "Hav ยังไม่ถูก — ดู H (cm) ในตารางซ้าย ขั้น 2 kg และ 4 kg";
+    if (ok) st.cvBad = null;
+    else if (!havOk) st.cvBad = { n: 1, why: near(hav, C.H0, 0.001) ? "ใช้ H0 — ต้องใช้ความสูงเฉลี่ยของขั้นนี้" : near(hav, s.Hf, 0.001) || near(hav, s.Hb, 0.001) ? "ใช้ H ค่าเดียว — ต้องเฉลี่ย H ก่อนและหลังของขั้นนี้" : "Hav ยังไม่ถูก — ดู H (cm) ในตาราง ผลแต่ละขั้น แถว 2 kg และ 4 kg" };
     else {
-      const c = !ok9 ? c9 : c5, k = !ok9 ? 0.848 : 0.197, tt = !ok9 ? st.t90 : st.t50, tr = k * H * H / (4 * tt);
-      m = rel(c, tr / 4, 0.03) ? "หาร 2 ซ้ำ — เลข 4 ในสูตรคือ (Hav/2)² แล้ว ไม่ต้องแทน Hav/2 อีก" : rel(c, tr * 4, 0.03) ? "ลืมหาร 4 — ระบาย 2 ทาง Hdr = Hav/2 → Hdr² = Hav²/4" : rel(c, k * C.H0 ** 2 / (4 * tt), 0.03) ? "ใช้ H0 แทน Hav" : rel(c, k * H / (4 * tt), 0.05) ? "ลืมยกกำลังสอง Hav" : `cv ${!ok9 ? "(Taylor)" : "(Casagrande)"} ยังไม่ถูก — ${!ok9 ? "0.848" : "0.197"} × Hav² ÷ (4 × ${!ok9 ? "t90" : "t50"} ที่คุณได้)`;
+      const c = !ok9 ? c9 : c5, k = !ok9 ? 0.848 : 0.197, tt = !ok9 ? st.t90 : st.t50, tr = k * H * H / (4 * tt), n = !ok9 ? 3 : 4;
+      st.cvBad = rel(c, tr / 4, 0.03) ? { n: 2, why: "หาร 2 ซ้ำ — เลข 4 ในสูตรคือ (Hav/2)² แล้ว ไม่ต้องแทน Hav/2 อีก" } : rel(c, tr * 4, 0.03) ? { n: 2, why: "ลืมหาร 4 — ระบาย 2 ทาง Hdr = Hav/2 → Hdr² = Hav²/4" } :
+        rel(c, k * C.H0 ** 2 / (4 * tt), 0.03) ? { n: 1, why: "ใช้ H0 แทน Hav" } : rel(c, k * H / (4 * tt), 0.05) ? { n, why: "ลืมยกกำลังสอง Hav" } : { n, why: `ยังไม่ถูก — แทน Hav และ ${n === 3 ? "t90" : "t50"} ที่คุณได้ลงในสูตร` };
     }
-    fb("fb4c", ok ? "ok" : "bad", ok ? "✔" : "✖", m);
-    renderRun(); renderStepper();
+    fb("fb4c", ok ? "ok" : "bad", ok ? "✔" : "✖", ok ? "ถูกต้อง — เร่งเวลาขั้นที่เหลือต่อได้" : "ยังไม่ถูก — ดูขั้นที่เป็นสีแดงด้านล่าง");
+    renderSol4(); renderRun(); renderStepper();
   });
+  function drainFig() {
+    return `<svg viewBox="0 0 170 190" aria-hidden="true">
+      <rect x="34" y="18" width="86" height="14" fill="#CFC8B8" stroke="#444441"/><rect x="34" y="32" width="86" height="110" fill="var(--soil)" stroke="#444441"/><rect x="34" y="142" width="86" height="14" fill="#CFC8B8" stroke="#444441"/>
+      <path d="M34 87h86" stroke="#fff" stroke-dasharray="4 3"/>
+      <path d="M77 80V44" stroke="#93C5FD" stroke-width="2.5"/><path d="M71 48l6-9 6 9z" fill="#93C5FD"/>
+      <path d="M77 94V130" stroke="#93C5FD" stroke-width="2.5"/><path d="M71 126l6 9 6-9z" fill="#93C5FD"/>
+      <path d="M24 32V142M20 32h8M20 142h8" stroke="#64748B"/><text x="18" y="87" font-size="11" fill="#334155" text-anchor="middle" transform="rotate(-90 18 87)">Hav</text>
+      <path d="M130 32V87M126 32h8M126 87h8" stroke="#64748B"/><text x="135" y="56" font-size="11" fill="#334155">Hdr</text><text x="135" y="70" font-size="10" fill="#334155">= Hav/2</text>
+      <text x="77" y="178" text-anchor="middle" font-size="10.5" fill="#334155">น้ำระบายออกบนและล่าง</text></svg>`;
+  }
+  function renderSol4() {
+    if (st.cvFirst === null) return sol("sol4", null);
+    const s = TS(), ok = st.cvOk, show = ok || !!st.show.s4, bd = ok ? null : st.cvBad, H = s.Hav;
+    const c9 = 0.848 * H * H / (4 * st.t90), c5 = 0.197 * H * H / (4 * st.t50), mk = n => bd && bd.n === n ? { cls: "bad", why: bd.why } : {};
+    sol("sol4", drainFig(), [
+      Object.assign({ t: "ความสูงเฉลี่ย Hav = (H ก่อน + H หลัง) / 2", f: "H ก่อน = H สุดท้ายขั้น 2 kg · H หลัง = H สุดท้ายขั้น 4 kg (ตาราง ผลแต่ละขั้น)", v: `Hav = (${fmt(s.Hb, 4)} + ${fmt(s.Hf, 4)}) / 2 = <b>${fmt(H, 4)} cm</b>` }, mk(1)),
+      Object.assign({ t: "ระบายน้ำ 2 ทาง → Hdr = Hav / 2", f: "cv = T·Hdr²/t = T·(Hav/2)²/t = T·Hav²/(4t) — เลข 4 มาจากตรงนี้ ห้ามหาร 2 ซ้ำ", v: `Hdr = ${fmt(H, 4)} / 2 = ${fmt(H / 2, 4)} cm` }, mk(2)),
+      Object.assign({ t: "cv (Taylor) = 0.848 · Hav² / (4 · t90)", v: `0.848 × ${fmt(H, 4)}² ÷ (4 × ${fmt(st.t90, 1)}) = <b>${fmt(c9, 4)}</b> cm²/นาที` }, mk(3)),
+      Object.assign({ t: "cv (Casagrande) = 0.197 · Hav² / (4 · t50)", v: `0.197 × ${fmt(H, 4)}² ÷ (4 × ${fmt(st.t50, 2)}) = <b>${fmt(c5, 4)}</b> cm²/นาที`, cls: ok ? "res" : "" }, mk(4))
+    ], { show, key: "s4", foot: "t90 และ t50 ใช้ค่าที่คุณลากเส้นได้ · cv สองวิธีต่างกันเล็กน้อยเป็นเรื่องปกติ" });
+  }
+  SOLS.s4 = renderSol4;
 
   // ---------- ฉาก 5: e–log σ′ ----------
   const EP = C.EP;
@@ -1117,6 +1419,16 @@ const CORE13 = (() => {
     return { X, Y, h };
   }
   function pickS() { const a = lg(P.load[0].s), b = lg(P.load[5].s); return 10 ** (a + (b - a) * st.pv / 1000); }
+  const pickKey = () => !st.spOk ? null : !st.ccDone ? "cc" : !st.crDone ? "cr" : null;
+  const slopeOf = ([a, b]) => { const A = P.steps[a], B = P.steps[b]; return (A.e - B.e) / lg(B.s / A.s); };
+  function pairOk(key) { const [a, b] = st.pk[key], set = key === "cc" ? [4, 5, 6] : [6, 7, 8, 9]; return set.includes(a) && set.includes(b); }
+  function pairWhy(key) {
+    const [a, b] = st.pk[key], un = i => P.steps[i].unload;
+    if (key === "cc") return un(a) || un(b) ? "จุดกลวงเป็นช่วงถอนน้ำหนัก — ใช้หา Cr ไม่ใช่ Cc" : "ช่วงนี้กราฟยังโค้ง (ก่อนหรือรอบ σ′p) — Cc ใช้ช่วงเส้นตรงบริสุทธิ์ คือจุดทึบน้ำหนักมากทางขวา";
+    return "Cr ใช้ช่วงถอนน้ำหนัก (จุดกลวง) — นับจุด 32 kg ที่เริ่มถอนได้";
+  }
+  const GD_E = [`<span style="color:#F59E0B">●</span> เลื่อนจุดไปที่ตำแหน่งที่กราฟโค้งมากที่สุด`, `${sw("#64748B")}ลากเส้นแนวราบผ่านจุดนั้น`, `${sw("#2563EB")}ลากเส้นสัมผัสกราฟที่จุดนั้น`,
+    `${sw("#7C3AED", 1)}ลากเส้นแบ่งครึ่งมุมระหว่างเส้นแนวราบกับเส้นสัมผัส`, `${sw("#16A34A", 1)}ต่อเส้นตรงช่วงอัดตัวบริสุทธิ์ย้อนขึ้นไป — จุดตัดกับเส้นแบ่งครึ่งมุมคือ σ′p แล้วกดยืนยัน`];
   function renderE() {
     $("svo5").textContent = `${ksc(P.svo)} (${kpa(P.svo)} kPa)`;
     const A = eAxes(), X = A.X, Y = A.Y; let h = A.h;
@@ -1125,40 +1437,86 @@ const CORE13 = (() => {
     const last = P.load[P.load.length - 1];
     h += `<polyline points="${[last, ...P.unl].map(s => `${X(s.s)},${Y(s.e)}`).join(" ")}" fill="none" stroke="#94A3B8" stroke-dasharray="4 3"/>`;
     h += `<path d="M${X(P.svo)} ${EP.y0}V${EP.y1}" stroke="#2563EB" stroke-dasharray="2 4"/><text x="${X(P.svo) + 3}" y="${EP.y1 - 6}" font-size="13" fill="#2563EB">σ′vo</text>`;
-    // การสร้างกราฟ Casagrande
-    const sM = pickS(), c = C.casagrande(P, sM), xM = lg(sM), L = 0.9;
+    // การสร้างกราฟ Casagrande ทีละขั้น
+    const sM = pickS(), c = C.casagrande(P, sM), xM = lg(sM), L = 0.9, cg = st.spOk ? 4 : st.cg;
     const seg = (k, x1, x2, attr) => `<line x1="${X(10 ** x1)}" y1="${Y(c.eM + k * (x1 - xM))}" x2="${X(10 ** x2)}" y2="${Y(c.eM + k * (x2 - xM))}" ${attr} clip-path="url(#clpe)"/>`;
-    h += seg(0, xM, xM + L, 'stroke="#64748B" stroke-width="1.2"') + seg(c.kT, xM - 0.4, xM + L, 'stroke="#2563EB" stroke-width="1.2"') + seg(c.kB, xM, Math.max(xM + L, lg(c.sp) + 0.1), 'stroke="#7C3AED" stroke-width="1.2" stroke-dasharray="6 3"');
-    const a = P.load[6]; h += `<line x1="${X(a.s)}" y1="${Y(a.e)}" x2="${X(10 ** (lg(a.s) - 2.2))}" y2="${Y(a.e - c.kN * 2.2)}" stroke="#16A34A" stroke-width="1.2" stroke-dasharray="6 3" clip-path="url(#clpe)"/>`;
-    if (Number.isFinite(c.sp)) h += `<path d="M${X(c.sp)} ${Y(c.ep)}V${EP.y1}" stroke="var(--lab-color)" stroke-dasharray="3 3"/><circle cx="${X(c.sp)}" cy="${Y(c.ep)}" r="5" fill="none" stroke="var(--lab-color)" stroke-width="2"/>`;
+    const lab = (x, y, t, col) => `<text x="${x}" y="${y}" font-size="12" fill="${col}" paint-order="stroke" stroke="#fff" stroke-width="3">${t}</text>`;
+    const xr = Math.min(xM + L, EP.lmax - 0.05);
+    if (cg >= 1) h += seg(0, xM, xM + L, 'stroke="#64748B" stroke-width="1.4"') + lab(X(10 ** xr) - 44, Y(c.eM) - 5, "แนวราบ", "#475569");
+    if (cg >= 2) h += seg(c.kT, xM - 0.4, xM + L, 'stroke="#2563EB" stroke-width="1.4"') + lab(X(10 ** (xM + 0.45)) + 4, Y(c.eM + c.kT * 0.45) + 4, "เส้นสัมผัส", "#2563EB");
+    if (cg >= 3) h += seg(c.kB, xM, Math.max(xM + L, lg(c.sp) + 0.1), 'stroke="#7C3AED" stroke-width="1.4" stroke-dasharray="6 3"') + lab(X(10 ** (xM + 0.62)), Y(c.eM + c.kB * 0.62) - 6, "แบ่งครึ่งมุม", "#7C3AED");
+    if (cg >= 4) {
+      const a = P.load[6], xa = lg(a.s) - 2.2;
+      h += `<line x1="${X(a.s)}" y1="${Y(a.e)}" x2="${X(10 ** xa)}" y2="${Y(a.e - c.kN * 2.2)}" stroke="#16A34A" stroke-width="1.4" stroke-dasharray="6 3" clip-path="url(#clpe)"/>`;
+      if (Number.isFinite(c.sp)) h += `<path d="M${X(c.sp)} ${Y(c.ep)}V${EP.y1}" stroke="var(--lab-color)" stroke-dasharray="3 3"/><circle cx="${X(c.sp)}" cy="${Y(c.ep)}" r="5" fill="none" stroke="var(--lab-color)" stroke-width="2"/>` + lab(X(c.sp) + 6, EP.y1 - 22, "σ′p", "#C2410C");
+    }
+    h += `<g id="g-settle"></g>`;
+    // จุดที่เลือกหา Cc / Cr
+    ["cc", "cr"].forEach(key => {
+      const Lp = st.pk[key], col = key === "cc" ? "#EA580C" : "#0EA5E9";
+      if (Lp.length === 2) { const [a, b] = Lp.map(i => P.steps[i]); h += `<line x1="${X(a.s)}" y1="${Y(a.e)}" x2="${X(b.s)}" y2="${Y(b.e)}" stroke="${col}" stroke-width="3" opacity=".8"/>`; }
+      Lp.forEach(i => { const s = P.steps[i]; h += `<circle cx="${X(s.s)}" cy="${Y(s.e)}" r="8" fill="none" stroke="${col}" stroke-width="2.5"/>`; });
+    });
     h += P.load.map(s => `<circle cx="${X(s.s)}" cy="${Y(s.e)}" r="4" fill="var(--lab-color)"/>`).join("") + P.unl.map(s => `<circle cx="${X(s.s)}" cy="${Y(s.e)}" r="4" fill="#fff" stroke="var(--lab-color)" stroke-width="1.8"/>`).join("");
-    h += `<circle cx="${X(sM)}" cy="${Y(c.eM)}" r="6" fill="#F59E0B" stroke="#fff" stroke-width="1.5"/>`;
-    $("pl-e").innerHTML = h;
-    $("r-sm").textContent = ksc(sM); $("r-sp").textContent = fmt(c.sp, 3);
-    $("sl-p").value = st.pv; $("sl-p").disabled = $("btn-sp").disabled = st.spOk;
+    if (!st.spOk) h += `<circle cx="${X(sM)}" cy="${Y(c.eM)}" r="6" fill="#F59E0B" stroke="#fff" stroke-width="1.5"/>`;
+    if (pickKey()) h += P.steps.map((s, i) => `<circle class="pt-hit" data-pt="${i}" cx="${X(s.s)}" cy="${Y(s.e)}" r="13"><title>${s.unload ? "ถอน " : ""}${s.L} kg</title></circle>`).join("");
+    $("pl-e").innerHTML = h; drawSettlePath();
+    $("r-sm").textContent = ksc(sM); $("r-sp").textContent = cg >= 4 ? fmt(c.sp, 3) : "–";
+    $("sl-p").value = st.pv; $("sl-p").disabled = st.spOk; $("btn-sp").disabled = st.spOk || cg < 4; $("btn-cg").hidden = st.spOk || st.cg >= 4;
+    guide("gd-e", GD_E, st.spOk ? 5 : st.cg);
     $("t-e").innerHTML = `<tr><th>ขั้น</th><th>σ (ksc)</th><th>e</th></tr><tr><td>เริ่ม</td><td>0</td><td>${fmt(P.e0, 3)}</td></tr>` + P.steps.map(s => `<tr><td>${s.unload ? "ถอน " : ""}${s.L} kg</td><td>${fmt(s.s, 3)}</td><td>${fmt(s.e, 3)}</td></tr>`).join("");
-    $("q-cc").hidden = !st.spOk; $("q-cls").hidden = !st.ccOk;
+    $("q-cc").hidden = !st.spOk; $("q-cr").hidden = !st.ccDone; $("q-cls").hidden = !st.ccOk;
+    slopeCard("cc"); slopeCard("cr");
     renderPicks("p-cls", CLS, st.cls, P.verdict, 7401 + g);
     renderSettle(); renderVerdict();
     return c;
   }
   $("sl-p").addEventListener("input", e => { st.pv = Number(e.target.value); renderE(); });
+  $("btn-cg").addEventListener("click", () => { st.cg = Math.min(4, st.cg + 1); beep(600, .04); renderE(); });
   $("btn-sp").addEventListener("click", () => {
     const c = renderE(), ok = rel(c.sp, P.sp, 0.15); if (st.spFirst === null) st.spFirst = ok; ok ? good() : bad();
     if (ok) { st.spOk = true; st.sp = c.sp; }
     fb("fb5a", ok ? "ok" : "bad", ok ? "✔" : "✖", ok ? `ถูกต้อง — σ′p ≈ ${ksc(c.sp)} (${kpa(c.sp)} kPa) ค่าอ้างอิง ${ksc(P.sp)} · OCR = σ′p/σ′vo = ${fmt(c.sp / P.svo, 2)}` :
-      `σ′p = ${ksc(c.sp)} คลาดเกิน 15% — จุดโค้งมากที่สุดคือช่วงที่ความชันเปลี่ยนเร็วที่สุด (ระหว่างช่วงอัดซ้ำที่ลาดกับช่วงบริสุทธิ์ที่ชัน) ${pickS() > P.casa.sM ? "เลื่อนไปทางซ้าย" : "เลื่อนไปทางขวา"}`);
+      `σ′p = ${ksc(c.sp)} คลาดเกิน 15% — จุดโค้งมากที่สุดคือช่วงที่ความชันเปลี่ยนเร็วที่สุด (ระหว่างช่วงอัดซ้ำที่ลาดกับช่วงบริสุทธิ์ที่ชัน) ${pickS() > P.casa.sM ? "เลื่อนไปทางซ้าย" : "เลื่อนไปทางขวา"} แล้วเส้นทุกเส้นจะขยับตาม`);
     renderE();
   });
-  $("btn-cc").addEventListener("click", () => {
-    const cc = num("in-cc"), cr = num("in-cr"), okC = near(cc, P.Cc, 0.05), okR = near(cr, P.Cr, 0.02), ok = okC && okR;
-    if (st.ccFirst === null) st.ccFirst = ok; st.ccOk = st.ccOk || ok; ok ? good() : bad();
-    let m;
-    if (ok) m = `ถูกต้อง — Cc = ${fmt(P.Cc, 3)} (ช่วง 8 → 32 kg) · Cr = ${fmt(P.Cr, 3)} (ถอน 32 → 0.5 kg) · Cr/Cc = ${fmt(P.Cr / P.Cc, 2)}`;
-    else if (!okC) m = near(cc, P.Cc / Math.LN10, 0.03) ? "ใช้ ln — Cc นิยามด้วย log ฐาน 10" : near(cc, P.CcCurve, 0.04) ? "ใช้ช่วงโค้ง — เลือก 2 จุดบนช่วงเส้นตรงบริสุทธิ์ (น้ำหนักมากช่วงท้าย)" : "Cc ยังไม่ถูก — Cc = (e1 − e2)/log(σ2/σ1) จาก 2 จุดช่วงเส้นตรงท้ายกราฟ";
-    else m = near(cr, P.Cr / Math.LN10, 0.01) ? "Cr ใช้ ln — ต้อง log ฐาน 10" : near(cr, P.Cc, 0.06) ? "นั่นคือความชันช่วงอัด — Cr ใช้จุดช่วงถอนน้ำหนัก (จุดกลวง)" : "Cr ยังไม่ถูก — ใช้ e ที่ 32 kg กับ e หลังถอนเหลือ 0.5 kg";
-    fb("fb5b", ok ? "ok" : "bad", ok ? "✔" : "✖", m); renderE();
+  // ---------- Cc / Cr: คลิก 2 จุดบนกราฟ ----------
+  function slopeCard(key) {
+    const Lp = st.pk[key], cc = key === "cc", nm = cc ? "Cc" : "Cr", id = cc ? "sol5c" : "sol5r", done = cc ? st.ccDone : st.crDone, bd = cc ? st.ccBad : st.crBad;
+    $(cc ? "cc-pts" : "cr-pts").textContent = done ? `ใช้จุด ${Lp.map(i => (P.steps[i].unload ? "ถอน " : "") + P.steps[i].L + " kg").join(" กับ ")}` : Lp.length === 0 ? "คลิกจุดที่ 1 บนกราฟ" : Lp.length === 1 ? "คลิกจุดที่ 2 บนกราฟ" : "";
+    document.querySelector(`[data-reset="${key}"]`).hidden = done || !Lp.length;
+    $(cc ? "row-cc" : "row-cr").hidden = !(Lp.length === 2 && pairOk(key));
+    if (Lp.length < 2) return sol(id, null);
+    const [A, B] = Lp.map(i => P.steps[i]), okR = pairOk(key), lb = s => `${s.unload ? "ถอน " : ""}${s.L} kg`;
+    sol(id, null, [{ t: `${nm} = (e1 − e2) / log(σ2 / σ1)`, f: `จุด 1 (${lb(A)}): σ1 = ${fmt(A.s, 3)}, e1 = ${fmt(A.e, 3)} · จุด 2 (${lb(B)}): σ2 = ${fmt(B.s, 3)}, e2 = ${fmt(B.e, 3)}`,
+      v: `${nm} = (${fmt(A.e, 3)} − ${fmt(B.e, 3)}) / log(${fmt(B.s, 3)} / ${fmt(A.s, 3)}) = ${fmt(A.e - B.e, 3)} / ${fmt(lg(B.s / A.s), 3)}${done ? ` = <b>${fmt(slopeOf(Lp), 3)}</b>` : " = ?"}`,
+      cls: !okR || bd ? "bad" : done ? "res" : "", why: !okR ? pairWhy(key) : bd || "" }], { show: okR });
+  }
+  $("pl-e").addEventListener("click", e => {
+    const t = e.target.closest("[data-pt]"), key = pickKey(); if (!t || !key) return;
+    const Lp = st.pk[key], i = Number(t.dataset.pt); if (Lp.length >= 2 || Lp.includes(i)) return;
+    Lp.push(i); beep(700, .04);
+    if (Lp.length === 2) { Lp.sort((a, b) => P.steps[a].s - P.steps[b].s); if (!pairOk(key)) { if (st.ccFirst === null) st.ccFirst = false; bad(); } }
+    renderE();
   });
+  document.querySelectorAll("[data-reset]").forEach(b => b.addEventListener("click", () => {
+    const key = b.dataset.reset; if (key === "cc" ? st.ccDone : st.crDone) return;
+    st.pk[key] = []; if (key === "cc") st.ccBad = null; else st.crBad = null; fb(key === "cc" ? "fb5b" : "fb5r", "", "", ""); renderE();
+  }));
+  function checkSlope(key) {
+    const Lp = st.pk[key], cc = key === "cc", nm = cc ? "Cc" : "Cr", inp = cc ? "in-cc" : "in-cr"; if (Lp.length < 2 || !pairOk(key)) return;
+    const v = num(inp), tr = slopeOf(Lp), ok = Number.isFinite(v) && Math.abs(v - tr) <= Math.max(0.01, tr * 0.03);
+    if (!ok && st.ccFirst === null) st.ccFirst = false;
+    const why = ok ? null : rel(v, tr / Math.LN10, 0.04) ? "ใช้ ln — ต้องใช้ log ฐาน 10" : rel(-v, tr, 0.04) ? `${nm} เป็นค่าบวก — ใช้ e ของจุดที่ σ น้อยลบ e ของจุดที่ σ มาก` : "ยังไม่ถูก — หาร Δe ด้วย Δlog σ ตามที่แทนค่าไว้";
+    if (cc) { st.ccBad = why; st.ccDone = st.ccDone || ok; } else { st.crBad = why; st.crDone = st.crDone || ok; }
+    ok ? good() : bad();
+    fb(cc ? "fb5b" : "fb5r", ok ? "ok" : "bad", ok ? "✔" : "✖", ok ? `ถูกต้อง — ${nm} = ${fmt(tr, 3)}` + (cc ? "" : ` · Cr/Cc = ${fmt(tr / slopeOf(st.pk.cc), 2)} (ดินเหนียวทั่วไป ~0.1–0.2)`) : "ยังไม่ถูก — ดูการ์ดด้านบน");
+    if (ok) $(inp).classList.add("ok");
+    if (st.ccDone && st.crDone) { st.ccOk = true; if (st.ccFirst === null) st.ccFirst = true; }
+    renderE();
+  }
+  $("btn-cc").addEventListener("click", () => checkSlope("cc"));
+  $("btn-cr").addEventListener("click", () => checkSlope("cr"));
   const CLS = [
     { k: "OC", t: "ดินอัดตัวมากกว่าปกติ (OC)", s: "σ′p > σ′vo ชัดเจน" },
     { k: "NC", t: "ดินอัดตัวปกติ (NC)", s: "σ′p ≈ σ′vo" },
@@ -1173,58 +1531,87 @@ const CORE13 = (() => {
     fb("fb5c", ok ? "ok" : "bad", ok ? "✔" : "✖", ok ? "ถูกต้อง — " + why[P.verdict] : wrong);
     renderE();
   });
+  // ---------- การ์ดทรุดตัว + เส้นทางบนกราฟ ----------
   function settleOf(ds) {
     const H = 500, sp = P.sp, s0 = P.svo, s1 = s0 + ds, k = H / (1 + P.e0);
     if (sp <= s0) return k * P.Cc * lg(s1 / s0);
     return s1 <= sp ? k * P.Cr * lg(s1 / s0) : k * (P.Cr * lg(sp / s0) + P.Cc * lg(s1 / sp));
   }
+  function settlePts(ds) {   // σ′vo → σ′f แบบสองเส้นตรง (Cr ถึง σ′p แล้ว Cc)
+    const s0 = P.svo, s1 = s0 + ds, sp = P.sp, e0 = C.eLoad(P, s0), L = [[s0, e0]];
+    if (sp > s0) { const sa = Math.min(s1, sp); L.push([sa, e0 - P.Cr * lg(sa / s0)]); if (s1 > sp) L.push([s1, L[1][1] - P.Cc * lg(s1 / sp)]); }
+    else L.push([s1, e0 - P.Cc * lg(s1 / s0)]);
+    return L;
+  }
+  function drawSettlePath() {
+    const gS = $("g-settle"); if (!gS) return;
+    if (st.cls !== P.verdict) { gS.innerHTML = ""; return; }
+    const X = s => EP.x0 + (lg(s) - EP.lmin) * P.PXD, Y = e => EP.y0 + (P.eTop - e) * P.PYE, L = settlePts(st.dsig), end = L[L.length - 1];
+    gS.innerHTML = `<polyline points="${L.map(p => `${X(p[0])},${Y(p[1])}`).join(" ")}" fill="none" stroke="#EA580C" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round" opacity=".85"/>` +
+      `<circle cx="${X(L[0][0])}" cy="${Y(L[0][1])}" r="4.5" fill="#fff" stroke="#EA580C" stroke-width="2"/><circle cx="${X(end[0])}" cy="${Y(end[1])}" r="6" fill="#EA580C"/>` +
+      `<text x="${X(end[0]) + 8}" y="${Y(end[1]) - 6}" font-size="12" fill="#C2410C" paint-order="stroke" stroke="#fff" stroke-width="3">σ′f</text>`;
+  }
   function renderSettle() {
-    const el = $("settle"); el.hidden = st.cls !== P.verdict; if (el.hidden) return;
-    const ds = st.dsig, S = settleOf(ds), s1 = P.svo + ds;
-    el.innerHTML = `<h3><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M3 20h18M5 20V9l7-5 7 5v11"/><path d="M9 20v-6h6v6"/></svg>การ์ดประมาณการทรุดตัวในสนาม</h3>
-      <div style="font-size:.9rem">ชั้นดินเหนียวหนา 5 m (กลางชั้นอยู่ที่ความลึกตัวอย่าง) รับอาคารเพิ่มความเค้น Δσ ที่กลางชั้น</div>
-      <div class="slider"><label for="sl-ds">Δσ = <b class="mono">${fmt(ds, 2)}</b> ksc</label><input type="range" id="sl-ds" min="0.1" max="2" step="0.05" value="${ds}" /></div>
-      <div style="font-size:.88rem">σ′ สุดท้าย = ${fmt(P.svo, 3)} + ${fmt(ds, 2)} = ${fmt(s1, 3)} ksc ${P.sp > P.svo ? (s1 <= P.sp ? "≤ σ′p → ใช้ Cr ทั้งช่วง" : "> σ′p → Cr ถึง σ′p แล้ว Cc") : ""}<br>
-        S = H/(1+e0) × [${P.sp > P.svo ? (s1 <= P.sp ? "Cr log(σ′f/σ′vo)" : "Cr log(σ′p/σ′vo) + Cc log(σ′f/σ′p)") : "Cc log(σ′f/σ′vo)"}] ≈ <b class="mono" style="font-size:1.05rem">${fmt(S, 1)} cm</b></div>
-      ${P.verdict === "dist" ? '<div class="note">ค่านี้ใช้ไม่ได้ — σ′p และ Cc มาจากตัวอย่างที่ถูกรบกวน ผลประมาณการคลาดมาก ต้องเก็บตัวอย่างใหม่ก่อนออกแบบ</div>' : `<div class="lab-note" style="margin:.3rem 0 0">ถ้าดินเป็น NC (ไม่มี σ′p ช่วยไว้) จะทรุด ≈ ${fmt(500 / (1 + P.e0) * P.Cc * lg(s1 / P.svo), 1)} cm — เห็นได้ว่า σ′p สำคัญต่อการออกแบบ</div>`}`;
-    $("sl-ds").addEventListener("input", e => { st.dsig = Number(e.target.value); renderSettle(); });
+    const el = $("settle"); el.hidden = st.cls !== P.verdict; if (el.hidden) { el.innerHTML = ""; return; }
+    if (!$("sl-ds")) {
+      el.innerHTML = `<h3><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M3 20h18M5 20V9l7-5 7 5v11"/><path d="M9 20v-6h6v6"/></svg>การ์ดประมาณการทรุดตัวในสนาม</h3>
+        <div style="font-size:.9rem">ชั้นดินเหนียวหนา 5 m (กลางชั้นอยู่ที่ความลึกตัวอย่าง) รับอาคารเพิ่มความเค้น Δσ ที่กลางชั้น — ดูเส้นทางสีส้มบนกราฟ e–log σ′ ด้านบน</div>
+        <div class="slider"><label for="sl-ds">Δσ = <b class="mono" id="ds-v"></b> ksc</label><input type="range" id="sl-ds" min="0.1" max="2" step="0.05" value="${st.dsig}" /></div>
+        <div class="sol-steps" id="settle-steps"></div>`;
+      $("sl-ds").addEventListener("input", e => { st.dsig = Number(e.target.value); updateSettle(); });
+    }
+    updateSettle();
+  }
+  function updateSettle() {
+    const ds = st.dsig, s0 = P.svo, s1 = s0 + ds, sp = P.sp, k = 500 / (1 + P.e0), S = settleOf(ds), oc = sp > s0, two = oc && s1 > sp;
+    $("ds-v").textContent = fmt(ds, 2);
+    const br = !oc ? `Cc · log(σ′f/σ′vo) = ${fmt(P.Cc, 3)} × log(${fmt(s1, 3)} / ${fmt(s0, 3)})` : !two ? `Cr · log(σ′f/σ′vo) = ${fmt(P.Cr, 3)} × log(${fmt(s1, 3)} / ${fmt(s0, 3)})` :
+      `Cr · log(σ′p/σ′vo) + Cc · log(σ′f/σ′p) = ${fmt(P.Cr, 3)} × log(${fmt(sp, 3)} / ${fmt(s0, 3)}) + ${fmt(P.Cc, 3)} × log(${fmt(s1, 3)} / ${fmt(sp, 3)})`;
+    $("settle-steps").innerHTML = stepsHTML([
+      { t: "σ′f = σ′vo + Δσ", v: `σ′f = ${fmt(s0, 3)} + ${fmt(ds, 2)} = <b>${fmt(s1, 3)} ksc</b>` },
+      { t: `เทียบกับ σ′p = ${fmt(sp, 3)} ksc (ค่าอ้างอิงของตัวอย่าง)`, v: !oc ? "σ′p ≤ σ′vo → ใช้ Cc ตั้งแต่ต้น" : two ? "σ′f > σ′p → อัดซ้ำด้วย Cr ถึง σ′p แล้วอัดบริสุทธิ์ด้วย Cc (เส้นสีส้มหักมุม)" : "σ′f ≤ σ′p → อัดซ้ำด้วย Cr ทั้งช่วง (เส้นสีส้มลาดน้อย)" },
+      { t: "S = H / (1 + e0) × [ … ]", v: `[ … ] = ${br}<br>S = 500 / (1 + ${fmt(P.e0, 3)}) × [ … ] ≈ <b>${fmt(S, 1)} cm</b>`, cls: P.verdict === "dist" ? "bad" : "res" }
+    ], true) + (P.verdict === "dist" ? '<div class="note">ค่านี้ใช้ไม่ได้ — σ′p และ Cc มาจากตัวอย่างที่ถูกรบกวน ผลประมาณการคลาดมาก ต้องเก็บตัวอย่างใหม่ก่อนออกแบบ</div>' :
+      `<div class="lab-note" style="margin:.3rem 0 0">ถ้าดินเป็น NC (ไม่มี σ′p ช่วยไว้) จะทรุด ≈ ${fmt(k * P.Cc * lg(s1 / s0), 1)} cm — เห็นได้ว่า σ′p สำคัญต่อการออกแบบ</div>`);
+    drawSettlePath();
   }
 
   // ---------- สรุป ----------
   function issues() {
-    const L = [];
-    if (st.svoFirst === false) L.push("σ′vo");
-    if (st.trimFirst === false || st.wipeFirst === false) L.push("การตัดแต่ง/ชั่งตัวอย่าง");
-    if (st.e0First === false) L.push("w0 / e0");
-    if (st.cellFirst === false) L.push("การเรียงชั้นในเซลล์");
-    if (st.hangFirst === false || st.platesFirst === false) L.push("น้ำหนักแขวน");
-    const MN = { water: "ลืมเติมน้ำ", zero: "ลืมตั้งเกจ", level: "ปล่อยน้ำหนักขณะคานเอียง" };
-    st.mErr.forEach(k => L.push(MN[k]));
-    if (st.jackFirst === false) L.push("ไม่ยันเหล็กค้ำก่อนเพิ่มน้ำหนัก");
+    const L = [], add = (t, s) => L.push({ t, s });
+    if (st.svoFirst === false) add("σ′vo", 1);
+    if (st.trimFirst === false) add("วิธีกดวงแหวนลงในดิน", 2);
+    if (st.pErr.length) add("ลำดับตัดแต่ง เก็บเศษดิน และชั่ง", 2);
+    if (st.e0First === false) add("w0 / e0", 2);
+    if (st.cellFirst === false) add("การเรียงชั้นในเซลล์", 3);
+    if (st.hangFirst === false || st.platesFirst === false) add("น้ำหนักแขวน", 3);
+    const MN = { water: "เติมน้ำก่อนปล่อยน้ำหนัก", zero: "ตั้งเกจก่อนปล่อยน้ำหนัก", level: "ปรับระดับคานก่อนปล่อยเหล็กค้ำ", jack: "ยันเหล็กค้ำก่อนแขวนแผ่น", reset: "ห้ามตั้งเกจใหม่ระหว่างทดสอบ" };
+    st.mErr.forEach(k => add(MN[k], k === "reset" ? 4 : 3));
     return L;
   }
   function renderVerdict() {
     if (st.cls !== P.verdict) { $("verdict").innerHTML = ""; return; }
     const iss = issues(), s1 = iss.length === 0, s2 = !!(st.t90First && st.t50First && st.cvFirst), s3 = !!(st.spFirst && st.ccFirst && st.clsFirst);
-    const n = [s1, s2, s3].filter(Boolean).length, row = (ok, t) => `<div><span>${ok ? "✅" : "❌"}</span><span>${t}</span></div>`, s = TS();
+    const n = [s1, s2, s3].filter(Boolean).length, row = (ok, t) => `<div><span>${ok ? "✅" : "↻"}</span><span>${t}</span></div>`, s = TS();
+    const rev = iss.slice(); if (!s2) rev.push({ t: "การลากเส้นหา t90 / t50 และคำนวณ cv", s: 4 }); if (!s3) rev.push({ t: "σ′p / Cc, Cr / การจำแนก", s: 5 });
     const badge = P.verdict === "OC" ? '<span class="badge ok">OC</span>' : P.verdict === "NC" ? '<span class="badge ok">NC</span>' : '<span class="badge bad">ตัวอย่างถูกรบกวน</span>';
-    const H = s.Hav;
+    const H = s.Hav, Cc = st.ccDone ? slopeOf(st.pk.cc) : P.Cc, Cr = st.crDone ? slopeOf(st.pk.cr) : P.Cr;
     $("verdict").innerHTML = `<div class="verdict"><h3 style="margin:0 0 .3rem">รายงาน D2435 — ${P.name} ${badge}</h3>
       <div class="tbl-wrap"><table class="tbl"><tr><th>รายการ</th><th>ค่า</th></tr>
         <tr><td>σ′vo</td><td>${ksc(P.svo)} (${kpa(P.svo)} kPa)</td></tr>
         <tr><td>w0 / e0</td><td>${fmt(P.w0, 1)}% / ${fmt(P.e0, 3)}</td></tr>
         <tr><td>cv ขั้น 2 → 4 kg (Taylor / Casagrande)</td><td>${fmt(0.848 * H * H / (4 * (st.t90 || s.t90)), 4)} / ${fmt(0.197 * H * H / (4 * (st.t50 || s.t50)), 4)} cm²/นาที</td></tr>
         <tr><td>σ′p / OCR</td><td>${ksc(st.sp || P.sp)} / ${fmt((st.sp || P.sp) / P.svo, 2)}</td></tr>
-        <tr><td>Cc / Cr</td><td>${fmt(P.Cc, 3)} / ${fmt(P.Cr, 3)}</td></tr>
+        <tr><td>Cc / Cr</td><td>${fmt(Cc, 3)} / ${fmt(Cr, 3)}</td></tr>
         <tr><td>mv (1.0 → 2.0 ksc)</td><td>${fmt(P.mv, 4)} cm²/kg (${fmt(P.mv / C.KPA * 1e3, 2)} m²/MN)</td></tr></table></div>
       <div class="stars" aria-label="ได้ ${n} ดาว">${"★".repeat(n)}${"☆".repeat(3 - n)}</div>
-      <div class="crit">${row(s1, s1 ? "ขั้นตอนและน้ำหนักถูกตั้งแต่ครั้งแรก (σ′vo การเตรียมตัวอย่าง น้ำหนักแขวน การใช้เครื่อง)" : "ขั้นตอนและน้ำหนัก: " + iss.join(" · "))}
-        ${row(s2, s2 ? "หา t90, t50 และ cv ถูกตั้งแต่ครั้งแรก" : "t90 / t50 / cv ยังไม่ถูกในครั้งแรก — ฝึกเพิ่มในแท็บ Data Sheet")}
-        ${row(s3, s3 ? "σ′p, Cc, Cr และการจำแนกถูกตั้งแต่ครั้งแรก" : "σ′p / Cc, Cr / การจำแนก ยังไม่ถูกในครั้งแรก")}</div>
+      <div class="crit">${row(s1, "เตรียมตัวอย่าง น้ำหนักแขวน และการใช้เครื่อง ถูกตั้งแต่ครั้งแรก")}${row(s2, "หา t90, t50 และ cv ถูกตั้งแต่ครั้งแรก")}${row(s3, "σ′p, Cc, Cr และการจำแนก ถูกตั้งแต่ครั้งแรก")}</div>
+      ${rev.length ? `<div class="review"><h4>ควรทบทวน</h4>${rev.map(r => `<div><span>${r.t}</span><button type="button" class="chip" data-goto="${r.s}">ไปฉาก ${r.s}</button></div>`).join("")}</div>` : ""}
       <div class="lab-actions"><button type="button" class="lab-btn outline" id="btn-to-ds">ฝึกคำนวณ Data Sheet</button> <span class="lab-note" style="margin:0">คะแนนเป็นแบบฝึก ไม่บันทึก</span></div></div>`;
     $("btn-to-ds").addEventListener("click", () => setTab("ds"));
     if (n === 3 && !renderVerdict.cheered) { renderVerdict.cheered = true; fanfare(); }
   }
+  $("verdict").addEventListener("click", e => { const b = e.target.closest("[data-goto]"); if (b) go(Number(b.dataset.goto)); });
   function srcOptions() { $("src").innerHTML = `<option value="0">ตัวอย่าง</option>` + Array.from({ length: 50 }, (_, i) => `<option value="${i + 1}">กลุ่ม ${i + 1}</option>`).join(""); }
   $("btn-replay").addEventListener("click", () => load(g));
 
@@ -1328,12 +1715,12 @@ const CORE13 = (() => {
     if (st) stopRun();
     g = gr; P = C.group(g); st = newState(); scene = 1; maxScene = 1; dialNow = 1.0; renderVerdict.cheered = false;
     $("src").value = String(g);
-    ["fb1", "fb2a", "fb2b", "fb2c", "fb3a", "fb3b", "fb3c", "fb3d", "fb4a", "fb4b", "fb4c", "fb5a", "fb5b", "fb5c"].forEach(id => fb(id, "", "", ""));
-    if ($("fb4j")) fb("fb4j", "", "", "");
+    ["fb1", "fb2a", "fb2b", "fb2c", "fb3a", "fb3b", "fb3c", "fb3d", "fb4m", "fb4a", "fb4b", "fb4c", "fb5a", "fb5b", "fb5r", "fb5c"].forEach(id => fb(id, "", "", ""));
     ["in-w0", "in-e0", "in-hang", "in-hav", "in-cv90", "in-cv50", "in-cc", "in-cr"].forEach(id => { $(id).value = ""; $(id).classList.remove("ok"); });
-    $("t-load").dataset.built = "";
+    $("t-load").dataset.built = ""; $("settle").innerHTML = "";
     $("r-t").textContent = "–";
-    renderTicket(); renderSvo(); renderScene2(); renderScene3(); renderRun(); renderE();
+    $("host3").appendChild($("mach-stage"));
+    renderTicket(); renderSvo(); renderSol1(); renderScene2(); renderScene3(); renderRun(); renderE();
     renderStepper(); renderDS();
   }
   $("src").addEventListener("change", () => load(Number($("src").value)));
