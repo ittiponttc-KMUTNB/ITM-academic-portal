@@ -1224,9 +1224,8 @@ const CORE13 = (() => {
     if (k >= P.steps.length) return "all";
     if (st.running) return "running";
     if (k > C.TSTEP && !st.cvOk) return "lock";
-    if (st.loaded > k) return "ready";
-    if (k < MANUAL) return "load";
-    return "auto";
+    if (k < MANUAL) return st.loaded > k ? "ready" : "load";
+    return "auto";   // ขั้นที่ระบบเพิ่มน้ำหนักให้ — ถูกขัดกลางทาง (เปลี่ยนฉาก) ก็เร่งต่อได้
   }
   function renderRun() {
     const k = Math.min(st.done, P.steps.length - 1), rs = runState(), btn = $("btn-run");
