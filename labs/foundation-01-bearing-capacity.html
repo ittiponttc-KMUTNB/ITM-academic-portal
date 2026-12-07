@@ -57,7 +57,7 @@
     .book td:first-child { font-weight: 600; white-space: nowrap; color: #92400E; }
     @media (max-width: 520px) { .book td:first-child { white-space: normal; } }
     .src-bar { display: flex; gap: .6rem; align-items: center; flex-wrap: wrap; margin-bottom: .8rem; }
-    .src-bar select, .calc-form select { font: inherit; padding: .35rem .5rem; border: 1px solid var(--border); border-radius: 8px; background: #fff; }
+    .src-bar select, .calc-form select { max-width: 100%; font: inherit; padding: .35rem .5rem; border: 1px solid var(--border); border-radius: 8px; background: #fff; }
     .facts { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 140px), 1fr)); gap: .4rem; }
     .fact { background: #F8FAFC; border-radius: 10px; padding: .35rem .55rem; min-width: 0; }
     .fact span { display: block; font-size: .72rem; color: var(--muted); }
@@ -68,6 +68,7 @@
     .step-h i { font-style: normal; display: inline-grid; place-items: center; flex: 0 0 auto; width: 1.4rem; height: 1.4rem; border-radius: 50%; background: var(--lab-color); color: #fff; font-size: .75rem; }
     .grid-m { display: grid; grid-template-columns: minmax(0, 1.2fr) minmax(0, 1fr); gap: 1rem; align-items: start; }
     .grid-m > * { min-width: 0; }
+    #cmp-tbl th, #cmp-tbl td { white-space: normal; text-align: left; vertical-align: top; } #cmp-tbl td:first-child { min-width: 6.5em; }
     @media (max-width: 760px) { .grid-m { grid-template-columns: minmax(0, 1fr); } }
     .stage { background: linear-gradient(#F8FAFC, #EEF2F7); border: 1px solid var(--border); border-radius: 14px; padding: .4rem; }
     .stage svg { width: 100%; height: auto; display: block; }
@@ -319,6 +320,13 @@
         </div>
         <div class="fb" id="calc-fb"></div>
       </section>
+      <section class="lab-card">
+        <h2>เทียบสมการทั่วไป กับ Terzaghi (1943)</h2>
+        <p class="cap">สองวิธีใช้ตาราง N คนละชุด — เทียบได้ทั้งชุด แต่ห้ามหยิบค่าข้ามชุด (เช่น Nγ ของ Terzaghi มาคูณตัวคูณ F ของสมการทั่วไป)</p>
+        <div class="tbl-wrap"><table class="tbl" id="cmp-tbl"></table></div>
+        <div class="fb" id="cmp-fb"></div>
+        <div class="nav no-print" id="cmp-fix-wrap" hidden><button type="button" class="lab-btn outline" id="cmp-fix">ตั้ง L = B, M = 0, β = 0 เพื่อให้เทียบได้</button></div>
+      </section>
     </div>
 
     <!-- ================= Data Sheet ================= -->
@@ -358,9 +366,39 @@ const CORE_FDN01 = (() => {
     const { Nq } = N(phi), t = Math.tan(phi * RAD);
     return { Meyerhof: (Nq - 1) * Math.tan(1.4 * phi * RAD), Hansen: 1.5 * (Nq - 1) * t, Terzaghi: terzNg(phi) };
   };
-  function terzNg(phi) { // ค่าในตาราง Terzaghi (Kumbhojkar 1993) — ใช้ตรวจกับดักเท่านั้น
-    const T = { 26: 9.84, 27: 11.6, 28: 13.7, 29: 16.18, 30: 19.13, 31: 22.65, 32: 26.87, 33: 31.94, 34: 38.04, 35: 45.41, 36: 54.36, 37: 65.27, 38: 78.61, 24: 6.97, 25: 8.34 };
-    return T[Math.round(phi)] || 0;
+  /* Nγ ของ Terzaghi ตามตาราง Kumbhojkar (1993) ที่ Das ใช้ — φ = 0…50° ทีละ 1° (ค่าระหว่างกลาง: เทียบบัญญัติไตรยางศ์) */
+  const TERZ_NG = [0, 0.01, 0.04, 0.06, 0.10, 0.14, 0.20, 0.27, 0.35, 0.44, 0.56, 0.69, 0.85, 1.04, 1.26, 1.52, 1.82, 2.18, 2.59, 3.07, 3.64,
+    4.31, 5.09, 6.00, 7.08, 8.34, 9.84, 11.60, 13.70, 16.18, 19.13, 22.65, 26.87, 31.94, 38.04, 45.41, 54.36, 65.27, 78.61, 95.03, 115.31,
+    140.51, 171.99, 211.56, 261.60, 325.34, 407.11, 512.84, 650.67, 831.99, 1072.80];
+  function terzNg(phi) {
+    if (!(phi > 0)) return 0; if (phi >= 50) return TERZ_NG[50];
+    const i = Math.floor(phi), w = phi - i; return TERZ_NG[i] + w * (TERZ_NG[i + 1] - TERZ_NG[i]);
+  }
+  /* ตัวคูณของ Terzaghi (1943, ฐานผิวหยาบ ลิ่มเอียง φ) — คนละชุดกับ N() ห้ามสลับกัน */
+  function NT(phi) {
+    if (phi <= 0) return { Nc: 5.7, Nq: 1, Ng: 0 };
+    const t = Math.tan(phi * RAD), a = Math.exp((0.75 * Math.PI - phi * RAD / 2) * t);
+    const Nq = a * a / (2 * Math.pow(Math.cos((45 + phi / 2) * RAD), 2));
+    return { Nc: (Nq - 1) / t, Nq, Ng: terzNg(phi) };
+  }
+  /* สมการ Terzaghi ฐานสี่เหลี่ยมจัตุรัส: qu = 1.3cNc + qNq + 0.4γBNγ (ใช้ B เต็ม ไม่มีตัวคูณความลึก/ความเอียง)
+     ใช้ได้เฉพาะ L = B, e = 0, β = 0 — นอกนั้น ok = false พร้อมเหตุผล ; q และ γ̄ ตามระดับน้ำใช้กติกาเดียวกับ calc() */
+  function terz(inp, mode = "long") {
+    const why = [];
+    if (Math.abs(inp.L - inp.B) > 1e-6) why.push("L ≠ B (Terzaghi มีสูตรเฉพาะฐานแถบ ฐานจัตุรัส ฐานวงกลม)");
+    if (inp.M) why.push("e > 0 (Terzaghi ไม่มีพื้นที่ประสิทธิผล)");
+    if (inp.beta) why.push("β > 0 (Terzaghi ไม่มีตัวคูณความเอียง)");
+    const G = calc(inp, mode), n = NT(G.phi), o = { mode, ok: why.length === 0, why, Nc: n.Nc, Nq: n.Nq, Ng: n.Ng, q: G.q, gb: G.gb, wcase: G.wcase };
+    o.t1 = 1.3 * G.c * n.Nc; o.t2 = G.q * n.Nq; o.t3 = 0.4 * G.gb * inp.B * n.Ng;
+    o.qu = o.t1 + o.t2 + o.t3; o.Qu = o.qu * inp.B * inp.B; o.FS = o.Qu / inp.Q; o.qall = o.qu / inp.FS;
+    o.pass = o.FS >= inp.FS - 1e-9;
+    return o;
+  }
+  function terzGov(inp) {
+    const L = terz(inp, "long");
+    if (!inp.clay) return { long: L, gov: L };
+    const S = terz(inp, "short");
+    return { long: L, short: S, gov: S.FS < L.FS ? S : L };
   }
 
   /* ฟังก์ชันหลัก: คำนวณทุกพจน์ตามลำดับ ; ov = ค่าที่ผู้เรียนกรอก (ใช้แทนค่าจริงในขั้นถัดไป → ตรวจต่อเนื่อง) */
@@ -455,7 +493,7 @@ const CORE_FDN01 = (() => {
     }
     return example();
   }
-  return { GW, TM, RAD, N, NgOther, calc, govern, withB, bMin, example, group, mulberry32, r2 };
+  return { GW, TM, RAD, N, NT, terz, terzGov, terzNg, NgOther, calc, govern, withB, bMin, example, group, mulberry32, r2 };
 })();
   </script>
   <script>
@@ -895,6 +933,9 @@ const CORE_FDN01 = (() => {
   // ---------- โหลดโจทย์ ----------
   const srcOpts = sel => { $(sel).innerHTML = `<option value="0">ตัวอย่าง (ใน spec)</option>` + Array.from({ length: 50 }, (_, i) => `<option value="${i + 1}">กลุ่ม ${i + 1}</option>`).join(""); };
   srcOpts("src"); srcOpts("calc-src");
+  $("calc-src").insertAdjacentHTML("afterbegin", `<option value="-1">Das ตัวอย่าง 6.2 (Terzaghi)</option>`);
+  /* ตัวอย่าง 6.2 (อาจารย์ส่งมา 7 ธ.ค. 2569): ฐานจัตุรัส Df 1.0 m, Q 1500 kN, c′ 15, φ′ 24°, γ 18.5, ไม่มีน้ำใต้ดิน, FS 3 */
+  const TEXTBOOK = { name: "ตำรา Das ตัวอย่าง 6.2", clay: false, c: 15, phi: 24, su: 0, g: 18.5, gs: 20, dw: 20, Df: 1.0, B: 2.4, L: 2.4, ratio: 1, Q: 1500, M: 0, beta: 0, FS: 3 };
   $("src").addEventListener("change", () => load(Number($("src").value)));
   function clearInputs() {
     document.querySelectorAll("#tab-game input[type=number]").forEach(i => { i.value = ""; i.classList.remove("ok", "bad"); });
@@ -916,7 +957,7 @@ const CORE_FDN01 = (() => {
   $("calc-form").innerHTML = CF.map(([k, l]) => `<label class="fld"><span>${l}</span><input id="c-${k}" type="number" step="any" inputmode="decimal" /></label>`).join("");
   $("calc-src").addEventListener("change", () => loadCalc(Number($("calc-src").value)));
   $("calc-form").addEventListener("input", renderCalc);
-  function loadCalc(gr) { const I = C.group(gr); $("calc-src").value = String(gr); CF.forEach(([k]) => { $("c-" + k).value = k === "su" ? (I.clay ? I.su : 0) : I[k]; }); renderCalc(); }
+  function loadCalc(gr) { const I = gr < 0 ? TEXTBOOK : C.group(gr); $("calc-src").value = String(gr); CF.forEach(([k]) => { $("c-" + k).value = k === "su" ? (I.clay ? I.su : 0) : I[k]; }); renderCalc(); }
   function renderCalc() {
     const I = {}; CF.forEach(([k]) => { I[k] = Number($("c-" + k).value) || 0; });
     if (!(I.B > 0 && I.L > 0 && I.Q > 0 && I.phi >= 0 && I.phi < 50 && I.Df >= 0)) { fb("calc-fb", "bad", "!", "กรอก B, L, Q > 0 และ 0 ≤ φ′ < 50°"); return; }
@@ -931,7 +972,30 @@ const CORE_FDN01 = (() => {
     $("calc-fsb").innerHTML = fsbChart(I, C.r2(I.B, 1));
     const G = Gv.gov, bm = C.bMin(I);
     fb("calc-fb", G.pass ? "ok" : "bad", G.pass ? "✓" : "✗", `${!G.eOk ? "e > B/6 — ดินใต้ฐานรับแรงดึง ใช้สมการนี้ไม่ได้ · " : ""}FS ที่ใช้ = ${f(G.FS, 2)}${S ? ` (${G.mode === "short" ? "ระยะสั้น" : "ระยะยาว"}คุม)` : ""} ${G.pass ? "≥" : "<"} ${I.FS} · B เล็กสุดที่ผ่าน (L/B คงเดิม) ≈ ${bm ? f(bm, 1) + " m" : "เกิน 6 m"}`);
+    renderCmp(I, Gv);
   }
+  /* B เล็กสุด ละเอียด 0.01 m (ใช้เทียบสองวิธี) */
+  const bFine = pass => { for (let b = 0.5; b <= 6.0001; b += 0.01) { const B = C.r2(b, 2); if (pass(B)) return B; } return null; };
+  const up1 = b => Math.ceil(b * 10 - 1e-9) / 10;
+  function renderCmp(I, Gv) {
+    const T = C.terzGov(I), TL = T.long, L = Gv.long, ok = TL.ok;
+    $("cmp-fix-wrap").hidden = ok;
+    if (!ok) { $("cmp-tbl").innerHTML = ""; fb("cmp-fb", "bad", "!", "เทียบกับ Terzaghi ไม่ได้: " + TL.why.join(" · ")); return; }
+    const bG = bFine(B => C.govern(C.withB(Object.assign({}, I, { ratio: 1 }), B)).gov.pass);
+    const bT = bFine(B => C.terzGov(Object.assign({}, I, { B, L: B })).gov.pass);
+    const R = [["Nc / Nq / Nγ", `${f(L.Nc, 2)} / ${f(L.Nq, 2)} / ${f(L.Ng, 2)}<br><span class="cap">Reissner + Vesić</span>`, `${f(TL.Nc, 2)} / ${f(TL.Nq, 2)} / ${f(TL.Ng, 2)}<br><span class="cap">Terzaghi + Kumbhojkar</span>`],
+      ["ตัวคูณรูปร่าง", `Fcs ${f(L.Fcs, 3)}<br>Fqs ${f(L.Fqs, 3)}<br>Fγs ${f(L.Fgs, 3)}`, "1.3 (พจน์ c)<br>1 (พจน์ q)<br>0.4 (แทน ½)"],
+      ["ตัวคูณความลึก", `Fcd ${f(L.Fcd, 3)}<br>Fqd ${f(L.Fqd, 3)}`, "ไม่มี"],
+      ["q / γ̄", `${f(L.q, 2)} / ${f(L.gb, 2)}`, `${f(TL.q, 2)} / ${f(TL.gb, 2)}`],
+      ["พจน์ c / q / γ (kPa)", `${f(L.t1, 1)} / ${f(L.t2, 1)} / ${f(L.t3, 1)}`, `${f(TL.t1, 1)} / ${f(TL.t2, 1)} / ${f(TL.t3, 1)}`],
+      ["qu (kPa)", f(L.qu, 1), f(TL.qu, 1)], ["Qu (kN)", f(L.Qu, 0), f(TL.Qu, 0)], ["FS ระยะยาว", f(L.FS, 2), f(TL.FS, 2)]];
+    if (Gv.short) R.push(["FS ระยะสั้น (φ = 0)", `${f(Gv.short.FS, 2)} (Nc 5.14)`, `${f(T.short.FS, 2)} (Nc 5.7)`]);
+    R.push(["B เล็กสุดที่ FS ≥ " + I.FS, bG ? `${f(bG, 2)} m<br>→ ใช้ ${f(up1(bG), 1)} m` : "เกิน 6 m", bT ? `${f(bT, 2)} m<br>→ ใช้ ${f(up1(bT), 1)} m` : "เกิน 6 m"]);
+    $("cmp-tbl").innerHTML = `<tr><th>รายการ</th><th>สมการทั่วไป (Das)</th><th>Terzaghi</th></tr>` + R.map(([a, b, c], i) => `<tr class="${i === R.length - 1 ? "sum" : ""}"><td>${a}</td><td>${b}</td><td>${c}</td></tr>`).join("");
+    const d = (TL.qu / L.qu - 1) * 100;
+    fb("cmp-fb", "ok", "i", `ที่ B = ${f(I.B, 2)} m: qu ของ Terzaghi ${d >= 0 ? "สูงกว่า" : "ต่ำกว่า"}สมการทั่วไป ${f(Math.abs(d), 1)}% — ต่างเพราะสมมติฐานต่างกัน (ฐานผิวหยาบ/ไม่คิดกำลังเฉือนของดินเหนือระดับฐาน) ไม่ใช่เพราะคำนวณผิด`);
+  }
+  $("cmp-fix").addEventListener("click", () => { $("c-L").value = $("c-B").value; $("c-M").value = 0; $("c-beta").value = 0; renderCalc(); });
 
   // ---------- Data Sheet ----------
   const DS = [["Nc", "Nc", "(Nq − 1) cot φ′", .01], ["Nq", "Nq", "tan²(45 + φ′/2) e^(π tan φ′)", .01], ["Ng", "Nγ", "2(Nq + 1) tan φ′", .01],
