@@ -377,6 +377,23 @@ const MATERIALS_DATA = [
   {
     courseId: "foundation",
     type: "Virtual Lab",
+    labCode: "FDN 00",
+    astmCode: "Site Investigation · พารามิเตอร์⁠ออกแบบ", // ⁠ = word joiner กันคำไทยขาดกลางคำบนมือถือ
+    title: "Site Investigation (จากหลุมเจาะสำรวจ สู่พารามิเตอร์ออกแบบ)",
+    description: "อ่าน Boring Log หาระดับน้ำใต้ดิน ปรับแก้ค่า SPT เป็น N60 และ (N1)60 แล้วประเมิน φ′ ของทราย 2 วิธี หา cu ของดินเหนียวจาก Vane Shear (แก้ด้วย Bjerrum λ ตรวจกับช่วงจาก CI) สรุปพารามิเตอร์ของชั้นที่ฐานวางส่งต่อ FDN 01 และอ่าน RQD ของแกนหิน — มีแท็บเครื่องคิดเลขและแท็บฝึกคำนวณ Data Sheet",
+    tag: "HTML5 Simulation",
+    url: "labs/foundation-00-site-investigation.html",
+    image: "images/labs/foundation-00.jpg?v=1",
+    objectives: [ // ตรงกับเป้าหมายการเรียนรู้ใน spec FDN 00 §1
+      "อ่าน Boring Log: ชั้นดิน ระดับน้ำ ชนิดตัวอย่าง และผลทดสอบที่ใช้กับแต่ละชั้น (SPT ในทราย ; Vane ในดินเหนียว)",
+      "ปรับแก้ค่า SPT เป็น N60 และ (N1)60 แล้วประเมิน φ′ ของทรายด้วยสหสัมพันธ์ 2 วิธี โดยใช้ค่า N ให้ถูกชุดกับสมการ",
+      "ประเมิน cu ของดินเหนียวจาก Vane Shear แก้ด้วย Bjerrum λ และตรวจความสมเหตุสมผลด้วยช่วงจาก CI",
+      "สรุปพารามิเตอร์ออกแบบ (γ, φ′, cu, ระดับน้ำ) ของชั้นที่ฐานวาง — ชุดเดียวกับที่ใช้ออกแบบฐานใน FDN 01 ; อ่าน RQD ของแกนหิน"
+    ]
+  },
+  {
+    courseId: "foundation",
+    type: "Virtual Lab",
     labCode: "FDN 01",
     astmCode: "Bearing Capacity · สมการ\u2060ทั่วไป", // \u2060 = word joiner กันคำไทยขาดกลางคำบนมือถือ
     title: "Bearing Capacity (ภารกิจออกแบบฐานรากตื้น)",
