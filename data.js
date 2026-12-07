@@ -378,7 +378,7 @@ const MATERIALS_DATA = [
     courseId: "foundation",
     type: "Virtual Lab",
     labCode: "FDN 01",
-    astmCode: "Meyerhof / Das",
+    astmCode: "Bearing Capacity · สมการ\u2060ทั่วไป", // \u2060 = word joiner กันคำไทยขาดกลางคำบนมือถือ
     title: "Bearing Capacity (ภารกิจออกแบบฐานรากตื้น)",
     description: "รับงานจากผู้ออกแบบ เลือกตาราง N ให้ตรงกับสมการ หาตัวคูณรูปร่าง ความลึก ความเอียง ปรับตามระดับน้ำใต้ดิน แล้วออกแบบขนาดฐานให้ FS ผ่าน (ดินเหนียวตรวจระยะสั้น φ = 0 ด้วย) — แรงลัพธ์ผ่านจุดศูนย์กลางฐาน (แรงเยื้องศูนย์ดู FDN 02) ; มีแท็บเครื่องคิดเลขสำหรับสาธิตและแท็บฝึกคำนวณ Data Sheet",
     tag: "HTML5 Simulation",
@@ -394,7 +394,7 @@ const MATERIALS_DATA = [
     courseId: "foundation",
     type: "Virtual Lab",
     labCode: "FDN 02",
-    astmCode: "Meyerhof / Das",
+    astmCode: "Bearing Capacity · แรง\u2060เยื้อง\u2060ศูนย์",
     title: "Eccentric Loading (ฐานรากรับโมเมนต์และแรงเยื้องศูนย์)",
     description: "หาแรงลัพธ์และ e ที่ระดับฐาน (รวมน้ำหนักฐาน ดินถม แรงยกน้ำ และ H × ความหนาฐาน) วาดความดันใต้ฐาน ลากกรอบพื้นที่ประสิทธิผล B′ × L′ ทั้งเยื้องทางเดียวและสองทาง คำนวณ Qu แล้วเลือกระหว่างขยายฐานกับวางฐานเยื้องจากเสาให้ผ่านทั้ง FS และเกณฑ์ e — มีแท็บเครื่องคิดเลข (เทียบ Prakash & Saran, Highter & Anders) และแท็บฝึกคำนวณ Data Sheet",
     tag: "HTML5 Simulation",
