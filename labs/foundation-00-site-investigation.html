@@ -563,7 +563,7 @@ const CORE_FDN00 = (() => {
       if (!(bandOf(CI) === b) || Math.abs(CI - b.ci[0]) < 0.02 || Math.abs(CI - b.ci[1]) < 0.02 || w < PL) continue;
       clayL.name = "ดินเหนียว " + b.name.split(" (")[0] + " สีเทา (" + (LL >= 50 ? "CH" : "CL") + ")";
       const lo = b.qu[0] / 2, hi = b.qu[1] / 2;
-      const suspect = sandTop && r() < 0.16;
+      const suspect = sandTop && r() < 0.22;
       let cuT = suspect ? (lo > 0 && r() < 0.5 ? lo * rng(0.35, 0.6, 0.01) : hi * rng(1.6, 2.2, 0.01)) : lo + (hi - lo) * rng(0.2, 0.8, 0.01);
       if (lo === 0 && !suspect) cuT = rng(6, 11, 0.5);
       const vane = r() < 0.5 ? { shape: "rect", d: pickA([50, 55, 65]), iT: 0, iB: 0 } : { shape: "taper", d: pickA([50, 63.5, 65]), iT: 45, iB: 45 };
@@ -572,6 +572,7 @@ const CORE_FDN00 = (() => {
       vane.T = Math.max(2, Math.round(cuT / lam * K * 1000 * 2) / 2);
       const cu = lam * vane.T / K / 1000, inR = cu >= lo * 1.08 && cu <= hi * 0.92, outR = cu < lo * 0.8 || cu > hi * 1.25;
       if (suspect ? !outR : !inR) continue;
+      if (cu > 100 || vane.T / K / 1000 > 100) continue;   // Vane ใช้กับดินเหนียวอ่อน–แข็ง: cu และ cu(VST) ไม่เกินช่วง "แข็ง" (≤ 100 kPa) — อาจารย์ตัดสิน 7 ธ.ค. 2569
       P.clay = { z: zc, LL, PL, w, vane, suspect };
       // หิน: แกนหิน
       const run = pickA([1.0, 1.2, 1.5]), n = rng(5, 10, 1), pcs = [];
