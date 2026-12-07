@@ -146,6 +146,14 @@
     .ntbl tbody tr:nth-child(5n+1) td { border-top-color: #CBD5E1; }
     .ntbl tr.hit td { background: #FEF3C7; font-weight: 700; color: #78350F; }
     #core .hot rect:first-child { transition: fill .15s; }
+    .eta-grid { display: grid; grid-template-columns: minmax(0, 1fr); gap: .7rem; margin-top: .8rem; }
+    .eta-grid > div + div { border-top: 1px solid #FDE68A; padding-top: .6rem; }
+    @media (min-width: 700px) {
+      .eta-grid { grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 0; }
+      .eta-grid > div { padding: 0 .9rem; }
+      .eta-grid > div:first-child { padding-left: 0; } .eta-grid > div:last-child { padding-right: 0; }
+      .eta-grid > div + div { border-top: 0; padding-top: 0; border-left: 1px solid #FDE68A; }
+    }
     @media print { body.print-ds .lab-head, body.print-ds #tab-game, body.print-ds #tab-calc, body.print-ds .no-print { display: none !important; } }
   </style>
 </head>
@@ -641,7 +649,7 @@ const CORE_FDN00 = (() => {
     <tr><td>ไม่ได้จำลอง</td><td>ความลึกหลุมเจาะ (อธิบายในห้อง) · CPT (แล็บแยก) · ขั้นตอนเจาะและเก็บตัวอย่าง (Soil LAB 01)</td></tr></table>`;
   const etaTbl = (title, head, rows) => `<div><h4 style="margin:.2rem 0 .3rem;color:#92400E;font-size:.9rem">${title}</h4><div class="tbl-wrap"><table class="tbl"><tr>${head.map((h, i) => `<th${i < head.length - 1 ? ' style="text-align:left"' : ""}>${h}</th>`).join("")}</tr>${rows.map(r => `<tr>${r.map((c, i) => `<td style="${i === r.length - 1 ? "font-weight:700" : "text-align:left;font-family:inherit;white-space:normal"}">${c}</td>`).join("")}</tr>`).join("")}</table></div></div>`;
   $("b2").innerHTML = etaTbl("ηH — ประสิทธิภาพค้อน (%)", ["ประเทศ", "ชนิดค้อน", "การปล่อยค้อน", "ηH (%)"], C.HAMMERS.map(h => [h.country, h.type, h.release, h.eH]))
-    + `<div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,220px),1fr));gap:.8rem;margin-top:.8rem">`
+    + `<div class="eta-grid">`
     + etaTbl("ηB — ขนาดหลุมเจาะ", ["เส้นผ่านศูนย์กลาง", "ηB"], C.ETA_B.map(b => [b.label, b.v]))
     + etaTbl("ηS — กระบอกเก็บตัวอย่าง", ["ชนิด", "ηS"], C.ETA_S.map(b => [b.label, b.v]))
     + etaTbl("ηR — ความยาวก้านเจาะ", ["ความยาวก้าน", "ηR"], C.ETA_R.map(b => [b.label, b.v])) + `</div>`
