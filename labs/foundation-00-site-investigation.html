@@ -760,9 +760,9 @@ const CORE_FDN00 = (() => {
     const W = 300, cx = 150, cy = 138, R = 112, lo = 25, hi = 50, ang = p => Math.PI * (1 - (Math.min(hi, Math.max(lo, p)) - lo) / (hi - lo));
     const pt = (p, r) => [cx + r * Math.cos(ang(p)), cy - r * Math.sin(ang(p))];
     let out = `<path d="M${cx - R} ${cy} A${R} ${R} 0 0 1 ${cx + R} ${cy}" fill="none" stroke="#E2E8F0" stroke-width="16"/>`;
-    for (let p = lo; p <= hi; p += 5) { const [x, y] = pt(p, R - 14), [x2, y2] = pt(p, R + 8); out += `<line x1="${pt(p, R - 8)[0]}" y1="${pt(p, R - 8)[1]}" x2="${x2}" y2="${y2}" stroke="#64748B"/><text x="${x}" y="${y + 3}" font-size="9" text-anchor="middle" fill="#334155">${p}°</text>`; }
+    for (let p = lo; p <= hi; p += 5) { const [x, y] = pt(p, R - 26), [x2, y2] = pt(p, R + 8); out += `<line x1="${pt(p, R - 8)[0]}" y1="${pt(p, R - 8)[1]}" x2="${x2}" y2="${y2}" stroke="#64748B"/><text x="${x}" y="${y + 3}" font-size="9" text-anchor="middle" fill="#334155">${p}°</text>`; }
     if (show) {
-      const nd = (p, col, lab, lx) => { const [x, y] = pt(p, R - 4); return `<line x1="${cx}" y1="${cy}" x2="${x}" y2="${y}" stroke="${col}" stroke-width="3"/><text x="${lx}" y="${cy + 17}" font-size="10" text-anchor="middle" fill="${col}" font-weight="700">${lab} ${f(p, 1)}°</text>`; };
+      const nd = (p, col, lab, lx) => { const [x, y] = pt(p, R - 40); return `<line x1="${cx}" y1="${cy}" x2="${x}" y2="${y}" stroke="${col}" stroke-width="3"/><text x="${lx}" y="${cy + 17}" font-size="10" text-anchor="middle" fill="${col}" font-weight="700">${lab} ${f(p, 1)}°</text>`; };
       out += nd(a, "#1E40AF", "Peck", cx - 72) + nd(b, "#C2410C", "Schmertmann", cx + 62) + `<circle cx="${cx}" cy="${cy}" r="5" fill="#334155"/>`;
     } else out += `<text x="${cx}" y="${cy - 30}" font-size="10" text-anchor="middle" fill="#94A3B8">เข็มจะขึ้นเมื่อคำนวณถูก</text>`;
     return out;
@@ -839,11 +839,11 @@ const CORE_FDN00 = (() => {
         ${w >= 20 ? `<text x="${x + w / 2}" y="${y + hh / 2 + 3}" font-size="9" text-anchor="middle" fill="#fff" font-weight="700" pointer-events="none">${Math.round(p * 100)}</text>` : ""}</g>`;
       x += p * k;
     });
-    if (x < x1 - 2) out += `<rect x="${x}" y="${y}" width="${x1 - x}" height="${hh}" fill="url(#lost)" stroke="#CBD5E1" stroke-dasharray="3 2"/><text x="${(x + x1) / 2}" y="${y + hh + 10}" font-size="7.5" text-anchor="middle" fill="#92400E">สูญหาย</text>`;
+    if (x < x1 - 2) out += `<rect x="${x}" y="${y}" width="${x1 - x}" height="${hh}" fill="url(#lost)" stroke="#CBD5E1" stroke-dasharray="3 2"/>${x1 - x > 34 ? `<text x="${(x + x1) / 2}" y="${y + hh / 2 + 3}" font-size="9" text-anchor="middle" fill="#92400E" font-weight="600">สูญหาย</text>` : ""}`;
     out = `<defs><pattern id="lost" width="6" height="6" patternUnits="userSpaceOnUse"><path d="M0 6 L6 0" stroke="#D6D3D1"/></pattern></defs>` + out;
     for (let d = 0; d <= P.rock.run + 1e-9; d += 0.1) { const xx = x0 + d * k, maj = Math.abs(d * 2 - Math.round(d * 2)) < 1e-6; out += `<line x1="${xx}" x2="${xx}" y1="${y + hh + 14}" y2="${y + hh + (maj ? 22 : 18)}" stroke="#334155"/>${maj ? `<text x="${xx}" y="${y + hh + 31}" font-size="8" text-anchor="middle" fill="#334155">${f(d, 1)}</text>` : ""}`; }
     out += `<rect x="${x0}" y="10" width="${C.RQD_MIN * k}" height="6" fill="#16A34A"/><text x="${x0 + C.RQD_MIN * k + 5}" y="16" font-size="8.5" fill="#15803D">101.6 mm (4 นิ้ว) — นับเฉพาะท่อนที่ยาวกว่านี้</text>`;
-    out += `<text x="${x1}" y="${y + hh + 31}" font-size="8" text-anchor="end" fill="#334155">m</text>`;
+    out += `<text x="${x0}" y="${y + hh + 44}" font-size="8" fill="#64748B">ระยะตามแกนที่เจาะ (m)</text>`;
     return out;
   }
 
