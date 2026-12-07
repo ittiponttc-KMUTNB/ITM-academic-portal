@@ -726,14 +726,14 @@ const CORE_FDN01 = (() => {
   function nTable(k, hit) {
     const T = NTAB[k], r = x => x.toFixed(2);
     let h = `<thead><tr><th>φ′</th><th>Nc</th><th>Nq</th><th>Nγ</th></tr></thead><tbody>`;
-    for (let p = 0; p <= 50; p++) { const n = T.fn(p); h += `<tr${hit.includes(p) ? ' class="hit"' : ""}><td>${p}</td><td>${r(n.Nc)}</td><td>${r(n.Nq)}</td><td>${r(n.Ng)}</td></tr>`; }
+    for (let p = 0; p <= 50; p++) { const n = T.fn(p), mk = k === "terz" && p === 18 ? "*" : ""; h += `<tr${hit.includes(p) ? ' class="hit"' : ""}><td>${p}</td><td>${r(n.Nc)}${mk}</td><td>${r(n.Nq)}</td><td>${r(n.Ng)}</td></tr>`; }
     return h + "</tbody>";
   }
   function renderNT(scroll) {
     $("n-chips").innerHTML = Object.entries(NTAB).map(([k, T]) => `<button type="button" class="chip" data-nt="${k}" aria-pressed="${st.view === k}">${T.name} (${T.src.replace("Das ตาราง ", "")})</button>`).join("");
     const hit = st.nOk && st.view === "das" ? (P.clay ? [0, P.phi] : [P.phi]) : [];
     $("ntbl").innerHTML = nTable(st.view, hit);
-    $("ntbl-cap").textContent = `${NTAB[st.view].name} — ${NTAB[st.view].src} · ${NTAB[st.view].small}`;
+    $("ntbl-cap").textContent = `${NTAB[st.view].name} — ${NTAB[st.view].src} · ${NTAB[st.view].small}${st.view === "terz" ? " · * φ′ = 18°: Nc = 15.52 ตามสูตร — ในตำราพิมพ์ผิดเป็น 15.12" : ""}`;
     if (scroll && hit.length) { const rows = $("ntbl").querySelectorAll("tr.hit"), row = rows[rows.length - 1]; $("ntbl-wrap").scrollTop = row.offsetTop - 70; }
   }
   $("n-chips").addEventListener("click", e => { const b = e.target.closest("[data-nt]"); if (!b) return; st.view = b.dataset.nt; beep(560, .03); renderNT(true); });
