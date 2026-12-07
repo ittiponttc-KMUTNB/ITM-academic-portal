@@ -225,22 +225,27 @@
 
       <section class="lab-card scene" data-s="3">
         <h2>ตัวคูณรูปร่าง ความลึก ความเอียง</h2>
-        <p class="scene-cmd">หาความเยื้องศูนย์และพื้นที่ประสิทธิผล B′ × L′ ก่อน แล้วคำนวณตัวคูณ F ทั้ง 9 ตัว (ฐานที่ผู้ออกแบบเสนอ)</p>
+        <p class="scene-cmd">ลอง Df และ β บนหน้าตัด ดูว่าตัวคูณเปลี่ยนเมื่อใด แล้วตอบรูปฐานกับสูตร k ของฐานที่เสนอ ก่อนคำนวณตัวคูณ F ทั้ง 9 ตัว</p>
         <div class="grid-m">
-          <div><div class="stage"><svg id="plan" viewBox="0 0 300 230" role="img" aria-label="แปลนฐานรากและพื้นที่ประสิทธิผล"></svg></div>
-            <p class="cap" id="plan-cap"></p></div>
           <div>
-            <h3 class="step-h" style="margin-top:0"><i>1</i>e = M/Q และพื้นที่ประสิทธิผล</h3>
-            <div class="ans-grid g3">
-              <label class="fld"><span>e (m)</span><input id="in-e" type="number" step="any" inputmode="decimal" /></label>
-              <label class="fld"><span>B′ (m)</span><input id="in-Bp" type="number" step="any" inputmode="decimal" /></label>
-              <label class="fld"><span>L′ (m)</span><input id="in-Lp" type="number" step="any" inputmode="decimal" /></label>
-            </div>
-            <div class="acts"><button type="button" class="lab-btn" id="btn-e">ตรวจ</button><span class="cap">ยอมรับ ±0.01 m</span></div>
-            <div class="fb" id="fb3a"></div>
+            <div class="stage"><svg id="sec3" viewBox="0 0 360 230" role="img" aria-label="หน้าตัดฐานราก ลองเปลี่ยน Df และ β"></svg></div>
+            <div class="slider"><label for="sl-Df">Df</label><input type="range" id="sl-Df" min="0.3" max="6" step="0.1" /><b class="mono" id="sl-Dfv"></b></div>
+            <div class="slider"><label for="sl-beta">β</label><input type="range" id="sl-beta" min="0" max="30" step="1" /><b class="mono" id="sl-betav"></b></div>
+            <div class="stage" style="margin-top:.4rem"><svg id="kchart" viewBox="0 0 340 170" role="img" aria-label="กราฟ k กับ Df/B ตามสูตร Hansen"></svg></div>
+            <p class="cap" id="ex-cap"></p>
+            <div class="acts" style="margin-top:.3rem"><button type="button" class="lab-btn outline" id="btn-ex-reset">กลับค่าของโจทย์</button></div>
+          </div>
+          <div>
+            <div class="stage"><svg id="plan" viewBox="0 0 300 190" role="img" aria-label="แปลนฐานราก"></svg></div>
+            <h3 class="step-h"><i>1</i>ฐานที่เสนอเป็นรูปใด (ใช้ B/L ในตัวคูณรูปร่าง)</h3>
+            <div class="picks" id="p-shape"></div>
+            <div class="fb" id="fb3s"></div>
+            <h3 class="step-h"><i>2</i>ฐานที่เสนอใช้ k ในตัวคูณความลึกแบบใด</h3>
+            <div class="picks" id="p-k"></div>
+            <div class="fb" id="fb3k"></div>
           </div>
         </div>
-        <div class="sol" id="sol3a"></div>
+        <div class="note">แล็บนี้ <b>แรงลัพธ์ผ่านจุดศูนย์กลางฐาน</b> (ไม่มีโมเมนต์) จึงใช้ B และ L เต็ม — ถ้ามีโมเมนต์หรือแรงเยื้องศูนย์ ต้องใช้พื้นที่ประสิทธิผล B′ × L′ ดู <a href="foundation-02-eccentric-loading.html">FDN 02 ฐานรากรับแรงเยื้องศูนย์</a> · แรงเอียงจริงมักมาจากแรงราบ H ซึ่งทำให้เกิดโมเมนต์ H × ความหนาฐาน ที่ระดับฐานด้วย</div>
         <div id="q-F" hidden>
           <h3 class="step-h"><i>2</i>ตัวคูณ F (ระยะยาว c′, φ′)</h3>
           <div class="ans-grid g3" id="f-grid"></div>
@@ -289,7 +294,7 @@
           <div class="sol" id="sol4c"></div>
         </div>
         <div id="q-fs" hidden>
-          <h3 class="step-h"><i id="fs-no">3</i>Qu = qu B′ L′ และ FS = Qu / Q (gross)</h3>
+          <h3 class="step-h"><i id="fs-no">3</i>Qu = qu B L และ FS = Qu / Q (gross)</h3>
           <div class="ans-grid g3">
             <label class="fld"><span>Qu ที่ใช้ (kN)</span><input id="in-Qu" type="number" step="any" inputmode="decimal" /></label>
             <label class="fld"><span>FS</span><input id="in-FS" type="number" step="any" inputmode="decimal" /></label>
@@ -304,7 +309,7 @@
 
       <section class="lab-card scene" data-s="5">
         <h2>ออกแบบขนาดฐาน B</h2>
-        <p class="scene-cmd">เลื่อนขนาดฐาน (L = <span id="ratio-t"></span> B, แรงและโมเมนต์คงเดิม) ให้ FS ≥ <span id="fsreq-t"></span> โดยไม่ใหญ่เกินจำเป็น แล้วกดส่งแบบ</p>
+        <p class="scene-cmd">เลื่อนขนาดฐาน (L = <span id="ratio-t"></span> B, แรงคงเดิม) ให้ FS ≥ <span id="fsreq-t"></span> โดยไม่ใหญ่เกินจำเป็น แล้วกดส่งแบบ</p>
         <div class="grid-m">
           <div>
             <div class="slider"><label for="sl-B">B</label><input type="range" id="sl-B" min="0.8" max="5" step="0.1" /><b class="mono" id="sl-Bv"></b></div>
@@ -312,7 +317,7 @@
             <div class="cap" id="g-detail"></div>
             <div class="stage" style="margin-top:.5rem"><svg id="fsb" viewBox="0 0 340 210" role="img" aria-label="กราฟ FS กับขนาดฐาน B"></svg></div>
           </div>
-          <div><div class="stage"><svg id="plan5" viewBox="0 0 300 230" role="img" aria-label="แปลนฐานที่ออกแบบ"></svg></div></div>
+          <div><div class="stage"><svg id="plan5" viewBox="0 0 300 190" role="img" aria-label="แปลนฐานที่ออกแบบ"></svg></div></div>
         </div>
         <div class="acts"><button type="button" class="lab-btn" id="btn-send">ส่งแบบ</button></div>
         <div class="fb" id="fb5"></div>
@@ -344,7 +349,7 @@
         <p class="cap">สองวิธีใช้ตาราง N คนละชุด — เทียบได้ทั้งชุด แต่ห้ามหยิบค่าข้ามชุด (เช่น Nγ ของ Terzaghi มาคูณตัวคูณ F ของสมการทั่วไป)</p>
         <div class="tbl-wrap"><table class="tbl" id="cmp-tbl"></table></div>
         <div class="fb" id="cmp-fb"></div>
-        <div class="nav no-print" id="cmp-fix-wrap" hidden><button type="button" class="lab-btn outline" id="cmp-fix">ตั้ง L = B, M = 0, β = 0 เพื่อให้เทียบได้</button></div>
+        <div class="nav no-print" id="cmp-fix-wrap" hidden><button type="button" class="lab-btn outline" id="cmp-fix">ตั้ง L = B, β = 0 เพื่อให้เทียบได้</button></div>
       </section>
     </div>
 
@@ -405,7 +410,6 @@ const CORE_FDN01 = (() => {
   function terz(inp, mode = "long") {
     const why = [];
     if (Math.abs(inp.L - inp.B) > 1e-6) why.push("L ≠ B (Terzaghi มีสูตรเฉพาะฐานแถบ ฐานจัตุรัส ฐานวงกลม)");
-    if (inp.M) why.push("e > 0 (Terzaghi ไม่มีพื้นที่ประสิทธิผล)");
     if (inp.beta) why.push("β > 0 (Terzaghi ไม่มีตัวคูณความเอียง)");
     const G = calc(inp, mode), n = NT(G.phi), o = { mode, ok: why.length === 0, why, Nc: n.Nc, Nq: n.Nq, Ng: n.Ng, q: G.q, gb: G.gb, wcase: G.wcase };
     o.t1 = 1.3 * G.c * n.Nc; o.t2 = G.q * n.Nq; o.t3 = 0.4 * G.gb * inp.B * n.Ng;
@@ -428,11 +432,12 @@ const CORE_FDN01 = (() => {
     o.mode = mode; o.c = c; o.phi = phi;
     const n = N(phi);
     pick("Nc", n.Nc); pick("Nq", n.Nq); pick("Ng", n.Ng);
-    pick("e", inp.M / inp.Q);
-    pick("eL", inp.ML ? inp.ML / inp.Q : 0);
-    pick("Bp", inp.B - 2 * o.e); pick("Lp", inp.L - 2 * o.eL);
-    const bl = Math.min(o.Bp, o.Lp) / Math.max(o.Bp, o.Lp);
-    o.BL = bl; o.eOk = o.e <= inp.B / 6 + 1e-9 && o.eL <= inp.L / 6 + 1e-9;
+    /* แรงลัพธ์ผ่านจุดศูนย์กลางฐาน (spec ข้อ 10.10) — แรงเยื้องศูนย์อยู่ใน FDN 02
+       e ภายใน (inp._M) ใช้เฉพาะ group() คัดโจทย์ให้ค่าเดิมทุกกลุ่ม ; หน้าจอไม่ส่งค่านี้ */
+    const e = (inp._M || 0) / inp.Q;
+    o.Bw = inp.B - 2 * e; o.Lw = inp.L;
+    const bl = Math.min(o.Bw, o.Lw) / Math.max(o.Bw, o.Lw);
+    o.BL = bl; o.eOk = e <= inp.B / 6 + 1e-9;
     pick("Fcs", 1 + bl * (o.Nq / o.Nc)); pick("Fqs", 1 + bl * t); pick("Fgs", 1 - 0.4 * bl);
     const dfb = inp.Df / inp.B;
     pick("k", dfb <= 1 ? dfb : Math.atan(dfb));
@@ -453,9 +458,9 @@ const CORE_FDN01 = (() => {
     else { o.wcase = 2; pick("q", inp.g * inp.Df); pick("gb", inp.g); }
     o.t1 = o.c * o.Nc * o.Fcs * o.Fcd * o.Fci;
     o.t2 = o.q * o.Nq * o.Fqs * o.Fqd * o.Fqi;
-    o.t3 = 0.5 * o.gb * o.Bp * o.Ng * o.Fgs * o.Fgd * o.Fgi;
+    o.t3 = 0.5 * o.gb * o.Bw * o.Ng * o.Fgs * o.Fgd * o.Fgi;
     pick("qu", o.t1 + o.t2 + o.t3);
-    pick("Qu", o.qu * o.Bp * o.Lp);
+    pick("Qu", o.qu * o.Bw * o.Lw);
     pick("FS", o.Qu / inp.Q);
     o.qall = o.qu / inp.FS; o.Qall = o.Qu / inp.FS;
     o.pass = o.FS >= inp.FS - 1e-9 && o.eOk;
@@ -481,7 +486,7 @@ const CORE_FDN01 = (() => {
   }
   function example() {
     return finish({ name: "ตัวอย่าง (ใน spec)", soil: "ทรายปนตะกอน แน่นปานกลาง", clay: false, c: 10, phi: 30, su: 0, g: 18.0, gs: 19.5, dw: 2.5, Df: 1.5,
-      B: 2.2, ratio: 1, Q: 1600, M: 240, beta: 10, FS: 3 });
+      B: 2.2, ratio: 1, Q: 1600, beta: 10, FS: 3 });
   }
   function group(g) {
     if (!g) return example();
@@ -500,13 +505,15 @@ const CORE_FDN01 = (() => {
       const eT = r() < 0.35 ? 0 : rng(0.1, 0.25, 0.05);
       inp.FS = 3;
       // Q ให้ FS ของฐานที่เสนอ อยู่ 2.3–4.2 (บางกลุ่มผ่าน บางกลุ่มไม่ผ่าน)
-      finish(inp); inp.M = 0; inp.Q = 1;
-      const unit = govern(Object.assign({}, inp, { M: 0 }));   // e = 0 เพื่อประมาณ
+      finish(inp); inp._M = 0; inp.Q = 1;
+      const unit = govern(inp);   // e = 0 เพื่อประมาณ
       const target = 2.3 + r() * 1.9;
       inp.Q = Math.max(200, Math.round(unit.gov.Qu / target / 50) * 50);
-      inp.M = r2(inp.Q * eT, 0);
+      // คัดโจทย์ด้วย e เดิม (ก่อนข้อ 10.10) เพื่อให้ค่าอื่นของทุกกลุ่มไม่เปลี่ยน แล้วตัด e ทิ้ง
+      inp._M = r2(inp.Q * eT, 0);
       const G = govern(inp).gov, bm = bMin(inp);
       if (inp.Q > 4000 || !G.eOk || bm === null || bm < 1.2 || bm > 4.0 || inp.beta >= inp.phi) continue;
+      delete inp._M;
       inp.name = "กลุ่ม " + g;
       return inp;
     }
@@ -563,13 +570,13 @@ const CORE_FDN01 = (() => {
   document.addEventListener("click", e => { const b = e.target.closest("[data-book]"); if (b) $(b.dataset.book).classList.toggle("open"); });
 
   $("b1").innerHTML = `<table>
-    <tr><td>สมการทั่วไป</td><td>qu = c′ Nc Fcs Fcd Fci + q Nq Fqs Fqd Fqi + ½ γ̄ B′ Nγ Fγs Fγd Fγi</td></tr>
+    <tr><td>สมการทั่วไป</td><td>qu = c′ Nc Fcs Fcd Fci + q Nq Fqs Fqd Fqi + ½ γ̄ B Nγ Fγs Fγd Fγi · แรงลัพธ์ผ่านจุดศูนย์กลางฐาน</td></tr>
     <tr><td>Nq, Nc, Nγ</td><td>Nq = tan²(45 + φ′/2)·e^(π tan φ′) · Nc = (Nq − 1) cot φ′ · Nγ = 2(Nq + 1) tan φ′ (Vesić) · φ = 0: Nc = 5.14, Nq = 1, Nγ = 0</td></tr>
-    <tr><td>รูปร่าง (De Beer)</td><td>Fcs = 1 + (B′/L′)(Nq/Nc) · Fqs = 1 + (B′/L′) tan φ′ · Fγs = 1 − 0.4 (B′/L′)</td></tr>
-    <tr><td>ความลึก (Hansen)</td><td>k = Df/B (Df/B ≤ 1) หรือ tan⁻¹(Df/B) เป็นเรเดียน (Df/B &gt; 1) · Fqd = 1 + 2 tan φ′ (1 − sin φ′)² k · Fcd = Fqd − (1 − Fqd)/(Nc tan φ′) · φ = 0: Fcd = 1 + 0.4k · Fγd = 1 · ใช้ B เต็ม</td></tr>
+    <tr><td>รูปร่าง (De Beer)</td><td>Fcs = 1 + (B/L)(Nq/Nc) · Fqs = 1 + (B/L) tan φ′ · Fγs = 1 − 0.4 (B/L) · B = ด้านแคบ · ฐานแถบ B/L → 0 ได้ 1 ทั้งสามตัว</td></tr>
+    <tr><td>ความลึก (Hansen)</td><td>k = Df/B (Df/B ≤ 1) หรือ tan⁻¹(Df/B) เป็นเรเดียน (Df/B &gt; 1) · Fqd = 1 + 2 tan φ′ (1 − sin φ′)² k · Fcd = Fqd − (1 − Fqd)/(Nc tan φ′) · φ = 0: Fcd = 1 + 0.4k · Fγd = 1</td></tr>
     <tr><td>ความเอียง (Meyerhof &amp; Hanna)</td><td>Fci = Fqi = (1 − β°/90°)² · Fγi = (1 − β/φ′)²</td></tr>
     <tr><td>น้ำใต้ดิน</td><td>γ′ = γsat − 9.81 · กรณี 1 (dw ≤ Df): q = γ dw + γ′(Df − dw), γ̄ = γ′ · กรณี 3 (0 &lt; d = dw − Df &lt; B): q = γ Df, γ̄ = γ′ + (d/B)(γ − γ′) · กรณี 2 (d ≥ B): q = γ Df, γ̄ = γ</td></tr>
-    <tr><td>เยื้องศูนย์</td><td>e = M/Q ≤ B/6 · B′ = B − 2e, L′ = L · Qu = qu B′ L′</td></tr>
+    <tr><td>กำลังรับน้ำหนักรวม</td><td>Qu = qu × B × L · มีโมเมนต์/แรงเยื้องศูนย์ → พื้นที่ประสิทธิผล B′ × L′ (FDN 02)</td></tr>
     <tr><td>ความปลอดภัย</td><td>FS = Qu / Q (gross) ≥ FS กำหนด · qall = qu / FS · ดินเหนียว: ตรวจทั้งระยะสั้น (su, φ = 0, หน่วยแรงรวม) และระยะยาว (c′, φ′) ใช้ค่าที่น้อยกว่า</td></tr>
     <tr><td>หน่วย</td><td>kPa = kN/m² เป็นหลัก ; 1 t/m² = 9.81 kPa</td></tr>
     <tr><td>ไม่ได้จำลอง</td><td>ดินสองชั้น ฐานบนลาด แรงแผ่นดินไหว การวิบัติแบบเฉพาะที่/เจาะทะลุ (local/punching) และการทรุดตัว</td></tr></table>`;
@@ -584,7 +591,7 @@ const CORE_FDN01 = (() => {
     let out = `<rect x="0" y="0" width="${W}" height="${gy}" fill="#F8FAFC"/>`;
     out += `<rect x="0" y="${gy}" width="${W}" height="${H - gy}" fill="var(--soil)"/>`;
     if (hasW) out += `<rect x="0" y="${wy}" width="${W}" height="${H - wy}" fill="var(--soil-w)" opacity=".85"/><line x1="0" x2="${W}" y1="${wy}" y2="${wy}" stroke="var(--water)" stroke-width="1.5"/>
-      <path d="M${W - 40} ${wy - 9} h12 l-6 8 z" fill="var(--water)"/><text x="${W - 24}" y="${wy - 2}" font-size="10" fill="var(--water)">dw = ${f(I.dw, 1)} m</text>`;
+      <path d="M${W - 92} ${wy - 9} h12 l-6 8 z" fill="var(--water)"/><text x="${W - 6}" y="${wy - 2}" font-size="10" text-anchor="end" fill="var(--water)">dw = ${f(I.dw, 1)} m</text>`;
     out += `<line x1="0" x2="${W}" y1="${gy}" y2="${gy}" stroke="#78716C" stroke-width="2"/>`;
     if (o.wedge) out += wedgePath(cx, by, bw, I.phi, s);
     if (o.depthLine) { const yy = by + B * s; out += `<line x1="20" x2="${W - 20}" y1="${yy}" y2="${yy}" stroke="#7C2D12" stroke-dasharray="5 4"/><text x="24" y="${yy - 3}" font-size="10" fill="#7C2D12">Df + B</text>`; }
@@ -592,9 +599,10 @@ const CORE_FDN01 = (() => {
     out += `<rect x="${cx - bw / 2}" y="${by - ft}" width="${bw}" height="${ft}" fill="var(--conc)" stroke="#57534E"/>`;
     out += `<rect x="${cx - 9}" y="${gy - 14}" width="18" height="${by - ft - gy + 14}" fill="#D6D3D1" stroke="#57534E"/>`;
     // ลูกศรแรง (เอียง β)
-    const bt = (I.beta || 0) * Math.PI / 180, ex = (o.eShow || 0) * s, ax = cx + ex, ay = gy - 16, Lr = 26;
+    const bt = (I.beta || 0) * Math.PI / 180, ax = cx, ay = gy - 16, Lr = 26;
     out += `<line x1="${ax - Lr * Math.sin(bt)}" y1="${ay - Lr * Math.cos(bt)}" x2="${ax}" y2="${ay}" stroke="#B91C1C" stroke-width="3"/><path d="M${ax} ${ay} l-5 -9 h10 z" fill="#B91C1C" transform="rotate(${-I.beta || 0} ${ax} ${ay})"/>`;
     out += `<text x="${ax + 8}" y="${ay - 14}" font-size="10" fill="#B91C1C">Q${I.beta ? `, β = ${I.beta}°` : ""}</text>`;
+    if (o.center) out += `<line x1="${cx}" x2="${cx}" y1="${gy}" y2="${by}" stroke="#B91C1C" stroke-dasharray="2 3" opacity=".7"/><text x="${cx + 8}" y="${ay - 2}" font-size="9" fill="#B91C1C">ผ่านจุดศูนย์กลางฐาน</text>`;
     // มิติ
     out += `<line x1="${cx - bw / 2 - 22}" x2="${cx - bw / 2 - 22}" y1="${gy}" y2="${by}" stroke="#334155"/><text x="${cx - bw / 2 - 26}" y="${(gy + by) / 2 + 3}" font-size="10" text-anchor="end" fill="#334155">Df = ${f(I.Df, 1)}</text>`;
     out += `<line x1="${cx - bw / 2}" x2="${cx + bw / 2}" y1="${by + 10}" y2="${by + 10}" stroke="#334155"/><text x="${cx}" y="${by + 21}" font-size="10" text-anchor="middle" fill="#334155">B = ${f(B, 2)} m</text>`;
@@ -617,32 +625,28 @@ const CORE_FDN01 = (() => {
       <polygon points="${P([[2 * cx - exR, by], ...left])}" fill="#FED7AA" opacity=".7" stroke="#C2410C"/>
       <line x1="${exR}" y1="${by}" x2="${apex[0]}" y2="${apex[1]}" stroke="#C2410C" stroke-dasharray="3 3"/><line x1="${2 * cx - exR}" y1="${by}" x2="${apex[0]}" y2="${apex[1]}" stroke="#C2410C" stroke-dasharray="3 3"/></g>`;
   }
-  // แปลน: ฐาน B×L, จุดแรงลัพธ์ e, พื้นที่ประสิทธิผล
-  function planSVG(B, L, e, showEff) {
-    const W = 300, H = 230, s = Math.min(190 / B, 170 / L), cx = 150, cy = 112, w = B * s, h = L * s;
-    let out = `<rect x="${cx - w / 2}" y="${cy - h / 2}" width="${w}" height="${h}" fill="#E7E5E4" stroke="#57534E" stroke-width="1.5"/>`;
-    if (showEff) { const bp = (B - 2 * e) * s; out += `<rect x="${cx + w / 2 - bp}" y="${cy - h / 2}" width="${bp}" height="${h}" fill="#BFDBFE" opacity=".8" stroke="var(--lab-color)" stroke-dasharray="5 3"/>
-      <text x="${cx + w / 2 - bp / 2}" y="${cy - h / 2 + 14}" font-size="10" text-anchor="middle" fill="var(--lab-color)">B′ × L′</text>`; }
-    out += `<rect x="${cx - 12}" y="${cy - 12}" width="24" height="24" fill="#D6D3D1" stroke="#57534E"/>`;
-    out += `<line x1="${cx - w / 2 - 6}" x2="${cx + w / 2 + 6}" y1="${cy}" y2="${cy}" stroke="#94A3B8" stroke-dasharray="2 3"/><line y1="${cy - h / 2 - 6}" y2="${cy + h / 2 + 6}" x1="${cx}" x2="${cx}" stroke="#94A3B8" stroke-dasharray="2 3"/>`;
-    if (e > 0 && showEff) out += `<circle cx="${cx + e * s}" cy="${cy}" r="5" fill="#B91C1C"/><line x1="${cx}" x2="${cx + e * s}" y1="${cy + 22}" y2="${cy + 22}" stroke="#B91C1C"/><text x="${cx + e * s / 2}" y="${cy + 34}" font-size="10" text-anchor="middle" fill="#B91C1C">e = ${f(e, 3)} m</text>`;
-    else out += `<circle cx="${cx}" cy="${cy}" r="4" fill="#B91C1C"/>`;
-    out += `<text x="${cx}" y="${cy + h / 2 + 16}" font-size="11" text-anchor="middle" fill="#334155">B = ${f(B, 2)} m</text>`;
-    out += `<text x="${cx - w / 2 - 6}" y="${cy}" font-size="11" text-anchor="end" fill="#334155" dominant-baseline="middle">L = ${f(L, 2)}</text>`;
-    out += `<text x="${W - 8}" y="16" font-size="10" text-anchor="end" fill="#64748B">M ในทิศ B</text>`;
+  // แปลน: ฐาน B×L (shape = "strip" | "square" | "rect" | null = ตามขนาดจริง) แรงลัพธ์ผ่านจุดศูนย์กลาง
+  function planSVG(B, L, shape) {
+    const W = 300, H = 190, Lv = shape === "strip" ? Math.max(L, B) * 4 : shape === "square" ? B : shape === "rect" && L <= B * 1.0001 ? B * 1.4 : L;
+    const s = Math.min(150 / B, 140 / Lv, 240 / Lv), cx = 150, cy = 88, w = B * s, h = Math.min(Lv * s, 160), cut = Lv * s > 160;
+    let out = `<rect x="${cx - w / 2}" y="${cy - h / 2}" width="${w}" height="${h}" fill="#E7E5E4" stroke="#57534E" stroke-width="1.5"${cut ? ' stroke-dasharray="6 3"' : ""}/>`;
+    out += `<rect x="${cx - 10}" y="${cy - 10}" width="20" height="20" fill="#D6D3D1" stroke="#57534E"/><circle cx="${cx}" cy="${cy}" r="4" fill="#B91C1C"/>`;
+    out += `<text x="${cx}" y="${cy + h / 2 + 14}" font-size="11" text-anchor="middle" fill="#334155">B = ${f(B, 2)} m</text>`;
+    out += `<text x="${cx - w / 2 - 6}" y="${cy}" font-size="11" text-anchor="end" fill="#334155" dominant-baseline="middle">${shape === "strip" ? "L ≫ B" : `L = ${f(Lv, 2)}`}</text>`;
+    out += `<text x="${W - 8}" y="14" font-size="10" text-anchor="end" fill="#64748B">${shape ? SHAPES[shape][0] : "แปลนฐาน"} · ● แรงลัพธ์ที่ศูนย์กลาง</text>`;
     return out;
   }
   // กราฟ FS–B
   function fsbChart(I, Bcur) {
     const W = 340, H = 210, x0 = 38, x1 = 328, y0 = 180, y1 = 12, ba = 0.8, bb = 5, pts = [];
-    for (let B = ba; B <= bb + 1e-9; B += 0.1) { const G = C.govern(C.withB(I, C.r2(B, 1))).gov; pts.push([B, G.eOk ? G.FS : NaN]); }
+    for (let B = ba; B <= bb + 1e-9; B += 0.1) { const G = C.govern(C.withB(I, C.r2(B, 1))).gov; pts.push([B, G.FS]); }
     const fm = Math.max(6, I.FS * 2), X = b => x0 + (b - ba) / (bb - ba) * (x1 - x0), Y = v => y0 - Math.min(v, fm) / fm * (y0 - y1);
     let out = `<rect x="${x0}" y="${y1}" width="${x1 - x0}" height="${y0 - y1}" fill="#fff" stroke="#CBD5E1"/>`;
     for (let v = 0; v <= fm; v += fm > 8 ? 2 : 1) out += `<line x1="${x0}" x2="${x1}" y1="${Y(v)}" y2="${Y(v)}" stroke="#F1F5F9"/><text x="${x0 - 4}" y="${Y(v) + 3}" font-size="9" text-anchor="end" fill="#64748B">${v}</text>`;
     for (let b = 1; b <= 5; b++) out += `<text x="${X(b)}" y="${y0 + 13}" font-size="9" text-anchor="middle" fill="#64748B">${b}</text>`;
     out += `<line x1="${x0}" x2="${x1}" y1="${Y(I.FS)}" y2="${Y(I.FS)}" stroke="#B91C1C" stroke-dasharray="5 4"/><text x="${x0 + 4}" y="${Y(I.FS) - 4}" font-size="10" fill="#B91C1C">FS = ${I.FS}</text>`;
     out += `<polyline points="${pts.filter(p => Number.isFinite(p[1]) && p[1] <= fm).map(p => `${X(p[0]).toFixed(1)},${Y(p[1]).toFixed(1)}`).join(" ")}" fill="none" stroke="var(--lab-color)" stroke-width="2.2"/>`;
-    if (Bcur) { const G = C.govern(C.withB(I, Bcur)).gov; if (G.eOk) out += `<circle cx="${X(Bcur)}" cy="${Y(G.FS)}" r="5.5" fill="#F59E0B" stroke="#fff" stroke-width="1.5"/>`; }
+    if (Bcur) { const G = C.govern(C.withB(I, Bcur)).gov; out += `<circle cx="${X(Bcur)}" cy="${Y(G.FS)}" r="5.5" fill="#F59E0B" stroke="#fff" stroke-width="1.5"/>`; }
     out += `<text x="${(x0 + x1) / 2}" y="${H - 2}" font-size="10" text-anchor="middle" fill="#334155">B (m)</text>`;
     return out;
   }
@@ -651,13 +655,13 @@ const CORE_FDN01 = (() => {
   let g = 0, P = null, R = null, st = null, scene = 1, maxScene = 1;
   const NAMES = ["รับงาน", "ตัวคูณ N", "รูปร่าง ความลึก ความเอียง", "น้ำใต้ดินและ qu", "ออกแบบ B"];
   function newState() {
-    return { show: {}, cond: null, condFirst: null, tbl: null, tblFirst: null, view: "terz", nOk: false, nFirst: null, eOk: false, eFirst: null, fOk: false, fFirst: null,
+    return { show: {}, cond: null, condFirst: null, tbl: null, tblFirst: null, view: "terz", nOk: false, nFirst: null, sh: null, shFirst: null, shPick: null, kf: null, kFirst: null, exDf: P.Df, exBeta: P.beta, fOk: false, fFirst: null,
       wc: null, wcFirst: null, quOk: false, quFirst: null, qsOk: false, qsFirst: null, fsOk: false, fsFirst: null, Bd: null, design: null };
   }
   function canLeave(s) {
     if (s === 1) return st.cond === "ok";
     if (s === 2) return st.tbl === "ok" && st.nOk;
-    if (s === 3) return st.eOk && st.fOk;
+    if (s === 3) return st.sh === "ok" && st.kf === "ok" && st.fOk;
     if (s === 4) return st.fsOk;
     return true;
   }
@@ -688,9 +692,9 @@ const CORE_FDN01 = (() => {
     const F = [["ชนิดดิน", P.soil, 1], ["c′", `${f(P.c, 0)} kPa`], ["φ′", `${P.phi}°`]];
     if (P.clay) F.push(["su (UU)", `${f(P.su, 0)} kPa`]);
     F.push(["γ เหนือน้ำ", `${f(P.g, 1)} kN/m³`], ["γsat", `${f(P.gs, 1)} kN/m³`], ["ระดับน้ำ dw", `${f(P.dw, 1)} m`], ["Df", `${f(P.Df, 1)} m`],
-      ["ฐานที่เสนอ B × L", `${f(P.B, 2)} × ${f(P.L, 2)} m`, 1], ["Q (ตั้ง)", kn(P.Q), 1], ["M (ทิศ B)", `${f(P.M, 0)} kN·m`], ["β แรงเอียง", `${P.beta}°`], ["FS กำหนด", `${P.FS}`]);
+      ["ฐานที่เสนอ B × L", `${f(P.B, 2)} × ${f(P.L, 2)} m`, 1], ["Q (ตั้ง)", kn(P.Q), 1], ["β แรงเอียง", `${P.beta}°`], ["FS กำหนด", `${P.FS}`]);
     $("facts").innerHTML = F.map(([a, b, hi]) => `<div class="fact${hi ? " hi" : ""}"><span>${a}</span><b>${b}</b></div>`).join("") +
-      `<div class="fact" style="grid-column:1/-1"><span>หมายเหตุ</span><b style="font-family:inherit;font-size:.82rem;font-weight:500">Q รวมน้ำหนักฐานและดินถมแล้ว · ${P.clay ? "ผลทดสอบ UU ให้ su และ CU/CD ให้ c′, φ′" : "ผลทดสอบแรงเฉือนแบบระบายน้ำ (CD/Direct shear)"}</b></div>`;
+      `<div class="fact" style="grid-column:1/-1"><span>หมายเหตุ</span><b style="font-family:inherit;font-size:.82rem;font-weight:500">Q รวมน้ำหนักฐานและดินถมแล้ว แรงลัพธ์ผ่านจุดศูนย์กลางฐาน (ไม่มีโมเมนต์) · ${P.clay ? "ผลทดสอบ UU ให้ su และ CU/CD ให้ c′, φ′" : "ผลทดสอบแรงเฉือนแบบระบายน้ำ (CD/Direct shear)"}</b></div>`;
     const opts = [["short", "ระยะสั้นอย่างเดียว", "su, φ = 0 (หน่วยแรงรวม)"], ["long", "ระยะยาวอย่างเดียว", "c′, φ′ (หน่วยแรงประสิทธิผล)"], ["both", "ตรวจทั้งสอง ใช้ค่าวิกฤต", "ระยะสั้นและระยะยาว"]];
     $("p-cond").innerHTML = opts.map(([k, a, b]) => `<button type="button" class="pick${st.cond === "ok" && k === corrCond() ? " good" : ""}" data-cond="${k}">${a}<small>${b}</small></button>`).join("");
     if (st.cond === "ok") showCondSol(true);
@@ -776,50 +780,89 @@ const CORE_FDN01 = (() => {
   // ---------- ฉาก 3 ----------
   const FKEYS = [["Fcs", "Fcs"], ["Fqs", "Fqs"], ["Fgs", "Fγs"], ["Fcd", "Fcd"], ["Fqd", "Fqd"], ["Fgd", "Fγd"], ["Fci", "Fci"], ["Fqi", "Fqi"], ["Fgi", "Fγi"]];
   $("f-grid").innerHTML = FKEYS.map(([k, l]) => `<label class="fld"><span>${l}</span><input id="in-${k}" type="number" step="any" inputmode="decimal" /></label>`).join("");
+  const kOf = dfb => (dfb <= 1 ? dfb : Math.atan(dfb));
+  const corrShape = () => (Math.abs(P.ratio - 1) < 1e-9 ? "square" : "rect");
+  const corrK = () => (P.Df / P.B <= 1 ? "lin" : "atan");
+  const SHAPES = { strip: ["ฐานแถบ (strip)", "L ≫ B → B/L ≈ 0 → Fcs = Fqs = Fγs = 1"], square: ["ฐานสี่เหลี่ยมจัตุรัส", "L = B → B/L = 1"], rect: ["ฐานสี่เหลี่ยมผืนผ้า", "L > B → 0 < B/L < 1"] };
+  const KOPTS = { lin: ["k = Df/B", "ใช้เมื่อ Df/B ≤ 1"], atan: ["k = tan⁻¹(Df/B) เป็นเรเดียน", "ใช้เมื่อ Df/B > 1"], deg: ["k = tan⁻¹(Df/B) เป็นองศา", "มุมเป็นองศา"] };
+  // กราฟ k–Df/B (Hansen): เส้นตรงถึง 1 แล้วเปลี่ยนเป็น tan⁻¹ (k กระโดดลงที่ Df/B = 1)
+  function kChart(cur) {
+    const x0 = 34, x1 = 330, y0 = 140, y1 = 12, xm = 3, ym = 1.3, X = v => x0 + v / xm * (x1 - x0), Y = v => y0 - v / ym * (y0 - y1);
+    let out = `<rect x="${x0}" y="${y1}" width="${x1 - x0}" height="${y0 - y1}" fill="#fff" stroke="#CBD5E1"/>`;
+    for (let v = 0; v <= 1.21; v += 0.4) out += `<line x1="${x0}" x2="${x1}" y1="${Y(v)}" y2="${Y(v)}" stroke="#F1F5F9"/><text x="${x0 - 4}" y="${Y(v) + 3}" font-size="9" text-anchor="end" fill="#64748B">${v.toFixed(1)}</text>`;
+    for (let v = 0; v <= 3; v++) out += `<text x="${X(v)}" y="${y0 + 12}" font-size="9" text-anchor="middle" fill="#64748B">${v}</text>`;
+    out += `<line x1="${X(1)}" x2="${X(1)}" y1="${y1}" y2="${y0}" stroke="#B91C1C" stroke-dasharray="4 3"/><text x="${X(1) + 4}" y="${y1 + 11}" font-size="9" fill="#B91C1C">Df/B = 1 สูตรเปลี่ยน</text>`;
+    out += `<line x1="${X(0)}" y1="${Y(0)}" x2="${X(1)}" y2="${Y(1)}" stroke="var(--lab-color)" stroke-width="2.2"/>`;
+    const at = []; for (let v = 1; v <= 3.0001; v += 0.05) at.push(`${X(v).toFixed(1)},${Y(Math.atan(v)).toFixed(1)}`);
+    out += `<polyline points="${at.join(" ")}" fill="none" stroke="var(--lab-color)" stroke-width="2.2"/>`;
+    out += `<text x="${X(0.08)}" y="${Y(0.85)}" font-size="9" fill="var(--lab-color)">k = Df/B</text><text x="${X(1.6)}" y="${Y(0.62)}" font-size="9" fill="var(--lab-color)">k = tan⁻¹(Df/B) rad</text>`;
+    const c = Math.min(cur, xm); out += `<circle cx="${X(c)}" cy="${Y(kOf(c))}" r="5.5" fill="#F59E0B" stroke="#fff" stroke-width="1.5"/>`;
+    out += `<text x="${(x0 + x1) / 2}" y="${168}" font-size="10" text-anchor="middle" fill="#334155">Df/B</text><text x="10" y="${(y0 + y1) / 2}" font-size="10" fill="#334155" transform="rotate(-90 10 ${(y0 + y1) / 2})" text-anchor="middle">k</text>`;
+    return out;
+  }
+  function renderEx() {
+    const I = Object.assign({}, P, { Df: st.exDf, beta: st.exBeta }), dfb = st.exDf / P.B;
+    $("sec3").innerHTML = sectionSVG(I, P.B, { center: true });
+    $("sl-Df").max = String(Math.max(3, C.r2(P.B * 3, 1))); $("sl-Df").value = st.exDf; $("sl-beta").value = st.exBeta;
+    $("sl-Dfv").textContent = `${f(st.exDf, 1)} m`; $("sl-betav").textContent = `${st.exBeta}°`;
+    $("kchart").innerHTML = kChart(dfb);
+    const bw = st.exBeta >= P.phi ? ` · β ≥ φ′ (${P.phi}°) → Fγi = 0 พจน์ γ หายทั้งพจน์` : "";
+    $("ex-cap").textContent = `ลองค่า: Df/B = ${f(st.exDf, 1)}/${f(P.B, 2)} = ${f(dfb, 3)} → k = ${f(kOf(dfb), 4)}${dfb > 1 ? " (rad)" : ""} · β/φ′ = ${st.exBeta}/${P.phi}${bw} — ค่าที่ลองไม่ใช่คำตอบ ฐานที่เสนอใช้ Df = ${f(P.Df, 1)} m, β = ${P.beta}°`;
+  }
+  $("sl-Df").addEventListener("input", () => { st.exDf = Number($("sl-Df").value); renderEx(); });
+  $("sl-beta").addEventListener("input", () => { st.exBeta = Number($("sl-beta").value); renderEx(); });
+  $("btn-ex-reset").addEventListener("click", () => { st.exDf = P.Df; st.exBeta = P.beta; beep(480, .04); renderEx(); });
   function render3() {
-    $("plan").innerHTML = planSVG(P.B, P.L, R.long.e, st.eOk);
-    $("plan-cap").textContent = st.eOk ? `พื้นที่ประสิทธิผล B′ × L′ = ${f(R.long.Bp, 2)} × ${f(R.long.Lp, 2)} m (แรงลัพธ์อยู่กึ่งกลางพื้นที่นี้)` : "M = Q·e ทำให้แรงลัพธ์เยื้องจากศูนย์กลางในทิศ B";
-    $("q-F").hidden = !st.eOk;
-    if (st.eOk) solE({}, true);
+    renderEx();
+    const shp = st.shPick || (st.sh === "ok" ? corrShape() : null);
+    $("plan").innerHTML = planSVG(P.B, P.L, shp);
+    $("p-shape").innerHTML = Object.entries(SHAPES).map(([k, [a, b]]) => `<button type="button" class="pick${st.sh === "ok" && k === corrShape() ? " good" : ""}" data-shape="${k}">${a}<small>${b}</small></button>`).join("");
+    $("p-k").innerHTML = Object.entries(KOPTS).map(([k, [a, b]]) => `<button type="button" class="pick${st.kf === "ok" && k === corrK() ? " good" : ""}" data-kf="${k}">${a}<small>${b}</small></button>`).join("");
+    $("q-F").hidden = !(st.sh === "ok" && st.kf === "ok");
     if (st.fOk) { solF({}, true); $("fd-warn").hidden = false; }
   }
-  function solE(badk, show) {
-    const L = R.long;
-    SOLS.E = () => solE(badk, true);
-    sol("sol3a", [
-      { t: "e = M / Q", v: `${f(P.M, 0)} / ${f(P.Q, 0)} = <b>${f(L.e, 3)} m</b>`, cls: badk.e ? "bad" : (show ? "res" : ""), why: badk.e || "" },
-      { t: "ตรวจ e ≤ B/6 (ดินรับแรงอัดเต็มฐาน)", v: `B/6 = ${f(P.B, 2)}/6 = ${f(P.B / 6, 3)} m → e ${L.e <= P.B / 6 ? "≤" : ">"} B/6 ${L.e <= P.B / 6 ? "✓" : "✗"}`, cls: show ? "res" : "" },
-      { t: "B′ = B − 2e ; L′ = L − 2eL (ไม่มีโมเมนต์ทิศ L)", v: `B′ = ${f(P.B, 2)} − 2(${f(L.e, 3)}) = <b>${f(L.Bp, 3)} m</b> · L′ = <b>${f(L.Lp, 3)} m</b>`, cls: badk.Bp || badk.Lp ? "bad" : (show ? "res" : ""), why: badk.Bp || badk.Lp || "" }], { show: show || st.show.E, key: "E" });
-  }
-  $("btn-e").addEventListener("click", () => {
-    const L = R.long, v = { e: num("in-e"), Bp: num("in-Bp"), Lp: num("in-Lp") }, badk = {};
-    if (!near(v.e, L.e, 0, 0.01)) badk.e = near(v.e, P.Q / Math.max(P.M, 1e-9), 0.02) ? "กลับเศษส่วน — e = M / Q" : "ยังไม่ถูก — e = M / Q (m)";
-    if (!near(v.Bp, L.Bp, 0, 0.01)) badk.Bp = near(v.Bp, P.B - L.e, 0, 0.01) ? "หัก e สองครั้ง (ทั้งสองข้าง): B′ = B − 2e" : "ยังไม่ถูก — B′ = B − 2e";
-    if (!near(v.Lp, L.Lp, 0, 0.01)) badk.Lp = "โมเมนต์อยู่ในทิศ B เท่านั้น — L′ = L";
-    ["e", "Bp", "Lp"].forEach(k => mark("in-" + k, !badk[k]));
-    const ok = !Object.keys(badk).length;
-    if (st.eFirst === null) st.eFirst = ok;
-    if (ok) { st.eOk = true; good(); fb("fb3a", "ok", "✓", P.M ? "ถูกต้อง — ใช้ B′/L′ ในตัวคูณรูปร่าง และ B′ ในพจน์ γ" : "ถูกต้อง — ไม่มีโมเมนต์ B′ = B"); }
-    else { bad(); fb("fb3a", "bad", "✗", "ยังไม่ถูก — ดูการ์ดสีแดง"); }
-    solE(badk, ok); render3(); renderStepper();
+  $("p-shape").addEventListener("click", e => {
+    const b = e.target.closest("[data-shape]"); if (!b) return;
+    const k = b.dataset.shape, ok = k === corrShape();
+    if (st.shFirst === null) st.shFirst = ok;
+    st.shPick = k; $("plan").innerHTML = planSVG(P.B, P.L, k);
+    document.querySelectorAll("#p-shape .pick").forEach(x => x.classList.remove("good", "bad")); b.classList.add(ok ? "good" : "bad");
+    if (ok) { st.sh = "ok"; good(); fb("fb3s", "ok", "✓", `ถูกต้อง — B/L = ${f(P.B, 2)}/${f(P.L, 2)} = ${f(P.B / P.L, 3)} (ด้านแคบ/ด้านยาว ≤ 1)`); }
+    else { bad(); fb("fb3s", "bad", "✗", k === "strip" ? `ฐานแถบยาวกว่ากว้างมาก (L/B ≥ ~10) — ฐานนี้ L/B = ${f(P.L / P.B, 2)}` : k === "square" ? `L ≠ B (${f(P.B, 2)} × ${f(P.L, 2)} m) — เป็นฐานผืนผ้า` : `L = B = ${f(P.B, 2)} m — เป็นฐานจัตุรัส`); }
+    render3(); renderStepper();
+  });
+  $("p-k").addEventListener("click", e => {
+    const b = e.target.closest("[data-kf]"); if (!b) return;
+    const k = b.dataset.kf, ok = k === corrK(), dfb = P.Df / P.B;
+    if (st.kFirst === null) st.kFirst = ok;
+    document.querySelectorAll("#p-k .pick").forEach(x => x.classList.remove("good", "bad")); b.classList.add(ok ? "good" : "bad");
+    if (ok) { st.kf = "ok"; good(); fb("fb3k", "ok", "✓", `ถูกต้อง — Df/B = ${f(P.Df, 1)}/${f(P.B, 2)} = ${f(dfb, 3)} ${dfb <= 1 ? "≤" : ">"} 1 → k = ${f(C.r2(kOf(dfb), 4), 4)}${dfb > 1 ? " rad" : ""}`); }
+    else { bad(); fb("fb3k", "bad", "✗", k === "deg" ? "Hansen ใช้มุมเป็นเรเดียน — ถ้าใช้องศา k จะใหญ่ผิดปกติ (เช่น 45 แทน 0.785)" : "ยังไม่ถูก — คำนวณ Df/B ของฐานที่เสนอแล้วเทียบกับ 1 (ดูกราฟ)"); }
+    render3(); renderStepper();
   });
   function solF(badk, show) {
     const L = R.long, ph = P.phi, bl = L.BL, c = k => badk[k] ? "bad" : (show ? "res" : ""), w = (...ks) => ks.map(k => badk[k]).filter(Boolean)[0] || "";
     const kk = P.Df / P.B <= 1 ? `k = Df/B = ${f(P.Df, 2)}/${f(P.B, 2)} = ${f(L.k, 4)}` : `Df/B > 1 → k = tan⁻¹(${f(P.Df / P.B, 3)}) = ${f(L.k, 4)} rad`;
     SOLS.F = () => solF(badk, true);
     const S = [
-      { t: "รูปร่าง (De Beer) — ใช้ B′/L′", f: "Fcs = 1 + (B′/L′)(Nq/Nc) · Fqs = 1 + (B′/L′) tan φ′ · Fγs = 1 − 0.4 (B′/L′)", v: `B′/L′ = ${f(bl, 4)} → Fcs = <b>${f(L.Fcs, 4)}</b> · Fqs = <b>${f(L.Fqs, 4)}</b> · Fγs = <b>${f(L.Fgs, 4)}</b>`, cls: c("Fcs") || c("Fqs") || c("Fgs"), why: w("Fcs", "Fqs", "Fgs") },
-      { t: "ความลึก (Hansen) — ใช้ B เต็ม", f: "Fqd = 1 + 2 tan φ′ (1 − sin φ′)² k · Fcd = Fqd − (1 − Fqd)/(Nc tan φ′) · Fγd = 1", v: `${kk} → Fqd = <b>${f(L.Fqd, 4)}</b> · Fcd = <b>${f(L.Fcd, 4)}</b> · Fγd = <b>1</b>`, cls: c("Fcd") || c("Fqd") || c("Fgd"), why: w("Fcd", "Fqd", "Fgd") },
+      { t: "รูปร่าง (De Beer) — ใช้ B/L", f: "Fcs = 1 + (B/L)(Nq/Nc) · Fqs = 1 + (B/L) tan φ′ · Fγs = 1 − 0.4 (B/L)", v: `B/L = ${f(bl, 4)} → Fcs = <b>${f(L.Fcs, 4)}</b> · Fqs = <b>${f(L.Fqs, 4)}</b> · Fγs = <b>${f(L.Fgs, 4)}</b>`, cls: c("Fcs") || c("Fqs") || c("Fgs"), why: w("Fcs", "Fqs", "Fgs") },
+      { t: "ความลึก (Hansen)", f: "Fqd = 1 + 2 tan φ′ (1 − sin φ′)² k · Fcd = Fqd − (1 − Fqd)/(Nc tan φ′) · Fγd = 1", v: `${kk} → Fqd = <b>${f(L.Fqd, 4)}</b> · Fcd = <b>${f(L.Fcd, 4)}</b> · Fγd = <b>1</b>`, cls: c("Fcd") || c("Fqd") || c("Fgd"), why: w("Fcd", "Fqd", "Fgd") },
       { t: "ความเอียง (Meyerhof & Hanna)", f: "Fci = Fqi = (1 − β°/90°)² · Fγi = (1 − β/φ′)²", v: `β = ${P.beta}° → Fci = Fqi = <b>${f(L.Fci, 4)}</b> · Fγi = (1 − ${P.beta}/${ph})² = <b>${f(L.Fgi, 4)}</b>`, cls: c("Fci") || c("Fqi") || c("Fgi"), why: w("Fci", "Fqi", "Fgi") }];
+    if (show) {   // หลังตอบถูก: เทียบผลของรูปฐาน (ไม่แสดงก่อน เพราะคอลัมน์ "ฐานนี้" คือคำตอบ)
+      const sh = x => [1 + x * (L.Nq / L.Nc), 1 + x * Math.tan(ph * C.RAD), 1 - 0.4 * x].map(v => f(v, 3)).join(" / ");
+      S.push({ t: "รูปฐานมีผลเท่าไร (Fcs / Fqs / Fγs)", v: `แถบ (B/L → 0): ${sh(0)} · จัตุรัส (B/L = 1): ${sh(1)}${Math.abs(bl - 1) > 1e-9 ? ` · ฐานนี้ (B/L = ${f(bl, 3)}): ${sh(bl)}` : ""} — ฐานยิ่งใกล้จัตุรัส พจน์ c, q ยิ่งเพิ่ม แต่พจน์ γ ลดลง`, cls: "res" });
+    }
     sol("sol3b", S, { show: show || st.show.F, key: "F" });
   }
   $("btn-F").addEventListener("click", () => {
-    const L = R.long, t = Math.tan(P.phi * C.RAD), badk = {}, blFull = P.B / P.L;
+    const L = R.long, t = Math.tan(P.phi * C.RAD), badk = {}, lb = P.L / P.B, fq = k => 1 + 2 * t * Math.pow(1 - Math.sin(P.phi * C.RAD), 2) * k, dfb = P.Df / P.B;
     FKEYS.forEach(([k]) => { const v = num("in-" + k), ok = near(v, L[k], 0.01, 0.002); mark("in-" + k, ok); if (!ok) badk[k] = "ยังไม่ถูก"; });
     const tr = (k, val, msg) => { if (badk[k] && near(num("in-" + k), val, 0.005, 0.002)) badk[k] = msg; };
-    tr("Fcs", 1 + blFull * (L.Nq / L.Nc), "ใช้ B/L ของฐานเต็ม — ฐานรับแรงเยื้องศูนย์ใช้ B′/L′"); tr("Fqs", 1 + blFull * t, "ใช้ B/L ของฐานเต็ม — ต้องใช้ B′/L′"); tr("Fgs", 1 - 0.4 * blFull, "ใช้ B/L ของฐานเต็ม — ต้องใช้ B′/L′");
-    const kB = P.Df / L.Bp <= 1 ? P.Df / L.Bp : Math.atan(P.Df / L.Bp); tr("Fqd", 1 + 2 * t * Math.pow(1 - Math.sin(P.phi * C.RAD), 2) * kB, "ใช้ Df/B′ — ตัวคูณความลึก (Das) ใช้ B เต็ม");
-    if (P.Df / P.B > 1) tr("Fqd", 1 + 2 * t * Math.pow(1 - Math.sin(P.phi * C.RAD), 2) * (P.Df / P.B), "Df/B > 1 ต้องใช้ k = tan⁻¹(Df/B) เป็นเรเดียน");
+    if (lb > 1 + 1e-9) { const m = "สลับเป็น L/B — ตัวคูณรูปร่างใช้ B/L (ด้านแคบ/ด้านยาว ≤ 1)"; tr("Fcs", 1 + lb * (L.Nq / L.Nc), m); tr("Fqs", 1 + lb * t, m); tr("Fgs", 1 - 0.4 * lb, m); }
+    tr("Fcs", 1, "1 ใช้กับฐานแถบ (B/L → 0) เท่านั้น"); tr("Fqs", 1, "1 ใช้กับฐานแถบ (B/L → 0) เท่านั้น"); tr("Fgs", 1, "1 ใช้กับฐานแถบ (B/L → 0) เท่านั้น");
+    if (dfb > 1) tr("Fqd", fq(dfb), "Df/B > 1 ต้องใช้ k = tan⁻¹(Df/B) เป็นเรเดียน");
+    else tr("Fqd", fq(Math.atan(dfb)), "Df/B ≤ 1 ใช้ k = Df/B (tan⁻¹ ใช้เมื่อ Df/B > 1)");
+    tr("Fqd", fq(Math.atan(dfb) / C.RAD), "tan⁻¹ ต้องเป็นเรเดียน ไม่ใช่องศา");
     if (badk.Fgd) badk.Fgd = "Fγd = 1 เสมอ"; tr("Fgi", 1 - P.beta / P.phi, "ลืมยกกำลังสอง: Fγi = (1 − β/φ′)²"); tr("Fci", 1 - P.beta / 90, "ลืมยกกำลังสอง: Fci = (1 − β/90)²"); tr("Fqi", 1 - P.beta / 90, "ลืมยกกำลังสอง");
     const ok = !Object.keys(badk).length;
     if (st.fFirst === null) st.fFirst = ok;
@@ -862,15 +905,14 @@ const CORE_FDN01 = (() => {
     sol("sol4b", [
       { t: "หน่วยแรงกดทับที่ระดับฐาน q (ประสิทธิผล)", v: qv + ` (${f(L.q / C.TM, 2)} t/m²)`, cls: c("q"), why: badk.q || "" },
       { t: "หน่วยน้ำหนักในพจน์ γ", v: gv + " kN/m³", cls: c("gb"), why: badk.gb || "" },
-      { t: "qu = พจน์ c + พจน์ q + พจน์ γ (ใช้ B′)", f: "c′NcFcsFcdFci + qNqFqsFqdFqi + ½γ̄B′NγFγsFγdFγi", v: `${f(L.t1, 1)} + ${f(L.t2, 1)} + ${f(L.t3, 1)} = <b>${kpa(L.qu)}</b>`, cls: c("qu"), why: badk.qu || "" }], { show: show || st.show.Q, key: "Q" });
+      { t: "qu = พจน์ c + พจน์ q + พจน์ γ", f: "c′NcFcsFcdFci + qNqFqsFqdFqi + ½γ̄BNγFγsFγdFγi", v: `${f(L.t1, 1)} + ${f(L.t2, 1)} + ${f(L.t3, 1)} = <b>${kpa(L.qu)}</b>`, cls: c("qu"), why: badk.qu || "" }], { show: show || st.show.Q, key: "Q" });
   }
   $("btn-qu").addEventListener("click", () => {
     const L = R.long, v = { q: num("in-q"), gb: num("in-gb"), qu: num("in-qu") }, badk = {};
     if (!near(v.q, L.q, 0.02)) badk.q = L.wcase === 1 && near(v.q, P.g * P.dw + P.gs * (P.Df - P.dw), 0.02) ? "ใต้ระดับน้ำต้องใช้ γ′ = γsat − γw (หน่วยแรงประสิทธิผล)" : "ยังไม่ถูก";
     if (!near(v.gb, L.gb, 0.02)) badk.gb = L.wcase !== 2 && near(v.gb, P.g, 0.01) ? "น้ำอยู่ในเขตวิบัติ — ต้องลด γ" : L.wcase === 3 && near(v.gb, L.gp, 0.02) ? "กรณี 3 ใช้ค่าเฉลี่ยตามระยะ d/B ไม่ใช่ γ′ ทั้งหมด" : "ยังไม่ถูก";
     if (!near(v.qu, L.qu, 0.02)) {
-      const alt = C.calc(Object.assign({}, P, { M: 0 }), "long");
-      badk.qu = near(v.qu, L.t1 + L.t2 + 0.5 * L.gb * P.B * L.Ng * L.Fgs * L.Fgi, 0.02) || near(v.qu, alt.qu, 0.02) ? "พจน์ γ ต้องใช้ B′ ไม่ใช่ B" : near(v.qu, L.t1 + L.t2 + L.t3 / 0.5, 0.02) ? "ลืม ½ ในพจน์ γ" : "ยังไม่ถูก — ตรวจทีละพจน์";
+      badk.qu = P.L > P.B + 1e-9 && near(v.qu, L.t1 + L.t2 + L.t3 * P.L / P.B, 0.02) ? "พจน์ γ ใช้ B (ด้านแคบ) ไม่ใช่ L" : near(v.qu, L.t1 + L.t2 + L.t3 / 0.5, 0.02) ? "ลืม ½ ในพจน์ γ" : "ยังไม่ถูก — ตรวจทีละพจน์";
     }
     ["q", "gb", "qu"].forEach(k => mark("in-" + k, !badk[k]));
     const ok = !Object.keys(badk).length;
@@ -883,7 +925,7 @@ const CORE_FDN01 = (() => {
     const S = R.short, c = k => badk[k] ? "bad" : (show ? "res" : "");
     SOLS.S = () => solQs(badk, true);
     sol("sol4c", [
-      { t: "ตัวคูณ φ = 0", f: "Fcs = 1 + (B′/L′)(1/5.14) · Fcd = 1 + 0.4k · Fci = (1 − β/90)²", v: `Fcs = 1 + ${f(S.BL, 4)}/5.14 = <b>${f(S.Fcs, 4)}</b> · Fcd = 1 + 0.4(${f(S.k, 4)}) = <b>${f(S.Fcd, 4)}</b> · Fci = ${f(S.Fci, 4)}`, cls: c("Fcs") || c("Fcd"), why: badk.Fcs || badk.Fcd || "" },
+      { t: "ตัวคูณ φ = 0", f: "Fcs = 1 + (B/L)(1/5.14) · Fcd = 1 + 0.4k · Fci = (1 − β/90)²", v: `Fcs = 1 + ${f(S.BL, 4)}/5.14 = <b>${f(S.Fcs, 4)}</b> · Fcd = 1 + 0.4(${f(S.k, 4)}) = <b>${f(S.Fcd, 4)}</b> · Fci = ${f(S.Fci, 4)}`, cls: c("Fcs") || c("Fcd"), why: badk.Fcs || badk.Fcd || "" },
       { t: "q รวม (total) — ไม่หักแรงพยุง", v: `q = ${f(S.q, 2)} kPa`, cls: show ? "res" : "" },
       { t: "qu = 5.14 su Fcs Fcd Fci + q Fqi", v: `5.14(${f(P.su, 0)})(${f(S.Fcs, 4)})(${f(S.Fcd, 4)})(${f(S.Fci, 4)}) + ${f(S.q, 2)}(${f(S.Fqi, 4)}) = <b>${kpa(S.qu)}</b>`, cls: c("qs"), why: badk.qs || "" }], { show: show || st.show.S, key: "S" });
   }
@@ -904,13 +946,13 @@ const CORE_FDN01 = (() => {
     SOLS.FS = () => solFS(badk, true);
     const S = [];
     if (P.clay) S.push({ t: "เลือกสภาวะที่วิกฤต", v: `qu ระยะสั้น = ${f(R.short.qu, 1)} · ระยะยาว = ${f(R.long.qu, 1)} kPa → ใช้ <b>${G.mode === "short" ? "ระยะสั้น" : "ระยะยาว"}</b>`, cls: show ? "res" : "" });
-    S.push({ t: "Qu = qu · B′ · L′", v: `${f(G.qu, 1)} × ${f(G.Bp, 3)} × ${f(G.Lp, 3)} = <b>${kn(G.Qu)}</b>`, cls: c("Qu"), why: badk.Qu || "" },
+    S.push({ t: "Qu = qu · B · L", v: `${f(G.qu, 1)} × ${f(P.B, 2)} × ${f(P.L, 2)} = <b>${kn(G.Qu)}</b>`, cls: c("Qu"), why: badk.Qu || "" },
       { t: "FS = Qu / Q (gross)", v: `${f(G.Qu, 0)} / ${f(P.Q, 0)} = <b>${f(G.FS, 2)}</b> ${G.FS >= P.FS ? "≥" : "<"} ${P.FS} → ${G.pass ? "ผ่าน" : "ไม่ผ่าน"} · qall = qu/FS = ${kpa(G.qall)}`, cls: c("FS") || c("pf"), why: badk.FS || badk.pf || "" });
     sol("sol4d", S, { show: show || st.show.FS, key: "FS" });
   }
   $("btn-FS").addEventListener("click", () => {
     const G = R.gov, badk = {}, pf = $("in-pf").value;
-    if (!near(num("in-Qu"), G.Qu, 0.02)) badk.Qu = near(num("in-Qu"), G.qu * P.B * P.L, 0.02) ? "ต้องคูณพื้นที่ประสิทธิผล B′ L′ ไม่ใช่ B L" : P.clay && near(num("in-Qu"), (G.mode === "short" ? R.long : R.short).Qu, 0.02) ? "ใช้ qu ของสภาวะที่ไม่วิกฤต" : "ยังไม่ถูก";
+    if (!near(num("in-Qu"), G.Qu, 0.02)) badk.Qu = P.L > P.B + 1e-9 && near(num("in-Qu"), G.qu * P.B * P.B, 0.02) ? "ฐานผืนผ้า: Qu = qu × B × L (ไม่ใช่ B²)" : near(num("in-Qu"), G.qu, 0.02) ? "ต้องคูณพื้นที่ฐาน B × L" : P.clay && near(num("in-Qu"), (G.mode === "short" ? R.long : R.short).Qu, 0.02) ? "ใช้ qu ของสภาวะที่ไม่วิกฤต" : "ยังไม่ถูก";
     if (!near(num("in-FS"), G.FS, 0.02)) badk.FS = "ยังไม่ถูก — FS = Qu / Q";
     if (pf !== (G.pass ? "pass" : "fail")) badk.pf = "เทียบ FS กับค่าที่กำหนดอีกครั้ง";
     mark("in-Qu", !badk.Qu); mark("in-FS", !badk.FS); mark("in-pf", !badk.pf);
@@ -928,29 +970,30 @@ const CORE_FDN01 = (() => {
     $("sl-B").value = st.Bd; $("sl-Bv").textContent = `${f(st.Bd, 1)} m × ${f(C.r2(st.Bd * P.ratio, 2), 2)} m`;
     $("ratio-t").textContent = f(P.ratio, 2); $("fsreq-t").textContent = P.FS;
     const I = C.withB(P, st.Bd), G = C.govern(I).gov;
-    $("g-fs").textContent = G.eOk ? f(G.FS, 2) : "—";
-    const b = $("g-badge"); b.className = "badge " + (G.pass ? "ok" : "bad"); b.textContent = !G.eOk ? "e > B/6 แรงดึงใต้ฐาน" : G.pass ? "ผ่าน" : "ไม่ผ่าน";
-    $("g-detail").textContent = G.eOk ? `${P.clay ? (G.mode === "short" ? "ระยะสั้นคุม · " : "ระยะยาวคุม · ") : ""}${WC_NAME[G.wcase].split(" — ")[0]} · qu = ${f(G.qu, 0)} kPa · Qu = ${f(G.Qu, 0)} kN · พื้นที่ ${f(I.B * I.L, 2)} m²` : "ฐานเล็กเกินไปสำหรับโมเมนต์นี้";
-    $("plan5").innerHTML = planSVG(I.B, I.L, R.long.e, true);
+    $("g-fs").textContent = f(G.FS, 2);
+    const b = $("g-badge"); b.className = "badge " + (G.pass ? "ok" : "bad"); b.textContent = G.pass ? "ผ่าน" : "ไม่ผ่าน";
+    $("g-detail").textContent = `${P.clay ? (G.mode === "short" ? "ระยะสั้นคุม · " : "ระยะยาวคุม · ") : ""}${WC_NAME[G.wcase].split(" — ")[0]} · qu = ${f(G.qu, 0)} kPa · Qu = ${f(G.Qu, 0)} kN · พื้นที่ ${f(I.B * I.L, 2)} m²`;
+    $("plan5").innerHTML = planSVG(I.B, I.L, null);
     $("fsb").innerHTML = fsbChart(P, st.Bd);
     renderVerdict();
   }
   $("btn-send").addEventListener("click", () => {
     const I = C.withB(P, st.Bd), G = C.govern(I).gov, bm = C.bMin(P);
     st.design = { B: st.Bd, pass: G.pass, eco: G.pass && st.Bd <= bm + 0.1 + 1e-9, bm, FS: G.FS };
-    if (!G.pass) { bad(); fb("fb5", "bad", "✗", `FS = ${G.eOk ? f(G.FS, 2) : "—"} ยังไม่ถึง ${P.FS} — ขยายฐาน`); }
+    if (!G.pass) { bad(); fb("fb5", "bad", "✗", `FS = ${f(G.FS, 2)} ยังไม่ถึง ${P.FS} — ขยายฐาน`); }
     else if (!st.design.eco) { beep(400, .1); fb("fb5", "meh", "!", `ผ่าน แต่ใหญ่เกินจำเป็น — ลองลด B ลงอีก (ฐานเล็กสุดที่ผ่านอยู่ไม่ไกล)`); }
     else { fanfare(); fb("fb5", "ok", "✓", `ผ่านและประหยัด — B = ${f(st.Bd, 1)} m (ฐานเล็กสุดที่ผ่าน = ${f(bm, 1)} m)`); }
     renderVerdict();
   });
   function renderVerdict() {
     if (!st.design) { $("verdict").innerHTML = ""; return; }
-    const s1 = st.condFirst && st.tblFirst && st.nFirst, s2 = st.eFirst && st.fFirst, s3 = st.wcFirst && st.quFirst && (!P.clay || st.qsFirst) && st.fsFirst && st.design.eco;
+    const s1 = st.condFirst && st.tblFirst && st.nFirst, s2 = st.shFirst && st.kFirst && st.fFirst, s3 = st.wcFirst && st.quFirst && (!P.clay || st.qsFirst) && st.fsFirst && st.design.eco;
     const n = [s1, s2, s3].filter(Boolean).length, R2 = [];
     if (!st.condFirst) R2.push(["เลือกสภาวะการตรวจ (ระยะสั้น/ระยะยาว)", 1]);
     if (!st.tblFirst) R2.push(["เลือกตาราง N ให้ตรงกับสมการ (Das 6.2)", 2]);
     if (!st.nFirst) R2.push(["อ่าน Nc, Nq, Nγ จากตาราง (ชุดเดียวกัน ไม่ผสมสำนัก)", 2]);
-    if (!st.eFirst) R2.push(["ความเยื้องศูนย์และพื้นที่ประสิทธิผล B′ × L′", 3]);
+    if (!st.shFirst) R2.push(["รูปฐานและ B/L ในตัวคูณรูปร่าง", 3]);
+    if (!st.kFirst) R2.push(["สูตร k ของตัวคูณความลึก (Df/B ≤ 1 หรือ > 1)", 3]);
     if (!st.fFirst) R2.push(["ตัวคูณรูปร่าง ความลึก ความเอียง", 3]);
     if (!st.wcFirst) R2.push(["กรณีระดับน้ำใต้ดิน", 4]);
     if (!st.quFirst) R2.push(["q, γ̄ และ qu", 4]);
@@ -960,7 +1003,7 @@ const CORE_FDN01 = (() => {
     $("verdict").innerHTML = `<div class="verdict"><div class="stars" aria-label="${n} ดาว">${"★".repeat(n)}${"☆".repeat(3 - n)}</div>
       <div class="crit">
         <div>${s1 ? "✅" : "⬜"} <span><b>พารามิเตอร์และตาราง N</b> — เลือกสภาวะ เลือกตาราง และอ่าน N ถูกตั้งแต่ครั้งแรก</span></div>
-        <div>${s2 ? "✅" : "⬜"} <span><b>ตัวคูณ F และ B′</b> — เยื้องศูนย์ แรงเอียง ตัวคูณ 9 ตัว ถูกตั้งแต่ครั้งแรก</span></div>
+        <div>${s2 ? "✅" : "⬜"} <span><b>ตัวคูณ F</b> — รูปฐาน สูตร k และตัวคูณ 9 ตัว (รวมแรงเอียง β) ถูกตั้งแต่ครั้งแรก</span></div>
         <div>${s3 ? "✅" : "⬜"} <span><b>น้ำใต้ดิน qu FS และขนาดประหยัด</b> — ถูกตั้งแต่ครั้งแรก และ B ≤ ${f(st.design.bm, 1)} + 0.1 m</span></div></div>
       ${R2.length ? `<div class="review"><h4>ควรทบทวน</h4>${R2.map(([t, s]) => `<div><span>${t}</span><button type="button" class="book-btn" data-go2="${s}">กลับไปฉาก ${s}</button></div>`).join("")}</div>` : `<p>ยอดเยี่ยม ทำถูกทุกขั้นตั้งแต่ครั้งแรก</p>`}
       <p class="cap">คะแนนเป็นแบบฝึกเท่านั้น ไม่บันทึกและไม่ส่งออก · หมายเหตุ: แล็บนี้ตรวจเฉพาะกำลังรับน้ำหนัก — การออกแบบจริงต้องตรวจการทรุดตัวด้วย</p></div>`;
@@ -978,8 +1021,8 @@ const CORE_FDN01 = (() => {
   function clearInputs() {
     document.querySelectorAll("#tab-game input[type=number]").forEach(i => { i.value = ""; i.classList.remove("ok", "bad"); });
     $("in-pf").value = ""; $("in-pf").classList.remove("ok", "bad");
-    ["fb1", "fb2t", "fb2", "fb3a", "fb3b", "fb4a", "fb4b", "fb4c", "fb4d", "fb5"].forEach(id => fb(id, "", "", ""));
-    ["sol1", "sol2", "sol3a", "sol3b", "sol4a", "sol4b", "sol4c", "sol4d"].forEach(id => sol(id, null));
+    ["fb1", "fb2t", "fb2", "fb3s", "fb3k", "fb3b", "fb4a", "fb4b", "fb4c", "fb4d", "fb5"].forEach(id => fb(id, "", "", ""));
+    ["sol1", "sol2", "sol3b", "sol4a", "sol4b", "sol4c", "sol4d"].forEach(id => sol(id, null));
     $("fd-warn").hidden = true;
   }
   function load(gr) {
@@ -991,7 +1034,7 @@ const CORE_FDN01 = (() => {
   }
 
   // ---------- เครื่องคิดเลข ----------
-  const CF = [["c", "c′ (kPa)"], ["phi", "φ′ (°)"], ["su", "su (kPa, 0 = ไม่ตรวจ)"], ["g", "γ (kN/m³)"], ["gs", "γsat (kN/m³)"], ["dw", "dw (m)"], ["Df", "Df (m)"], ["B", "B (m)"], ["L", "L (m)"], ["Q", "Q (kN)"], ["M", "M ทิศ B (kN·m)"], ["beta", "β (°)"], ["FS", "FS กำหนด"]];
+  const CF = [["c", "c′ (kPa)"], ["phi", "φ′ (°)"], ["su", "su (kPa, 0 = ไม่ตรวจ)"], ["g", "γ (kN/m³)"], ["gs", "γsat (kN/m³)"], ["dw", "dw (m)"], ["Df", "Df (m)"], ["B", "B (m)"], ["L", "L (m)"], ["Q", "Q (kN)"], ["beta", "β (°)"], ["FS", "FS กำหนด"]];
   $("calc-form").innerHTML = CF.map(([k, l]) => `<label class="fld"><span>${l}</span><input id="c-${k}" type="number" step="any" inputmode="decimal" /></label>`).join("");
   $("calc-src").addEventListener("change", () => loadCalc(Number($("calc-src").value)));
   $("calc-form").addEventListener("input", renderCalc);
@@ -1001,15 +1044,15 @@ const CORE_FDN01 = (() => {
     if (!(I.B > 0 && I.L > 0 && I.Q > 0 && I.phi >= 0 && I.phi < 50 && I.Df >= 0)) { fb("calc-fb", "bad", "!", "กรอก B, L, Q > 0 และ 0 ≤ φ′ < 50°"); return; }
     I.clay = I.su > 0; I.ratio = I.L / I.B;
     const Gv = C.govern(I), L = Gv.long, S = Gv.short;
-    const rows = [["Nc / Nq / Nγ", L => `${f(L.Nc, 3)} / ${f(L.Nq, 3)} / ${f(L.Ng, 3)}`], ["e = M/Q (m)", L => f(L.e, 3)], ["B′ × L′ (m)", L => `${f(L.Bp, 3)} × ${f(L.Lp, 3)}`],
+    const rows = [["Nc / Nq / Nγ", L => `${f(L.Nc, 3)} / ${f(L.Nq, 3)} / ${f(L.Ng, 3)}`], ["B/L", L => f(L.BL, 3)],
       ["Fcs / Fqs / Fγs", L => `${f(L.Fcs, 3)} / ${f(L.Fqs, 3)} / ${f(L.Fgs, 3)}`], ["k", L => f(L.k, 4)], ["Fcd / Fqd / Fγd", L => `${f(L.Fcd, 3)} / ${f(L.Fqd, 3)} / ${f(L.Fgd, 3)}`],
       ["Fci / Fqi / Fγi", L => `${f(L.Fci, 3)} / ${f(L.Fqi, 3)} / ${f(L.Fgi, 3)}`], ["น้ำใต้ดิน", L => `กรณี ${L.wcase}`], ["q (kPa)", L => f(L.q, 2)], ["γ̄ (kN/m³)", L => f(L.gb, 3)],
       ["พจน์ c / q / γ", L => `${f(L.t1, 1)} / ${f(L.t2, 1)} / ${f(L.t3, 1)}`], ["qu (kPa)", L => f(L.qu, 1)], ["qu (t/m²)", L => f(L.qu / C.TM, 2)], ["Qu (kN)", L => f(L.Qu, 0)], ["FS = Qu/Q", L => f(L.FS, 2)], ["qall = qu/FS (kPa)", L => f(L.qall, 1)]];
     $("calc-tbl").innerHTML = `<tr><th>รายการ</th><th>ระยะยาว c′, φ′</th>${S ? "<th>ระยะสั้น su</th>" : ""}</tr>` + rows.map(([n, fn], i) => `<tr class="${i === 14 ? "sum" : ""}"><td>${n}</td><td>${fn(L)}</td>${S ? `<td>${fn(S)}</td>` : ""}</tr>`).join("");
-    $("calc-sec").innerHTML = sectionSVG(I, I.B, { wedge: I.phi > 0, depthLine: true, eShow: 0 });
+    $("calc-sec").innerHTML = sectionSVG(I, I.B, { wedge: I.phi > 0, depthLine: true });
     $("calc-fsb").innerHTML = fsbChart(I, C.r2(I.B, 1));
     const G = Gv.gov, bm = C.bMin(I);
-    fb("calc-fb", G.pass ? "ok" : "bad", G.pass ? "✓" : "✗", `${!G.eOk ? "e > B/6 — ดินใต้ฐานรับแรงดึง ใช้สมการนี้ไม่ได้ · " : ""}FS ที่ใช้ = ${f(G.FS, 2)}${S ? ` (${G.mode === "short" ? "ระยะสั้น" : "ระยะยาว"}คุม)` : ""} ${G.pass ? "≥" : "<"} ${I.FS} · B เล็กสุดที่ผ่าน (L/B คงเดิม) ≈ ${bm ? f(bm, 1) + " m" : "เกิน 6 m"}`);
+    fb("calc-fb", G.pass ? "ok" : "bad", G.pass ? "✓" : "✗", `FS ที่ใช้ = ${f(G.FS, 2)}${S ? ` (${G.mode === "short" ? "ระยะสั้น" : "ระยะยาว"}คุม)` : ""} ${G.pass ? "≥" : "<"} ${I.FS} · B เล็กสุดที่ผ่าน (L/B คงเดิม) ≈ ${bm ? f(bm, 1) + " m" : "เกิน 6 m"}`);
     renderCmp(I, Gv);
   }
   /* B เล็กสุด ละเอียด 0.01 m (ใช้เทียบสองวิธี) */
@@ -1033,18 +1076,17 @@ const CORE_FDN01 = (() => {
     const d = (TL.qu / L.qu - 1) * 100;
     fb("cmp-fb", "ok", "i", `ที่ B = ${f(I.B, 2)} m: qu ของ Terzaghi ${d >= 0 ? "สูงกว่า" : "ต่ำกว่า"}สมการทั่วไป ${f(Math.abs(d), 1)}% — ต่างเพราะสมมติฐานต่างกัน (ฐานผิวหยาบ/ไม่คิดกำลังเฉือนของดินเหนือระดับฐาน) ไม่ใช่เพราะคำนวณผิด`);
   }
-  $("cmp-fix").addEventListener("click", () => { $("c-L").value = $("c-B").value; $("c-M").value = 0; $("c-beta").value = 0; renderCalc(); });
+  $("cmp-fix").addEventListener("click", () => { $("c-L").value = $("c-B").value; $("c-beta").value = 0; renderCalc(); });
 
   // ---------- Data Sheet ----------
   const DS = [["Nc", "Nc", "(Nq − 1) cot φ′", .01], ["Nq", "Nq", "tan²(45 + φ′/2) e^(π tan φ′)", .01], ["Ng", "Nγ", "2(Nq + 1) tan φ′", .01],
-    ["e", "e (m)", "M / Q", 0, .005], ["Bp", "B′ (m)", "B − 2e", 0, .005], ["Lp", "L′ (m)", "L − 2eL", 0, .005],
-    ["Fcs", "Fcs", "1 + (B′/L′)(Nq/Nc)", .01], ["Fqs", "Fqs", "1 + (B′/L′) tan φ′", .01], ["Fgs", "Fγs", "1 − 0.4 B′/L′", .01],
+    ["Fcs", "Fcs", "1 + (B/L)(Nq/Nc)", .01], ["Fqs", "Fqs", "1 + (B/L) tan φ′", .01], ["Fgs", "Fγs", "1 − 0.4 B/L", .01],
     ["k", "k", "Df/B หรือ tan⁻¹(Df/B)", .01], ["Fqd", "Fqd", "1 + 2 tanφ′(1 − sinφ′)² k", .01], ["Fcd", "Fcd", "Fqd − (1 − Fqd)/(Nc tanφ′)", .01],
     ["Fci", "Fci = Fqi", "(1 − β/90)²", .01], ["Fgi", "Fγi", "(1 − β/φ′)²", .01], ["q", "q (kPa)", "ตามกรณีน้ำ", .02], ["gb", "γ̄ (kN/m³)", "ตามกรณีน้ำ", .02],
-    ["qu", "qu (kPa)", "สมการทั่วไป", .02], ["Qu", "Qu (kN)", "qu B′ L′", .02], ["FS", "FS", "Qu / Q", .02]];
+    ["qu", "qu (kPa)", "สมการทั่วไป", .02], ["Qu", "Qu (kN)", "qu B L", .02], ["FS", "FS", "Qu / Q", .02]];
   function renderDS() {
     $("ds-src").innerHTML = `<b>${P.name}</b>`;
-    $("ds-facts").innerHTML = [["c′, φ′", `${f(P.c, 0)} kPa, ${P.phi}°`], ["γ, γsat", `${f(P.g, 1)}, ${f(P.gs, 1)} kN/m³`], ["dw, Df", `${f(P.dw, 1)}, ${f(P.Df, 1)} m`], ["B × L", `${f(P.B, 2)} × ${f(P.L, 2)} m`], ["Q, M", `${f(P.Q, 0)} kN, ${f(P.M, 0)} kN·m`], ["β", `${P.beta}°`]]
+    $("ds-facts").innerHTML = [["c′, φ′", `${f(P.c, 0)} kPa, ${P.phi}°`], ["γ, γsat", `${f(P.g, 1)}, ${f(P.gs, 1)} kN/m³`], ["dw, Df", `${f(P.dw, 1)}, ${f(P.Df, 1)} m`], ["B × L", `${f(P.B, 2)} × ${f(P.L, 2)} m`], ["Q", `${f(P.Q, 0)} kN (ผ่านจุดศูนย์กลางฐาน)`], ["β", `${P.beta}°`]]
       .map(([a, b]) => `<div class="fact"><span>${a}</span><b>${b}</b></div>`).join("");
     $("ds-tbl").innerHTML = `<tr><th>#</th><th>รายการ</th><th>ค่าที่คำนวณ</th></tr>` + DS.map(([k, l, fo], i) => `<tr><td>${i + 1}</td><td><b>${l}</b><span class="f">${fo}</span></td><td><input id="ds-${k}" type="number" step="any" inputmode="decimal" aria-label="${l}" /><span class="msg" id="dm-${k}"></span></td></tr>`).join("");
     fb("ds-fb", "", "", "");
