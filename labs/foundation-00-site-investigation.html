@@ -600,6 +600,38 @@ const CORE_FDN00 = (() => {
   const near = (a, b, rel = 0.01, abs = 0) => Number.isFinite(a) && Number.isFinite(b) && Math.abs(a - b) <= Math.max(Math.abs(b) * rel, abs) + 1e-9;
   const fz = z => `${f(z, z % 1 ? 1 : 1)} m`;
 
+  // ---------- ตัวห้อย: แปลงสัญลักษณ์ในข้อความที่แสดงให้เป็นตัวห้อยอัตโนมัติ (HTML ใช้ <sub>, SVG ใช้ <tspan>) ----------
+  // ข้อความในโค้ดเขียนแบบธรรมดา เช่น "(N1)60", "σ′o", "γsat" ; ไม่แปลงใน <option>, <input>, <script>, <title>
+  const SUB_RX = /\(N1\)60|(?<![A-Za-z])N60(?![0-9])|σ′o|σo|γsat|γw(?![a-z])|\bcu(?=\(VST\))|\bcu\b|η[HBSR](?![a-z])|\bCN\b|\bqu\b|\bpa\b|\bdw\b|\biT\b|\biB\b|\bDf\b/g;
+  const SUB_PARTS = t => t === "(N1)60" ? [["(N"], ["1", 1], [")"], ["60", 1]] : t === "N60" ? [["N"], ["60", 1]] : t.startsWith("σ′") ? [["σ′"], ["o", 1]]
+    : t.startsWith("γ") || t.startsWith("η") || t.startsWith("σ") ? [[t[0]], [t.slice(1), 1]] : [[t[0]], [t.slice(1), 1]];
+  const SUB_SKIP = new Set(["SCRIPT", "STYLE", "OPTION", "SELECT", "TEXTAREA", "INPUT", "title", "SUB"]);
+  function subText(node) {
+    const txt = node.nodeValue; SUB_RX.lastIndex = 0; if (!SUB_RX.test(txt)) return;
+    const inSvg = !!node.parentNode.closest("svg"), NS = "http://www.w3.org/2000/svg", frag = document.createDocumentFragment();
+    let last = 0, afterSub = false;
+    const put = (str, sub) => {
+      if (!str) return;
+      if (!inSvg) { if (sub) { const e = document.createElement("sub"); e.textContent = str; frag.appendChild(e); } else frag.appendChild(document.createTextNode(str)); return; }
+      if (sub) { const e = document.createElementNS(NS, "tspan"); e.setAttribute("font-size", "75%"); e.setAttribute("dy", "0.3em"); e.textContent = str; frag.appendChild(e); afterSub = true; }
+      else if (afterSub) { const e = document.createElementNS(NS, "tspan"); e.setAttribute("dy", "-0.225em"); e.textContent = str; frag.appendChild(e); afterSub = false; }
+      else frag.appendChild(document.createTextNode(str));
+    };
+    SUB_RX.lastIndex = 0; let m;
+    while ((m = SUB_RX.exec(txt))) { put(txt.slice(last, m.index)); SUB_PARTS(m[0]).forEach(([a, sb]) => put(a, !!sb)); last = m.index + m[0].length; }
+    put(txt.slice(last));
+    if (inSvg && afterSub) { const e = document.createElementNS(NS, "tspan"); e.setAttribute("dy", "-0.225em"); e.textContent = "\u200B"; frag.appendChild(e); }
+    node.parentNode.replaceChild(frag, node);
+  }
+  function subify(root) {
+    if (root.nodeType === 3) { if (root.parentNode && !root.parentNode.closest("option,select,script,style,textarea,title,sub,tspan[font-size]")) subText(root); return; }
+    if (root.nodeType !== 1 || SUB_SKIP.has(root.nodeName)) return;
+    const w = document.createTreeWalker(root, NodeFilter.SHOW_TEXT, { acceptNode: n => (n.parentNode.closest("option,select,script,style,textarea,title,sub,tspan[font-size]") ? NodeFilter.FILTER_REJECT : NodeFilter.FILTER_ACCEPT) });
+    const list = []; while (w.nextNode()) list.push(w.currentNode); list.forEach(subText);
+  }
+  new MutationObserver(ms => ms.forEach(m => m.addedNodes.forEach(subify))).observe(document.body, { childList: true, subtree: true });
+  subify(document.body);
+
   // ---------- เสียง ----------
   let audio = null, soundOn = localStorage.getItem("fdn00_sound") !== "off";
   function beep(freq = 520, dur = 0.07, type = "sine", vol = 0.06, delay = 0) {
@@ -817,13 +849,12 @@ const CORE_FDN00 = (() => {
     const W = 320, x0 = 14, x1 = 306, y = 46, top = Math.max(o.cuHi, o.cuV * 1.15, o.cu * 1.15), xm = top * 1.08, X = v => x0 + v / xm * (x1 - x0);
     let out = `<line x1="${x0}" x2="${x1}" y1="${y}" y2="${y}" stroke="#64748B"/>`;
     const stp = xm > 80 ? 20 : xm > 40 ? 10 : 5;
-    for (let v = 0; v <= xm; v += stp) out += `<line x1="${X(v)}" x2="${X(v)}" y1="${y}" y2="${y + 4}" stroke="#64748B"/><text x="${X(v)}" y="${y + 14}" font-size="8" text-anchor="middle" fill="#334155">${v}</text>`;
+    for (let v = 0; v <= xm; v += stp) out += `<line x1="${X(v)}" x2="${X(v)}" y1="${y}" y2="${y + 4}" stroke="#64748B"/><text x="${X(v)}" y="${y + 14}" font-size="8" text-anchor="middle" fill="#334155">${v}${v + stp > xm ? " kPa" : ""}</text>`;
     out += `<rect x="${X(o.cuLo)}" y="${y - 14}" width="${X(o.cuHi) - X(o.cuLo)}" height="14" fill="#BBF7D0" stroke="#16A34A"/><text x="${(X(o.cuLo) + X(o.cuHi)) / 2}" y="${y - 18}" font-size="8.5" text-anchor="middle" fill="#15803D">ช่วงจาก CI: ${f(o.cuLo, 1)}–${f(o.cuHi, 1)} kPa</text>`;
     if (show) {
       out += `<path d="M${X(o.cuV)} ${y + 18} l-5 8 h10 z" fill="#94A3B8"/><text x="${X(o.cuV)}" y="${y + 36}" font-size="8" text-anchor="middle" fill="#64748B">cu(VST) ${f(o.cuV, 1)}</text>`;
       out += `<path d="M${X(o.cu)} ${y - 1} l-5 -9 h10 z" fill="#1E40AF"/><text x="${X(o.cu)}" y="${y + 46}" font-size="9" text-anchor="middle" fill="#1E40AF" font-weight="700">cu ${f(o.cu, 1)}</text>`;
     }
-    out += `<text x="${x1}" y="${y - 5}" font-size="8" text-anchor="end" fill="#64748B">cu (kPa)</text>`;
     return out;
   }
   // กล่องแกนหิน
@@ -1258,7 +1289,7 @@ const CORE_FDN00 = (() => {
 
   // ---------- Data Sheet ----------
   const DS = [["N60", "N60", "N ηH ηB ηS ηR / 60", .01], ["so", "σo (kPa)", "Σ γ h", .01], ["u", "u (kPa)", "γw (z − dw)", .01], ["se", "σ′o (kPa)", "σo − u", .01],
-    ["CN", "CN", "(pa / σ′o)^0.5", .01], ["N160", "(N1)60", "CN N60", .01], ["phiP", "φ′ Peck (°)", "27.1 + 0.3(N1)60 − 0.00054(N1)60²", 0, .3], ["phiS", "φ′ Schmertmann (°)", "tan⁻¹[N60/(12.2 + 20.3 σ′o/pa)]^0.34", 0, .3],
+    ["CN", "CN", "(pa / σ′o)^0.5", .01], ["N160", "(N1)60", "CN N60", .01], ["phiP", "φ′ Peck (°)", "27.1 + 0.3(N1)60 − 0.00054[(N1)60]²", 0, .3], ["phiS", "φ′ Schmertmann (°)", "tan⁻¹[N60/(12.2 + 20.3 σ′o/pa)]^0.34", 0, .3],
     ["CI", "CI", "(LL − w)/(LL − PL)", .01], ["K", "K (m³)", "ตามรูปใบ Vane", .01], ["cuV", "cu(VST) (kPa)", "T / K", .01], ["lam", "λ", "1.7 − 0.54 log PI", .01], ["cu", "cu (kPa)", "λ cu(VST)", .01], ["RQD", "RQD (%)", "Σ ท่อน ≥ 10.16 cm / ความยาวเจาะ", .01, .3]];
   function renderDS() {
     const S = P.spt, Cl = P.clay, v = Cl.vane;
