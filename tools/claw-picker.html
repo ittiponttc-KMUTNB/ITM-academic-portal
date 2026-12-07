@@ -1,0 +1,1090 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>ตู้คีบสุ่มชื่อ • เครื่องมือในห้องเรียน</title>
+<meta name="description" content="สุ่มชื่อนักศึกษาในห้องเรียนด้วยตู้คีบตุ๊กตา มีแอนิเมชันและเสียง รายชื่อเก็บในเครื่องนี้เท่านั้น" />
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+<link href="https://fonts.googleapis.com/css2?family=Prompt:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+<!--
+  ตู้คีบสุ่มชื่อ — ไฟล์เดียว ไม่ใช้ CDN (ยกเว้น Google Fonts ถ้าไม่มีเน็ตจะใช้ฟอนต์ในเครื่องแทน)
+  Save ไฟล์นี้ไว้ในเครื่องแล้วดับเบิลคลิกเปิดได้แม้ไม่มีอินเทอร์เน็ต
+  ข้อมูลนักศึกษา: เก็บใน localStorage ของเบราว์เซอร์เครื่องนี้เท่านั้น ห้ามใส่รายชื่อจริงลงในไฟล์นี้ (repo สาธารณะ)
+-->
+<style>
+:root {
+  --bg1: #1e1035; --bg2: #2d1457; --bg3: #18234b;
+  --panel: rgba(10, 8, 30, .78);
+  --line: rgba(244, 114, 182, .35);
+  --pink: #f472b6; --pink-d: #db2777; --rose: #f43f5e; --rose-d: #9f1239;
+  --cyan: #67e8f9; --sky: #38bdf8; --sky-d: #0369a1;
+  --gold: #facc15; --mint: #34d399;
+  --text: #fff; --soft: #fbcfe8; --muted: #c4b5fd;
+  --radius: 18px;
+}
+* { box-sizing: border-box; margin: 0; padding: 0; }
+html { -webkit-text-size-adjust: 100%; }
+body {
+  font-family: 'Prompt', 'Leelawadee UI', 'Tahoma', system-ui, sans-serif;
+  color: var(--text); min-height: 100vh; display: flex; flex-direction: column; overflow-x: hidden;
+  background:
+    radial-gradient(circle at 15% 20%, rgba(255, 94, 168, .35) 0%, transparent 38%),
+    radial-gradient(circle at 85% 18%, rgba(56, 189, 248, .35) 0%, transparent 40%),
+    radial-gradient(circle at 50% 90%, rgba(250, 204, 21, .22) 0%, transparent 45%),
+    linear-gradient(135deg, var(--bg1) 0%, var(--bg2) 48%, var(--bg3) 100%);
+  background-attachment: fixed;
+}
+button, input, select, textarea { font: inherit; color: inherit; }
+button { cursor: pointer; border: 0; background: none; }
+button:disabled { cursor: not-allowed; opacity: .4; }
+:focus-visible { outline: 3px solid var(--gold); outline-offset: 2px; }
+.sr-only { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
+
+/* ---------- Header ---------- */
+.top {
+  position: sticky; top: 0; z-index: 20; background: rgba(8, 6, 24, .72);
+  backdrop-filter: blur(10px); -webkit-backdrop-filter: blur(10px); border-bottom: 1px solid var(--line);
+}
+.top-in { max-width: 1500px; margin: 0 auto; padding: .55rem 1rem; display: flex; align-items: center; gap: .6rem; flex-wrap: wrap; }
+.back { display: inline-flex; align-items: center; gap: .3rem; color: var(--soft); text-decoration: none; font-size: .85rem; padding: .35rem .6rem; border-radius: 10px; border: 1px solid rgba(255,255,255,.15); }
+.back:hover { background: rgba(255,255,255,.1); }
+.brand { display: flex; align-items: center; gap: .55rem; min-width: 0; flex: 1; }
+.brand-ico { width: 38px; height: 38px; border-radius: 12px; display: grid; place-items: center; font-size: 1.3rem; flex-shrink: 0;
+  background: linear-gradient(135deg, var(--pink), #a855f7 55%, var(--sky)); border: 2px solid rgba(255,255,255,.6); }
+.brand h1 { font-size: 1.1rem; font-weight: 800; line-height: 1.2; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.brand h1 span { color: var(--pink); text-shadow: 0 0 10px rgba(236,72,153,.7); }
+.brand p { font-size: .75rem; color: var(--soft); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.top-btns { display: flex; gap: .4rem; flex-shrink: 0; }
+.tbtn { display: inline-flex; align-items: center; gap: .35rem; padding: .45rem .75rem; border-radius: 11px; font-size: .85rem; font-weight: 600;
+  background: rgba(255,255,255,.1); border: 1px solid rgba(255,255,255,.22); }
+.tbtn:hover { background: rgba(255,255,255,.2); }
+.tbtn.hot { background: var(--pink-d); border-color: var(--pink); }
+.tbtn .badge { background: #fff; color: var(--pink-d); border-radius: 6px; padding: 0 .35rem; font-weight: 800; font-size: .75rem; }
+
+/* ---------- Layout ---------- */
+main { flex: 1; width: 100%; max-width: 1500px; margin: 0 auto; padding: 1rem; display: grid; grid-template-columns: minmax(0, 1fr) 360px; gap: 1rem; align-items: start; }
+
+/* ---------- Cabinet ---------- */
+.cabinet { border-radius: 28px; padding: 10px; background: linear-gradient(180deg, var(--pink), #c026d3 45%, #312e81);
+  border: 4px solid rgba(249, 168, 212, .85); box-shadow: 0 18px 60px rgba(236, 72, 153, .35); display: flex; flex-direction: column; min-width: 0; }
+.marquee { border-radius: 20px 20px 0 0; background: linear-gradient(90deg, #1e1b4b, #4c1d95, #1e1b4b); border-bottom: 4px solid var(--gold);
+  padding: .45rem 1rem .55rem; text-align: center; }
+.bulbs { display: flex; justify-content: space-between; padding: 0 .3rem .25rem; }
+.bulbs i { width: 9px; height: 9px; border-radius: 50%; background: var(--gold); box-shadow: 0 0 8px var(--gold); animation: blink 1.1s infinite ease-in-out; }
+.bulbs i:nth-child(3n+2) { background: var(--cyan); box-shadow: 0 0 8px var(--cyan); }
+.bulbs i:nth-child(3n) { background: var(--pink); box-shadow: 0 0 8px var(--pink); }
+.bulbs i:nth-child(odd) { animation-delay: .55s; }
+@keyframes blink { 0%, 100% { opacity: 1; transform: scale(1); } 50% { opacity: .3; transform: scale(.8); } }
+.marquee-t { font-size: clamp(1rem, 2.2vw, 1.5rem); font-weight: 800; color: var(--gold); text-shadow: 0 0 10px rgba(234,179,8,.8); letter-spacing: .02em; }
+.marquee-s { font-size: .8rem; color: var(--cyan); font-weight: 600; }
+
+.glass { position: relative; height: clamp(330px, 60vh, 640px); background: #fdf2f8; overflow: hidden; border-left: 4px solid rgba(255,255,255,.4); border-right: 4px solid rgba(255,255,255,.4); }
+.glass canvas { display: block; width: 100%; height: 100%; touch-action: none; cursor: pointer; }
+.statusbar { display: flex; align-items: center; justify-content: space-between; gap: .6rem; padding: .45rem .8rem; background: #0f0a2a; border-left: 4px solid rgba(255,255,255,.4); border-right: 4px solid rgba(255,255,255,.4); font-size: .92rem; font-weight: 600; }
+.statusbar .status { color: #fbcfe8; min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.statusbar .count { color: var(--cyan); white-space: nowrap; flex-shrink: 0; }
+.statusbar .count b { color: var(--gold); font-size: 1.1rem; }
+.empty-msg { position: absolute; inset: 0; display: none; align-items: center; justify-content: center; text-align: center; padding: 1rem 1rem 1rem 28%; color: #4c1d95; font-weight: 700; font-size: 1.05rem; pointer-events: none; }
+.empty-msg.show { display: flex; }
+
+.deck { border-radius: 0 0 20px 20px; background: linear-gradient(180deg, #0f172a, #1e1b4b 50%, #020617); border-top: 4px solid var(--cyan);
+  padding: .8rem; display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: .6rem; }
+.deck-l, .deck-r { display: flex; gap: .5rem; align-items: center; }
+.deck-r { flex: 1 1 340px; justify-content: flex-end; min-width: 0; }
+.dir { padding: .8rem 1.1rem; border-radius: 16px; font-weight: 800; color: #fff; user-select: none; -webkit-user-select: none; touch-action: none;
+  background: linear-gradient(180deg, var(--sky), #2563eb); box-shadow: 0 5px 0 var(--sky-d), 0 8px 16px rgba(14,165,233,.35); transition: transform .08s, box-shadow .08s; }
+.dir:active:not(:disabled), .dir.held { transform: translateY(4px); box-shadow: 0 1px 0 var(--sky-d); }
+.ghost { padding: .8rem .9rem; border-radius: 16px; font-weight: 700; font-size: .9rem; background: rgba(255,255,255,.1); border: 1px solid rgba(255,255,255,.25); color: var(--gold); white-space: nowrap; }
+.ghost:hover:not(:disabled) { background: rgba(255,255,255,.2); }
+.ghost.auto { color: #fde68a; background: rgba(250, 204, 21, .16); border-color: rgba(250, 204, 21, .5); }
+.drop { flex: 1; max-width: 340px; min-width: 0; white-space: nowrap; padding: .8rem 1.3rem; border-radius: 16px; font-weight: 800; font-size: 1.05rem; color: #fff; display: flex; align-items: center; justify-content: center; gap: .5rem;
+  background: linear-gradient(180deg, #fb7185, var(--pink) 50%, var(--rose)); box-shadow: 0 6px 0 var(--rose-d), 0 10px 20px rgba(244,63,94,.45); transition: transform .08s, box-shadow .08s; user-select: none; }
+.drop:active:not(:disabled) { transform: translateY(5px); box-shadow: 0 1px 0 var(--rose-d); }
+.drop:disabled { background: #334155; box-shadow: none; color: #94a3b8; opacity: 1; }
+.drop kbd { font: inherit; font-size: .72rem; font-weight: 700; background: rgba(255,255,255,.22); padding: .05rem .4rem; border-radius: 6px; }
+
+/* ---------- Sidebar ---------- */
+.side { background: var(--panel); backdrop-filter: blur(12px); -webkit-backdrop-filter: blur(12px); border: 2px solid var(--line); border-radius: 24px; padding: 1rem; display: flex; flex-direction: column; gap: .85rem; min-width: 0; }
+.lbl { font-size: .78rem; font-weight: 700; color: var(--soft); letter-spacing: .02em; }
+.row { display: flex; gap: .45rem; align-items: center; }
+.row.between { justify-content: space-between; }
+.link-btn { color: var(--gold); font-size: .8rem; font-weight: 700; }
+.link-btn:hover { text-decoration: underline; }
+select, input[type=text], input[type=search], textarea { width: 100%; background: rgba(15, 23, 42, .9); border: 1px solid rgba(244,114,182,.4); border-radius: 12px; padding: .55rem .75rem; font-size: .9rem; }
+select { cursor: pointer; flex: 1; min-width: 0; }
+select option { background: #0f172a; }
+textarea { font-family: inherit; line-height: 1.6; resize: vertical; min-height: 220px; }
+input::placeholder, textarea::placeholder { color: rgba(251, 207, 232, .45); }
+.icon-btn { padding: .5rem .65rem; border-radius: 12px; background: rgba(15,23,42,.9); border: 1px solid rgba(244,114,182,.3); }
+.icon-btn:hover { background: #4c0519; }
+.tabs { display: grid; grid-template-columns: 1fr 1fr; padding: 4px; background: rgba(15,23,42,.9); border-radius: 12px; border: 1px solid rgba(244,114,182,.25); }
+.tab { padding: .5rem; border-radius: 9px; font-size: .88rem; font-weight: 600; color: rgba(251,207,232,.8); }
+.tab[aria-selected=true] { background: linear-gradient(90deg, var(--pink), #c026d3); color: #fff; font-weight: 700; }
+.opt { display: flex; align-items: center; justify-content: space-between; gap: .5rem; background: rgba(255,255,255,.05); border: 1px solid rgba(255,255,255,.1); border-radius: 12px; padding: .55rem .65rem; flex-wrap: wrap; }
+.switch { display: inline-flex; align-items: center; gap: .5rem; cursor: pointer; font-size: .85rem; font-weight: 600; color: var(--soft); user-select: none; }
+.switch input { position: absolute; opacity: 0; width: 1px; height: 1px; }
+.switch .tr { width: 38px; height: 21px; border-radius: 99px; background: #475569; position: relative; transition: background .15s; flex-shrink: 0; }
+.switch .tr::after { content: ""; position: absolute; left: 2px; top: 2px; width: 17px; height: 17px; border-radius: 50%; background: #fff; transition: transform .15s; }
+.switch input:checked + .tr { background: var(--pink-d); }
+.switch input:checked + .tr::after { transform: translateX(17px); }
+.switch input:focus-visible + .tr { outline: 3px solid var(--gold); outline-offset: 2px; }
+.small-btn { padding: .4rem .65rem; border-radius: 10px; font-size: .8rem; font-weight: 700; background: rgba(250,204,21,.16); border: 1px solid rgba(250,204,21,.45); color: #fde68a; white-space: nowrap; }
+.small-btn:hover { background: rgba(250,204,21,.28); }
+.small-btn.danger { background: rgba(244,63,94,.14); border-color: rgba(244,63,94,.45); color: #fecdd3; }
+.list { display: flex; flex-direction: column; gap: .35rem; max-height: 420px; overflow-y: auto; padding-right: 4px; }
+.stu { display: flex; align-items: center; gap: .5rem; padding: .45rem .65rem; border-radius: 12px; background: rgba(255,255,255,.08); border: 1px solid rgba(249,168,212,.2); font-size: .88rem; }
+.stu .nm { flex: 1; min-width: 0; }
+.stu .nm b { display: block; font-weight: 600; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.stu .nm small { display: block; font-size: .72rem; color: var(--cyan); }
+.stu.done { background: rgba(15,23,42,.5); border-color: rgba(255,255,255,.05); color: #64748b; }
+.stu.done b { text-decoration: line-through; }
+.stu.done small { color: #475569; }
+.st { padding: .2rem .55rem; border-radius: 8px; font-size: .74rem; font-weight: 700; white-space: nowrap; background: rgba(236,72,153,.2); color: var(--soft); border: 1px solid rgba(244,114,182,.3); }
+.st.ok { background: rgba(16,185,129,.18); color: #6ee7b7; border-color: rgba(52,211,153,.4); }
+.hint { font-size: .8rem; line-height: 1.6; color: var(--soft); background: rgba(131,24,67,.4); border: 1px solid rgba(244,114,182,.35); border-radius: 12px; padding: .65rem .75rem; }
+.hint b { color: var(--gold); }
+.btn-main { flex: 1; padding: .65rem 1rem; border-radius: 12px; font-weight: 800; color: #1e1b4b; background: linear-gradient(90deg, var(--pink), var(--gold)); }
+.btn-sub { padding: .6rem .8rem; border-radius: 12px; font-size: .85rem; font-weight: 600; background: rgba(255,255,255,.1); border: 1px solid rgba(255,255,255,.2); color: var(--soft); white-space: nowrap; }
+.btn-sub:hover, .btn-main:hover { filter: brightness(1.1); }
+.wrap-btns { display: flex; flex-wrap: wrap; gap: .45rem; }
+.privacy { font-size: .74rem; color: var(--muted); line-height: 1.55; }
+.empty-list { text-align: center; padding: 1.5rem .5rem; font-size: .85rem; color: rgba(251,207,232,.6); }
+
+footer { text-align: center; padding: .8rem 1rem 1rem; font-size: .78rem; color: rgba(251,207,232,.8); }
+footer a { color: var(--gold); }
+
+/* ---------- Reveal modal ---------- */
+.modal { position: fixed; inset: 0; z-index: 50; display: none; align-items: center; justify-content: center; padding: 1rem; background: rgba(2, 6, 23, .85); backdrop-filter: blur(6px); -webkit-backdrop-filter: blur(6px); }
+.modal.open { display: flex; }
+.card { position: relative; width: 100%; max-width: 640px; max-height: calc(100vh - 2rem); overflow-y: auto; border-radius: 30px; border: 4px solid var(--gold);
+  background: linear-gradient(180deg, #3b0764, #0f172a 60%, #020617); box-shadow: 0 0 80px rgba(250,204,21,.4); animation: pop .5s cubic-bezier(.16,1,.3,1); }
+@keyframes pop { 0% { transform: scale(.7) translateY(30px) rotate(-3deg); opacity: 0; } 65% { transform: scale(1.04) translateY(-6px) rotate(1deg); opacity: 1; } 100% { transform: none; opacity: 1; } }
+.card-top { display: flex; align-items: center; justify-content: space-between; gap: .5rem; flex-wrap: wrap; padding: .7rem 1.2rem; color: #1e1b4b; font-weight: 800;
+  background: linear-gradient(90deg, var(--pink), var(--gold), var(--cyan)); }
+.card-top span:last-child { font-size: .8rem; background: rgba(255,255,255,.85); color: var(--pink-d); padding: .15rem .65rem; border-radius: 99px; }
+.card-body { padding: 1.3rem 1.3rem 1.4rem; text-align: center; display: flex; flex-direction: column; gap: 1rem; }
+.prize { width: 120px; height: 120px; margin: 0 auto; border-radius: 50%; display: grid; place-items: center; background: radial-gradient(circle, rgba(255,255,255,.22), rgba(255,255,255,.04)); border: 2px solid rgba(253,224,71,.6); }
+.who-lbl { font-size: .82rem; color: var(--gold); font-weight: 700; letter-spacing: .04em; }
+.who { background: rgba(255,255,255,.08); border: 2px solid rgba(244,114,182,.6); border-radius: 20px; padding: 1.1rem 1rem; }
+.who-id { font-size: clamp(.95rem, 2vw, 1.2rem); font-weight: 700; color: var(--cyan); letter-spacing: .06em; min-height: 1.4em; }
+.who-name { font-size: clamp(2rem, 6vw, 3.6rem); font-weight: 800; line-height: 1.25; word-break: break-word; }
+.perk { display: none; align-self: center; padding: .4rem .9rem; border-radius: 12px; background: rgba(250,204,21,.16); border: 1px solid rgba(250,204,21,.5); color: #fde68a; font-weight: 700; font-size: .9rem; }
+.perk.show { display: inline-block; }
+.acts { display: grid; grid-template-columns: 2fr 1fr; gap: .55rem; }
+.act-ok { padding: .85rem 1rem; border-radius: 16px; font-weight: 800; font-size: 1rem; color: #052e16; background: linear-gradient(90deg, #34d399, #2dd4bf); }
+.act-skip { padding: .85rem .8rem; border-radius: 16px; font-weight: 600; font-size: .9rem; background: rgba(255,255,255,.1); border: 1px solid rgba(255,255,255,.22); color: var(--soft); }
+.act-next { padding: .7rem 1rem; border-radius: 16px; font-weight: 700; font-size: .92rem; background: rgba(236,72,153,.22); border: 1px solid rgba(244,114,182,.5); color: var(--soft); }
+.act-ok:hover, .act-skip:hover, .act-next:hover { filter: brightness(1.12); }
+.esc-hint { font-size: .74rem; color: var(--muted); }
+.confetti { position: absolute; inset: 0; pointer-events: none; overflow: hidden; border-radius: 26px; }
+.confetti i { position: absolute; top: -12px; width: 9px; height: 14px; border-radius: 2px; animation: fall linear forwards; }
+@keyframes fall { to { transform: translateY(var(--dy, 700px)) rotate(var(--rot, 540deg)); opacity: .2; } }
+
+.toasts { position: fixed; bottom: 16px; right: 16px; left: 16px; z-index: 60; display: flex; flex-direction: column; align-items: flex-end; gap: .4rem; pointer-events: none; }
+.toast { max-width: 420px; padding: .6rem .9rem; border-radius: 14px; background: rgba(2,6,23,.92); border: 2px solid var(--pink); font-size: .88rem; font-weight: 600; transition: opacity .3s; }
+.toast.ok { border-color: var(--mint); color: #a7f3d0; }
+.toast.warn { border-color: var(--gold); color: #fde68a; }
+
+/* ---------- Presentation mode (โปรเจกเตอร์) ---------- */
+body.present .side, body.present footer, body.present .back, body.present #btnRoster { display: none; }
+body.present main { grid-template-columns: 1fr; max-width: none; padding: .6rem; }
+body.present .cabinet { height: calc(100vh - 76px); height: calc(100dvh - 76px); min-height: 480px; }
+body.present .glass { height: auto; flex: 1 1 auto; min-height: 260px; }
+body.present .marquee-t { font-size: clamp(1.3rem, 2.6vw, 2rem); }
+body.present .statusbar { font-size: 1.2rem; }
+body.present .drop { font-size: 1.25rem; max-width: 420px; }
+
+/* ---------- Responsive ---------- */
+@media (max-width: 1023px) {
+  main { grid-template-columns: 1fr; }
+  .list { max-height: 360px; }
+}
+@media (min-width: 1024px) { #btnRoster { display: none; } }
+@media (max-width: 640px) {
+  main { padding: .6rem; gap: .8rem; }
+  .top-in { padding: .5rem .75rem; }
+  .brand p, .lbl-l { display: none; }
+  .top-in { flex-wrap: nowrap; gap: .45rem; }
+  .brand-ico { width: 32px; height: 32px; font-size: 1.05rem; }
+  .tbtn { padding: .45rem .6rem; }
+  .brand h1 { font-size: 1rem; }
+  .cabinet { padding: 6px; border-width: 3px; border-radius: 22px; }
+  .marquee-s { display: none; }
+  .glass { height: clamp(300px, 52vh, 460px); }
+  .statusbar { font-size: .8rem; padding: .4rem .6rem; border-width: 0 3px; }
+  .deck { padding: .6rem; }
+  .deck-l, .deck-r { width: 100%; }
+  .deck-l .dir { flex: 1; }
+  .dir, .ghost { padding: .7rem .7rem; }
+  .drop { max-width: none; font-size: 1rem; padding: .75rem .8rem; }
+  .drop kbd { display: none; }
+  .card-body { padding: 1rem; }
+  .acts { grid-template-columns: 1fr; }
+  .prize { width: 96px; height: 96px; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .bulbs i, .card { animation: none; }
+}
+</style>
+</head>
+<body>
+
+<header class="top">
+  <div class="top-in">
+    <a class="back" href="../index.html#tools" title="กลับหน้าหลักของเว็บ" aria-label="กลับหน้าหลัก">←<span class="lbl-l"> หน้าหลัก</span></a>
+    <div class="brand">
+      <div class="brand-ico" aria-hidden="true">🧸</div>
+      <div style="min-width:0">
+        <h1>ตู้คีบ<span>สุ่มชื่อ</span></h1>
+        <p id="hdrSection">—</p>
+      </div>
+    </div>
+    <div class="top-btns">
+      <button class="tbtn" id="btnSound" type="button" aria-pressed="true"><span id="soundIco">🔊</span><span class="lbl-l" id="soundLbl">เสียง: เปิด</span></button>
+      <button class="tbtn" id="btnPresent" type="button" title="ซ่อนแถบรายชื่อและขยายเต็มจอ (กด P)"><span>📽️</span><span class="lbl-l" id="presentLbl">โหมดนำเสนอ</span></button>
+      <button class="tbtn hot" id="btnRoster" type="button"><span>📋</span><span class="lbl-l">รายชื่อ</span><span class="badge" id="badgeLeft">0</span></button>
+    </div>
+  </div>
+</header>
+
+<main>
+  <section class="cabinet" aria-label="ตู้คีบ">
+    <div class="marquee">
+      <div class="bulbs" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div>
+      <div class="marquee-t">★ ตู้คีบตุ๊กตา • ลุ้นผู้โชคดี ★</div>
+      <div class="marquee-s">เลื่อนขาคีบ แล้วกดหย่อน — ชื่อซ่อนอยู่ในตุ๊กตาทุกตัว</div>
+    </div>
+    <div class="statusbar">
+      <span class="status" id="status" aria-live="polite">เลื่อนขาคีบ แล้วกดหย่อนเพื่อลุ้นชื่อ!</span>
+      <span class="count">เหลือในตู้ <b id="cntLeft">0</b> / <span id="cntAll">0</span></span>
+    </div>
+    <div class="glass" id="glass">
+      <canvas id="cv" aria-label="ภาพตู้คีบ แตะหรือลากเพื่อเลื่อนขาคีบ"></canvas>
+      <div class="empty-msg" id="emptyMsg"></div>
+    </div>
+    <div class="deck">
+      <div class="deck-l">
+        <button class="dir" id="btnL" type="button" title="เลื่อนซ้าย (ลูกศรซ้าย)" aria-label="เลื่อนขาคีบไปทางซ้าย">◀ ซ้าย</button>
+        <button class="dir" id="btnR" type="button" title="เลื่อนขวา (ลูกศรขวา)" aria-label="เลื่อนขาคีบไปทางขวา">ขวา ▶</button>
+        <button class="ghost" id="btnShake" type="button" title="เขย่าตู้ สลับตำแหน่งตุ๊กตา">🔀 เขย่า</button>
+      </div>
+      <div class="deck-r">
+        <button class="ghost auto" id="btnAuto" type="button" title="ให้ตู้เล็งและคีบเอง (A)">🤖 คีบอัตโนมัติ</button>
+        <button class="drop" id="btnDrop" type="button"><span aria-hidden="true">🕹️</span><span id="dropLbl">หย่อนขาคีบ!</span><kbd>SPACE</kbd></button>
+      </div>
+    </div>
+  </section>
+
+  <aside class="side" id="side" aria-label="รายชื่อนักศึกษา">
+    <div>
+      <div class="row between" style="margin-bottom:.4rem">
+        <label class="lbl" for="selSection">กลุ่มเรียน</label>
+        <span class="row" style="gap:.7rem">
+          <button class="link-btn" id="btnRename" type="button">แก้ชื่อ</button>
+          <button class="link-btn" id="btnNew" type="button">+ กลุ่มใหม่</button>
+        </span>
+      </div>
+      <div class="row">
+        <select id="selSection"></select>
+        <button class="icon-btn" id="btnDel" type="button" title="ลบกลุ่มนี้" aria-label="ลบกลุ่มเรียนนี้">🗑️</button>
+      </div>
+    </div>
+
+    <div class="tabs" role="tablist">
+      <button class="tab" id="tabList" role="tab" aria-selected="true" aria-controls="panelList" type="button">📋 รายชื่อ (<span id="tabCount">0</span>)</button>
+      <button class="tab" id="tabEdit" role="tab" aria-selected="false" aria-controls="panelEdit" type="button">✏️ วาง / แก้ไข</button>
+    </div>
+
+    <div id="panelList" role="tabpanel" aria-labelledby="tabList" style="display:flex;flex-direction:column;gap:.65rem">
+      <div class="opt">
+        <label class="switch"><input type="checkbox" id="chkNoRepeat" checked /><span class="tr"></span>ไม่ซ้ำคนเดิม</label>
+        <button class="small-btn" id="btnReset" type="button">🔄 เติมตุ๊กตาใหม่</button>
+      </div>
+      <div class="opt">
+        <label class="switch"><input type="checkbox" id="chkPerk" /><span class="tr"></span>การ์ดโบนัส</label>
+        <span class="privacy" style="flex:1;text-align:right">สุ่มสิทธิ์พิเศษตอนเฉลย</span>
+      </div>
+      <input type="search" id="search" placeholder="🔍 ค้นหาชื่อหรือรหัส…" aria-label="ค้นหานักศึกษา" />
+      <div class="list" id="list"></div>
+    </div>
+
+    <div id="panelEdit" role="tabpanel" aria-labelledby="tabEdit" hidden style="flex-direction:column;gap:.65rem">
+      <div class="hint">
+        <b>วางจาก Excel / Word ได้เลย</b> บรรทัดละ 1 คน คัดลอกทั้งคอลัมน์มาได้ เช่น
+        <b>ชื่อ</b> อย่างเดียว, <b>รหัส + ชื่อ</b> หรือ <b>เลขที่ + รหัส + ชื่อ</b> ระบบแยกเลขที่และรหัสให้เอง แถวหัวตารางจะถูกข้าม
+      </div>
+      <textarea id="txtRoster" spellcheck="false" placeholder="ตัวอย่าง (ชื่อสมมติ):&#10;1	6800000000001	นายสมชาย ใจดี&#10;2	6800000000002	นางสาวสมหญิง รักเรียน&#10;มานะ ขยันยิ่ง"></textarea>
+      <div class="row">
+        <button class="btn-main" id="btnSave" type="button">💾 บันทึกรายชื่อลงตู้</button>
+      </div>
+      <div class="wrap-btns">
+        <button class="btn-sub" id="btnImport" type="button">📂 เปิดไฟล์ CSV</button>
+        <button class="btn-sub" id="btnExport" type="button">⬇️ สำรองเป็น CSV</button>
+        <button class="btn-sub" id="btnSample" type="button">ตัวอย่าง (ชื่อสมมติ)</button>
+      </div>
+      <input type="file" id="fileCsv" accept=".csv,.txt,text/csv,text/plain" hidden />
+      <p class="privacy">🔒 รายชื่อเก็บไว้ในเบราว์เซอร์ของ<b>เครื่องนี้เท่านั้น</b> ไม่ถูกส่งขึ้นอินเทอร์เน็ต ถ้าใช้เครื่องส่วนกลางในห้องเรียน ใช้เสร็จแล้วกดล้างได้</p>
+      <button class="small-btn danger" id="btnWipe" type="button" style="align-self:flex-start">🧹 ล้างรายชื่อทั้งหมดออกจากเครื่องนี้</button>
+    </div>
+  </aside>
+</main>
+
+<footer>
+  ออกแบบโดย รศ.ดร.อิทธิพล มีผล • ภาควิชาครุศาสตร์โยธา มจพ. • <a href="../index.html">ITM Academic Portal</a>
+</footer>
+
+<div class="modal" id="modal" role="dialog" aria-modal="true" aria-labelledby="whoName">
+  <div class="card" id="card">
+    <div class="confetti" id="confetti" aria-hidden="true"></div>
+    <div class="card-top"><span>🎉 คีบได้แล้ว!</span><span id="plushTag">🐻</span></div>
+    <div class="card-body">
+      <div>
+        <div class="prize"><canvas id="prizeCv" width="200" height="200" style="width:100px;height:100px"></canvas></div>
+        <div class="who-lbl" style="margin-top:.5rem">ผู้โชคดีที่ซ่อนอยู่ในตุ๊กตาตัวนี้คือ…</div>
+      </div>
+      <div class="who">
+        <div class="who-id" id="whoId"></div>
+        <div class="who-name" id="whoName"></div>
+      </div>
+      <div class="perk" id="perk"></div>
+      <div class="acts">
+        <button class="act-ok" id="actOk" type="button">✅ ตอบแล้ว (ตัดชื่อ)</button>
+        <button class="act-skip" id="actSkip" type="button">⏭️ ข้าม (เก็บชื่อไว้)</button>
+      </div>
+      <button class="act-next" id="actNext" type="button">🧸 ตัดชื่อ แล้วคีบตัวถัดไปเลย</button>
+      <div class="esc-hint">กด Enter = ตอบแล้ว • Esc = ข้าม</div>
+    </div>
+  </div>
+</div>
+
+<div class="toasts" id="toasts" aria-live="polite"></div>
+
+<script>
+"use strict";
+/* ============================================================================
+   1) ตุ๊กตาและสี
+   ============================================================================ */
+const SPECIES = [
+  { id: "bear", th: "น้องหมี", icon: "🐻" },
+  { id: "cat", th: "น้องแมว", icon: "🐱" },
+  { id: "croc", th: "น้องจระเข้", icon: "🐊" },
+  { id: "bird", th: "น้องนก", icon: "🐦" },
+  { id: "whale", th: "น้องวาฬ", icon: "🐳" }
+];
+const COLORS = [
+  { name: "ชมพูซากุระ", main: "#f472b6", light: "#fbcfe8", dark: "#db2777" },
+  { name: "ฟ้าโซดา", main: "#38bdf8", light: "#bae6fd", dark: "#0284c7" },
+  { name: "เหลืองเลมอน", main: "#facc15", light: "#fef08a", dark: "#ca8a04" },
+  { name: "เขียวมัทฉะ", main: "#4ade80", light: "#bbf7d0", dark: "#16a34a" },
+  { name: "ม่วงลาเวนเดอร์", main: "#c084fc", light: "#e9d5ff", dark: "#9333ea" },
+  { name: "ส้มพีช", main: "#fb923c", light: "#fed7aa", dark: "#ea580c" },
+  { name: "มิ้นต์", main: "#2dd4bf", light: "#99f6e4", dark: "#0d9488" },
+  { name: "แดงสตรอว์เบอร์รี", main: "#fb7185", light: "#fecdd3", dark: "#e11d48" },
+  { name: "น้ำเงินโคบอลต์", main: "#60a5fa", light: "#bfdbfe", dark: "#2563eb" },
+  { name: "เขียวมะนาว", main: "#a3e635", light: "#d9f99d", dark: "#65a30d" },
+  { name: "ขาวมุก", main: "#e2e8f0", light: "#ffffff", dark: "#94a3b8" }
+];
+const PERKS = [
+  "🤝 เรียกเพื่อนช่วยตอบได้ 1 คน",
+  "🎯 ตอบเดี่ยว รับดาวพิเศษ",
+  "💡 ขอคำใบ้จากอาจารย์ได้ 1 ครั้ง",
+  "🎁 ตอบเสร็จได้สิทธิ์กดคีบคนถัดไป",
+  "⏱️ ขอเวลาคิดเพิ่ม 30 วินาที"
+];
+
+/* ============================================================================
+   2) เสียง (Web Audio — สังเคราะห์เอง ไม่ต้องโหลดไฟล์)
+   ============================================================================ */
+const Sound = {
+  ctx: null, muted: false,
+  init() {
+    if (!this.ctx) { const A = window.AudioContext || window.webkitAudioContext; if (A) { try { this.ctx = new A(); } catch (e) { this.ctx = null; } } }
+    if (this.ctx && this.ctx.state === "suspended") this.ctx.resume();
+  },
+  tone(freq, dur, type = "sine", vol = .1, at = 0, slideTo = 0) {
+    if (this.muted) return; this.init(); if (!this.ctx) return;
+    const t = this.ctx.currentTime + at, o = this.ctx.createOscillator(), g = this.ctx.createGain();
+    o.type = type; o.frequency.setValueAtTime(freq, t);
+    if (slideTo) o.frequency.exponentialRampToValueAtTime(slideTo, t + dur * .8);
+    g.gain.setValueAtTime(vol, t); g.gain.exponentialRampToValueAtTime(.001, t + dur);
+    o.connect(g); g.connect(this.ctx.destination); o.start(t); o.stop(t + dur + .02);
+  },
+  step() { this.tone(340, .05, "sine", .04, 0, 390); },
+  drop() { [523.25, 659.25, 783.99].forEach((f, i) => this.tone(f, .15, "triangle", .1, i * .05)); },
+  grab() { this.tone(280, .16, "square", .08, 0, 560); },
+  land() { this.tone(240, .24, "sine", .14, 0, 520); },
+  drum() { for (let i = 0; i < 9; i++) this.tone(180 + i * 40, .07, "triangle", .07, i * .1); },
+  fanfare() { [523.25, 659.25, 783.99, 1046.5, 783.99, 1046.5, 1318.5].forEach((f, i) => this.tone(f, .38, "triangle", .14, i * .08)); },
+  shake() { for (let i = 0; i < 5; i++) this.tone(150 + (i % 2) * 60, .06, "square", .05, i * .06); }
+};
+
+/* ============================================================================
+   3) รายชื่อ — เก็บใน localStorage ของเครื่องนี้เท่านั้น
+   โครงข้อมูล (ใช้ร่วมกับเครื่องมืออื่นในอนาคตได้):
+   { version:1, activeId, noRepeat, perks, sections:{ id:{ id, title, students:[{ key, id, name, called }] } } }
+   key = "id:<รหัส>" ถ้ามีรหัส ไม่งั้น "n:<ชื่อ>" → สถานะ "ตอบแล้ว" ไม่หลุดเมื่อสลับลำดับรายชื่อ
+   ============================================================================ */
+const STORE_KEY = "itm_class_roster_v1";
+const SAMPLE = [ // ชื่อสมมติทั้งหมด
+  "มานะ ขยันยิ่ง", "มานี มีตา", "ปิติ ชูใจ", "ชูใจ ใฝ่รู้", "วีระ กล้าหาญ", "ดวงใจ แสนดี",
+  "สมชาย ใจดี", "สมหญิง รักเรียน", "ก้องภพ ตั้งใจ", "ขวัญข้าว สุขสันต์", "คณิน คิดเร็ว", "จันทร์เพ็ญ แจ่มใส",
+  "ชนะชัย มุ่งมั่น", "ญาดา ยิ้มง่าย", "ณเดช ทดลอง", "ดารินทร์ ทดสอบ", "ตะวัน ส่องแสง", "ธารา ไหลเย็น",
+  "นภา ฟ้าใส", "บุญมา มาดี", "ปัญญา เฉลียว", "พิมพ์ใจ ใจงาม", "ภูผา มั่นคง", "รุ้งลาวัลย์ สีสวย"
+];
+
+function loadStore() {
+  try {
+    const raw = localStorage.getItem(STORE_KEY);
+    if (raw) {
+      const s = JSON.parse(raw);
+      if (s && s.sections && Object.keys(s.sections).length) return s;
+    }
+  } catch (e) { /* โหมดส่วนตัว / ถูกบล็อก → ใช้ค่าเริ่มต้น */ }
+  return {
+    version: 1, activeId: "sample", noRepeat: true, perks: false,
+    sections: { sample: { id: "sample", title: "ตัวอย่าง (ชื่อสมมติ)", students: SAMPLE.map(n => ({ key: "n:" + n, id: "", name: n, called: false })) } }
+  };
+}
+let store = loadStore();
+let storeOk = true;
+function saveStore() {
+  try { localStorage.setItem(STORE_KEY, JSON.stringify(store)); storeOk = true; }
+  catch (e) { if (storeOk) toast("บันทึกในเครื่องไม่ได้ (เบราว์เซอร์บล็อก) — รายชื่อจะหายเมื่อปิดหน้า", "warn"); storeOk = false; }
+}
+const sec = () => store.sections[store.activeId] || Object.values(store.sections)[0];
+const eligible = () => { const s = sec(); return store.noRepeat ? s.students.filter(x => !x.called) : s.students.slice(); };
+function pickRandom() { const e = eligible(); return e.length ? e[Math.floor(Math.random() * e.length)] : null; }
+
+/** แยกรายชื่อที่วางจาก Excel/Word/CSV: รองรับ ชื่อ | รหัส+ชื่อ | เลขที่+รหัส+ชื่อ (แท็บ, จุลภาค หรือเว้นวรรค) */
+function parseRoster(text, prevStudents = []) {
+  const prev = new Map(prevStudents.map(s => [s.key, s.called]));
+  const out = [], used = new Map();
+  const isId = c => /^[A-Za-z0-9-]+$/.test(c) && c.replace(/\D/g, "").length >= 5;
+  const isRowNo = c => /^\d{1,4}[.)]?$/.test(c);
+  // แถวหัวตาราง: มีช่องที่เป็นคำหัวตารางทั้งช่อง (\b ใช้กับภาษาไทยไม่ได้ จึงเทียบทั้งช่อง)
+  const HEADER = /^(ลำดับ(ที่)?|เลขที่|ที่|no\.?|รหัส.*|ชื่อ.*|name.*|id|student.*)$/i;
+  text.split(/\r?\n/).forEach(raw => {
+    const line = raw.replace(/^﻿/, "").trim();
+    if (!line) return;
+    let cells;
+    if (line.includes("\t")) cells = line.split("\t");
+    else if (line.includes(",")) cells = splitCsv(line);
+    else cells = line.split(/\s+/);
+    cells = cells.map(c => c.trim()).filter(Boolean);
+    let id = "", parts = [];
+    cells.forEach(c => {
+      if (!id && isId(c)) { id = c; return; }
+      if (!parts.length && isRowNo(c)) return; // เลขที่ข้างหน้า
+      parts.push(c);
+    });
+    const name = parts.join(" ").replace(/\s+/g, " ").trim();
+    if (!name) return;
+    if (!id && cells.some(c => HEADER.test(c))) return; // แถวหัวตาราง
+    let key = id ? "id:" + id : "n:" + name;
+    const n = (used.get(key) || 0) + 1; used.set(key, n);
+    if (n > 1) key += "#" + n;
+    out.push({ key, id, name, called: !!prev.get(key) });
+  });
+  return out;
+}
+function splitCsv(line) {
+  const out = []; let cur = "", q = false;
+  for (let i = 0; i < line.length; i++) {
+    const ch = line[i];
+    if (q) { if (ch === '"') { if (line[i + 1] === '"') { cur += '"'; i++; } else q = false; } else cur += ch; }
+    else if (ch === '"') q = true; else if (ch === ",") { out.push(cur); cur = ""; } else cur += ch;
+  }
+  out.push(cur); return out;
+}
+const rosterToText = s => s.students.map(x => (x.id ? x.id + "\t" : "") + x.name).join("\n");
+
+/* ============================================================================
+   4) วาดตุ๊กตา
+   ============================================================================ */
+function rr(ctx, x, y, w, h, r) {
+  r = Math.min(r, w / 2, h / 2);
+  ctx.beginPath(); ctx.moveTo(x + r, y); ctx.arcTo(x + w, y, x + w, y + h, r); ctx.arcTo(x + w, y + h, x, y + h, r);
+  ctx.arcTo(x, y + h, x, y, r); ctx.arcTo(x, y, x + w, y, r); ctx.closePath();
+}
+function drawPlush(ctx, sp, col, cx, cy, r, rot = 0) {
+  ctx.save(); ctx.translate(cx, cy); ctx.rotate(rot);
+  const { main, light, dark } = col;
+  const outline = w => { ctx.strokeStyle = dark; ctx.lineWidth = w; ctx.stroke(); };
+  ctx.fillStyle = "rgba(30,27,75,.2)"; ctx.beginPath(); ctx.ellipse(0, r * .85, r * .85, r * .26, 0, 0, Math.PI * 2); ctx.fill();
+  if (sp === "bear") {
+    [-.68, .68].forEach(s => {
+      ctx.fillStyle = main; ctx.beginPath(); ctx.arc(s * r, -.72 * r, r * .34, 0, Math.PI * 2); ctx.fill(); outline(2);
+      ctx.fillStyle = light; ctx.beginPath(); ctx.arc(s * r, -.72 * r, r * .18, 0, Math.PI * 2); ctx.fill();
+    });
+    ctx.fillStyle = main; ctx.beginPath(); ctx.arc(0, 0, r * .92, 0, Math.PI * 2); ctx.fill(); outline(2.2);
+    ctx.fillStyle = light; ctx.beginPath(); ctx.ellipse(0, r * .22, r * .38, r * .28, 0, 0, Math.PI * 2); ctx.fill();
+    ctx.fillStyle = "#334155"; ctx.beginPath(); ctx.ellipse(0, r * .14, r * .13, r * .09, 0, 0, Math.PI * 2); ctx.fill();
+  } else if (sp === "cat") {
+    [-1, 1].forEach(s => {
+      ctx.fillStyle = main; ctx.beginPath(); ctx.moveTo(s * r * .32, -r * .65); ctx.lineTo(s * r * .86, -r * 1.05); ctx.lineTo(s * r * .88, -r * .25); ctx.closePath(); ctx.fill(); outline(2);
+      ctx.fillStyle = light; ctx.beginPath(); ctx.moveTo(s * r * .45, -r * .64); ctx.lineTo(s * r * .78, -r * .9); ctx.lineTo(s * r * .78, -r * .38); ctx.closePath(); ctx.fill();
+    });
+    ctx.fillStyle = main; ctx.beginPath(); ctx.ellipse(0, r * .04, r * .96, r * .86, 0, 0, Math.PI * 2); ctx.fill(); outline(2.2);
+    ctx.strokeStyle = "#475569"; ctx.lineWidth = 1.5;
+    [-1, 1].forEach(s => { ctx.beginPath(); ctx.moveTo(s * r * .45, r * .14); ctx.lineTo(s * r * .88, r * .08); ctx.moveTo(s * r * .45, r * .26); ctx.lineTo(s * r * .86, r * .32); ctx.stroke(); });
+    ctx.strokeStyle = "#334155"; ctx.lineWidth = 2; ctx.beginPath(); ctx.arc(-r * .09, r * .22, r * .09, 0, Math.PI); ctx.moveTo(r * .18, r * .22); ctx.arc(r * .09, r * .22, r * .09, 0, Math.PI); ctx.stroke();
+  } else if (sp === "croc") {
+    [-.42, .42].forEach(s => { ctx.fillStyle = main; ctx.beginPath(); ctx.arc(s * r, -r * .62, r * .3, 0, Math.PI * 2); ctx.fill(); outline(2); });
+    ctx.fillStyle = main; rr(ctx, -r * .96, -r * .55, r * 1.92, r * 1.25, r * .55); ctx.fill(); outline(2.2);
+    ctx.fillStyle = light; rr(ctx, -r * .72, r * .12, r * 1.44, r * .45, r * .22); ctx.fill();
+    ctx.fillStyle = "#fff";
+    [-.45, -.15, .15, .45].forEach(tx => { ctx.beginPath(); ctx.moveTo(tx * r - r * .14, r * .12); ctx.lineTo(tx * r, r * .26); ctx.lineTo(tx * r + r * .14, r * .12); ctx.closePath(); ctx.fill(); });
+  } else if (sp === "bird") {
+    [-1, 1].forEach(s => { ctx.fillStyle = dark; ctx.beginPath(); ctx.ellipse(s * r * .88, r * .15, r * .25, r * .42, s * .35, 0, Math.PI * 2); ctx.fill(); });
+    ctx.fillStyle = main; ctx.beginPath(); ctx.arc(0, r * .05, r * .88, 0, Math.PI * 2); ctx.fill(); outline(2.2);
+    ctx.fillStyle = main; ctx.beginPath(); ctx.ellipse(-r * .1, -r * .9, r * .18, r * .36, -.3, 0, Math.PI * 2); ctx.ellipse(r * .14, -r * .88, r * .18, r * .32, .3, 0, Math.PI * 2); ctx.fill();
+    ctx.fillStyle = "#f97316"; ctx.beginPath(); ctx.moveTo(-r * .2, r * .12); ctx.lineTo(r * .2, r * .12); ctx.lineTo(0, r * .34); ctx.closePath(); ctx.fill();
+  } else {
+    ctx.fillStyle = dark; ctx.beginPath(); ctx.moveTo(r * .72, r * .1); ctx.lineTo(r * 1.18, -r * .22); ctx.lineTo(r * 1.12, r * .32); ctx.closePath(); ctx.fill();
+    ctx.fillStyle = main; ctx.beginPath(); ctx.ellipse(-r * .05, r * .08, r * .95, r * .78, 0, 0, Math.PI * 2); ctx.fill(); outline(2.2);
+    ctx.fillStyle = light; ctx.beginPath(); ctx.ellipse(-r * .05, r * .44, r * .76, r * .32, 0, 0, Math.PI); ctx.fill();
+    ctx.strokeStyle = "#38bdf8"; ctx.lineWidth = 2.2; ctx.lineCap = "round"; ctx.beginPath();
+    ctx.moveTo(-r * .1, -r * .7); ctx.quadraticCurveTo(-r * .28, -r * 1.05, -r * .42, -r * .92);
+    ctx.moveTo(-r * .1, -r * .7); ctx.quadraticCurveTo(r * .1, -r * 1.05, r * .24, -r * .92); ctx.stroke();
+  }
+  const ey = sp === "croc" ? -r * .56 : -r * .06, es = sp === "croc" ? r * .42 : r * .34;
+  [-es, es].forEach(ex => {
+    ctx.fillStyle = "#1e293b"; ctx.beginPath(); ctx.arc(ex, ey, r * .11, 0, Math.PI * 2); ctx.fill();
+    ctx.fillStyle = "#fff"; ctx.beginPath(); ctx.arc(ex - r * .03, ey - r * .03, r * .04, 0, Math.PI * 2); ctx.fill();
+  });
+  ctx.fillStyle = "rgba(244,63,94,.35)"; ctx.beginPath();
+  ctx.ellipse(-es - r * .12, ey + r * .2, r * .14, r * .08, 0, 0, Math.PI * 2);
+  ctx.ellipse(es + r * .12, ey + r * .2, r * .14, r * .08, 0, 0, Math.PI * 2); ctx.fill();
+  ctx.restore();
+}
+
+/* ============================================================================
+   5) ตู้คีบ — ผลสุ่มเลือกไว้ก่อนหย่อน (ยุติธรรม) ตำแหน่งขาคีบมีผลแค่ "ตุ๊กตาตัวไหน" ไม่มีผลกับ "ชื่อใคร"
+   ============================================================================ */
+const MAX_PLUSH = 48;
+const Claw = {
+  cv: null, ctx: null, w: 0, h: 0,
+  phase: "IDLE", x: .6, y: 0, open: .45, dir: 0, aimX: .6, t: 0,
+  pile: [], held: null, target: null, student: null, sparks: [], shakeT: 0, moveAcc: 0, last: 0,
+  onStatus: null, onCaught: null,
+
+  init(cv) {
+    this.cv = cv; this.ctx = cv.getContext("2d");
+    const ro = window.ResizeObserver ? new ResizeObserver(() => this.resize()) : null;
+    if (ro) ro.observe(cv.parentElement); else window.addEventListener("resize", () => this.resize());
+    this.resize();
+    requestAnimationFrame(t => this.loop(t));
+  },
+  resize() {
+    const r = this.cv.parentElement.getBoundingClientRect(), dpr = Math.min(2, window.devicePixelRatio || 1);
+    this.w = Math.max(1, r.width); this.h = Math.max(1, r.height);
+    this.cv.width = Math.round(this.w * dpr); this.cv.height = Math.round(this.h * dpr);
+    this.ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+    if (this.pile.length) { if (this.phase === "IDLE") this.layout(); else this.needLayout = true; }
+  },
+  // เรขาคณิต (คำนวณจากขนาดจอทุกเฟรม → ช่องรับไม่ทับตุ๊กตาไม่ว่าจอกว้างแค่ไหน)
+  get railY() { return 34; },
+  get idleY() { return 58; },
+  get chuteW() { return Math.max(78, Math.min(170, this.w * .2)); },
+  get chuteTop() { return this.h * .55; },
+  get pileL() { return 12 + this.chuteW + Math.max(14, this.w * .03); },
+  get pileR() { return this.w - 14; },
+  baseR() { return Math.max(15, Math.min(42, this.h * .07, (this.pileR - this.pileL) / 7)); },
+  get pr() { return this.rFit ? Math.min(this.baseR(), this.rFit) : this.baseR(); },
+  // ลดขนาดตุ๊กตาเมื่อคนเยอะ/จอเล็ก ไม่ให้กองสูงจนชนขาคีบ
+  fit(n) {
+    let r = this.baseR();
+    const avail = this.floorY - (this.idleY + 60);
+    for (let k = 0; k < 40; k++) {
+      const cols = Math.max(3, Math.floor((this.pileR - this.pileL - r * 2) / (r * 1.85)) + 1);
+      const rows = Math.ceil(n / cols);
+      if (r * 2.05 + (rows - 1) * r * 1.25 <= avail || r <= 11) break;
+      r *= .93;
+    }
+    this.rFit = r;
+  },
+  get floorY() { return this.h - 12; },
+  get minX() { return (this.pileL + this.pr * .6) / this.w; },
+  get maxX() { return (this.pileR - this.pr * .6) / this.w; },
+  plushPos(p) {
+    const r = this.pr * p.scale, span = this.pileR - this.pileL - this.pr * 2;
+    return { x: this.pileL + this.pr + p.u * span, y: this.floorY - r * 1.05 - p.row * this.pr * 1.25, r };
+  },
+
+  fill(n) {
+    const count = Math.min(MAX_PLUSH, Math.max(0, n));
+    this.pile = [];
+    for (let i = 0; i < count; i++) {
+      this.pile.push({
+        i, sp: SPECIES[Math.floor(Math.random() * SPECIES.length)].id,
+        col: COLORS[Math.floor(Math.random() * COLORS.length)],
+        jit: (Math.random() - .5) * .04, rot: (Math.random() - .5) * .7, scale: .92 + Math.random() * .14
+      });
+    }
+    this.layout();
+  },
+  // จัดกองตามขนาดจอปัจจุบัน (เรียกตอนเติมตุ๊กตา และตอนจอเปลี่ยนขนาด)
+  layout() {
+    this.needLayout = false;
+    const count = this.pile.length;
+    this.fit(count);
+    const span = this.pileR - this.pileL - this.pr * 2;
+    const cols = Math.max(3, Math.floor(span / (this.pr * 1.85)) + 1);
+    this.pile.sort((a, b) => a.i - b.i).forEach((p, k) => {
+      const row = Math.floor(k / cols), col = k % cols, odd = row % 2;
+      const u = cols > 1 ? (col + (odd ? .5 : 0)) / (cols - 1 + (odd ? 1 : 0)) : .5;
+      p.row = row; p.u = Math.max(0, Math.min(1, u + p.jit));
+    });
+    this.pile.sort((a, b) => a.row - b.row); // วาดแถวล่างก่อน แถวบนทับ
+  },
+  shake(n) { this.fill(n); this.shakeT = .45; Sound.shake(); },
+
+  setDir(d) { this.dir = this.phase === "IDLE" ? d : 0; },
+  setX(clientX) {
+    if (this.phase !== "IDLE") return;
+    const r = this.cv.getBoundingClientRect();
+    this.x = Math.max(this.minX, Math.min(this.maxX, (clientX - r.left) / r.width));
+  },
+  start(student, auto) {
+    if (this.phase !== "IDLE" || !student || !this.pile.length) return false;
+    Sound.init();
+    this.student = student; this.dir = 0;
+    if (auto) {
+      const p = this.pile[Math.floor(Math.random() * this.pile.length)];
+      this.aimX = Math.max(this.minX, Math.min(this.maxX, this.plushPos(p).x / this.w));
+      this.setPhase("AIM", "กำลังเล็งตำแหน่ง…");
+    } else this.beginDrop();
+    return true;
+  },
+  beginDrop() {
+    // ตุ๊กตาที่ใกล้ขาคีบที่สุด (เอียงไปทางตัวที่อยู่บนกอง)
+    const cx = this.x * this.w; let best = null, score = Infinity;
+    this.pile.forEach(p => { const q = this.plushPos(p); const s = Math.abs(q.x - cx) * 2.2 - p.row * this.pr * .9; if (s < score) { score = s; best = p; } });
+    this.target = best;
+    Sound.drop(); this.setPhase("DROP", "กำลังหย่อนขาคีบ…");
+  },
+  setPhase(p, text) { this.phase = p; this.t = 0; if (p === "IDLE" && this.needLayout) this.layout(); if (this.onStatus) this.onStatus(p, text); },
+  sparkle(x, y, n = 14) {
+    const c = ["#facc15", "#f472b6", "#38bdf8", "#ffffff"];
+    for (let i = 0; i < n; i++) { const a = Math.PI * 2 * i / n + Math.random() * .3, v = 40 + Math.random() * 90; this.sparks.push({ x, y, vx: Math.cos(a) * v, vy: Math.sin(a) * v, s: 2.5 + Math.random() * 3, c: c[i % 4], a: 1 }); }
+  },
+
+  update(dt) {
+    for (let i = this.sparks.length - 1; i >= 0; i--) { const s = this.sparks[i]; s.x += s.vx * dt; s.y += s.vy * dt; s.a -= 1.6 * dt; if (s.a <= 0) this.sparks.splice(i, 1); }
+    if (this.shakeT > 0) this.shakeT -= dt;
+    const chuteX = (12 + this.chuteW / 2) / this.w;
+    switch (this.phase) {
+      case "IDLE":
+        this.y = this.idleY; this.open = .45 + Math.sin(performance.now() / 420) * .04;
+        this.x = Math.max(this.minX, Math.min(this.maxX, this.x + this.dir * .42 * dt));
+        if (this.dir) { this.moveAcc += dt; if (this.moveAcc > .11) { Sound.step(); this.moveAcc = 0; } }
+        break;
+      case "AIM": {
+        const d = this.aimX - this.x;
+        if (Math.abs(d) < .012) { this.x = this.aimX; this.beginDrop(); }
+        else { this.x += Math.sign(d) * Math.min(Math.abs(d), .55 * dt); this.moveAcc += dt; if (this.moveAcc > .1) { Sound.step(); this.moveAcc = 0; } }
+        break;
+      }
+      case "DROP": {
+        this.open = Math.min(.78, this.open + 1.4 * dt);
+        const goal = this.target ? this.plushPos(this.target).y - 36 : this.h * .65;
+        this.y += Math.max(160, this.h * .6) * dt;
+        if (this.y >= goal) {
+          this.y = goal;
+          const i = this.pile.indexOf(this.target);
+          this.held = i >= 0 ? this.pile.splice(i, 1)[0] : { sp: "bear", col: COLORS[0], scale: 1, rot: 0 };
+          Sound.grab(); this.sparkle(this.x * this.w, this.y + 30);
+          this.setPhase("GRAB", "งับได้แล้ว! กำลังยกขึ้น…");
+        }
+        break;
+      }
+      case "GRAB":
+        this.t += dt; this.open = Math.max(.22, this.open - 1.8 * dt);
+        if (this.t > .4) this.setPhase("LIFT", "งับได้แล้ว! กำลังยกขึ้น…");
+        break;
+      case "LIFT":
+        this.y -= Math.max(150, this.h * .5) * dt;
+        if (this.y <= this.idleY) { this.y = this.idleY; this.setPhase("CARRY", "กำลังพาไปช่องรับตุ๊กตา…"); }
+        break;
+      case "CARRY": {
+        const d = chuteX - this.x;
+        if (Math.abs(d) < .01) {
+          this.x = chuteX; this.held.off = 0; this.held.vel = 40; this.held.bounce = 0;
+          this.setPhase("RELEASE", "ปล่อยลงช่องรับตุ๊กตา…");
+        } else this.x += Math.sign(d) * Math.min(Math.abs(d), .5 * dt);
+        break;
+      }
+      case "RELEASE": {
+        this.open = Math.min(.8, this.open + 2.4 * dt);
+        const h = this.held, r = this.pr * 1.1;
+        const floor = this.floorY - 8 - r - (this.y + 36);
+        h.vel += 980 * dt; h.off += h.vel * dt;
+        if (h.off >= floor) {
+          h.off = floor;
+          if (h.bounce < 2) {
+            h.vel = -h.vel * .38; h.bounce++;
+            if (h.bounce === 1) { Sound.land(); this.sparkle(this.x * this.w, this.y + 36 + floor, 18); }
+          } else { h.vel = 0; Sound.drum(); this.setPhase("REVEAL", "🎁 ลงช่องรับแล้ว! กำลังเปิดชื่อ…"); }
+        }
+        break;
+      }
+      case "REVEAL":
+        this.t += dt;
+        if (this.t > 1.05) {
+          const st = this.student, pl = this.held;
+          this.held = null; this.student = null; this.target = null;
+          this.x = Math.max(this.minX, Math.min(this.maxX, .6)); this.y = this.idleY;
+          this.setPhase("IDLE", "เลื่อนขาคีบ แล้วกดหย่อนเพื่อลุ้นชื่อ!");
+          Sound.fanfare();
+          if (this.onCaught) this.onCaught(st, pl);
+        }
+        break;
+    }
+  },
+
+  draw() {
+    const c = this.ctx, w = this.w, h = this.h;
+    c.save();
+    if (this.shakeT > 0) c.translate(Math.sin(this.shakeT * 70) * 6 * this.shakeT, 0);
+    const g = c.createLinearGradient(0, 0, 0, h);
+    g.addColorStop(0, "#e0f2fe"); g.addColorStop(.55, "#fdf2f8"); g.addColorStop(1, "#fef3c7");
+    c.fillStyle = g; c.fillRect(-10, 0, w + 20, h);
+    c.fillStyle = "rgba(244,114,182,.12)";
+    for (let gx = 30; gx < w; gx += 52) for (let gy = 60, k = 0; gy < h - 30; gy += 52, k++) { c.beginPath(); c.arc(gx + (k % 2) * 26, gy, 7, 0, Math.PI * 2); c.fill(); }
+    c.fillStyle = "rgba(236,72,153,.13)"; c.textAlign = "center"; c.textBaseline = "middle";
+    c.font = `800 ${Math.max(18, Math.min(40, w * .05))}px Prompt, sans-serif`;
+    c.fillText("★ CLAW • GET! ★", (this.pileL + this.pileR) / 2, h * .3);
+
+    // ช่องรับตุ๊กตา
+    const cw = this.chuteW, ct = this.chuteTop;
+    c.fillStyle = "#1e1b4b"; rr(c, 12, ct, cw, h - ct - 12, 16); c.fill();
+    c.strokeStyle = "#f43f5e"; c.lineWidth = 4; c.stroke();
+    c.fillStyle = "#facc15"; rr(c, 18, ct + 8, cw - 12, 26, 8); c.fill();
+    c.fillStyle = "#1e1b4b"; c.font = `800 ${cw < 100 ? 11 : 13}px Prompt, sans-serif`;
+    c.fillText(cw < 100 ? "🎁 ช่องรับ" : "🎁 ช่องรับตุ๊กตา", 12 + cw / 2, ct + 21);
+    c.fillStyle = "rgba(255,255,255,.22)"; c.font = "800 20px sans-serif"; c.fillText("⬇", 12 + cw / 2, ct + 60);
+
+    // กองตุ๊กตา
+    this.pile.forEach(p => { const q = this.plushPos(p); drawPlush(c, p.sp, p.col, q.x, q.y, q.r, p.rot); });
+
+    // ราง + รถเลื่อน + สลิง
+    const ry = this.railY, cx = this.x * w;
+    c.fillStyle = "#312e81"; c.fillRect(-10, ry - 6, w + 20, 12); c.fillStyle = "#38bdf8"; c.fillRect(-10, ry - 2, w + 20, 4);
+    c.strokeStyle = "#64748b"; c.lineWidth = 4; c.beginPath(); c.moveTo(cx, ry); c.lineTo(cx, this.y); c.stroke();
+    c.fillStyle = "#f43f5e"; rr(c, cx - 24, ry - 14, 48, 22, 10); c.fill(); c.strokeStyle = "#fff"; c.lineWidth = 2; c.stroke();
+
+    // ตุ๊กตาที่คีบอยู่ / ตกในช่องรับ
+    if (this.held) {
+      const px = cx, py = this.y + 36 + (this.held.off || 0), r = this.pr * 1.1;
+      if (this.phase === "REVEAL") {
+        const pulse = 1 + Math.sin(this.t * 12) * .14, gr = c.createRadialGradient(px, py, 4, px, py, r * 2 * pulse);
+        gr.addColorStop(0, "rgba(250,204,21,.85)"); gr.addColorStop(.6, "rgba(244,114,182,.35)"); gr.addColorStop(1, "rgba(250,204,21,0)");
+        c.fillStyle = gr; c.beginPath(); c.arc(px, py, r * 2 * pulse, 0, Math.PI * 2); c.fill();
+      }
+      const wob = this.phase === "REVEAL" ? Math.sin(this.t * 18) * .14 : Math.sin(performance.now() / 180) * .08;
+      drawPlush(c, this.held.sp, this.held.col, px, py, r, wob);
+      if (this.phase === "REVEAL") {
+        c.fillStyle = "#facc15"; rr(c, px - 38, py - r - 26, 76, 20, 10); c.fill();
+        c.fillStyle = "#1e1b4b"; c.font = "800 11px Prompt, sans-serif"; c.fillText("✨ ลุ้นชื่อ…", px, py - r - 16);
+      }
+    }
+    this.drawClaw(c, cx, this.y, this.open);
+
+    this.sparks.forEach(s => { c.globalAlpha = Math.max(0, s.a); c.fillStyle = s.c; c.beginPath(); c.arc(s.x, s.y, s.s, 0, Math.PI * 2); c.fill(); });
+    c.globalAlpha = 1;
+    c.restore();
+  },
+  drawClaw(c, x, y, a) {
+    c.save(); c.translate(x, y);
+    c.fillStyle = "#0284c7"; rr(c, -14, -8, 28, 18, 6); c.fill(); c.strokeStyle = "#fff"; c.lineWidth = 2; c.stroke();
+    [-1, 1].forEach(s => {
+      c.save(); c.translate(s * 10, 8); c.rotate(s * -a);
+      c.lineCap = "round"; c.strokeStyle = "#e2e8f0"; c.lineWidth = 6; c.beginPath(); c.moveTo(0, 0); c.lineTo(s * 18, 22); c.stroke();
+      c.strokeStyle = "#f43f5e"; c.lineWidth = 5; c.beginPath(); c.moveTo(s * 18, 22); c.lineTo(s * 6, 40); c.stroke();
+      c.fillStyle = "#facc15"; c.beginPath(); c.arc(s * 18, 22, 3.5, 0, Math.PI * 2); c.fill();
+      c.restore();
+    });
+    c.restore();
+  },
+  loop(t) {
+    const dt = Math.min(.05, ((t - (this.last || t)) / 1000));
+    this.last = t;
+    this.update(dt); this.draw();
+    requestAnimationFrame(n => this.loop(n));
+  }
+};
+
+/* ============================================================================
+   6) หน้าจอและปุ่ม
+   ============================================================================ */
+const $ = id => document.getElementById(id);
+const busy = () => Claw.phase !== "IDLE";
+let current = null;      // นักศึกษาที่เพิ่งคีบได้
+let editing = false;
+
+function toast(msg, type = "") {
+  const t = document.createElement("div");
+  t.className = "toast " + type; t.textContent = msg; $("toasts").appendChild(t);
+  setTimeout(() => { t.style.opacity = "0"; setTimeout(() => t.remove(), 300); }, 2600);
+}
+
+function refresh(refill) {
+  const s = sec(), el = eligible();
+  // กลุ่มเรียน
+  const sel = $("selSection"); sel.textContent = "";
+  Object.values(store.sections).forEach(x => {
+    const o = document.createElement("option"); o.value = x.id; o.textContent = `${x.title} (${x.students.length} คน)`;
+    if (x.id === s.id) o.selected = true; sel.appendChild(o);
+  });
+  $("hdrSection").textContent = s.title;
+  $("chkNoRepeat").checked = !!store.noRepeat;
+  $("chkPerk").checked = !!store.perks;
+  $("cntLeft").textContent = el.length; $("cntAll").textContent = s.students.length;
+  $("badgeLeft").textContent = el.length; $("tabCount").textContent = s.students.length;
+
+  if (refill && !busy()) Claw.fill(el.length);
+  const msg = $("emptyMsg");
+  if (!s.students.length) { msg.textContent = "ยังไม่มีรายชื่อในกลุ่มนี้ — กด “วาง / แก้ไข” เพื่อใส่รายชื่อ"; msg.classList.add("show"); }
+  else if (!el.length) { msg.textContent = "คีบครบทุกคนแล้ว! 🎉 กด “เติมตุ๊กตาใหม่” เพื่อเริ่มรอบใหม่"; msg.classList.add("show"); }
+  else msg.classList.remove("show");
+  setButtons();
+
+  // รายชื่อ (ใช้ textContent เสมอ — ไม่ใส่ข้อความผู้ใช้ลง innerHTML)
+  const q = $("search").value.trim().toLowerCase();
+  const list = $("list"); list.textContent = "";
+  const rows = s.students.filter(x => !q || x.name.toLowerCase().includes(q) || x.id.toLowerCase().includes(q));
+  if (!rows.length) {
+    const d = document.createElement("div"); d.className = "empty-list";
+    d.textContent = s.students.length ? "ไม่พบชื่อที่ค้นหา" : "ยังไม่มีรายชื่อ กดแท็บ “วาง / แก้ไข”";
+    list.appendChild(d); return;
+  }
+  const frag = document.createDocumentFragment();
+  rows.forEach(x => {
+    const row = document.createElement("div"); row.className = "stu" + (x.called ? " done" : "");
+    const nm = document.createElement("div"); nm.className = "nm";
+    const b = document.createElement("b"); b.textContent = x.name; nm.appendChild(b);
+    if (x.id) { const sm = document.createElement("small"); sm.textContent = x.id; nm.appendChild(sm); }
+    const st = document.createElement("button"); st.type = "button"; st.className = "st" + (x.called ? " ok" : "");
+    st.textContent = x.called ? "✓ ตอบแล้ว" : "อยู่ในตู้";
+    st.title = x.called ? "กดเพื่อใส่กลับเข้าตู้" : "กดเพื่อทำเครื่องหมายว่าตอบแล้ว";
+    st.addEventListener("click", () => { x.called = !x.called; saveStore(); refresh(true); });
+    row.append(nm, st); frag.appendChild(row);
+  });
+  list.appendChild(frag);
+}
+
+function setButtons() {
+  const b = busy(), none = !eligible().length;
+  ["btnL", "btnR", "btnShake"].forEach(id => $(id).disabled = b);
+  $("btnAuto").disabled = b || none; $("btnDrop").disabled = b || none;
+  $("dropLbl").textContent = b ? "กำลังคีบ…" : "หย่อนขาคีบ!";
+}
+
+function go(auto) {
+  if (busy() || $("modal").classList.contains("open")) return;
+  const st = pickRandom();
+  if (!st) { toast("คีบครบทุกคนแล้ว! กด “เติมตุ๊กตาใหม่” เพื่อเริ่มรอบใหม่", "warn"); return; }
+  if (!Claw.pile.length) Claw.fill(eligible().length);
+  Claw.start(st, auto);
+}
+
+Claw.onStatus = (phase, text) => { $("status").textContent = text; setButtons(); };
+Claw.onCaught = (st, pl) => {
+  current = st;
+  const sp = SPECIES.find(s => s.id === pl.sp) || SPECIES[0];
+  $("plushTag").textContent = `${sp.icon} ${sp.th} สี${pl.col.name}`;
+  const pc = $("prizeCv").getContext("2d"); pc.setTransform(2, 0, 0, 2, 0, 0); pc.clearRect(0, 0, 100, 100);
+  drawPlush(pc, pl.sp, pl.col, 50, 54, 32, 0);
+  $("whoId").textContent = st.id || "";
+  $("whoName").textContent = st.name;
+  const perk = $("perk");
+  if (store.perks) { perk.textContent = PERKS[Math.floor(Math.random() * PERKS.length)]; perk.classList.add("show"); }
+  else perk.classList.remove("show");
+  $("actOk").textContent = store.noRepeat ? "✅ ตอบแล้ว (ตัดชื่อ)" : "✅ ตอบแล้ว";
+  $("actNext").textContent = store.noRepeat ? "🧸 ตัดชื่อ แล้วคีบตัวถัดไปเลย" : "🧸 คีบตัวถัดไปเลย";
+  confetti();
+  $("modal").classList.add("open");
+  $("actOk").focus();
+};
+
+function confetti() {
+  const box = $("confetti"); box.textContent = "";
+  if (window.matchMedia && matchMedia("(prefers-reduced-motion: reduce)").matches) return;
+  const cols = ["#facc15", "#f472b6", "#38bdf8", "#34d399", "#c084fc", "#fb923c"];
+  for (let i = 0; i < 60; i++) {
+    const p = document.createElement("i");
+    p.style.left = Math.random() * 100 + "%";
+    p.style.background = cols[i % cols.length];
+    p.style.animationDuration = (1.6 + Math.random() * 1.6) + "s";
+    p.style.animationDelay = (Math.random() * .4) + "s";
+    p.style.setProperty("--dy", (500 + Math.random() * 400) + "px");
+    p.style.setProperty("--rot", (Math.random() * 900 - 450) + "deg");
+    box.appendChild(p);
+  }
+}
+
+function closeModal(mark, next) {
+  if (!$("modal").classList.contains("open")) return;
+  if (current && mark) { current.called = true; saveStore(); }
+  if (current && !mark) toast(`ข้าม ${current.name} (ชื่อยังอยู่ในตู้)`);
+  current = null;
+  $("modal").classList.remove("open");
+  // ตุ๊กตาถูกหยิบออกไปแล้ว 1 ตัว: ถ้าไม่ตัดชื่อ หรือโหมดสุ่มซ้ำได้ ต้องใส่ตุ๊กตาคืน
+  refresh(!mark || !store.noRepeat);
+  if (next) setTimeout(() => go(true), 250);
+}
+
+// ---------- ควบคุมขาคีบ ----------
+function holdMove(btn, d) {
+  const stop = () => { btn.classList.remove("held"); if (Claw.dir === d) Claw.setDir(0); };
+  btn.addEventListener("pointerdown", e => { e.preventDefault(); Sound.init(); btn.classList.add("held"); Claw.setDir(d); try { btn.setPointerCapture(e.pointerId); } catch (_) {} });
+  ["pointerup", "pointercancel", "lostpointercapture"].forEach(ev => btn.addEventListener(ev, stop));
+  btn.addEventListener("contextmenu", e => e.preventDefault());
+}
+holdMove($("btnL"), -1); holdMove($("btnR"), 1);
+
+let dragging = false;
+$("cv").addEventListener("pointerdown", e => { if (busy()) return; dragging = true; Sound.init(); Claw.setX(e.clientX); try { $("cv").setPointerCapture(e.pointerId); } catch (_) {} });
+$("cv").addEventListener("pointermove", e => { if (dragging) Claw.setX(e.clientX); });
+["pointerup", "pointercancel"].forEach(ev => $("cv").addEventListener(ev, () => { dragging = false; }));
+
+$("btnDrop").addEventListener("click", () => go(false));
+$("btnAuto").addEventListener("click", () => go(true));
+$("btnShake").addEventListener("click", () => { if (!busy()) { Claw.shake(eligible().length); } });
+
+document.addEventListener("keydown", e => {
+  const modalOpen = $("modal").classList.contains("open");
+  if (modalOpen) {
+    if (e.key === "Escape") { e.preventDefault(); closeModal(false); }
+    else if (e.key === "Enter" && document.activeElement && document.activeElement.tagName !== "BUTTON") { e.preventDefault(); closeModal(true); }
+    return;
+  }
+  const tag = (document.activeElement && document.activeElement.tagName) || "";
+  if (/INPUT|TEXTAREA|SELECT/.test(tag)) return;
+  if (e.key === "ArrowLeft") { e.preventDefault(); Claw.setDir(-1); }
+  else if (e.key === "ArrowRight") { e.preventDefault(); Claw.setDir(1); }
+  else if (e.code === "Space") { e.preventDefault(); if (!e.repeat) go(false); }   // preventDefault กันปุ่มที่โฟกัสอยู่ถูกกดซ้ำ
+  else if ((e.key === "a" || e.key === "A") && !e.repeat) go(true);
+  else if ((e.key === "p" || e.key === "P") && !e.repeat) togglePresent();
+  else if (e.key === "Escape" && document.body.classList.contains("present")) togglePresent();
+});
+document.addEventListener("keyup", e => {
+  if (e.key === "ArrowLeft" && Claw.dir === -1) Claw.setDir(0);
+  if (e.key === "ArrowRight" && Claw.dir === 1) Claw.setDir(0);
+  if (e.code === "Space" && document.activeElement && document.activeElement.tagName === "BUTTON") e.preventDefault();
+});
+window.addEventListener("blur", () => Claw.setDir(0));
+
+// ---------- หน้าต่างเฉลย ----------
+$("actOk").addEventListener("click", () => closeModal(true));
+$("actSkip").addEventListener("click", () => closeModal(false));
+$("actNext").addEventListener("click", () => closeModal(true, true));
+
+// ---------- เสียง / โหมดนำเสนอ ----------
+$("btnSound").addEventListener("click", () => {
+  Sound.muted = !Sound.muted;
+  $("soundIco").textContent = Sound.muted ? "🔇" : "🔊";
+  $("soundLbl").textContent = Sound.muted ? "เสียง: ปิด" : "เสียง: เปิด";
+  $("btnSound").setAttribute("aria-pressed", String(!Sound.muted));
+});
+function togglePresent() {
+  const on = document.body.classList.toggle("present");
+  $("presentLbl").textContent = on ? "ออกจากโหมดนำเสนอ" : "โหมดนำเสนอ";
+  try {
+    if (on && document.documentElement.requestFullscreen && !document.fullscreenElement) document.documentElement.requestFullscreen().catch(() => {});
+    if (!on && document.fullscreenElement && document.exitFullscreen) document.exitFullscreen().catch(() => {});
+  } catch (_) {}
+}
+$("btnPresent").addEventListener("click", togglePresent);
+document.addEventListener("fullscreenchange", () => { if (!document.fullscreenElement && document.body.classList.contains("present")) togglePresent(); });
+$("btnRoster").addEventListener("click", () => $("side").scrollIntoView({ behavior: "smooth", block: "start" }));
+
+// ---------- แท็บ ----------
+function showTab(edit) {
+  editing = edit;
+  $("tabList").setAttribute("aria-selected", String(!edit)); $("tabEdit").setAttribute("aria-selected", String(edit));
+  $("panelList").hidden = edit; $("panelList").style.display = edit ? "none" : "flex";
+  $("panelEdit").hidden = !edit; $("panelEdit").style.display = edit ? "flex" : "none";
+  if (edit) $("txtRoster").value = rosterToText(sec());
+}
+$("tabList").addEventListener("click", () => showTab(false));
+$("tabEdit").addEventListener("click", () => showTab(true));
+
+// ---------- กลุ่มเรียน ----------
+$("selSection").addEventListener("change", e => { store.activeId = e.target.value; saveStore(); refresh(true); if (editing) $("txtRoster").value = rosterToText(sec()); });
+$("btnNew").addEventListener("click", () => {
+  const t = (prompt("ชื่อกลุ่มเรียนใหม่ (เช่น Soil Mechanics LAB – Sec 1)") || "").trim();
+  if (!t) return;
+  const id = "s" + Date.now();
+  store.sections[id] = { id, title: t, students: [] }; store.activeId = id; saveStore();
+  refresh(true); showTab(true); toast(`สร้างกลุ่ม “${t}” แล้ว วางรายชื่อได้เลย`, "ok");
+});
+$("btnRename").addEventListener("click", () => {
+  const s = sec(), t = (prompt("แก้ชื่อกลุ่มเรียน", s.title) || "").trim();
+  if (t && t !== s.title) { s.title = t; saveStore(); refresh(false); }
+});
+$("btnDel").addEventListener("click", () => {
+  const s = sec();
+  if (Object.keys(store.sections).length <= 1) { toast("ลบกลุ่มสุดท้ายไม่ได้ — ใช้ “ล้างรายชื่อทั้งหมด” แทน", "warn"); return; }
+  if (!confirm(`ลบกลุ่ม “${s.title}” (${s.students.length} คน) ออกจากเครื่องนี้?\nลบแล้วกู้คืนไม่ได้ ถ้ายังไม่ได้สำรอง ให้กด “สำรองเป็น CSV” ก่อน`)) return;
+  delete store.sections[s.id]; store.activeId = Object.keys(store.sections)[0]; saveStore();
+  refresh(true); toast("ลบกลุ่มเรียนแล้ว");
+});
+
+// ---------- ตัวเลือก ----------
+$("chkNoRepeat").addEventListener("change", e => { store.noRepeat = e.target.checked; saveStore(); refresh(true); });
+$("chkPerk").addEventListener("change", e => { store.perks = e.target.checked; saveStore(); });
+$("btnReset").addEventListener("click", () => {
+  if (busy()) return;
+  sec().students.forEach(x => x.called = false); saveStore(); refresh(true); Sound.shake();
+  toast("เติมตุ๊กตาครบทุกคนแล้ว!", "ok");
+});
+$("search").addEventListener("input", () => refresh(false));
+
+// ---------- วาง / นำเข้า / สำรอง ----------
+$("btnSave").addEventListener("click", () => {
+  if (busy()) { toast("รอให้ตู้คีบเสร็จก่อน", "warn"); return; }
+  const s = sec(), list = parseRoster($("txtRoster").value, s.students);
+  if (!list.length && s.students.length && !confirm("ไม่พบรายชื่อในกล่องข้อความ — ต้องการล้างรายชื่อของกลุ่มนี้?")) return;
+  s.students = list; saveStore(); refresh(true); showTab(false);
+  toast(`บรรจุรายชื่อ ${list.length} คนลงตู้แล้ว!`, "ok");
+});
+$("btnSample").addEventListener("click", () => { $("txtRoster").value = SAMPLE.join("\n"); toast("ใส่ชื่อสมมติแล้ว กด “บันทึก” เพื่อใช้"); });
+$("btnImport").addEventListener("click", () => $("fileCsv").click());
+$("fileCsv").addEventListener("change", async e => {
+  const f = e.target.files && e.target.files[0]; e.target.value = "";
+  if (!f) return;
+  const buf = await f.arrayBuffer();
+  let text;
+  try { text = new TextDecoder("utf-8", { fatal: true }).decode(buf); }
+  catch (_) { try { text = new TextDecoder("windows-874").decode(buf); } catch (__) { text = new TextDecoder().decode(buf); } } // CSV ภาษาไทยจาก Excel รุ่นเก่า
+  $("txtRoster").value = parseRoster(text).map(x => (x.id ? x.id + "\t" : "") + x.name).join("\n");
+  toast(`อ่านไฟล์แล้ว ตรวจรายชื่อแล้วกด “บันทึก”`);
+});
+$("btnExport").addEventListener("click", () => {
+  const s = sec();
+  if (!s.students.length) { toast("กลุ่มนี้ยังไม่มีรายชื่อ", "warn"); return; }
+  const q = v => '"' + String(v).replace(/"/g, '""') + '"';
+  const csv = "﻿" + ["รหัสนักศึกษา,ชื่อ-นามสกุล,ตอบแล้ว"].concat(s.students.map(x => [q(x.id), q(x.name), x.called ? "1" : ""].join(","))).join("\r\n");
+  const a = document.createElement("a");
+  a.href = URL.createObjectURL(new Blob([csv], { type: "text/csv;charset=utf-8" }));
+  a.download = (s.title.replace(/[\\/:*?"<>|]+/g, "_") || "roster") + ".csv";
+  document.body.appendChild(a); a.click(); a.remove();
+  setTimeout(() => URL.revokeObjectURL(a.href), 1000);
+});
+$("btnWipe").addEventListener("click", () => {
+  if (!confirm("ล้างรายชื่อทุกกลุ่มออกจากเบราว์เซอร์เครื่องนี้?\nกู้คืนไม่ได้ (ถ้าต้องใช้อีก ให้สำรองเป็น CSV ก่อน)")) return;
+  try { localStorage.removeItem(STORE_KEY); } catch (_) {}
+  store = loadStore(); refresh(true); showTab(false); toast("ล้างรายชื่อออกจากเครื่องนี้แล้ว", "ok");
+});
+
+// ---------- เริ่ม ----------
+Claw.init($("cv"));
+refresh(true);
+// debug/ทดสอบ
+window.CLAW = { Claw, parseRoster, get store() { return store; }, go };
+</script>
+</body>
+</html>

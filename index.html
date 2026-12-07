@@ -15,7 +15,7 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+Thai:wght@400;500;600;700&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="assets/site.css?v=34" />
+  <link rel="stylesheet" href="assets/site.css?v=35" />
   <style>
     /* ---------- Hero ---------- */
     .hero {
@@ -108,6 +108,20 @@
     .lab-body .s { font-size: .82rem; color: var(--muted); }
     .lab-body .go { margin-left: auto; width: 34px; height: 34px; border-radius: 50%; display: grid; place-items: center; background: var(--course-light); color: var(--course-color); transition: all .2s; }
     .lab-tile:hover .lab-body .go { background: var(--course-color); color: #fff; }
+
+    /* ---------- เครื่องมือในห้องเรียน ---------- */
+    .tool-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(300px, 1fr)); gap: 1rem; }
+    .tool-card {
+      display: flex; gap: .9rem; align-items: flex-start; background: var(--card); border: 1px solid var(--border);
+      border-left: 5px solid var(--course-color); border-radius: var(--radius); padding: 1rem 1.1rem;
+      box-shadow: var(--shadow-sm); text-decoration: none; color: inherit; transition: transform .2s, box-shadow .2s;
+    }
+    .tool-card:hover { transform: translateY(-3px); box-shadow: var(--shadow-md); }
+    .tool-ico { width: 46px; height: 46px; border-radius: 13px; display: grid; place-items: center; flex-shrink: 0; background: var(--course-light); color: var(--course-color); }
+    .tool-card .t { font-weight: 700; font-size: 1.02rem; line-height: 1.35; }
+    .tool-card .s { font-size: .78rem; color: var(--muted); }
+    .tool-card .d { font-size: .86rem; color: var(--muted); margin-top: .35rem; line-height: 1.6; }
+    .tool-card .go { display: inline-flex; align-items: center; gap: .3rem; margin-top: .55rem; font-weight: 700; font-size: .86rem; color: var(--course-color); }
 
     /* ---------- ห้องเรียนออนไลน์ ---------- */
     .class-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(300px, 1fr)); gap: 1rem; }
@@ -260,6 +274,7 @@
         <a href="#classroom">ห้องเรียนออนไลน์</a>
         <a href="#courses">รายวิชา</a>
         <a href="#research">ผลงานวิจัย</a>
+        <a href="#tools">เครื่องมือ</a>
         <a href="#contact">ติดต่อ</a>
       </div>
     </div>
@@ -327,6 +342,15 @@
         </div>
       </div>
     </section>
+
+    <section class="section" id="tools" aria-labelledby="tools-title">
+      <div class="section-head">
+        <div class="eyebrow"><i data-lucide="wand-sparkles" style="width:14px;height:14px;"></i> สำหรับผู้สอน</div>
+        <h2 class="section-title" id="tools-title">เครื่องมือในห้องเรียน</h2>
+        <p class="section-sub">กิจกรรมเสริมระหว่างคาบเรียน เปิดบนจอโปรเจกเตอร์ได้ทันที</p>
+      </div>
+      <div class="tool-grid" id="tool-grid"></div>
+    </section>
   </main>
 
   <footer class="site-footer" id="contact">
@@ -338,8 +362,8 @@
   </button>
 
   <script src="https://unpkg.com/lucide@1.86.0/dist/umd/lucide.min.js"></script>
-  <script src="data.js?v=34"></script>
-  <script src="assets/site.js?v=34"></script>
+  <script src="data.js?v=35"></script>
+  <script src="assets/site.js?v=35"></script>
   <script>
     const P = PROFILE_DATA;
 
@@ -603,6 +627,22 @@
       if (!researchExpanded) document.getElementById("research").scrollIntoView({ behavior: "smooth", block: "start" });
     });
 
+    // ---------- เครื่องมือในห้องเรียน — ซ่อนทั้งหัวข้อถ้าไม่มีเครื่องมือที่พร้อมใช้ ----------
+    function renderTools() {
+      const list = (typeof TOOLS_DATA !== "undefined" ? TOOLS_DATA : []).filter(t => isReady(t.url));
+      const section = document.getElementById("tools");
+      if (!list.length) { section.remove(); document.querySelector('a[href="#tools"]')?.remove(); return; }
+      document.getElementById("tool-grid").innerHTML = list.map((t, i) => `
+        <a ${linkAttrs(t.url)} class="tool-card rise" style="--course-color:${esc(t.color)};--course-light:${esc(t.lightBg)};animation-delay:${i * 50}ms">
+          <span class="tool-ico">${icon(t.icon, 24)}</span>
+          <span>
+            <span class="t">${esc(t.title)}</span><br><span class="s">${esc(t.subtitle || "")}</span>
+            <span class="d" style="display:block">${esc(t.description || "")}</span>
+            <span class="go">เปิดเครื่องมือ ${icon("arrow-right", 16)}</span>
+          </span>
+        </a>`).join("");
+    }
+
     // ---------- Footer ----------
     function renderFooter() {
       const links = (P.links || []).filter(l => isReady(l.url)).map(l =>
@@ -636,6 +676,7 @@
     renderClassroom();
     renderCourses();
     initResearch();
+    renderTools();
     renderFooter();
     setYear();
     initBackToTop();
