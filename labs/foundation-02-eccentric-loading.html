@@ -577,6 +577,37 @@ const CORE_FDN02 = (() => {
   <script>
 (() => {
   const C = CORE_FDN02, $ = id => document.getElementById(id);
+
+  // ---------- ตัวห้อย: แปลงสัญลักษณ์ในข้อความที่แสดงให้เป็นตัวห้อยอัตโนมัติ (HTML ใช้ <sub>, SVG ใช้ <tspan>) ----------
+  // ข้อความในโค้ดเขียนแบบธรรมดา เช่น "Nq", "Fγs", "qmax" ; ไม่แปลงใน <option>, <input>, <script>, <title> (แบบเดียวกับ FDN 00)
+  const SUB_RX = /(?<![A-Za-z])F[cqγ][sdi](?![a-z])|(?<![A-Za-z])N[cqγ](?![a-z])|(?<![A-Za-z])q(?:all|max|min|u)(?![A-Za-z])|(?<![A-Za-z])Q(?:all|u)(?![A-Za-z])|(?<![A-Za-z])(?:[eMs]_[BL]|q_(?:max|min))(?![A-Za-z])|γsat|γ[wc](?![a-z])|σ′o|(?<![A-Za-z])(?:dw|Df|su|cu|eB|eL|MB|ML|Mp|Mw|Fd|gi|bi)(?![A-Za-z])/g;
+  const SUB_PARTS = t => t.startsWith("σ′") ? [["σ′"], ["o", 1]] : t[1] === "_" ? [[t[0]], [t.slice(2), 1]] : [[t[0]], [t.slice(1), 1]];
+  const SUB_NO = "option,select,script,style,textarea,title,sub,tspan[font-size]";
+  function subText(node) {
+    const txt = node.nodeValue; SUB_RX.lastIndex = 0; if (!SUB_RX.test(txt)) return;
+    const inSvg = !!node.parentNode.closest("svg"), NS = "http://www.w3.org/2000/svg", frag = document.createDocumentFragment();
+    let last = 0, afterSub = false;
+    const put = (str, sub) => {
+      if (!str) return;
+      if (!inSvg) { if (sub) { const e = document.createElement("sub"); e.textContent = str; frag.appendChild(e); } else frag.appendChild(document.createTextNode(str)); return; }
+      if (sub) { const e = document.createElementNS(NS, "tspan"); e.setAttribute("font-size", "75%"); e.setAttribute("dy", "0.3em"); e.textContent = str; frag.appendChild(e); afterSub = true; }
+      else if (afterSub) { const e = document.createElementNS(NS, "tspan"); e.setAttribute("dy", "-0.225em"); e.textContent = str; frag.appendChild(e); afterSub = false; }
+      else frag.appendChild(document.createTextNode(str));
+    };
+    SUB_RX.lastIndex = 0; let m;
+    while ((m = SUB_RX.exec(txt))) { put(txt.slice(last, m.index)); SUB_PARTS(m[0]).forEach(([a, sb]) => put(a, !!sb)); last = m.index + m[0].length; }
+    put(txt.slice(last));
+    if (inSvg && afterSub) { const e = document.createElementNS(NS, "tspan"); e.setAttribute("dy", "-0.225em"); e.textContent = "​"; frag.appendChild(e); }
+    node.parentNode.replaceChild(frag, node);
+  }
+  function subify(root) {
+    if (root.nodeType === 3) { if (root.parentNode && !root.parentNode.closest(SUB_NO)) subText(root); return; }
+    if (root.nodeType !== 1 || root.closest(SUB_NO)) return;
+    const w = document.createTreeWalker(root, NodeFilter.SHOW_TEXT, { acceptNode: n => (n.parentNode.closest(SUB_NO) ? NodeFilter.FILTER_REJECT : NodeFilter.FILTER_ACCEPT) });
+    const list = []; while (w.nextNode()) list.push(w.currentNode); list.forEach(subText);
+  }
+  new MutationObserver(ms => ms.forEach(m => m.addedNodes.forEach(subify))).observe(document.body, { childList: true, subtree: true });
+  subify(document.body);
   const f = (x, d = 2) => (Number.isFinite(x) ? x.toLocaleString("en-US", { minimumFractionDigits: d, maximumFractionDigits: d }) : "–");
   const kpa = (x, d = 1) => `${f(x, d)} kPa (${f(x / C.TM, 2)} t/m²)`;
   const kn = (x, d = 0) => `${f(x, d)} kN (${f(x / C.TM, 1)} t)`;
