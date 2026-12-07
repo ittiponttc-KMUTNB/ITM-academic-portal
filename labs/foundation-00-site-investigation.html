@@ -263,7 +263,7 @@
         <button type="button" class="book-btn" data-book="b3">ตาราง 3.6 และสูตร Vane</button>
         <div class="book" id="b3"></div>
         <div class="grid-m" style="margin-top:.6rem">
-          <div><div class="stage"><svg id="vane" viewBox="0 0 240 210" role="img" aria-label="ใบ Vane ที่ใช้ทดสอบ"></svg></div><p class="cap">ใบ Vane ที่ใช้ในหลุมนี้ (มิติเป็น mm)</p></div>
+          <div><div class="stage"><svg id="vane" viewBox="0 0 300 284" role="img" aria-label="ใบ Vane ที่ใช้ทดสอบ"></svg></div><p class="cap">ใบ Vane ที่ใช้ในหลุมนี้ (มิติเป็น mm)</p></div>
           <div class="facts" id="facts3"></div>
         </div>
         <h3 class="step-h"><i>1</i>CI และความแข็งตามตาราง 3.6</h3>
@@ -647,7 +647,7 @@ const CORE_FDN00 = (() => {
     <tr><td>แก้ค่า Vane (Eq. 3.39–3.40a)</td><td>cu = λ cu(VST) ; λ = 1.7 − 0.54 log PI(%) (Bjerrum 1972)</td></tr>
     <tr><td>RQD (Eq. 3.78)</td><td>RQD = Σ ความยาวท่อนที่ยาว ≥ 101.6 mm (4 นิ้ว) / ความยาวที่เจาะ · อัตราส่วนเก็บคืน = Σ ทุกท่อน / ความยาวที่เจาะ</td></tr>
     <tr><td>ไม่ได้จำลอง</td><td>ความลึกหลุมเจาะ (อธิบายในห้อง) · CPT (แล็บแยก) · ขั้นตอนเจาะและเก็บตัวอย่าง (Soil LAB 01)</td></tr></table>`;
-  const etaTbl = (title, head, rows) => `<div><h4 style="margin:.2rem 0 .3rem;color:#92400E;font-size:.9rem">${title}</h4><div class="tbl-wrap"><table class="tbl"><tr>${head.map((h, i) => `<th${i < head.length - 1 ? ' style="text-align:left"' : ""}>${h}</th>`).join("")}</tr>${rows.map(r => `<tr>${r.map((c, i) => `<td style="${i === r.length - 1 ? "font-weight:700" : "text-align:left;font-family:inherit;white-space:normal"}">${c}</td>`).join("")}</tr>`).join("")}</table></div></div>`;
+  const etaTbl = (title, head, rows, textLast) => `<div><h4 style="margin:.2rem 0 .3rem;color:#92400E;font-size:.9rem">${title}</h4><div class="tbl-wrap"><table class="tbl"><tr>${head.map((h, i) => `<th${i < head.length - 1 || textLast ? ' style="text-align:left"' : ""}>${h}</th>`).join("")}</tr>${rows.map(r => `<tr>${r.map((c, i) => `<td style="${i === r.length - 1 && !textLast ? "font-weight:700" : "text-align:left;font-family:inherit;white-space:normal"}">${c}</td>`).join("")}</tr>`).join("")}</table></div></div>`;
   $("b2").innerHTML = etaTbl("ηH — ประสิทธิภาพค้อน (%)", ["ประเทศ", "ชนิดค้อน", "การปล่อยค้อน", "ηH (%)"], C.HAMMERS.map(h => [h.country, h.type, h.release, h.eH]))
     + `<div class="eta-grid">`
     + etaTbl("ηB — ขนาดหลุมเจาะ", ["เส้นผ่านศูนย์กลาง", "ηB"], C.ETA_B.map(b => [b.label, b.v]))
@@ -675,12 +675,17 @@ const CORE_FDN00 = (() => {
     <h4 style="margin:.2rem 0 .3rem;color:#92400E;font-size:.9rem">ที่มาของสมการ Peck — φ′ กับ (N1)60</h4>
     <div style="max-width:520px"><svg viewBox="0 0 360 250" role="img" aria-label="กราฟ φ′ กับ (N1)60 ตามสมการ Wolff" style="width:100%;height:auto;display:block">${peckSVG()}</svg></div>
     <p class="cap" style="margin:.35rem 0 0">เส้นโค้งวาดจากสมการ φ′ = 27.1 + 0.3(N1)60 − 0.00054[(N1)60]² ซึ่ง Wolff (1989) ฟิตจากกราฟของ Peck, Hanson &amp; Thornburn (1974) · N ในกราฟต้นฉบับปรับแก้หน่วยแรงกดทับแล้ว จึงต้องอ่านด้วย <b>(N1)60</b> ไม่ใช่ N ที่วัดได้ · แถบด้านบนคือความแน่นของทรายตามค่า N · สมการ Schmertmann มาจากข้อมูลอีกชุด (ใช้ N60 และ σ′o) จึงไม่อยู่บนเส้นนี้ · กราฟต้นฉบับมีเส้น Nq, Nγ ด้วย แต่ไม่ใช่ชุดเดียวกับที่ใช้ใน FDN 01 จึงไม่นำมาแสดง</p></div>`;
-  $("b3").innerHTML = `<table>
-    <tr><td>ตาราง 3.6</td><td>${C.BANDS.map(b => `CI ${b.ci[0] === -Infinity ? "< " + b.ci[1] : b.ci[1] === Infinity ? "> " + b.ci[0] : b.ci[0] + "–" + b.ci[1]} → ${b.name}, qu ${b.qu[1] === Infinity ? "> " + b.qu[0] : b.qu[0] === 0 ? "< " + b.qu[1] : b.qu[0] + "–" + b.qu[1]} kPa (N60 ${b.N})`).join("<br>")}</td></tr>
-    <tr><td>ใบตรง</td><td>K = (πd²/2)(h + d/3) · ถ้า h = 2d: K = 7πd³/6</td></tr>
-    <tr><td>ใบเรียว</td><td>K = (πd²/12)(d/cos iT + d/cos iB + 6h)</td></tr>
-    <tr><td>หน่วย</td><td>d, h เป็นเมตร → K (m³) · T (N·m) / K (m³) = N/m² = Pa → หาร 1000 เป็น kPa</td></tr>
-    <tr><td>Bjerrum</td><td>λ = 1.7 − 0.54 log₁₀ PI (PI เป็น %) · cu = λ cu(VST)</td></tr></table>`;
+  const rng = (lo, hi) => (lo === -Infinity || lo === 0 ? `< ${hi}` : hi === Infinity ? `> ${lo}` : `${lo}–${hi}`);
+  $("b3").innerHTML = etaTbl("ตาราง 3.6 — CI กับความแข็งของดินเหนียว", ["CI", "ความแข็ง", "qu (kPa)", "cu ≈ qu/2 (kPa)", "N60"],
+      C.BANDS.map(b => [rng(b.ci[0], b.ci[1]), b.name, rng(b.qu[0], b.qu[1]), rng(b.qu[0] / 2, b.qu[1] / 2), b.N]))
+    + `<div style="border-top:1px solid #FDE68A;margin-top:.8rem;padding-top:.6rem">`
+    + etaTbl("สูตร Vane Shear (Das Eq. 3.34–3.40a)", ["รายการ", "สูตร"], [
+      ["ใบตรง (Rectangular)", "K = (πd²/2)(h + d/3)"],
+      ["ใบตรง h = 2d", "K = 7πd³/6"],
+      ["ใบเรียว (Tapered)", "K = (πd²/12)(d/cos iT + d/cos iB + 6h)"],
+      ["กำลังจาก Vane", "cu(VST) = T / K"],
+      ["หน่วย", "d, h เป็นเมตร → K (m³) · T (N·m) / K (m³) = N/m² = Pa → หาร 1000 เป็น kPa"],
+      ["แก้ค่า (Bjerrum 1972)", "λ = 1.7 − 0.54 log₁₀ PI (PI เป็น %) · cu = λ cu(VST)"]].map(r => [`<b>${r[0]}</b>`, r[1]]), true) + `</div>`;
   $("b4").innerHTML = `<table><tr><td>ตาราง 3.11</td><td>${C.RQD_Q.map(q => `${f(q.r[0], 2)}–${f(Math.min(q.r[1], 1), 2)} → ${q.name}`).join("<br>")}</td></tr>
     <tr><td>นับท่อน</td><td>วัดตามแกนของแท่ง · นับเฉพาะท่อนยาว ≥ 101.6 mm (4 นิ้ว) · ส่วนที่สูญหายไม่นับ</td></tr></table>`;
 
@@ -763,17 +768,48 @@ const CORE_FDN00 = (() => {
   }
   // ใบ Vane
   function vaneSVG(v) {
-    const cx = 92, y0 = 50, h = 118, d = h / 2, t = v.shape === "taper" ? Math.tan(v.iT * C.RAD) * d / 2 : 0;
-    let out = `<line x1="${cx}" x2="${cx}" y1="8" y2="${y0 + h + t + 6}" stroke="#334155" stroke-width="4"/>`;
-    out += `<path d="M${cx - 18} 20 A18 7 0 1 0 ${cx + 18} 20" fill="none" stroke="#B91C1C" stroke-width="2"/><path d="M${cx + 18} 20 l-7 -5 l1 8 z" fill="#B91C1C"/><text x="${cx + 24}" y="16" font-size="10" fill="#B91C1C">T = ${f(v.T, 1)} N·m</text>`;
-    const poly = v.shape === "taper" ? [[cx, y0 - t], [cx + d / 2, y0], [cx + d / 2, y0 + h], [cx, y0 + h + t], [cx - d / 2, y0 + h], [cx - d / 2, y0]] : [[cx - d / 2, y0], [cx + d / 2, y0], [cx + d / 2, y0 + h], [cx - d / 2, y0 + h]];
-    out += `<polygon points="${poly.map(p => p.join(",")).join(" ")}" fill="#93C5FD" stroke="#1E3A8A" stroke-width="1.5" opacity=".9"/><line x1="${cx}" x2="${cx}" y1="${y0 - t}" y2="${y0 + h + t}" stroke="#1E3A8A"/>`;
-    out += `<line x1="${cx - d / 2}" x2="${cx + d / 2}" y1="${y0 + h + t + 16}" y2="${y0 + h + t + 16}" stroke="#334155"/><text x="${cx}" y="${y0 + h + t + 27}" font-size="10" text-anchor="middle" fill="#0F172A">d = ${f(v.d, 1)}</text>`;
-    out += `<line x1="${cx + d / 2 + 12}" x2="${cx + d / 2 + 12}" y1="${y0}" y2="${y0 + h}" stroke="#334155"/><text x="${cx + d / 2 + 16}" y="${y0 + h / 2}" font-size="10" fill="#0F172A">h = ${f(v.h, 1)}</text>`;
-    if (v.shape === "taper") out += `<text x="${cx + d / 2 + 4}" y="${y0 - 6}" font-size="9" fill="#1E3A8A">iT = ${v.iT}°</text><text x="${cx + d / 2 + 4}" y="${y0 + h + 14}" font-size="9" fill="#1E3A8A">iB = ${v.iB}°</text>`;
-    const px = 200, py = 175;
-    out += `<line x1="${px - 22}" x2="${px + 22}" y1="${py}" y2="${py}" stroke="#1E3A8A" stroke-width="3"/><line x1="${px}" x2="${px}" y1="${py - 22}" y2="${py + 22}" stroke="#1E3A8A" stroke-width="3"/><circle cx="${px}" cy="${py}" r="3" fill="#334155"/><text x="${px}" y="${py - 28}" font-size="8.5" text-anchor="middle" fill="#64748B">มุมมองบน</text>`;
-    return out;
+    const cx = 110, y0 = 82, H = 130, D = H * v.d / v.h, taper = v.shape === "taper";
+    const tT = taper ? Math.tan(v.iT * C.RAD) * D / 2 : 0, tB = taper ? Math.tan(v.iB * C.RAD) * D / 2 : 0, yb = y0 + H, xl = cx - D / 2, xr = cx + D / 2;
+    const ink = "#334155", dim = (x1, y1, x2, y2) => `<line x1="${x1}" y1="${y1}" x2="${x2}" y2="${y2}" stroke="${ink}" stroke-width="1" marker-start="url(#va)" marker-end="url(#va)"/>`;
+    const ext = (x1, y1, x2, y2) => `<line x1="${x1}" y1="${y1}" x2="${x2}" y2="${y2}" stroke="#94A3B8" stroke-width=".8"/>`;
+    let o = `<defs><marker id="va" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 1 L10 5 L0 9 z" fill="${ink}"/></marker>
+      <marker id="vr" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="8" markerHeight="8" orient="auto"><path d="M0 0 L10 5 L0 10 z" fill="#DC2626"/></marker>
+      <linearGradient id="vbl" x1="0" x2="1"><stop offset="0" stop-color="#DBEAFE"/><stop offset="1" stop-color="#93C5FD"/></linearGradient>
+      <linearGradient id="vbr" x1="0" x2="1"><stop offset="0" stop-color="#93C5FD"/><stop offset="1" stop-color="#60A5FA"/></linearGradient></defs>`;
+    // ก้าน + ข้อต่อ
+    o += `<rect x="${cx - 4}" y="6" width="8" height="${y0 - tT}" fill="#E2E8F0" stroke="${ink}"/><rect x="${cx - 7}" y="12" width="14" height="10" rx="2" fill="#CBD5E1" stroke="${ink}"/>`;
+    // ลูกศรหมุน (ทอร์ก)
+    o += `<path d="M${cx - 22} 30 A22 8 0 1 0 ${cx + 20} 26" fill="none" stroke="#DC2626" stroke-width="2.5" marker-end="url(#vr)"/>
+      <text x="${cx + 34}" y="20" font-size="11" fill="#B91C1C" font-weight="700">T = ${f(v.T, 1)} N·m</text>`;
+    // ใบ (สองซีก ให้ดูเป็นแผ่นตัดกัน)
+    const L = [[cx, y0 - tT], [xl, y0], [xl, yb], [cx, yb + tB]], R = [[cx, y0 - tT], [xr, y0], [xr, yb], [cx, yb + tB]];
+    o += `<polygon points="${L.map(q => q.join(",")).join(" ")}" fill="url(#vbl)" stroke="#1E3A8A" stroke-width="1.5" stroke-linejoin="round"/>
+      <polygon points="${R.map(q => q.join(",")).join(" ")}" fill="url(#vbr)" stroke="#1E3A8A" stroke-width="1.5" stroke-linejoin="round"/>
+      <rect x="${cx - 2.5}" y="${y0 - tT}" width="5" height="${H + tT + tB}" fill="#F8FAFC" stroke="#1E3A8A" stroke-width=".8"/>`;
+    // มิติ h (ขวา)
+    const xh = xr + 22;
+    o += ext(xr + 3, y0, xh + 6, y0) + ext(xr + 3, yb, xh + 6, yb) + dim(xh, y0, xh, yb)
+      + `<text x="${xh + 8}" y="${(y0 + yb) / 2 - 2}" font-size="11" fill="#0F172A" font-weight="600">h</text><text x="${xh + 8}" y="${(y0 + yb) / 2 + 12}" font-size="10" fill="#0F172A">${f(v.h, 1)} mm</text>`;
+    // มิติ d (ล่าง)
+    const yd = yb + tB + 16;
+    o += ext(xl, yb + 3, xl, yd + 6) + ext(xr, yb + 3, xr, yd + 6) + dim(xl, yd, xr, yd)
+      + `<text x="${cx}" y="${yd + 15}" font-size="10" text-anchor="middle" fill="#0F172A"><tspan font-weight="600" font-size="11">d</tspan> = ${f(v.d, 1)} mm</text>`;
+    // มุมเอียง iT, iB (วัดจากแนวราบ)
+    if (taper) {
+      const arc = (yT, down, ang, lab) => {   // มุมที่ปลายใบ ระหว่างแนวราบกับขอบเอียง
+        const r = 20, a = ang * C.RAD, sg = down ? 1 : -1, x2 = cx + r * Math.cos(a), y2 = yT + sg * r * Math.sin(a);
+        return `<line x1="${cx}" y1="${yT}" x2="${cx + r + 22}" y2="${yT}" stroke="#94A3B8" stroke-dasharray="3 2"/>`
+          + `<path d="M${cx + r} ${yT} A${r} ${r} 0 0 ${down ? 1 : 0} ${x2} ${y2}" fill="none" stroke="#B45309" stroke-width="1.4"/>`
+          + `<text x="${cx + r + 24}" y="${yT + (down ? 13 : -4)}" font-size="10" fill="#B45309" font-weight="600">${lab} = ${ang}°</text>`;
+      };
+      o += arc(y0 - tT, true, v.iT, "iT") + arc(yb + tB, false, v.iB, "iB");
+    }
+    // มุมมองบน
+    const px = 262, py = 230;
+    o += `<circle cx="${px}" cy="${py}" r="${Math.min(D / 2, 22)}" fill="none" stroke="#CBD5E1" stroke-dasharray="3 3"/>
+      <line x1="${px - 22}" x2="${px + 22}" y1="${py}" y2="${py}" stroke="#1E3A8A" stroke-width="3"/><line x1="${px}" x2="${px}" y1="${py - 22}" y2="${py + 22}" stroke="#1E3A8A" stroke-width="3"/>
+      <circle cx="${px}" cy="${py}" r="3" fill="${ink}"/><text x="${px}" y="${py - 32}" font-size="9" text-anchor="middle" fill="#64748B">มุมมองบน</text>`;
+    return o;
   }
   // ช่วง cu จาก CI เทียบผล Vane
   function cuBarSVG(o, show) {
