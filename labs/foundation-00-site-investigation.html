@@ -639,11 +639,13 @@ const CORE_FDN00 = (() => {
     <tr><td>แก้ค่า Vane (Eq. 3.39–3.40a)</td><td>cu = λ cu(VST) ; λ = 1.7 − 0.54 log PI(%) (Bjerrum 1972)</td></tr>
     <tr><td>RQD (Eq. 3.78)</td><td>RQD = Σ ความยาวท่อนที่ยาว ≥ 101.6 mm (4 นิ้ว) / ความยาวที่เจาะ · อัตราส่วนเก็บคืน = Σ ทุกท่อน / ความยาวที่เจาะ</td></tr>
     <tr><td>ไม่ได้จำลอง</td><td>ความลึกหลุมเจาะ (อธิบายในห้อง) · CPT (แล็บแยก) · ขั้นตอนเจาะและเก็บตัวอย่าง (Soil LAB 01)</td></tr></table>`;
-  $("b2").innerHTML = `<table>
-    <tr><td>ηH (%)</td><td>${C.HAMMERS.map(h => `${h.country} · ${h.type} · ${h.release} = <b>${h.eH}</b>`).join("<br>")}</td></tr>
-    <tr><td>ηB</td><td>${C.ETA_B.map(b => `${b.label} = <b>${b.v}</b>`).join(" · ")}</td></tr>
-    <tr><td>ηS</td><td>${C.ETA_S.map(b => `${b.label} = <b>${b.v}</b>`).join(" · ")}</td></tr>
-    <tr><td>ηR (ความยาวก้าน)</td><td>${C.ETA_R.map(b => `${b.label} = <b>${b.v}</b>`).join(" · ")}</td></tr></table>`;
+  const etaTbl = (title, head, rows) => `<div><h4 style="margin:.2rem 0 .3rem;color:#92400E;font-size:.9rem">${title}</h4><div class="tbl-wrap"><table class="tbl"><tr>${head.map((h, i) => `<th${i < head.length - 1 ? ' style="text-align:left"' : ""}>${h}</th>`).join("")}</tr>${rows.map(r => `<tr>${r.map((c, i) => `<td style="${i === r.length - 1 ? "font-weight:700" : "text-align:left;font-family:inherit;white-space:normal"}">${c}</td>`).join("")}</tr>`).join("")}</table></div></div>`;
+  $("b2").innerHTML = etaTbl("ηH — ประสิทธิภาพค้อน (%)", ["ประเทศ", "ชนิดค้อน", "การปล่อยค้อน", "ηH (%)"], C.HAMMERS.map(h => [h.country, h.type, h.release, h.eH]))
+    + `<div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,220px),1fr));gap:.8rem;margin-top:.8rem">`
+    + etaTbl("ηB — ขนาดหลุมเจาะ", ["เส้นผ่านศูนย์กลาง", "ηB"], C.ETA_B.map(b => [b.label, b.v]))
+    + etaTbl("ηS — กระบอกเก็บตัวอย่าง", ["ชนิด", "ηS"], C.ETA_S.map(b => [b.label, b.v]))
+    + etaTbl("ηR — ความยาวก้านเจาะ", ["ความยาวก้าน", "ηR"], C.ETA_R.map(b => [b.label, b.v])) + `</div>`
+    + `<p class="cap" style="margin:.5rem 0 0">ความยาวก้าน = ความลึกจุดทดสอบ + ส่วนที่โผล่เหนือผิวดิน (ไม่ใช่ความลึกอย่างเดียว)</p>`;
   $("b3").innerHTML = `<table>
     <tr><td>ตาราง 3.6</td><td>${C.BANDS.map(b => `CI ${b.ci[0] === -Infinity ? "< " + b.ci[1] : b.ci[1] === Infinity ? "> " + b.ci[0] : b.ci[0] + "–" + b.ci[1]} → ${b.name}, qu ${b.qu[1] === Infinity ? "> " + b.qu[0] : b.qu[0] === 0 ? "< " + b.qu[1] : b.qu[0] + "–" + b.qu[1]} kPa (N60 ${b.N})`).join("<br>")}</td></tr>
     <tr><td>ใบตรง</td><td>K = (πd²/2)(h + d/3) · ถ้า h = 2d: K = 7πd³/6</td></tr>
@@ -873,7 +875,7 @@ const CORE_FDN00 = (() => {
     $("eta").innerHTML = `<label class="fld"><span>ηH (%)</span>${opt("e-H", ["78", "67", "60", "50", "45"], E[0])}</label>
       <label class="fld"><span>ηB</span>${opt("e-B", ["1", "1.05", "1.15"], E[1])}</label>
       <label class="fld"><span>ηS</span>${opt("e-S", ["1", "0.8", "0.9"], E[2])}</label>
-      <label class="fld"><span>ηR (ก้านยาว ? m)</span>${opt("e-R", ["1", "0.95", "0.85", "0.75"], E[3])}</label>`;
+      <label class="fld"><span>ηR (ก้านยาว ${f(S.z, 1)} + 1.0 = ${f(S.rod, 1)} m)</span>${opt("e-R", ["1", "0.95", "0.85", "0.75"], E[3])}</label>`;
     $("gauge").innerHTML = gaugeSVG(R.phiP, R.phiS, st.phiOk);
     if (st.nOk) solNs({}, true);
     if (st.phiOk) solPhi({}, true);
