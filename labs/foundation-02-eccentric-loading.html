@@ -134,6 +134,16 @@
     .hot:focus { outline: none; } .hot:focus .hl, .hot:hover .hl { stroke: #F59E0B; }
     .hl { fill: transparent; stroke: transparent; stroke-width: 2.5; stroke-dasharray: 5 4; }
     .wedge { transition: opacity .4s; }
+    .chips { display: flex; gap: .35rem; flex-wrap: wrap; margin-bottom: .45rem; }
+    .chip { font-size: .8rem; font-weight: 600; border: 1px solid var(--border); background: #fff; color: var(--muted); border-radius: 999px; padding: .25rem .65rem; cursor: pointer; }
+    .chip[aria-pressed="true"] { border-color: var(--lab-color); background: var(--lab-light); color: var(--lab-color); }
+    .ntbl-wrap { max-height: 300px; overflow: auto; border: 1px solid var(--border); border-radius: 12px; background: #fff; }
+    .ntbl { width: 100%; border-collapse: collapse; font-size: .85rem; }
+    .ntbl th { position: sticky; top: 0; background: #F1F5F9; color: var(--muted); font-size: .78rem; padding: .3rem .5rem; text-align: right; }
+    .ntbl td { font-family: 'JetBrains Mono', ui-monospace, monospace; padding: .16rem .5rem; text-align: right; border-top: 1px solid #F1F5F9; }
+    .ntbl th:first-child, .ntbl td:first-child { text-align: center; }
+    .ntbl tbody tr:nth-child(5n+1) td { border-top-color: #CBD5E1; }
+    .ntbl tr.hit td { background: #FEF3C7; font-weight: 700; color: #78350F; }
     @media print { body.print-ds .lab-head, body.print-ds #tab-game, body.print-ds #tab-calc, body.print-ds .no-print { display: none !important; } }
     .drag { cursor: grab; touch-action: none; } .drag:active { cursor: grabbing; } .drag:focus { outline: none; } .drag:focus rect { stroke: #F59E0B; stroke-width: 3; }
     .warn-tag { display: inline-block; font-size: .78rem; font-weight: 700; padding: .15rem .6rem; border-radius: 999px; background: #FEF3C7; color: #78350F; }
@@ -250,6 +260,8 @@
         <h2>กำลังรับน้ำหนัก qu′, Qu และ FS</h2>
         <p class="scene-cmd">ใช้ N ชุดเดียวกับ FDN 01 · ตัวคูณรูปร่างใช้ B′/L′ · ตัวคูณความลึกใช้ B เต็ม · แรงราบทำให้แรงลัพธ์เอียง β</p>
         <div class="facts" id="facts4"></div>
+        <div class="acts"><button type="button" class="book-btn" data-book="b4n" id="btn-b4n">ตาราง N (Das ตาราง 6.2)</button></div>
+        <div class="book" id="b4n"><div class="ntbl-wrap" id="b4n-wrap"><table class="ntbl" id="b4n-tbl"></table></div><p class="cap" style="margin-bottom:0">สมการทั่วไป: Nq = tan²(45 + φ′/2) e^(π tan φ′) · Nc = (Nq − 1) cot φ′ · Nγ = 2(Nq + 1) tan φ′ (Vesić) — ชุดเดียวกับ FDN 01 · แถวสีเหลือง = φ′ ของกลุ่ม</p></div>
         <h3 class="step-h"><i>1</i>ตัวคูณ F (ระยะยาว c′, φ′)</h3>
         <div class="ans-grid g3" id="f-grid"></div>
         <div class="acts"><button type="button" class="lab-btn" id="btn-F">ตรวจ</button><span class="cap">ยอมรับ ±1%</span></div>
@@ -904,6 +916,7 @@ const CORE_FDN02 = (() => {
   });
 
   // ---------- ฉาก 4 qu′ Qu FS ----------
+  $("btn-b4n").addEventListener("click", () => { setTimeout(() => { if (!$("b4n").classList.contains("open")) return; const r = $("b4n-tbl").querySelector(`tbody tr:nth-child(${P.phi + 1})`); if (r) $("b4n-wrap").scrollTop = r.offsetTop - 70; }, 0); });
   let FKEYS = [];
   function render4() {
     FKEYS = (P.H ? [["beta", "β (°)"]] : []).concat([["Fcs", "Fcs"], ["Fqs", "Fqs"], ["Fgs", "Fγs"], ["Fcd", "Fcd"], ["Fqd", "Fqd"], ["Fci", "Fci = Fqi"], ["Fgi", "Fγi"]]);
@@ -911,6 +924,9 @@ const CORE_FDN02 = (() => {
     const L = LG;
     $("facts4").innerHTML = [["φ′ → Nc, Nq, Nγ (FDN 01)", `${f(L.Nc, 2)}, ${f(L.Nq, 2)}, ${f(L.Ng, 2)}`, 1], ["B′ × L′", `${f(L.Bp, 3)} × ${f(L.Lp, 3)} m`, 1], ["B เต็ม, Df", `${f(P.B, 2)}, ${f(P.Df, 1)} m`],
       ["Q ที่ระดับฐาน", `${f(L.Q, 1)} kN`], ["H", P.H ? `${f(P.H, 0)} kN` : "ไม่มี"], ["น้ำใต้ดิน", WC_NAME[L.wcase].split(" — ")[0] + ` (dw = ${f(P.dw, 1)} m)`], ["c′, γ, γsat", `${f(P.c, 0)} kPa, ${f(P.g, 1)}, ${f(P.gs, 1)}`]].map(fact).join("");
+    { const hit = P.clay ? [0, P.phi] : [P.phi]; let h = `<thead><tr><th>φ′</th><th>Nc</th><th>Nq</th><th>Nγ</th></tr></thead><tbody>`;
+      for (let p = 0; p <= 50; p++) { const n = C.N(p); h += `<tr${hit.includes(p) ? ' class="hit"' : ""}><td>${p}</td><td>${n.Nc.toFixed(2)}</td><td>${n.Nq.toFixed(2)}</td><td>${n.Ng.toFixed(2)}</td></tr>`; }
+      $("b4n-tbl").innerHTML = h + "</tbody>"; }
     $("q-qu").hidden = !st.fOk;
     $("q-qs").hidden = !(P.clay && st.quOk);
     $("q-fs").hidden = !(st.quOk && (!P.clay || st.qsOk));
