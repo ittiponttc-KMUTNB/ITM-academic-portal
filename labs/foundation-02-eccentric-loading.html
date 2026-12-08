@@ -352,13 +352,13 @@
             <h3 class="step-h" style="margin-top:0">เยื้องทางเดียว: Prakash &amp; Saran (1971)</h3>
             <div class="tbl-wrap"><table class="tbl cmp-tbl" id="ps-tbl"></table></div>
             <div class="fb" id="ps-fb"></div>
-            <div class="nav no-print" id="ps-fix-wrap" hidden><button type="button" class="lab-btn outline" id="ps-fix">ตั้ง φ′ = 40°, e/B ใกล้สุด, ไม่มี H และ M<sub>L</sub></button></div>
+            <div class="nav no-print" id="ps-fix-wrap" hidden><button type="button" class="lab-btn outline" id="ps-fix"><span>ตั้ง φ′ = 40°, e/B ใกล้สุด, ไม่มี H และ M<sub>L</sub></span></button></div>
           </div>
           <div>
             <h3 class="step-h" style="margin-top:0">เยื้องสองทาง: Highter &amp; Anders (1985) กรณี I</h3>
             <div class="tbl-wrap"><table class="tbl cmp-tbl" id="ha-tbl"></table></div>
             <div class="fb" id="ha-fb"></div>
-            <div class="nav no-print" id="ha-fix-wrap" hidden><button type="button" class="lab-btn outline" id="ha-fix">ตั้ง e<sub>B</sub>/B = e<sub>L</sub>/L = 0.2 (กรณี I)</button></div>
+            <div class="nav no-print" id="ha-fix-wrap" hidden><button type="button" class="lab-btn outline" id="ha-fix"><span>ตั้ง e<sub>B</sub>/B = e<sub>L</sub>/L = 0.2 (กรณี I)</span></button></div>
           </div>
         </div>
       </section>
@@ -598,6 +598,8 @@ const CORE_FDN02 = (() => {
     while ((m = SUB_RX.exec(txt))) { put(txt.slice(last, m.index)); SUB_PARTS(m[0]).forEach(([a, sb]) => put(a, !!sb)); last = m.index + m[0].length; }
     put(txt.slice(last));
     if (inSvg && afterSub) { const e = document.createElementNS(NS, "tspan"); e.setAttribute("dy", "-0.225em"); e.textContent = "​"; frag.appendChild(e); }
+    // HTML: ห่อด้วย <span> เสมอ — ถ้าพ่อเป็น flex/grid ตัวห้อยจะไม่แยกเป็นอีกช่องและมีช่องว่าง (เช่น ปุ่มฉาก "ดินเหนียว: cu")
+    if (!inSvg) { const w = document.createElement("span"); w.appendChild(frag); node.parentNode.replaceChild(w, node); return; }
     node.parentNode.replaceChild(frag, node);
   }
   function subify(root) {

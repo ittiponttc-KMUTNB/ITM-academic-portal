@@ -546,6 +546,8 @@ const CORE_FDN01 = (() => {
     while ((m = SUB_RX.exec(txt))) { put(txt.slice(last, m.index)); SUB_PARTS(m[0]).forEach(([a, sb]) => put(a, !!sb)); last = m.index + m[0].length; }
     put(txt.slice(last));
     if (inSvg && afterSub) { const e = document.createElementNS(NS, "tspan"); e.setAttribute("dy", "-0.225em"); e.textContent = "​"; frag.appendChild(e); }
+    // HTML: ห่อด้วย <span> เสมอ — ถ้าพ่อเป็น flex/grid ตัวห้อยจะไม่แยกเป็นอีกช่องและมีช่องว่าง (เช่น ปุ่มฉาก "ดินเหนียว: cu")
+    if (!inSvg) { const w = document.createElement("span"); w.appendChild(frag); node.parentNode.replaceChild(w, node); return; }
     node.parentNode.replaceChild(frag, node);
   }
   function subify(root) {
