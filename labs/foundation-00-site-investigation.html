@@ -162,6 +162,7 @@
     .gtbl td.eq { white-space: nowrap; color: #64748B; font-size: .78rem; text-align: center; border-left: 1px solid #FDE68A; vertical-align: middle; }
     .gtbl tr.grp td { background: #FEF3C7; color: #78350F; font-weight: 700; font-size: .8rem; }
     .book .gtbl td:first-child { white-space: nowrap; }
+    .part-line { border: 0; border-top: 1px solid #FDE68A; margin: 1.2rem 0 .2rem; }
     .skip-note { background: #EFF6FF; border: 1px solid #BFDBFE; color: #1E3A8A; border-radius: 10px; padding: .45rem .7rem; font-size: .85rem; margin: .5rem 0; }
     @media print { body.print-ds .lab-head, body.print-ds #tab-game, body.print-ds #tab-calc, body.print-ds .no-print { display: none !important; } }
   </style>
@@ -172,7 +173,7 @@
       <div>
         <span class="lab-code">FDN 00 • Site Investigation · พารามิเตอร์ออกแบบ</span>
         <h1>จากหลุมเจาะสำรวจ สู่พารามิเตอร์ออกแบบฐานราก</h1>
-        <p>รับงานและอ่าน Boring Log → ทราย: SPT → φ′ → ดินเหนียว: cu จาก Vane ตรวจด้วย CI → สรุปพารามิเตอร์และ RQD</p>
+        <p>รับงานและอ่าน Boring Log → ทราย: SPT → φ′ → ดินเหนียว: cu จาก Vane ตรวจด้วย CI → RQD แกนหิน → สรุปพารามิเตอร์ส่งต่อ FDN 01</p>
       </div>
       <button type="button" class="icon-btn" id="btn-sound" aria-pressed="true" title="เปิด/ปิดเสียง">
         <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M11 5 6 9H2v6h4l5 4z"/><path class="wave" d="M15.5 8.5a5 5 0 0 1 0 7M19 5a10 10 0 0 1 0 14"/></svg> <span>เสียง</span>
@@ -306,8 +307,22 @@
       </section>
 
       <section class="lab-card scene" data-s="4">
-        <h2>สรุปพารามิเตอร์ออกแบบ และ RQD</h2>
-        <p class="scene-cmd">ฐานรากวางที่ Df = <b id="df4"></b> — สรุปพารามิเตอร์ของชั้นที่ฐานวาง แล้วประเมินคุณภาพแกนหินท้ายหลุม</p>
+        <h2>แกนหิน RQD และสรุปพารามิเตอร์ออกแบบ</h2>
+        <p class="scene-cmd">ประเมินคุณภาพแกนหินท้ายหลุม แล้วสรุปพารามิเตอร์ของชั้นที่ฐานวาง (Df = <b id="df4"></b>) ส่งต่อไปออกแบบฐานใน FDN 01</p>
+        <h3 class="step-h"><i>1</i>RQD — แกนหินท้ายหลุม</h3>
+        <p class="cap" id="core-cap"></p>
+        <div class="stage"><svg id="core" viewBox="0 0 380 120" role="img" aria-label="กล่องแกนหิน คลิกท่อนเพื่อเลือก"></svg></div>
+        <p class="cap" id="core-list"></p>
+        <div class="ans-grid">
+          <label class="fld"><span>RQD (%)</span><input id="in-RQD" type="number" step="any" inputmode="decimal" /></label>
+          <label class="fld"><span>คุณภาพหิน (ตาราง 3.11)</span><select id="in-rq"></select></label>
+        </div>
+        <div class="acts"><button type="button" class="lab-btn" id="btn-rqd">ตรวจ</button><button type="button" class="book-btn" data-book="b4">ตาราง 3.11</button></div>
+        <div class="book" id="b4"></div>
+        <div class="fb" id="fb4b"></div>
+        <div class="sol" id="sol4b"></div>
+        <hr class="part-line" />
+        <h3 class="step-h"><i>2</i>สรุปพารามิเตอร์ของชั้นที่ฐานวาง</h3>
         <div class="grid-m">
           <div class="stage"><svg id="log4" viewBox="0 0 400 330" role="img" aria-label="Boring Log พร้อมระดับฐานราก"></svg></div>
           <div>
@@ -323,19 +338,8 @@
             <div class="fb" id="fb4a"></div>
           </div>
         </div>
-        <h3 class="step-h"><i>★</i>การ์ด RQD — แกนหินท้ายหลุม</h3>
-        <p class="cap" id="core-cap"></p>
-        <div class="stage"><svg id="core" viewBox="0 0 380 120" role="img" aria-label="กล่องแกนหิน คลิกท่อนเพื่อเลือก"></svg></div>
-        <p class="cap" id="core-list"></p>
-        <div class="ans-grid">
-          <label class="fld"><span>RQD (%)</span><input id="in-RQD" type="number" step="any" inputmode="decimal" /></label>
-          <label class="fld"><span>คุณภาพหิน (ตาราง 3.11)</span><select id="in-rq"></select></label>
-        </div>
-        <div class="acts"><button type="button" class="lab-btn" id="btn-rqd">ตรวจ</button><button type="button" class="book-btn" data-book="b4">ตาราง 3.11</button></div>
-        <div class="book" id="b4"></div>
-        <div class="fb" id="fb4b"></div>
-        <div class="sol" id="sol4b"></div>
-        <div class="acts"><button type="button" class="lab-btn" id="btn-send">ส่งงาน</button></div>
+        <hr class="part-line" />
+        <div class="acts"><button type="button" class="lab-btn" id="btn-send">ส่งงาน</button><span class="cap" style="margin:0">ต้องผ่านทั้ง ① RQD และ ② สรุปพารามิเตอร์</span></div>
         <div class="fb" id="fb4c"></div>
         <div id="verdict"></div>
         <div class="nav"><button type="button" class="lab-btn outline" data-prev>← ย้อนกลับ</button><button type="button" class="lab-btn outline" id="btn-again">เล่นใหม่ (กลุ่มเดิม)</button></div>
@@ -924,7 +928,7 @@ const CORE_FDN00 = (() => {
 
   // ---------- สถานะ ----------
   let g = 0, P = null, R = null, st = null, scene = 1, maxScene = 1;
-  const NAMES = ["รับงานและ Boring Log", "ทราย: SPT → φ′", "ดินเหนียว: cu", "สรุปและ RQD"];
+  const NAMES = ["รับงานและ Boring Log", "ทราย: SPT → φ′", "ดินเหนียว: cu", "RQD และสรุป"];
   function newState() {
     return { show: {}, mOk: false, mFirst: null, rowOk: false, rowFirst: null, etaOk: false, etaFirst: null, nOk: false, nFirst: null,
       phiOk: false, phiFirst: null, desFirst: null, ciOk: false, ciFirst: null, kfOk: false, kfFirst: null, cuOk: false, cuFirst: null, decOk: false, decFirst: null,
@@ -1229,7 +1233,7 @@ const CORE_FDN00 = (() => {
     else { bad(); fb("fb4b", "bad", "✗", why.join("<br>")); solRQD(false); }
   });
   $("btn-send").addEventListener("click", () => {
-    if (!st.sumOk || !st.rqdOk) { bad(); fb("fb4c", "bad", "!", !st.sumOk ? "ตรวจตารางพารามิเตอร์ให้ผ่านก่อนส่งงาน" : "ตรวจการ์ด RQD ให้ผ่านก่อนส่งงาน"); return; }
+    if (!st.sumOk || !st.rqdOk) { bad(); fb("fb4c", "bad", "!", !st.sumOk ? "ตรวจ ② สรุปพารามิเตอร์ให้ผ่านก่อนส่งงาน" : "ตรวจ ① RQD ให้ผ่านก่อนส่งงาน"); return; }
     st.sent = true; fanfare(); fb("fb4c", "ok", "✓", "ส่งงานแล้ว"); renderVerdict();
   });
   function renderVerdict() {
@@ -1242,7 +1246,7 @@ const CORE_FDN00 = (() => {
     const RV = [["mFirst", "ข้อมูลใดใช้กับชั้นใด และตัวอย่างคงสภาพ", 1], ["rowFirst", "อ่านค่า N ที่ความลึกที่กำหนด", 2], ["etaFirst", "ตัวคูณ η จากตาราง 3.5 (ηR ใช้ความยาวก้าน)", 2],
       ["nFirst", "N60, σ′o, CN และ (N1)60", 2], ["phiFirst", "φ′ สองวิธี (ใช้ N ให้ถูกชุด)", 2], ["desFirst", "เลือก φ′ ออกแบบ (ค่าที่ต่ำกว่า)", 2], ["ciFirst", "CI และตาราง 3.6", 3],
       ["kfFirst", "สูตร K ตามรูปใบ Vane", 3], ["cuFirst", "K, cu(VST), λ และ cu", 3], ["decFirst", "ตัดสินว่า cu ใช้ได้หรือต้องทดสอบเพิ่ม", 3],
-      ["sumFirst", "สรุปพารามิเตอร์ของชั้นที่ฐานวาง", 4], ["rqdFirst", "RQD (นับท่อน ≥ 10.16 cm)", 4]];
+      ["rqdFirst", "RQD (นับท่อน ≥ 10.16 cm)", 4], ["sumFirst", "สรุปพารามิเตอร์ของชั้นที่ฐานวาง", 4]];
     RV.forEach(([k, t, s]) => { if (st[k] === false) R2.push([t, s]); });
     const skipped = [1, 2, 3].filter(s => !canLeave(s));
     $("verdict").innerHTML = `<div class="verdict"><div class="stars" aria-label="${n} ดาว จาก ${played} หมวดที่เล่น">${"★".repeat(n)}${"☆".repeat(Math.max(0, played - n))}</div>
@@ -1250,7 +1254,7 @@ const CORE_FDN00 = (() => {
       <div class="crit">
         <div>${ICO[K[0]]} <span><b>อ่าน Boring Log และปรับแก้ SPT</b> — การจับคู่ข้อมูล η, N60, (N1)60, φ′ และ φ′ ออกแบบ (ค่าที่ต่ำกว่า) ถูกตั้งแต่ครั้งแรก${TAG[K[0]]}</span></div>
         <div>${ICO[K[1]]} <span><b>cu จาก Vane</b> — CI, สูตร K, cu แก้ด้วย λ และการตัดสินใช้/สงสัย ถูกตั้งแต่ครั้งแรก${TAG[K[1]]}</span></div>
-        <div>${ICO[K[2]]} <span><b>สรุปพารามิเตอร์และ RQD</b> — พารามิเตอร์ของชั้นที่ฐานวาง และ RQD ถูกตั้งแต่ครั้งแรก${TAG[K[2]]}</span></div></div>
+        <div>${ICO[K[2]]} <span><b>RQD และสรุปพารามิเตอร์</b> — RQD และพารามิเตอร์ของชั้นที่ฐานวาง ถูกตั้งแต่ครั้งแรก${TAG[K[2]]}</span></div></div>
       ${skipped.length ? `<div class="review"><h4>ยังไม่ได้ทำ</h4>${skipped.map(s => `<div><span>ฉาก ${s}: ${NAMES[s - 1]}</span><button type="button" class="book-btn" data-go2="${s}">ไปฉาก ${s}</button></div>`).join("")}</div>` : ""}
       ${R2.length ? `<div class="review"><h4>ควรทบทวน</h4>${R2.map(([t, s]) => `<div><span>${t}</span><button type="button" class="book-btn" data-go2="${s}">กลับไปฉาก ${s}</button></div>`).join("")}</div>` : n === 3 ? `<p>ยอดเยี่ยม ทำถูกทุกขั้นตั้งแต่ครั้งแรก</p>` : ""}
       <p class="cap">ต่อไป: ใช้พารามิเตอร์ชุดนี้ออกแบบฐานรากใน <a href="foundation-01-bearing-capacity.html">FDN 01</a> (โจทย์แยกกัน ไม่ส่งตัวเลขข้ามแล็บ) · คะแนนเป็นแบบฝึกเท่านั้น ไม่บันทึกและไม่ส่งออก</p></div>`;
