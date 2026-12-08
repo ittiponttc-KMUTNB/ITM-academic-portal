@@ -421,9 +421,9 @@ const CORE_FDN00 = (() => {
 
   // ---------- Das Table 3.6 (CI กับความแข็งและ qu) ----------
   const BANDS = [
-    { id: "vs", name: "อ่อนมาก (Very soft)", ci: [-Infinity, 0.5], qu: [0, 25], N: "< 2" },
-    { id: "sm", name: "อ่อน–ปานกลาง (Soft to medium)", ci: [0.5, 0.75], qu: [25, 100], N: "2–8" },
-    { id: "st", name: "แข็ง (Stiff)", ci: [0.75, 1.0], qu: [100, 200], N: "8–15" },
+    { id: "vs", name: "อ่อนมาก (Very soft)", ci: [-Infinity, 0.5], qu: [0, 25], N: "< 2", nr: [1, 1] },
+    { id: "sm", name: "อ่อน–ปานกลาง (Soft to medium)", ci: [0.5, 0.75], qu: [25, 100], N: "2–8", nr: [2, 8] },
+    { id: "st", name: "แข็ง (Stiff)", ci: [0.75, 1.0], qu: [100, 200], N: "8–15", nr: [8, 15] },
     { id: "vst", name: "แข็งมาก (Very stiff)", ci: [1.0, 1.5], qu: [200, 400], N: "15–30" },
     { id: "h", name: "แข็งจัด (Hard)", ci: [1.5, Infinity], qu: [400, Infinity], N: "> 30" }];
   const bandOf = ci => BANDS.find(b => ci >= b.ci[0] && ci < b.ci[1]) || BANDS[BANDS.length - 1];
@@ -563,7 +563,7 @@ const CORE_FDN00 = (() => {
       P.spt = { z: zs, N, hammer, eB, eS, rod, dia: eB.dia };
       // N ของแถวอื่น ๆ (แนวโน้มเพิ่มตามความลึก)
       const kN = N / Math.max(zs, 1);
-      P.Nat = z => (layerAt(P, z).kind === "sand" ? Math.max(3, Math.round(kN * z * (0.85 + 0.3 * r()))) : Math.max(1, Math.round(rng(2, 9, 1))));
+      P.Nat = z => (layerAt(P, z).kind === "sand" ? Math.max(3, Math.round(kN * z * (0.85 + 0.3 * r()))) : rng(b.nr[0], b.nr[1], 1));   // ดินเหนียว: N ตามช่วง N60 ของ Table 3.6 ในแถบ CI เดียวกับชื่อชั้น (b กำหนดด้านล่าง ; เรียกใน finish)
       // ดินเหนียว: Vane ที่ zc
       const cz = []; for (let z = 1.5; z < rockTop; z = r2(z + 1.5, 2)) if (z > clayL.top + 0.9 && z < clayL.bot - 0.9) cz.push(z);
       if (!cz.length) continue;
