@@ -383,7 +383,7 @@ const MATERIALS_DATA = [
     description: "อ่าน Boring Log หาระดับน้ำใต้ดิน ปรับแก้ค่า SPT เป็น N60 และ (N1)60 แล้วประเมิน φ′ ของทราย 2 วิธี หา cu ของดินเหนียวจาก Vane Shear (แก้ด้วย Bjerrum λ ตรวจกับช่วงจาก CI) สรุปพารามิเตอร์ของชั้นที่ฐานวางส่งต่อ FDN 01 และอ่าน RQD ของแกนหิน — มีแท็บเครื่องคิดเลขและแท็บฝึกคำนวณ Data Sheet",
     tag: "HTML5 Simulation",
     url: "labs/foundation-00-site-investigation.html",
-    image: "images/labs/foundation-00.jpg?v=2",
+    image: "images/labs/foundation-00.jpg?v=3",
     objectives: [ // ตรงกับเป้าหมายการเรียนรู้ใน spec FDN 00 §1
       "อ่าน Boring Log: ชั้นดิน ระดับน้ำ ชนิดตัวอย่าง และผลทดสอบที่ใช้กับแต่ละชั้น (SPT ในทราย ; Vane ในดินเหนียว)",
       "ปรับแก้ค่า SPT เป็น N60 และ (N1)60 แล้วประเมิน φ′ ของทรายด้วยสหสัมพันธ์ 2 วิธี โดยใช้ค่า N ให้ถูกชุดกับสมการ",

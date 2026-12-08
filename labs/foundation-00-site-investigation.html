@@ -764,16 +764,24 @@ const CORE_FDN00 = (() => {
     out += `<rect x="0" y="0" width="${W}" height="${top - 4}" fill="#1E3A8A"/>` + cols.map(([a, b, t]) => `<text x="${(a + b) / 2}" y="${top - 11}" font-size="9" fill="#fff" text-anchor="middle">${t}</text>`).join("");
     cols.forEach(([, b]) => { out += `<line x1="${b + 1}" x2="${b + 1}" y1="${top - 4}" y2="${H}" stroke="#E2E8F0"/>`; });
     for (let z = 0; z <= dmax; z += 2) out += `<line x1="22" x2="29" y1="${Y(z)}" y2="${Y(z)}" stroke="#64748B"/><text x="20" y="${Y(z) + 3}" font-size="8" text-anchor="end" fill="#334155">${z}</text>`;
+    // จัดช่องคำอธิบาย: วางป้าย GWL ก่อน (เหนือเส้นถ้าว่าง ไม่งั้นใต้เส้น) แล้วเลื่อนชื่อชั้นดินหลบ
+    const yG = Y(P.dw), cut = P.layers.find(L => L.top < P.dw && L.bot > P.dw);
+    const gTop = cut && !o.footing && yG - Y(cut.top) >= 14 ? Y(cut.top) + 10 : null; // baseline ของ γ (เหนือน้ำ)
+    const ly = (gTop === null || Math.abs(yG - 2 - gTop) >= 13) && yG - 2 - Y(0) >= 9 ? yG - 2 : yG + 11;
+    const band = [ly - 12, ly + 6]; used.push(ly);
     P.layers.forEach((L, i) => {
       const hl = o.hiLayer === i;
       out += `<rect x="30" y="${Y(L.top)}" width="34" height="${(L.bot - L.top) * s}" fill="url(#${id}-${L.kind})" stroke="${hl ? "#F59E0B" : "#475569"}" stroke-width="${hl ? 3 : 1}"/>`;
-      const ym = Y((L.top + L.bot) / 2); used.push(ym - 3, ym + 7, ym + 18, Y(L.top) + 10);
+      let ym = Y((L.top + L.bot) / 2); const yt = Y(L.top) + (gTop !== null && L === cut ? 14 : 0), ybt = Y(L.bot);
+      const hitB = c => c - 12 < band[1] && c + 21 > band[0]; // ชื่อ 2 บรรทัด + γ = ym−12 … ym+21
+      if (hitB(ym)) { const dn = band[1] + 12, up = band[0] - 22; ym = dn + 21 <= ybt ? dn : up - 12 >= yt ? up : ym; }
+      used.push(ym - 3, ym + 7, ym + 18); if (gTop !== null && L === cut) used.push(gTop);
       out += `<text x="70" y="${ym - 3}" font-size="8.5" fill="#0F172A" font-weight="600">${L.name.replace(/ \(/, "</text><text x=\"70\" y=\"" + (ym + 7) + "\" font-size=\"8.5\" fill=\"#0F172A\" font-weight=\"600\">(")}</text>`;
       // แสดงหน่วยน้ำหนักเฉพาะช่วงที่ใช้: เหนือ GWL ใช้ γ, ใต้ GWL ใช้ γsat
       const gTxt = `γ ${f(L.g, 1)} kN/m³ (เหนือน้ำ)`, gsTxt = `γsat ${f(L.gs, 1)} kN/m³ (ใต้น้ำ)`;
       if (L.bot <= P.dw) out += `<text x="70" y="${ym + 18}" font-size="7.5" fill="#475569">${gTxt}</text>`;
       else if (L.top >= P.dw) out += `<text x="70" y="${ym + 18}" font-size="7.5" fill="#475569">${gsTxt}</text>`;
-      else if (!o.footing && Y(P.dw) - Y(L.top) >= 14) out += `<text x="70" y="${Y(L.top) + 10}" font-size="7.5" fill="#475569">${gTxt}</text><text x="70" y="${ym + 18}" font-size="7.5" fill="#475569">${gsTxt}</text>`;
+      else if (gTop !== null) out += `<text x="70" y="${gTop}" font-size="7.5" fill="#475569">${gTxt}</text><text x="70" y="${ym + 18}" font-size="7.5" fill="#475569">${gsTxt}</text>`;
       else out += `<text x="70" y="${ym + 18}" font-size="7.5" fill="#475569">γ ${f(L.g, 1)} เหนือน้ำ · γsat ${f(L.gs, 1)} ใต้น้ำ</text>`;
       out += `<line x1="30" x2="398" y1="${Y(L.bot)}" y2="${Y(L.bot)}" stroke="#94A3B8" stroke-dasharray="3 3"/>`;
     });
@@ -790,15 +798,12 @@ const CORE_FDN00 = (() => {
       if (r.lab) out += `<text x="288" y="${y}" font-size="7.5" fill="#0F172A">w ${P.clay.w}% · LL ${P.clay.LL} · PL ${P.clay.PL}</text>`;
       if (r.vane) out += `<text x="288" y="${y + 10}" font-size="7.5" fill="#1E40AF">Vane: T = ${f(P.clay.vane.T, 1)} N·m</text>`;
     });
-    // ระดับน้ำใต้ดิน GWL (▼ วัดหลังเจาะ 24 ชม.) — เส้นเต็มในช่องชั้นดิน เส้นประตลอดแถว + ลูกศรบอกระยะ dw
-    { const y = Y(P.dw), y0 = Y(0);
+    // ระดับน้ำใต้ดิน GWL (▼ วัดหลังเจาะ 24 ชม.) — เส้นเต็มในช่องชั้นดิน เส้นประตลอดแถว
+    { const y = yG;
       out += `<line x1="64" x2="398" y1="${y}" y2="${y}" stroke="#2563EB" stroke-width="1" stroke-dasharray="5 3" opacity=".75"/><line x1="30" x2="64" y1="${y}" y2="${y}" stroke="#2563EB" stroke-width="2"/>`;
-      // ป้ายอยู่เหนือเส้น ถ้าชนผลทดสอบในช่องขวา (w, LL, Vane) ย้ายลงใต้เส้น
-      const busy = P.rows.filter(r => r.lab || r.vane).map(r => [Y(r.z) - 9, Y(r.z) + 13]), hit = yb => busy.some(([a, b]) => yb + 3 > a && yb - 9 < b);
-      const ly = !hit(y - 2) ? y - 2 : y + 11;
-      out += `<path d="M305 ${ly - 7} h11 l-5.5 8 z" fill="#2563EB"/><text x="320" y="${ly}" font-size="8" font-weight="700" fill="#1D4ED8">GWL · dw = ${f(P.dw, 1)} m</text>`;
-      if (y - y0 >= 12) out += `<line x1="277" x2="277" y1="${y0 + 1}" y2="${y - 1}" stroke="#2563EB" marker-start="url(#${id}-ar)" marker-end="url(#${id}-ar)"/>`; }
-    if (o.footing) { const y = Y(P.Df), ty = [y + 3, y + 13, y - 7].find(t => used.every(u => Math.abs(u - t) >= 10)) ?? y + 3; out += `<rect x="35" y="${y - 3}" width="24" height="4" fill="#57534E"/><rect x="45" y="${top - 3}" width="4" height="${y - top}" fill="#A8A29E"/><text x="66" y="${ty}" font-size="8" fill="#B91C1C" font-weight="700">◀ ฐาน Df ${f(P.Df, 1)}</text>`; }
+      // ป้าย ▼ GWL (dw) ในช่องคำอธิบายชิดชั้นดิน (อาจารย์ตัดสิน 8 ธ.ค. 2569 — ไม่มีลูกศรบอกระยะ) ; ตำแหน่ง ly คิดไว้ก่อนวางชื่อชั้น
+      out += `<path d="M70 ${ly - 7} h10 l-5 7 z" fill="#2563EB"/><text x="83" y="${ly}" font-size="8" font-weight="700" fill="#1D4ED8">GWL (dw) = ${f(P.dw, 1)} m</text>`; }
+    if (o.footing) { const y = Y(P.Df), ty = [y + 3, y + 13, y - 7, y + 23, y - 17].find(t => used.every(u => Math.abs(u - t) >= 12)) ?? y + 3; out += `<rect x="35" y="${y - 3}" width="24" height="4" fill="#57534E"/><rect x="45" y="${top - 3}" width="4" height="${y - top}" fill="#A8A29E"/><text x="66" y="${ty}" font-size="8" fill="#B91C1C" font-weight="700">◀ ฐาน Df ${f(P.Df, 1)}</text>`; }
     return out;
   }
   // หน่วยแรงตามความลึก
