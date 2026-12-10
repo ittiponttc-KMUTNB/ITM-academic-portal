@@ -227,3 +227,18 @@ button { font: inherit; }
   .navbar, .back-to-top, .filter-bar, .controls { display: none !important; }
   body { background: #fff; }
 }
+
+/* ---------- เครื่องมือในห้องเรียน (tools/index.html) ---------- */
+.tool-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(300px, 1fr)); gap: 1rem; }
+.tool-card {
+  display: flex; gap: .9rem; align-items: flex-start; background: var(--card); border: 1px solid var(--border);
+  border-left: 5px solid var(--course-color); border-radius: var(--radius); padding: 1rem 1.1rem;
+  box-shadow: var(--shadow-sm); text-decoration: none; color: inherit; transition: transform .2s, box-shadow .2s;
+}
+.tool-card:hover { transform: translateY(-3px); box-shadow: var(--shadow-md); }
+.tool-ico { width: 46px; height: 46px; border-radius: 13px; display: grid; place-items: center; flex-shrink: 0; background: var(--course-light); color: var(--course-color); }
+.tool-card .t { font-weight: 700; font-size: 1.02rem; line-height: 1.35; }
+.tool-card .s { font-size: .78rem; color: var(--muted); }
+.tool-card .d { display: block; font-size: .86rem; color: var(--muted); margin-top: .35rem; line-height: 1.6; }
+.tool-card .go { display: inline-flex; align-items: center; gap: .3rem; margin-top: .55rem; font-weight: 700; font-size: .86rem; color: var(--course-color); }
+@media (max-width: 400px) { .tool-grid { grid-template-columns: 1fr; } }
