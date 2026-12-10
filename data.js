@@ -136,18 +136,6 @@ const COURSES_DATA = [
 ];
 
 // ============================================================================
-// แอปเช็คชื่อเข้าเรียน (Google Apps Script) → ปุ่ม "เช็คชื่อเข้าเรียน" ในส่วนหัวหน้ารายวิชา
-//   url:     ลิงก์ Web app ของนักศึกษา (/exec เท่านั้น — ห้ามใส่ ?page=admin, ห้ามใช้ /dev) ; ว่าง = ซ่อนปุ่ม
-//   courses: id รายวิชาที่จะแสดงปุ่ม เช่น ["soil-mechanics-lab"] ; [] = แสดงทุกวิชา
-//   ข้อมูลการเข้าเรียนอยู่ใน Google Sheet ของอาจารย์เท่านั้น — ห้ามใส่รายชื่อ/รหัสคาบในไฟล์นี้
-// ============================================================================
-const ATTENDANCE_APP = {
-  url: "https://script.google.com/macros/s/AKfycbyKNTAULBXDfupG8p019Y1Yrovgb9WN9GzSa1i9vfA_b2HMoyutZw5twHx7MVdVCDsN/exec",
-  label: "เช็คชื่อเข้าเรียน",
-  courses: []
-};
-
-// ============================================================================
 // รายการสื่อการสอนแยกตามรายวิชา
 // ประเภทสื่อ (type) ที่รองรับ: "Virtual Lab" | "Lecture Notes" | "Video" | "Tool" | "Padlet"
 // image (ไม่บังคับ): ภาพตัวอย่างบนการ์ด เช่น "images/labs/ชื่อไฟล์.jpg" (แนะนำขนาด 800x500)
@@ -738,11 +726,11 @@ const TOOLS_DATA = [
   {
     title: "ระบบเช็คชื่อ (หน้าอาจารย์)",
     subtitle: "Attendance — Teacher",
-    description: "เปิดคาบเช็คชื่อ แสดงรหัสบนจอโปรเจกเตอร์ และดูสรุปการเข้าเรียน — เข้าด้วยรหัสผ่านอาจารย์ (ปุ่มเช็คชื่อของนักศึกษาอยู่ในหน้ารายวิชา)",
+    description: "เปิดคาบเช็คชื่อ แสดงรหัสบนจอโปรเจกเตอร์ และดูสรุปการเข้าเรียน — เข้าด้วยรหัสผ่านอาจารย์",
     icon: "clipboard-check",
     color: "#15803D",
     lightBg: "#ECFDF3",
-    url: ATTENDANCE_APP.url ? ATTENDANCE_APP.url + "?page=admin" : "#"   // ใช้ลิงก์ /exec เดียวกับ ATTENDANCE_APP
+    url: "https://script.google.com/macros/s/AKfycbyKNTAULBXDfupG8p019Y1Yrovgb9WN9GzSa1i9vfA_b2HMoyutZw5twHx7MVdVCDsN/exec?page=admin"   // หน้าอาจารย์ (มีรหัสผ่านของแอป) ; /exec เท่านั้น
   }
 ];
 
