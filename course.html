@@ -10,7 +10,7 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+Thai:wght@400;500;600;700&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="assets/site.css?v=38" />
+  <link rel="stylesheet" href="assets/site.css?v=39" />
   <style>
     /* ---------- Course switcher (in navbar) ---------- */
     .course-tabs { display: flex; gap: .3rem; overflow-x: auto; scrollbar-width: none; }
@@ -52,6 +52,7 @@
     .hq-btn.media { background: #fff; color: var(--course-color); }
     .hq-btn.assignment { background: var(--orange); color: #fff; box-shadow: 0 0 0 2px rgba(255,255,255,.35); }
     .hq-btn.assignment:hover { background: var(--orange-hover); }
+    .hq-btn.attend { background: #fff; color: var(--course-color); font-size: 1rem; padding: .6rem 1.15rem; box-shadow: 0 0 0 3px rgba(255,255,255,.4); }
     .teacher { display: inline-flex; align-items: center; gap: .4rem; margin-top: .9rem; font-size: .85rem; background: rgba(0,0,0,.18); padding: .25rem .75rem; border-radius: 999px; }
 
     /* ---------- Controls ---------- */
@@ -310,8 +311,8 @@
   </button>
 
   <script src="https://unpkg.com/lucide@1.86.0/dist/umd/lucide.min.js"></script>
-  <script src="data.js?v=38"></script>
-  <script src="assets/site.js?v=38"></script>
+  <script src="data.js?v=39"></script>
+  <script src="assets/site.js?v=39"></script>
   <script>
     const params = new URLSearchParams(location.search);
     const course = COURSES_DATA.find(c => c.id === params.get("id")) || COURSES_DATA[0];
@@ -329,6 +330,18 @@
     document.querySelector('.course-tabs [aria-current="page"]')?.scrollIntoView({ inline: "center", block: "nearest" });
 
     // ---------- Hero ----------
+    // ปุ่มเช็คชื่อเข้าเรียน (แอป GAS) — แสดงเมื่อมี ATTENDANCE_APP.url และวิชานี้อยู่ใน courses (ว่าง = ทุกวิชา)
+    function heroAttendance() {
+      const app = typeof ATTENDANCE_APP === "object" ? ATTENDANCE_APP : null;
+      if (!app || !isReady(app.url)) return "";
+      const only = listOf(app.courses);
+      if (only.length && !only.includes(course.id)) return "";
+      return `<div class="hero-quick" aria-label="เช็คชื่อเข้าเรียน">
+        <a ${linkAttrs(app.url)} class="hq-btn attend">${icon("user-check", 16)} ${esc(app.label || "เช็คชื่อเข้าเรียน")}</a>
+        <span class="hq-label">ล็อกอินด้วยบัญชีมหาวิทยาลัย แล้วกรอกรหัสบนจอในห้องเรียน</span>
+      </div>`;
+    }
+
     // ปุ่มลัดห้องเรียนออนไลน์ (Padlet) — แสดงเฉพาะเมื่อวิชานี้มีลิงก์ Padlet
     function heroQuickLinks() {
       const pads = coursePadlets(course.id);
@@ -362,6 +375,7 @@
           <ol>${listOf(course.objectives).map(o => `<li>${esc(o)}</li>`).join("")}</ol>
         </details>` : ""}
         <span class="teacher">${icon("user-round", 14)} อาจารย์ผู้สอน: ${esc(PROFILE_DATA.academicTitleTh)}</span>
+        ${heroAttendance()}
         ${heroQuickLinks()}
       </div>`;
     renderLogos("logos-card");
