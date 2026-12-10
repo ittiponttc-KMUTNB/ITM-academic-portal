@@ -15,7 +15,7 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+Thai:wght@400;500;600;700&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="assets/site.css?v=41" />
+  <link rel="stylesheet" href="assets/site.css?v=42" />
   <style>
     /* ---------- Hero ---------- */
     .hero {
@@ -339,10 +339,33 @@
   </button>
 
   <script src="https://unpkg.com/lucide@1.86.0/dist/umd/lucide.min.js"></script>
-  <script src="data.js?v=41"></script>
-  <script src="assets/site.js?v=41"></script>
+  <script src="data.js?v=42"></script>
+  <script src="publications-auto.js"></script>
+  <script src="assets/site.js?v=42"></script>
   <script>
     const P = PROFILE_DATA;
+
+    // ---------- รวมผลงานวิจัย ----------
+    // RESEARCH_DATA (data.js, อาจารย์ตรวจแล้ว) ชนะเสมอ + เรื่องใหม่จาก RESEARCH_AUTO (publications-auto.js, OpenAlex อัปเดตอัตโนมัติ)
+    // จับคู่ด้วย DOI หรือชื่อเรื่อง ; จำนวนอ้างอิงใช้ค่าที่มากกว่า ; ซ่อนเรื่องด้วย RESEARCH_HIDE (DOI / OpenAlex id / ชื่อเรื่อง)
+    const RESEARCH = (() => {
+      const auto = (typeof RESEARCH_AUTO !== "undefined" && RESEARCH_AUTO.works) || [];
+      const doiOf = u => ((String(u || "").match(/10\.\d{4,9}\/[^\s?#]+/) || [""])[0]).toLowerCase();
+      const tkey = t => String(t || "").toLowerCase().replace(/[^a-z0-9\u0E00-\u0E7F]/g, "").slice(0, 50);
+      const hide = new Set();
+      (typeof RESEARCH_HIDE !== "undefined" ? RESEARCH_HIDE : []).forEach(h => { const v = String(h).trim().toLowerCase(); hide.add(v); hide.add(doiOf(v)); hide.add(tkey(v)); });
+      hide.delete("");
+      const byDoi = new Map(), byTitle = new Map(), used = new Set();
+      auto.forEach(w => { if (w.doi) byDoi.set(w.doi, w); byTitle.set(tkey(w.title), w); });
+      const manual = RESEARCH_DATA.map(r => {
+        const w = byDoi.get(doiOf(r.doiUrl)) || byTitle.get(tkey(r.title));
+        if (!w) return r;
+        used.add(w.id);
+        return { ...r, citations: Math.max(r.citations || 0, w.citations || 0) };
+      });
+      const extra = auto.filter(w => !used.has(w.id) && !hide.has(w.id.toLowerCase()) && !hide.has(w.doi) && !hide.has(tkey(w.title)));
+      return [...manual, ...extra];
+    })();
 
     // ---------- Hero ----------
     function renderHero() {
@@ -377,7 +400,7 @@
         { n: COURSES_DATA.length, label: "รายวิชาที่สอน", ic: "book-open" },
         { n: labs.filter(m => isReady(m.url)).length, label: "Virtual Labs พร้อมใช้", ic: "flask-conical" },
         { n: MATERIALS_DATA.filter(isVisibleMaterial).length, label: "สื่อการสอนทั้งหมด", ic: "layout-grid" },
-        { n: RESEARCH_DATA.length, label: "ผลงานวิจัย", ic: "library" }
+        { n: RESEARCH.length, label: "ผลงานวิจัย", ic: "library" }
       ];
       document.getElementById("stats").innerHTML = stats.map((s, i) => `
         <div class="stat rise" style="animation-delay:${80 + i * 60}ms">
@@ -506,6 +529,11 @@
       return highlight(text, q).replace(/(Ittipon Meepon|I\.? Meepon|อิทธิพล มีผล)/g, "<strong>$1</strong>");
     }
 
+    function thaiDate(iso) {
+      const [y, m, d] = String(iso).split("-").map(Number);
+      return y ? `${d} ${["ม.ค.","ก.พ.","มี.ค.","เม.ย.","พ.ค.","มิ.ย.","ก.ค.","ส.ค.","ก.ย.","ต.ค.","พ.ย.","ธ.ค."][m - 1]} ${y + 543}` : "";
+    }
+
     function renderScholarStrip() {
       const st = P.scholarStats;
       const scholar = (P.links || []).find(l => /scholar/i.test(l.label) && isReady(l.url));
@@ -513,19 +541,19 @@
       const el = document.getElementById("scholar-strip");
       el.hidden = false;
       el.innerHTML = `
-        <span class="ss"><b>${RESEARCH_DATA.length}</b><span>บทความ</span></span><span class="sep"></span>
+        <span class="ss"><b>${RESEARCH.length}</b><span>บทความ</span></span><span class="sep"></span>
         <span class="ss"><b>${esc(st.citations)}</b><span>การอ้างอิง</span></span><span class="sep"></span>
         <span class="ss"><b>${esc(st.hIndex)}</b><span>h-index</span></span><span class="sep"></span>
         <span class="ss"><b>${esc(st.i10Index)}</b><span>i10-index</span></span>
-        ${st.updated ? `<span class="upd">ข้อมูล Google Scholar ณ ${esc(st.updated)}</span>` : ""}
+        ${st.updated ? `<span class="upd">สถิติ Google Scholar ณ ${esc(st.updated)}${typeof RESEARCH_AUTO !== "undefined" ? ` · รายการผลงานอัปเดตอัตโนมัติจาก OpenAlex ณ ${esc(thaiDate(RESEARCH_AUTO.updated))}` : ""}</span>` : ""}
         ${scholar ? `<a ${linkAttrs(scholar.url)} class="btn btn-outline btn-sm">${icon("graduation-cap", 15)} ดูบน Google Scholar</a>` : ""}`;
     }
 
     function initResearch() {
       renderScholarStrip();
-      [...new Set(RESEARCH_DATA.map(r => r.year))].sort((a, b) => b - a)
+      [...new Set(RESEARCH.map(r => r.year))].sort((a, b) => b - a)
         .forEach(y => $year.add(new Option(`ปี ${y}`, y)));
-      [...new Set(RESEARCH_DATA.map(r => r.category))].sort()
+      [...new Set(RESEARCH.map(r => r.category))].sort()
         .forEach(c => $cat.add(new Option(c, c)));
 
       $q.addEventListener("input", renderResearch);
@@ -541,13 +569,13 @@
     function renderResearch() {
       const q = $q.value.trim().toLowerCase();
       $clear.classList.toggle("visible", q.length > 0);
-      const list = RESEARCH_DATA.filter(r =>
+      const list = RESEARCH.filter(r =>
         ($year.value === "ALL" || String(r.year) === $year.value) &&
         ($cat.value === "ALL" || r.category === $cat.value) &&
         (!q || [r.title, r.authors, r.venue, r.category].join(" ").toLowerCase().includes(q))
       ).sort((a, b) => b.year - a.year || (b.citations || 0) - (a.citations || 0));
 
-      document.getElementById("research-count").textContent = `${list.length} จาก ${RESEARCH_DATA.length} รายการ`;
+      document.getElementById("research-count").textContent = `${list.length} จาก ${RESEARCH.length} รายการ`;
       const el = document.getElementById("research-list");
       const $wrap = document.getElementById("research-toggle-wrap");
       const $toggle = document.getElementById("research-toggle");

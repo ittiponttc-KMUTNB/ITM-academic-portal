@@ -1,0 +1,54 @@
+# อัปเดตรายการผลงานวิจัยจาก OpenAlex (ผูกกับ ORCID ของอาจารย์) → publications-auto.js
+# รันเองทุกวันที่ 1 ของเดือน 08:00 น. (เวลาไทย) หรือกด Actions → Update publications → Run workflow
+# commit เฉพาะเมื่อมีการเปลี่ยนแปลง (ไม่มีเรื่องใหม่/อ้างอิงไม่เปลี่ยน = ไม่มี commit)
+name: Update publications
+
+on:
+  schedule:
+    - cron: "0 1 1 * *"
+  workflow_dispatch:
+
+permissions:
+  contents: write
+  pages: write
+
+concurrency:
+  group: update-publications
+  cancel-in-progress: false
+
+jobs:
+  update:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 20
+
+      - name: Fetch works from OpenAlex
+        run: node scripts/update-publications.mjs
+
+      - name: Commit if changed
+        id: commit
+        run: |
+          if git diff --quiet -- publications-auto.js; then
+            echo "ไม่มีการเปลี่ยนแปลง"
+            echo "changed=false" >> "$GITHUB_OUTPUT"
+            exit 0
+          fi
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add publications-auto.js
+          git commit -m "Update publications from OpenAlex (auto)"
+          git push
+          echo "changed=true" >> "$GITHUB_OUTPUT"
+
+      # push ด้วย GITHUB_TOKEN อาจไม่ปลุก GitHub Pages ให้ build — สั่ง build ซ้ำให้แน่ใจ (ล้มเหลวก็ไม่เป็นไร)
+      - name: Request Pages build
+        if: steps.commit.outputs.changed == 'true'
+        continue-on-error: true
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: gh api -X POST "repos/${{ github.repository }}/pages/builds"

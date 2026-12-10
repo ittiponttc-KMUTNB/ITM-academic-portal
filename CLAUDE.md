@@ -98,7 +98,16 @@
 - ช่อง `preTest` / `postTest` ต่อวิชา = การ์ดแยก (ว่าง = ซ่อน) ; `quizApp` = การ์ดใหญ่ใบเดียว (ว่าง = ซ่อน)
 - ค้างอยู่: ในแอปยังมีคำว่า "ชุดทดลอง LAB 02" ให้อาจารย์ลบเองใน Apps Script (clasp ในเครื่องยังไม่ได้ล็อกอิน)
 
-## อัปเดตผลงานวิจัยจาก Google Scholar
+## ผลงานวิจัยอัตโนมัติ (OpenAlex ผูก ORCID 0000-0001-5353-3511) — อาจารย์สั่ง 10 ธ.ค. 2569
+- `.github/workflows/update-publications.yml` รัน **ทุกวันที่ 1 ของเดือน 08:00 น.** (+ ปุ่ม Actions → Update publications → Run workflow)
+  → `scripts/update-publications.mjs` ดึง OpenAlex → เขียน `publications-auto.js` (`RESEARCH_AUTO`) แล้ว bot commit/push เอง **เฉพาะเมื่อมีการเปลี่ยนแปลง** (อาจารย์อนุมัติให้ bot push เองได้ — กฎถามก่อน push ใช้กับ Claude)
+- ห้ามแก้ `publications-auto.js` เอง ; หน้าแรกรวม: `RESEARCH_DATA` (ตรวจแล้ว ชนะเสมอ จับคู่ด้วย DOI/ชื่อเรื่อง, อ้างอิงใช้ค่ามากกว่า) + เรื่องใหม่จาก OpenAlex ; ซ่อนด้วย `RESEARCH_HIDE` ใน data.js
+- ตัดชนิด supplementary-materials / dataset / preprint / study-registration ; PDF เฉพาะฉบับตีพิมพ์ (ไม่เอา submittedVersion) ; หมวดเดาจากคำในชื่อเรื่อง
+- ORCID สาธารณะของอาจารย์ยังไม่มีผลงาน (0 เรื่อง ณ 10 ธ.ค. 2569) จึงใช้ OpenAlex ซึ่งผูก ORCID ไว้แล้ว
+- งานตั้งเวลาจะถูก GitHub ปิดเองถ้า repo ไม่มี commit 60 วัน → เปิดใหม่ที่แท็บ Actions → Update publications → Enable workflow
+- สถิติ (`scholarStats`) ยังอัปเดตเองจาก Google Scholar ตามหัวข้อถัดไป
+
+## อัปเดตผลงานวิจัยจาก Google Scholar (สถิติ + แก้รายละเอียดเรื่องที่ตรวจแล้ว)
 - โปรไฟล์: https://scholar.google.com/citations?user=CwRzmmUAAAAJ
 - ดึงด้วย built-in browser (`&pagesize=100&sortby=pubdate`) แล้วเปิดหน้ารายละเอียดแต่ละเรื่องเพื่อเอาผู้แต่งครบและลิงก์วารสาร
 - ตัดรายการซ้ำ (รายการไม่มีปี, preprint ของงานที่ตีพิมพ์แล้ว) ; ลบช่องว่างที่ Scholar ใส่ในชื่อเรื่องภาษาไทย
